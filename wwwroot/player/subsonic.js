@@ -35,10 +35,10 @@
   }
 
   const QUALITY_PRESETS = [
-    { key: 'original', label: 'Original (Lossless / Direct)', shortLabel: 'Original', format: 'raw', maxBitRate: 0 },
-    { key: 'opus-192', label: 'Opus 192 kbps (High)', shortLabel: 'Opus 192k', format: 'opus', maxBitRate: 192 },
-    { key: 'mp3-320', label: 'MP3 320 kbps (Compat)', shortLabel: 'MP3 320k', format: 'mp3', maxBitRate: 320 },
-    { key: 'mp3-128', label: 'MP3 128 kbps (Data saver)', shortLabel: 'MP3 128k', format: 'mp3', maxBitRate: 128 },
+    { key: 'original', label: "原始（无损/直接）", shortLabel: 'Original', format: 'raw', maxBitRate: 0 },
+    { key: 'opus-192', label: "Opus 192 kbps（高）", shortLabel: "作品 192k", format: 'opus', maxBitRate: 192 },
+    { key: 'mp3-320', label: "MP3 320 kbps（兼容）", shortLabel: "MP3 320k", format: 'mp3', maxBitRate: 320 },
+    { key: 'mp3-128', label: "MP3 128 kbps（数据保护）", shortLabel: "MP3 128k", format: 'mp3', maxBitRate: 128 },
   ];
 
   // Formats browsers generally cannot decode natively without server-side transcoding.
@@ -88,7 +88,7 @@
         || (suffix === 'ogg' && c.ogg)
       );
       if (lossyPlayable && q.maxBitRate > 0 && srcBitRate > 0 && srcBitRate <= q.maxBitRate) {
-        return { format: 'raw', maxBitRate: 0, isTranscoded: false, label: 'Direct (Lossy)' };
+        return { format: 'raw', maxBitRate: 0, isTranscoded: false, label: "直接（有损）" };
       }
 
       let fmt = q.format;
@@ -115,7 +115,7 @@
     );
     if (needsTranscode) {
       if (c.flac) {
-        return { format: 'flac', maxBitRate: 0, isTranscoded: true, label: 'FLAC (Lossless)' };
+        return { format: 'flac', maxBitRate: 0, isTranscoded: true, label: "FLAC（无损）" };
       }
       const fmt = c.aac ? 'aac' : 'mp3';
       return { format: fmt, maxBitRate: 320, isTranscoded: true, label: `${fmt.toUpperCase()} 320k` };
@@ -214,12 +214,12 @@
   function buildAuthSession({ mode, username, password, apiKey, salt }) {
     if (mode === 'apiKey') {
       const key = String(apiKey || '').trim();
-      if (!key) throw new Error('Enter an OpenSubsonic API key.');
+      if (!key) throw new Error("输入 OpenSubsonic API 密钥。");
       return { mode: 'apiKey', apiKey: key, username: String(username || '').trim() };
     }
     const u = String(username || '').trim();
     const p = String(password || '');
-    if (!u || !p) throw new Error('Enter both a username and password.');
+    if (!u || !p) throw new Error("输入用户名和密码。");
     const s = salt || randomSalt(12);
     const t = md5Hex(`${p}${s}`);
     return { mode: 'token', username: u, token: t, salt: s };
@@ -313,7 +313,7 @@
   // Lists and smart playlist previews move from GET to POST once their encoded rules pass this.
   const RULES_GET_LIMIT = 2048;
   const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-  const UPLOAD_TYPE_WORDS = "Octo can't read HEIC pictures. Choose a JPEG, PNG or WebP.";
+  const UPLOAD_TYPE_WORDS = "Octo无法读取HEIC图片。选择 JPEG、PNG 或 WebP。";
 
   function createClient({ fetchImpl, storage, baseOrigin = '', codecCaps = null, timers = null, deviceHeaders = null } = {}) {
     const doFetch = fetchImpl || (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
@@ -373,7 +373,7 @@
     } = {}) {
       const active = customSession || session;
       if (!active) {
-        const err = new Error('Sign in to access your library.');
+        const err = new Error("登录以访问你的曲库。");
         err.code = 40;
         throw err;
       }
@@ -418,13 +418,13 @@
         }) : null;
       } catch (cause) {
         if (timedOut) {
-          const err = new Error('Octo took too long to answer.');
+          const err = new Error("Octo 花了太长时间才回答。");
           err.code = 0;
           err.timedOut = true;
           throw err;
         }
         if (signal?.aborted || controller?.signal.aborted) {
-          const err = new Error('Request cancelled.');
+          const err = new Error("请求已取消。");
           err.name = 'AbortError';
           err.aborted = true;
           throw err;
@@ -435,14 +435,14 @@
         if (unlink) unlink();
       }
       if (!res.ok) {
-        throw new Error(`Server returned HTTP ${res.status} for ${endpoint}.`);
+        throw new Error(`服务器返回 ${endpoint} 的 HTTP ${res.status}。`);
       }
       const env = parsed?.['subsonic-response'];
       if (!env) {
-        throw new Error('Unexpected response from server.');
+        throw new Error("来自服务器的意外响应。");
       }
       if (env.status !== 'ok') {
-        const err = new Error(env.error?.message || 'Request failed.');
+        const err = new Error(env.error?.message || "请求失败。");
         err.code = env.error?.code || 0;
         // Octo's own errors name what went wrong in octoCode; callers key on it, never on the words
         err.octoCode = typeof env.error?.octoCode === 'string' ? env.error.octoCode : '';
@@ -475,7 +475,7 @@
     function postForm(endpoint, params = {}, opts = {}) {
       const active = opts.customSession || session;
       if (!active) {
-        const err = new Error('Sign in to access your library.');
+        const err = new Error("登录以访问你的曲库。");
         err.code = 40;
         return Promise.reject(err);
       }

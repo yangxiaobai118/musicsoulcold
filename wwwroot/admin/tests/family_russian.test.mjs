@@ -222,19 +222,19 @@ test('the page switches from English to Russian in place, keeping the route, and
   assert.deepEqual(page.warnings, []);
 });
 
-test('as shipped in 1.18.0 the Family page stays English for a Russian reader and offers no language control', async () => {
+test('as shipped the Family page stays Chinese for a Russian reader and offers no language control', async () => {
   const page = await familyPage({ lang: 'ru', pinned: true, answers: memberAnswers, hash: '#/import' });
   assert.equal(page.i18n.pinned, true);
-  assert.equal(page.doc.documentElement.getAttribute('lang'), 'en');
-  assert.equal(page.doc.querySelector('main h1').textContent, 'Bring your music');
+  assert.equal(page.doc.documentElement.getAttribute('lang'), 'zh');
+  assert.equal(page.doc.querySelector('main h1').textContent, '带上你的音乐');
   assert.equal(page.doc.querySelector('.octo-globe'), null, 'no language control anywhere');
   assert.ok([...page.doc.querySelectorAll('.fam-lang')].every(node => node.childNodes.length === 0), 'the control\'s places stay empty');
   assert.equal(page.catalogs.some(url => url.endsWith('/ru.json')), false, 'no Russian is loaded');
-  assert.ok(page.calls.filter(call => call.method !== 'NAVIGATE').every(call => call.headers['X-Octo-Language'] === 'en'), 'every call asks for English');
-  assert.equal(await page.i18n.choose('ru'), false, 'the page stays English');
+  assert.ok(page.calls.filter(call => call.method !== 'NAVIGATE').every(call => call.headers['X-Octo-Language'] === 'zh'), 'every call asks for Chinese');
+  assert.equal(await page.i18n.choose('ru'), false, 'the page stays Chinese');
   const signIn = await familyPage({ lang: 'ru', pinned: true, answers: { 'GET /session': { status: 401, data: { error: 'Sign in again.' } } } });
   assert.equal(signIn.doc.querySelector('.octo-globe'), null, 'the sign-in card offers no language control');
   assert.equal(signIn.doc.querySelector('.hz-stack h1').textContent, signIn.i18n.t('family.signin.title'));
-  assert.equal(signIn.i18n.lang, 'en');
+  assert.equal(signIn.i18n.lang, 'zh');
   assert.deepEqual([...page.warnings, ...page.errors, ...signIn.warnings, ...signIn.errors], []);
 });

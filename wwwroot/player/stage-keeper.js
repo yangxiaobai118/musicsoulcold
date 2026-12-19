@@ -18,7 +18,7 @@
     ['.sidebar-pl-btn[data-open-playlist]', 'openPlaylist'],
   ];
   const MORE = '[data-track-menu], [data-card-menu], [data-m-row-menu]';
-  const DETAIL ='.album-layout, .detail-hero';
+  const DETAIL =".album-layout, .detail-hero";
   const LOADING = '.skeleton-grid, .state-card.is-loading';
   const STILL_PX = 2;
 

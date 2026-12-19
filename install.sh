@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Octo installer.
-# Prompts for required configuration, validates inputs, writes .env, and brings
-# the stack up. Idempotent — re-running offers to keep existing values.
+# Soulcold安装程序。
+#  提示所需的配置，验证输入，写入 .env，并带来
+#  堆栈起来。幂等——重新运行报价以保留现有值。
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -45,7 +45,7 @@ ask_yn() {
     case "$reply" in
       [yY]|[yY][eE][sS]) return 0;;
       [nN]|[nN][oO])     return 1;;
-      *) red "  please answer y or n";;
+      *) red "请回答 y 或 n";;
     esac
   done
 }
@@ -55,7 +55,7 @@ random_password() {
   while [ "${#out}" -lt "$len" ]; do
     tries=$((tries + 1))
     if [ "$tries" -gt 32 ]; then
-      red "  Couldn't generate a random password." >&2
+      red "  无法生成随机密码。" >&2
       return 1
     fi
     if command -v openssl >/dev/null 2>&1; then
@@ -68,12 +68,12 @@ random_password() {
   printf '%s\n' "${out:0:$len}"
 }
 
-# Resolve a path argument to absolute (handle ~, relative, missing-trailing-slash).
+#  将路径参数解析为绝对路径（句柄 ~、相对、缺少尾随斜杠）。
 abs_path() {
   local p="$1"
-  # Expand leading ~
+  #  展开领先~
   case "$p" in "~"*) p="${HOME}${p#~}";; esac
-  # If it exists, use realpath; otherwise compose with $PWD.
+  #  如果存在，则使用realpath；否则与 $PWD 组合。
   if [ -e "$p" ]; then
     (cd "$p" 2>/dev/null && pwd) || readlink -f "$p" 2>/dev/null || echo "$p"
   else
@@ -82,48 +82,48 @@ abs_path() {
 }
 
 # ─────────────────────────────────────────────────────────────────
-# Prereq: Docker + Compose v2
+#  先决条件：Docker + Compose v2
 # ─────────────────────────────────────────────────────────────────
 require_docker() {
   if ! command -v docker >/dev/null 2>&1; then
-    red "Docker isn't installed. Install Docker Engine first:"
+    red "Docker 未安装。首先安装Docker引擎："
     echo "    https://docs.docker.com/engine/install/"
     exit 1
   fi
   if ! docker info >/dev/null 2>&1; then
-    red "Docker is installed but the daemon isn't running, or your user can't reach it."
-    echo "  • Linux: start the daemon:   sudo systemctl start docker"
-    echo "  • Linux: add yourself to the docker group:   sudo usermod -aG docker \$USER  (then log out + back in)"
-    echo "  • Mac/Win: open Docker Desktop and wait for it to finish starting"
+    red "Docker 已安装，但守护进程未运行，或者你的用户无法访问它。"
+    echo "  • Linux：启动守护进程：sudo systemctl start docker"
+    echo "  • Linux：将自己添加到docker组：sudo usermod -aG docker \$USER（然后注销+重新登录）"
+    echo "  • Mac/Win：打开 Docker Desktop 并等待其完成启动"
     exit 1
   fi
   if ! docker compose version >/dev/null 2>&1; then
-    red "Docker Compose v2 isn't available."
+    red "Docker Compose v2 不可用。"
     if command -v docker-compose >/dev/null 2>&1; then
-      yellow "  You have the old 'docker-compose' (v1). Octo needs the integrated 'docker compose' (v2)."
-      echo  "  Update Docker Engine — v2 ships built in:   https://docs.docker.com/compose/install/"
+      yellow "  你有旧的“docker-compose”（v1）。 Soulcold 需要集成的“docker compose”（v2）。"
+      echo  "  更新 Docker 引擎 — v2 内置：https://docs.docker.com/compose/install/"
     else
-      echo "  Install instructions:   https://docs.docker.com/compose/install/"
+      echo "  安装说明：https://docs.docker.com/compose/install/"
     fi
     exit 1
   fi
 }
 
 # ─────────────────────────────────────────────────────────────────
-# Validation probes (non-fatal — warn but continue)
+#  验证探针（非致命 - 警告但继续）
 # ─────────────────────────────────────────────────────────────────
 probe_navidrome() {
   local url="$1"
   local code
   code=$(curl -sS -m 5 -o /dev/null -w '%{http_code}' "${url%/}/rest/ping?u=probe&p=probe&v=1.16.1&c=octo-installer&f=json" 2>/dev/null || echo "000")
   if [ "$code" = "200" ]; then
-    green "  ✓ reached Navidrome at $url"
+    green "  ✓ 在 $url 到达 Navidrome"
     return 0
   elif [ "$code" = "000" ]; then
-    yellow "  ⚠ couldn't reach $url — check the URL is right and Navidrome is running"
+    yellow "  ⚠ 无法到达 $url — 检查 URL 是否正确并且 Navidrome 正在运行"
     return 1
   else
-    yellow "  ⚠ got HTTP $code from $url — URL is reachable but doesn't look like Navidrome"
+    yellow "  ⚠ 从 $url 获取 HTTP $code — URL 可以访问，但看起来不像 Navidrome"
     return 1
   fi
 }
@@ -134,26 +134,26 @@ probe_lastfm() {
   local body
   body=$(curl -sS -m 5 "https://ws.audioscrobbler.com/2.0/?method=track.getInfo&artist=cher&track=believe&api_key=$key&format=json" 2>/dev/null || echo "")
   if grep -q '"track"' <<< "$body"; then
-    green "  ✓ Last.fm API key works"
+    green "  ✓ Last.fm API 密钥有效"
     return 0
   elif grep -qE '"error":(10|26)' <<< "$body"; then
-    yellow "  ⚠ Last.fm rejected that key (invalid, suspended, or the account has no Last.fm Pro). Search will use Deezer; Last.fm radio and scrobbling stay off."
+    yellow "  ⚠ Last.fm 拒绝了该密钥（无效、已暂停或该帐户没有 Last.fm Pro）。搜索将使用 Deezer； Last.fm 电台和记录播放保持关闭。"
     return 1
   else
-    yellow "  ⚠ couldn't validate Last.fm key (network issue?). Continuing anyway."
+    yellow "  ⚠ 无法验证 Last.fm 密钥（网络问题？）。无论如何继续。"
     return 1
   fi
 }
 
 # ─────────────────────────────────────────────────────────────────
-# Load existing .env if present so re-runs preserve values
+#  加载现有的 .env（如果存在），以便重新运行保留值
 # ─────────────────────────────────────────────────────────────────
-# EXISTING holds each value with its quotes taken off, for the questions below.
-# OLD_LINE holds each line exactly as it was, so the rewrite can put it back.
+#  对于以下问题，EXISTING 保留每个值并去掉引号。
+#  OLD_LINE 准确地保留每一行，因此重写可以将其放回原处。
 declare -A EXISTING OLD_LINE
 OLD_KEYS=()
-# Whether this run updates an install: set here, because `cat > .env` below empties the file
-# before its $(...) parts run.
+#  此运行是否更新安装：在此处设置，因为下面的 `cat > .env` 清空了文件
+#  在其 $(...) 部分运行之前。
 HAD_ENV=false
 if [ -f .env ]; then
   HAD_ENV=true
@@ -167,15 +167,15 @@ if [ -f .env ]; then
     OLD_LINE[$k]="$line"
   done < .env
 fi
-# The old value of a setting, or the default given when the old .env had none.
+#  设置的旧值，或旧 .env 没有时给出的默认值。
 existing() { local v="${EXISTING[$1]-}"; echo "${v:-${2-}}"; }
-# A whole .env line for a setting the installer does not ask about: the old line
-# when there was one, so a value changed by hand survives a re-run.
+#  安装程序不会询问的设置的整个 .env 行：旧行
+#  当有一个时，因此手动更改的值在重新运行后仍然存在。
 setting() {
   if [ -n "${OLD_LINE[$1]+set}" ]; then echo "${OLD_LINE[$1]}"; else echo "$1=$2"; fi
 }
-# Lyrics for downloads: the old line when there was one; on a first install, on; on an update
-# with no line, nothing, so lyrics keep working as they did (unset follows LYRICS_FETCH).
+#  歌词下载：有的时候的老台词；首次安装时，打开；更新时
+#  没有线条，什么也没有，所以歌词继续正常工作（LYRICS_FETCH 后未设置）。
 lyrics_block() {
   local line
   if [ -n "${OLD_LINE[LYRICS_BESIDE_DOWNLOADS]+set}" ]; then
@@ -193,30 +193,30 @@ lyrics_block() {
 # ─────────────────────────────────────────────────────────────────
 clear 2>/dev/null || true   # a terminal without the capability (TERM=dumb, CI) must not end the install
 bold "═══════════════════════════════════════════════════════════"
-bold "  Octo · installer"
+bold "  Soulcold·安装程序"
 bold "═══════════════════════════════════════════════════════════"
 echo
-echo "Sets up your own music service in one Docker Compose stack: Octo"
-echo "(built-in OpenSubsonic music server, web player, search, radio and"
-echo "downloads), a yt-dlp shim, and slskd."
+echo "在一个 Docker Compose 堆栈中设置你自己的音乐服务：Soulcold"
+echo "（内置 OpenSubsonic 音乐服务器、网络播放器、搜索、电台和"
+echo "下载）、yt-dlp shim 和 slskd。"
 echo
-echo "What you'll need handy:"
-echo "  • Your music directory on this machine"
-echo "  • Optionally, an existing Navidrome address (if you want Octo in front of it)"
-echo "  • Optionally, a free Last.fm API key: https://www.last.fm/api/account/create"
-echo "  • Optionally, a free Soulseek (slsknet.org) account; without one, hearts download from YouTube"
-echo "  • Optionally, an existing Lidarr server"
+echo "你需要方便的东西："
+echo "  • 你在本机上的音乐目录"
+echo "  • 或者，现有的Navidrome 地址（如果你希望在其前面添加Soulcold）"
+echo "• 免费的Last.fm API 密钥（可选）：https://www.last.fm/api/account/create"
+echo "  • 免费的Soulseek (slsknet.org) 帐户（可选）；没有一个，心从YouTube下载"
+echo "  • （可选）现有 Lidarr 服务器"
 echo
 require_docker
-green "✓ Docker + Compose v2 ready"
+green "✓ Docker + Compose v2 就绪"
 echo
 
 # ─────────────────────────────────────────────────────────────────
-# Music server mode (Octo built-in by default; existing Navidrome preserved)
+#  音乐服务器模式（默认内置 Soulcold；保留现有 Navidrome）
 # ─────────────────────────────────────────────────────────────────
-bold "─── Your music server ──────────────────────────────────────"
-echo "  Octo includes its own OpenSubsonic music server, accounts, and web player."
-echo "  New installs run standalone with no separate Navidrome container needed."
+bold "──── 你的音乐服务器──────────────────────────────────────"
+echo "  Soulcold 包括其自己的 OpenSubsonic 音乐服务器、帐户和网络播放器。"
+echo "  新安装独立运行，无需单独的 Navidrome 容器。"
 EXISTING_MODE="$(existing SERVER_MODE)"
 EXISTING_URL="$(existing SUBSONIC_URL)"
 EXISTING_PROFILES="$(existing COMPOSE_PROFILES)"
@@ -228,56 +228,56 @@ SUBSONIC_URL=""
 SERVER_MODE="Octo"
 
 if [ "$EXISTING_URL" = "http://navidrome:4533" ] || [[ ",$EXISTING_PROFILES," == *",navidrome,"* ]]; then
-  if ask_yn "  Keep your existing starter-stack Navidrome container?" "y"; then
+  if ask_yn "  保留现有的启动堆栈 Navidrome 容器吗？" "y"; then
     STARTER=true
     SERVER_MODE="Navidrome"
     SUBSONIC_URL="http://navidrome:4533"
     if [ -z "$NAVIDROME_ADMIN_PASSWORD" ]; then
       NAVIDROME_ADMIN_PASSWORD="$(random_password)"
-      green "  ✓ generated a password for Navidrome's admin user (saved in .env)"
+      green "  ✓ 为 Navidrome 的管理员用户生成密码（保存在 .env 中）"
     fi
     SUBSONIC_ADMIN_USERNAME="admin"
     SUBSONIC_ADMIN_PASSWORD="$NAVIDROME_ADMIN_PASSWORD"
-    green "  ✓ Keeping starter-stack Navidrome beside Octo"
+    green "  ✓ 将起始堆栈 Navidrome 保留在 Soulcold 旁边"
   else
-    green "  ✓ Using Octo's built-in music server (you can migrate navidrome.db in the Admin Dashboard)"
+    green "  ✓ 使用Soulcold的内置音乐服务器（你可以在管理仪表板中迁移navidrome.db）"
   fi
 elif [ "$HAD_ENV" = true ] && [ -z "$EXISTING_MODE" ] && [ -z "$EXISTING_URL" ]; then
   SERVER_MODE="Navidrome"
-  green "  ✓ Keeping Navidrome mode, as this install had it (its .env names no music server yet)"
-  echo "    Enter your Navidrome address on the dashboard's Music server page, or move to Octo's own server from it."
+  green "  ✓ 保持 Navidrome 模式，因为这个安装有它（它的 .env 名称还没有音乐服务器）"
+  echo "    在仪表板的音乐服务器页面上输入你的 Navidrome 地址，或从该地址移至 Soulcold 自己的服务器。"
 else
   HAVE_NAVIDROME_DEFAULT="n"
   if [ "$EXISTING_MODE" = "Navidrome" ] || { [ -n "$EXISTING_URL" ] && [ "$EXISTING_URL" != "http://navidrome:4533" ]; }; then
     HAVE_NAVIDROME_DEFAULT="y"
   fi
-  if ask_yn "  Do you want to connect to an existing Navidrome server instead?" "$HAVE_NAVIDROME_DEFAULT"; then
+  if ask_yn "  你想连接到现有的 Navidrome 服务器吗？" "$HAVE_NAVIDROME_DEFAULT"; then
     SERVER_MODE="Navidrome"
     echo
     while true; do
       SUBSONIC_URL=$(ask "Navidrome URL" "$(existing SUBSONIC_URL "http://192.168.1.10:4533")")
-      # localhost trap: containers can't reach the host's loopback by default
+      #  localhost 陷阱：容器默认无法到达主机的环回
       if [[ "$SUBSONIC_URL" =~ ^https?://(localhost|127\.0\.0\.1) ]]; then
-        yellow "  ⚠ 'localhost' inside the Octo container won't reach Navidrome on the host."
-        echo  "    Use your machine's LAN IP (e.g. http://192.168.1.10:4533) or the special host:"
-        echo  "      • Mac/Windows: http://host.docker.internal:4533"
-        echo  "      • Linux:       use the LAN IP, or add 'extra_hosts' to compose"
-        if ask_yn "  Continue with that URL anyway?" "n"; then break; fi
+        yellow "  ⚠ Soulcold 容器内的“localhost”将无法到达主机上的 Navidrome。"
+        echo  "    使用你机器的 LAN IP（例如 http://192.168.1.10:4533）或特殊主机："
+        echo  "      • Mac/Windows：http://host.docker.internal:4533"
+        echo  "      • Linux：使用 LAN IP，或添加 'extra_hosts' 组成"
+        if ask_yn "  继续那个URL吗？" "n"; then break; fi
         echo
         continue
       fi
       if probe_navidrome "$SUBSONIC_URL"; then break; fi
-      if ask_yn "  Continue with this URL anyway?" "n"; then break; fi
+      if ask_yn "  继续这个URL吗？" "n"; then break; fi
       echo
     done
   else
     SERVER_MODE="Octo"
-    green "  ✓ Using Octo's built-in music server and web player (no Navidrome required)"
+    green "  ✓ 使用Soulcold的内置音乐服务器和网络播放器（无需Navidrome）"
   fi
 fi
-# The answer above decides only the navidrome profile, and the Mornye question below the
-# spotiflac one; any other profile the old .env named stays (an old sonic is harmless:
-# octo-sonic needs no profile any more).
+#  上面的答案仅决定导航场配置文件，以及下面的 Mornye 问题
+#  斑点一号；旧的 .env 命名的任何其他配置文件都会保留（旧的声音是无害的：
+#  octo-sonic 不再需要配置文件）。
 profiles=()
 MORNYE_WAS_ON=false
 IFS=',' read -r -a old_profiles <<< "$(existing COMPOSE_PROFILES)"
@@ -289,44 +289,44 @@ done
 [ "$STARTER" = true ] && profiles+=(navidrome)
 echo
 
-DOWNLOAD_PATH_RAW=$(ask "Music directory on this host (where downloads will land)" \
+DOWNLOAD_PATH_RAW=$(ask "该主机上的音乐目录（下载将登陆的位置）" \
   "$(existing DOWNLOAD_PATH "./downloads")")
 DOWNLOAD_PATH=$(abs_path "$DOWNLOAD_PATH_RAW")
 if [ "$DOWNLOAD_PATH" != "$DOWNLOAD_PATH_RAW" ]; then
-  dim "  resolved to absolute: $DOWNLOAD_PATH"
+  dim "  解析为绝对：$DOWNLOAD_PATH"
 fi
 mkdir -p "$DOWNLOAD_PATH" 2>/dev/null || {
-  red "  Couldn't create $DOWNLOAD_PATH — pick a location you can write to (or run with sudo)."
+  red "  无法创建 $DOWNLOAD_PATH — 选择一个可以写入的位置（或使用 sudo 运行）。"
   exit 1
 }
 if [ ! -w "$DOWNLOAD_PATH" ]; then
-  red "  $DOWNLOAD_PATH isn't writable. Pick a different location or fix permissions."
+  red "$DOWNLOAD_PATH 不可写。选择不同的位置或修复权限。"
   exit 1
 fi
-green "  ✓ $DOWNLOAD_PATH is ready"
+green "  ✓ $DOWNLOAD_PATH 已准备好"
 echo
 
 # ─────────────────────────────────────────────────────────────────
 # Last.fm
 # ─────────────────────────────────────────────────────────────────
-bold "─── Last.fm (powers radio + discovery) ─────────────────────"
-echo "  Get a key at https://www.last.fm/api/account/create (from Dec 1, 2026 it needs Last.fm Pro)"
-echo "  (leave blank to skip: search uses Deezer, Last.fm radio and scrobbling stay off)"
-LASTFM_API_KEY=$(ask_secret "Last.fm API key" "$(existing LASTFM_API_KEY)")
+bold "──── Last.fm（电台+发现的力量）──────────────────────"
+echo "  在 https://www.last.fm/api/account/create 获取密钥（从 2026 年 12 月 1 日起，需要 Last.fm Pro）"
+echo "  （留空以跳过：搜索使用 Deezer、Last.fm 电台和乱码保持关闭）"
+LASTFM_API_KEY=$(ask_secret "Last.fm API 密钥" "$(existing LASTFM_API_KEY)")
 [ -n "$LASTFM_API_KEY" ] && probe_lastfm "$LASTFM_API_KEY" || true
 echo
 
 # ─────────────────────────────────────────────────────────────────
 # Soulseek
 # ─────────────────────────────────────────────────────────────────
-bold "─── Soulseek (downloads when you heart a song) ─────────────"
-echo "  Sign up free at https://www.slsknet.org/news/node/1"
-echo "  These are your Soulseek-network credentials; slskd uses them to log in."
+bold "──── Soulseek (当你喜欢一首歌时下载) ──────────────"
+echo "  在 https://www.slsknet.org/news/node/1 免费注册"
+echo "  这些是你的 Soulseek-网络凭据； slskd 使用它们来登录。"
 if [ -z "$(existing SLSKD_SOULSEEK_USERNAME)" ]; then
-  echo "  (leave the username blank to skip Soulseek: hearts then download from YouTube)"
+  echo "  （将用户名留空以跳过Soulseek：红心然后从YouTube下载）"
 fi
-SLSKD_SOULSEEK_USERNAME=$(ask "Your Soulseek username" "$(existing SLSKD_SOULSEEK_USERNAME)")
-# A login slskd keeps in its own settings counts too: slskd reads its yml before the environment.
+SLSKD_SOULSEEK_USERNAME=$(ask "你的 Soulseek 用户名" "$(existing SLSKD_SOULSEEK_USERNAME)")
+#  登录 slskd 也保留自己的设置计数：slskd 在环境之前读取其 yml。
 SLSKD_YML="$(existing SLSKD_STATE_DIR slskd-state)/slskd.yml"
 YML_NAME=""
 YML_UNREADABLE=false
@@ -343,30 +343,30 @@ if [ -n "$SLSKD_SOULSEEK_USERNAME" ] || [ -n "$YML_NAME" ] || [ "$YML_UNREADABLE
   HAS_LOGIN=true
 fi
 if [ "$YML_UNREADABLE" = true ] && [ -z "$SLSKD_SOULSEEK_USERNAME" ]; then
-  dim "  slskd's own settings ($SLSKD_YML) could not be read, so Soulseek stays on."
+  dim "  无法读取 slskd 自己的设置 ($SLSKD_YML)，因此 Soulseek 保持打开状态。"
 fi
 SLSKD_SOULSEEK_PASSWORD="$(existing SLSKD_SOULSEEK_PASSWORD)"
 if [ -n "$SLSKD_SOULSEEK_USERNAME" ]; then
-  SLSKD_SOULSEEK_PASSWORD=$(ask_secret "Your Soulseek password" "$SLSKD_SOULSEEK_PASSWORD")
+  SLSKD_SOULSEEK_PASSWORD=$(ask_secret "你的 Soulseek 密码" "$SLSKD_SOULSEEK_PASSWORD")
 fi
 SLSKD_SHARE_LIBRARY="$(existing SLSKD_SHARE_LIBRARY false)"
 if [ "$HAS_LOGIN" = true ]; then
   echo
-  echo "  Soulseek runs on sharing: many users will not send files to someone who"
-  echo "  shares nothing. slskd can share your music folder back, read-only, with"
-  echo "  4 uploads at a time. You can turn it on or off later on the dashboard's"
-  echo "  Soulseek page."
+  echo "  Soulseek 在共享上运行：许多用户不会将文件发送给"
+  echo "  不分享任何内容。 slskd 可以以只读方式共享你的音乐文件夹"
+  echo "  一次上传 4 个。你可以稍后在仪表板上打开或关闭它"
+  echo "  Soulseek页。"
   SHARE_DEFAULT="y"
   [ "$(existing SLSKD_SHARE_LIBRARY)" = "false" ] && SHARE_DEFAULT="n"
-  if ask_yn "  Share your music library on Soulseek?" "$SHARE_DEFAULT"; then
+  if ask_yn "  在 Soulseek 上分享你的音乐库？" "$SHARE_DEFAULT"; then
     SLSKD_SHARE_LIBRARY=true
-    echo "  Forward TCP port 50300 on your router to this machine so people can"
-    echo "  connect. Never forward 5030."
+    echo "  将路由器上的 TCP 端口 50300 转发到这台计算机，以便人们可以"
+    echo "  连接。切勿转发 5030。"
   else
     SLSKD_SHARE_LIBRARY=false
   fi
 fi
-# Soulseek on or off: off with no login; one switched off by hand while it had a login stays off.
+#  Soulseek 开启或关闭：关闭且无需登录；一个手动关闭，而登录保持关闭状态。
 if [ "$HAS_LOGIN" = false ]; then
   SLSKD_ENABLED=false
 elif [ "$(existing SLSKD_ENABLED)" = "false" ] && [ -n "$(existing SLSKD_SOULSEEK_USERNAME)$YML_NAME" ]; then
@@ -377,32 +377,32 @@ fi
 echo
 
 # ─────────────────────────────────────────────────────────────────
-# Optional Mornye (SpotiFLAC)
+# 可选 Mornye (SpotiFLAC)
 # ─────────────────────────────────────────────────────────────────
-bold "─── Mornye (optional: songs Soulseek does not have) ────────"
-echo "  Octo can ask a Mornye server (formerly SpotiFLAC) of your own, started"
-echo "  beside Octo. Mornye brings no extensions: it installs the ones your"
-echo "  extension registry lists. Its image is about 2 GB to download the first time."
+bold "──── Mornye（可选：歌曲Soulseek没有）────────"
+echo "  Soulcold可以询问你自己的Mornye服务器（以前的SpotiFLAC），启动"
+echo "  在Soulcold旁边。 Mornye 不带任何扩展：它会安装你的扩展"
+echo "  扩展注册表列表。第一次下载它的镜像大约2GB。"
 MORNYE_DEFAULT="n"
 [ "$MORNYE_WAS_ON" = true ] && MORNYE_DEFAULT="y"
 MORNYE_ON=false
-if ask_yn "  Set up Mornye?" "$MORNYE_DEFAULT"; then MORNYE_ON=true; fi
+if ask_yn "  设置Mornye？" "$MORNYE_DEFAULT"; then MORNYE_ON=true; fi
 MORNYE_LINES=""
 if [ "$MORNYE_ON" = true ]; then
   profiles+=(spotiflac)
   if [ "$MORNYE_WAS_ON" = true ]; then
-    # Already set up: its lines stay exactly as they were.
+    #  已经设置完毕：线路保持原样。
     MORNYE_LINES="$(setting SPOTIFLAC_ENABLED true)
 $(setting SPOTIFLAC_URL http://spotiflac:8000)
 $(setting SPOTIFLAC_WEB_TOKEN "")
 $(setting SPOTIFLAC_REGISTRIES "")"
   else
-    SPOTIFLAC_REGISTRIES=$(ask "Your extension registry's address (blank: set SPOTIFLAC_REGISTRIES in .env later)" "$(existing SPOTIFLAC_REGISTRIES)")
-    [ -n "$SPOTIFLAC_REGISTRIES" ] || yellow "  Mornye installs no extensions until SPOTIFLAC_REGISTRIES is set in .env."
+    SPOTIFLAC_REGISTRIES=$(ask "你的扩展注册表地址（空白：稍后在 .env 中设置 SPOTIFLAC_REGISTRIES）" "$(existing SPOTIFLAC_REGISTRIES)")
+    [ -n "$SPOTIFLAC_REGISTRIES" ] || yellow "  在 .env 中设置 SPOTIFLAC_REGISTRIES 之前，Mornye 不会安装任何扩展。"
     SPOTIFLAC_WEB_TOKEN="$(existing SPOTIFLAC_WEB_TOKEN)"
     if [ -z "$SPOTIFLAC_WEB_TOKEN" ]; then
       SPOTIFLAC_WEB_TOKEN="$(random_password 48)"
-      green "  ✓ generated Mornye's web token (saved in .env as SPOTIFLAC_WEB_TOKEN)"
+      green "  ✓ 生成 Mornye 的网络令牌（在 .env 中保存为 SPOTIFLAC_WEB_TOKEN）"
     fi
     MORNYE_LINES="SPOTIFLAC_ENABLED=true
 SPOTIFLAC_URL=http://spotiflac:8000
@@ -410,7 +410,7 @@ SPOTIFLAC_WEB_TOKEN=\"$SPOTIFLAC_WEB_TOKEN\"
 SPOTIFLAC_REGISTRIES=\"$SPOTIFLAC_REGISTRIES\""
   fi
 elif [ "$MORNYE_WAS_ON" = true ]; then
-  # Off now: Octo stops asking the Mornye this stack ran; one running elsewhere stays as set.
+  #  现在关闭：Soulcold 不再询问该堆栈运行的 Mornye；在其他地方运行的一个保持不变。
   old_url="$(existing SPOTIFLAC_URL)"
   old_host="${old_url#*://}"
   old_host="${old_host%%[:/]*}"
@@ -422,13 +422,13 @@ COMPOSE_PROFILES="$(IFS=,; echo "${profiles[*]}")"
 echo
 
 # ─────────────────────────────────────────────────────────────────
-# Optional Lidarr heart source
+#  可选 Lidarr 红心下载源
 # ─────────────────────────────────────────────────────────────────
-bold "─── Heart download source ──────────────────────────────────"
-# The dashboard's own settings file outranks .env: what it manages is changed there.
+bold "─── 红心下载源 ──────────────────────────────────"
+#  仪表板自己的设置文件优于 .env：它管理的内容在那里发生了变化。
 CFG_JSON="$(existing OCTO_CONFIG_DIR octo-config)/settings.json"
 dashboard_has() { [ -r "$CFG_JSON" ] && grep -q "\"$1\"" "$CFG_JSON"; }
-# One of the four sources, from 1-4 or a name in any case, with or without spaces, - or _.
+#  四个来源之一，从 1-4 或任何情况下的名称，带或不带空格、- 或 _。
 normalize_source() {
   local v="${1,,}"
   v="${v//[_ -]/}"
@@ -441,7 +441,7 @@ normalize_source() {
   esac
 }
 needs_soulseek() { [ "$1" = Soulseek ] || [ "$1" = SoulseekThenYouTube ]; }
-# With Soulseek off, the Soulseek step is Mornye alone; with neither, nothing.
+#  关闭 Soulseek 后，Soulseek 步骤由 Mornye 独自完成；两者都没有，什么也没有。
 SOULSEEK_USABLE=false
 { [ "$SLSKD_ENABLED" = true ] || [ "$MORNYE_ON" = true ]; } && SOULSEEK_USABLE=true
 OLD_SOURCE="$(normalize_source "$(existing DOWNLOAD_SOURCE)")"
@@ -455,36 +455,36 @@ if [ -z "$SOURCE_DEFAULT" ] || { [ "$SLSKD_ENABLED" = false ] && needs_soulseek 
     SOURCE_DEFAULT=YouTube
   fi
   if [ -n "$OLD_SOURCE" ] && [ "$OLD_SOURCE" != "$SOURCE_DEFAULT" ]; then
-    yellow "  Soulseek is off, so the default is now $SOURCE_DEFAULT instead of $OLD_SOURCE."
+    yellow "  Soulseek 已关闭，因此默认值现在为 $SOURCE_DEFAULT 而不是 $OLD_SOURCE。"
   fi
 fi
 if dashboard_has HeartDownloadSources; then
   DOWNLOAD_SOURCE="$(existing DOWNLOAD_SOURCE "$SOURCE_DEFAULT")"
-  dim "  Heart download priority is managed on the dashboard (Streams & hearts); change it there."
-  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek is off: make sure YouTube is on in Heart download priority."
+  dim "  红心下载优先级在仪表板的“播放源与红心”中管理；请在那里修改。"
+  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek 已关闭：请确保“播放源与红心”中已启用 YouTube。"
 else
   if [ "$SLSKD_ENABLED" = true ] && [ "$MORNYE_ON" = true ]; then
-    first="Soulseek, with your Mornye"
+    first="Soulseek，配合你的 Mornye"
   elif [ "$SLSKD_ENABLED" = true ]; then
     first="Soulseek"
   elif [ "$MORNYE_ON" = true ]; then
-    first="Mornye alone (Soulseek is off)"
+    first="仅 Mornye（Soulseek 已关闭）"
   else
-    first="Soulseek (off: no Soulseek username)"
+    first="Soulseek（已关闭：未填写 Soulseek 用户名）"
   fi
-  echo "  1  $first"
-  echo "  2  YouTube: YouTube's own audio, needs no account"
-  echo "  3  Soulseek then YouTube: the first, then YouTube when it has nothing"
-  echo "  4  Lidarr: your existing Lidarr server; always fetches the full album"
-  echo "  Change the order later on the dashboard (Streams & hearts, Heart download priority)."
+  echo "  1 $first"
+  echo "  2 YouTube：YouTube自己的音频，无需帐户"
+  echo "  3 Soulseek 然后 YouTube：先用 Soulseek，它没有时再用 YouTube"
+  echo "  4 Lidarr：你现有的Lidarr服务器；总是获取完整专辑"
+  echo "  稍后可在仪表板的“播放源与红心”中修改顺序。"
   while true; do
-    DOWNLOAD_SOURCE="$(normalize_source "$(ask "Heart download source (1-4)" "$SOURCE_DEFAULT")")"
+    DOWNLOAD_SOURCE="$(normalize_source "$(ask "红心下载来源（1-4）" "$SOURCE_DEFAULT")")"
     if [ -z "$DOWNLOAD_SOURCE" ]; then
-      red "  please answer 1, 2, 3 or 4"
+      red "  请回答1、2、3或4"
       continue
     fi
     if [ "$SOULSEEK_USABLE" = false ] && needs_soulseek "$DOWNLOAD_SOURCE"; then
-      yellow "  Soulseek is off (no Soulseek username was given): pick 2 or 4, or re-run with a username."
+      yellow "  Soulseek 已关闭（未给出 Soulseek 用户名）：选择 2 或 4，或使用用户名重新运行。"
       continue
     fi
     break
@@ -499,32 +499,32 @@ LIDARR_COMPLETION_MODE="$(existing LIDARR_COMPLETION_MODE "Accepted")"
 LIDARR_IMPORT_TIMEOUT_SECONDS="$(existing LIDARR_IMPORT_TIMEOUT_SECONDS "1800")"
 LIDARR_KEEPS_ALBUMS="$(existing LIDARR_KEEPS_ALBUMS "false")"
 if [ "${DOWNLOAD_SOURCE,,}" = "lidarr" ]; then
-  echo "  Lidarr must already have working indexers and a download client."
-  LIDARR_URL=$(ask "Lidarr URL (reachable from the Octo container)" "$LIDARR_URL")
-  LIDARR_API_KEY=$(ask_secret "Lidarr API key" "$LIDARR_API_KEY")
-  dim "  Choose the Lidarr root folder and profiles in Octo's admin UI after startup."
+  echo "  Lidarr 必须已经有可用的索引器和下载客户端。"
+  LIDARR_URL=$(ask "Lidarr URL（可从 Soulcold 容器访问）" "$LIDARR_URL")
+  LIDARR_API_KEY=$(ask_secret "Lidarr API 密钥" "$LIDARR_API_KEY")
+  dim "  启动后，在 Soulcold 的管理 UI 中选择 Lidarr 根文件夹和配置文件。"
 fi
 echo
 
 # ─────────────────────────────────────────────────────────────────
-# AcoustID user key
+#  AcousID 用户密钥
 # ─────────────────────────────────────────────────────────────────
-bold "─── AcoustID (proves each download is the song you heard) ─"
+bold "─── AcoustID（证明每次下载都是你听到的歌曲）─"
 ACOUSTID_USER_KEY="$(existing ACOUSTID_USER_KEY)"
 if dashboard_has AcoustIdUserApiKey; then
-  dim "  Your AcoustID key is managed on the dashboard (Soulseek, Verify downloads): paste a key or use Connect AcoustID there."
+  dim "  你的 AcoustID 密钥在仪表板上进行管理（Soulseek，验证下载）：在那里粘贴密钥或使用 Connect AcoustID。"
 else
-  echo "  From January 1, 2027 AcoustID needs your own free key. Sign in at"
-  echo "  https://acoustid.org/api-key to get one, or connect your account later on"
-  echo "  the dashboard: Soulseek, Verify downloads, Connect AcoustID."
-  ACOUSTID_USER_KEY=$(ask_secret "AcoustID user key (blank: connect AcoustID on the dashboard later)" "$ACOUSTID_USER_KEY")
+  echo "  从 2027 年 1 月 1 日起，AcoustID 需要你自己的免费密钥。登录于"
+  echo "  https://acoustid.org/api-key 获取一个，或稍后连接你的帐户"
+  echo "  仪表板：Soulseek，验证下载，连接 AcoustID。"
+  ACOUSTID_USER_KEY=$(ask_secret "AcoustID 用户密钥（空白：稍后在仪表板上连接 AcoustID）" "$ACOUSTID_USER_KEY")
 fi
 echo
 
 # ─────────────────────────────────────────────────────────────────
-# Storage / layout (keep the simple defaults visible)
+#  存储/布局（保持简单的默认值可见）
 # ─────────────────────────────────────────────────────────────────
-bold "─── Storage / layout ───────────────────────────────────────"
+bold "──── 储存/布局────────────────────────────────────────"
 normalize_storage_mode() {
   local v="${1,,}"
   v="${v//[[:space:]_-]/}"
@@ -548,13 +548,13 @@ normalize_folder_structure() {
 }
 STORAGE_DEFAULT="$(normalize_storage_mode "$(existing STORAGE_MODE)")"
 STORAGE_DEFAULT="${STORAGE_DEFAULT:-Stream}"
-echo "  1  Stream: plays songs from outside your library; star one to download it (recommended)"
-echo "  2  Permanent: downloads every song you play"
-echo "  3  Cache: keeps songs you play for a while, then cleans them up"
+echo "  1 流：播放库外的歌曲；星一即可下载（推荐）"
+echo "  2 永久：下载你播放的每首歌曲"
+echo "  3 缓存：保留你播放的歌曲一段时间，然后清理它们"
 while true; do
-  STORAGE_MODE="$(normalize_storage_mode "$(ask "Storage mode (1-3)" "$STORAGE_DEFAULT")")"
+  STORAGE_MODE="$(normalize_storage_mode "$(ask "存储方式（1-3）" "$STORAGE_DEFAULT")")"
   if [ -z "$STORAGE_MODE" ]; then
-    red "  please answer 1, 2 or 3"
+    red "  请回答1、2或3"
     continue
   fi
   break
@@ -562,30 +562,30 @@ done
 echo
 FOLDER_DEFAULT="$(normalize_folder_structure "$(existing FOLDER_STRUCTURE)")"
 FOLDER_DEFAULT="${FOLDER_DEFAULT:-Flat}"
-echo "  1  Flat: Artist - Title.flac, all in one folder (easier to browse)"
-echo "  2  ByArtist: Artist/Title.flac, a folder per artist"
-echo "  3  Organized: Artist/Album/01 - Title.flac"
-echo "  4  Custom: your own layout, set later on the dashboard (Library folder, File layout)"
+echo "  1 Flat：Artist - Title.flac，全部位于一个文件夹中（更易于浏览）"
+echo "  2 ByArtist：Artist/Title.flac，每个艺术家一个文件夹"
+echo "  3 组织：艺术家/专辑/01 - Title.flac"
+echo "  4 自定义：你自己的布局，稍后在仪表板上设置（库文件夹、文件布局）"
 while true; do
-  FOLDER_STRUCTURE="$(normalize_folder_structure "$(ask "Folder layout (1-4)" "$FOLDER_DEFAULT")")"
+  FOLDER_STRUCTURE="$(normalize_folder_structure "$(ask "文件夹布局 (1-4)" "$FOLDER_DEFAULT")")"
   if [ -z "$FOLDER_STRUCTURE" ]; then
-    red "  please answer 1, 2, 3 or 4"
+    red "  请回答1、2、3或4"
     continue
   fi
   break
 done
 echo
 
-# slskd web UI admin — auto-generate on first run, preserve on re-run
+#  slskd Web UI 管理 — 首次运行时自动生成，重新运行时保留
 SLSKD_USERNAME="$(existing SLSKD_USERNAME "admin")"
 SLSKD_PASSWORD="$(existing SLSKD_PASSWORD)"
 if [ -z "$SLSKD_PASSWORD" ]; then
   SLSKD_PASSWORD="$(random_password)"
-  green "  ✓ generated random slskd web admin password (saved in .env)"
+  green "  ✓ 生成随机 slskd Web 管理员密码（保存在 .env 中）"
 fi
 
-# The ports .env sets: the one the music apps use, and the dashboard's own (blank or 0: it
-# shares Octo's port). Both lines are kept on a re-run like any line not asked about.
+#  端口 .env 设置：音乐应用程序使用的端口，以及仪表板自己的端口（空白或 0：它
+#  共享 Soulcold 的端口）。两条线路都像任何未询问的线路一样重新运行。
 OCTO_PORT="$(existing OCTO_PORT 5274)"
 ADMIN_PORT="$(existing ADMIN_PORT 0)"
 SPLIT=false
@@ -594,28 +594,28 @@ DASHBOARD_PORT="$OCTO_PORT"
 [ "$SPLIT" = false ] || DASHBOARD_PORT="$ADMIN_PORT"
 
 # ─────────────────────────────────────────────────────────────────
-# Write .env
+#  写入.env
 # ─────────────────────────────────────────────────────────────────
 echo
-bold "─── Writing .env ───────────────────────────────────────────"
+bold "──── 写入.env ────────────────────────────────────────────"
 cat > .env <<EOF
-# Generated by install.sh — re-run the script to update values.
-# The admin UI at http://<host>:${DASHBOARD_PORT}/admin/ can also edit settings live.
-# A re-run keeps every line here it does not ask about, including ones you add.
+#  由 install.sh 生成 — 重新运行脚本以更新值。
+#  http://<host>:${DASHBOARD_PORT}/admin/ 的管理 UI 还可以实时编辑设置。
+#  重新运行会将未询问的每一行保留在此处，包括你添加的行。
 
-# === Required ===
+#  ===必填===
 SERVER_MODE=$SERVER_MODE
 SUBSONIC_URL=$SUBSONIC_URL
 DOWNLOAD_PATH=$DOWNLOAD_PATH
-# Navidrome admin login Octo uses for rescans and its own checks.
+#  Soulcold 使用 Navidrome 管理员登录进行重新扫描和自身检查。
 SUBSONIC_ADMIN_USERNAME=$SUBSONIC_ADMIN_USERNAME
 SUBSONIC_ADMIN_PASSWORD="$SUBSONIC_ADMIN_PASSWORD"
 
-# === Starter stack (Navidrome started beside Octo) ===
+#  === 入门堆栈（Navidrome 在 Soulcold 旁边开始）===
 COMPOSE_PROFILES=$COMPOSE_PROFILES
 NAVIDROME_ADMIN_PASSWORD="$NAVIDROME_ADMIN_PASSWORD"
 
-# === Last.fm ===
+#  === 最后.fm ===
 LASTFM_API_KEY=$LASTFM_API_KEY
 $(setting LASTFM_ENABLE_RADIO true)
 $(setting LASTFM_RADIO_TRACK_COUNT 50)
@@ -630,7 +630,7 @@ $(setting LASTFM_DISCOVERY_PERCENT 35)
 $(setting LASTFM_REFRESH_INTERVAL_HOURS 12)
 $(setting LASTFM_MINIMUM_PLAYS 10)
 
-# === Soulseek (slskd) ===
+#  === Soulseek (slskd) ===
 SLSKD_USERNAME=$SLSKD_USERNAME
 SLSKD_PASSWORD=$SLSKD_PASSWORD
 $(setting SLSKD_SEARCH_WAIT_SECONDS 6)
@@ -640,10 +640,10 @@ $(setting SLSKD_DOWNLOAD_TIMEOUT_SECONDS 180)
 SLSKD_SOULSEEK_USERNAME=$SLSKD_SOULSEEK_USERNAME
 SLSKD_SOULSEEK_PASSWORD="$SLSKD_SOULSEEK_PASSWORD"
 SLSKD_SHARE_LIBRARY=$SLSKD_SHARE_LIBRARY
-# Soulseek on or off; off when no Soulseek login is set.
+#  Soulseek 开启或关闭；当未设置 Soulseek 登录时关闭。
 SLSKD_ENABLED=$SLSKD_ENABLED
 
-# === Existing Lidarr (optional) ===
+#  ===现有 Lidarr（可选）===
 LIDARR_URL=$LIDARR_URL
 LIDARR_API_KEY=$LIDARR_API_KEY
 LIDARR_ROOT_FOLDER_PATH=$LIDARR_ROOT_FOLDER_PATH
@@ -653,7 +653,7 @@ LIDARR_COMPLETION_MODE=$LIDARR_COMPLETION_MODE
 LIDARR_IMPORT_TIMEOUT_SECONDS=$LIDARR_IMPORT_TIMEOUT_SECONDS
 LIDARR_KEEPS_ALBUMS=$LIDARR_KEEPS_ALBUMS
 
-# === Storage / layout ===
+#  === 存储/布局 ===
 STORAGE_MODE=$STORAGE_MODE
 $(setting DOWNLOAD_MODE Track)
 DOWNLOAD_SOURCE=$DOWNLOAD_SOURCE
@@ -667,13 +667,13 @@ $(setting EXPLICIT_FILTER All)
 $(setting CACHE_DURATION_HOURS 1)
 $(setting ENABLE_EXTERNAL_PLAYLISTS false)
 
-# === AcoustID (your user key; or Connect AcoustID on the dashboard) ===
+#  === AcoustID（你的用户密钥；或仪表板上的 Connect AcoustID）===
 ACOUSTID_USER_KEY="$ACOUSTID_USER_KEY"
 
-# === Mornye (optional) ===
+# === Mornye（可选）===
 $MORNYE_LINES
 
-# === yt-dlp shim (defaults are fine) ===
+#  === yt-dlp shim（默认即可）===
 $(setting YTDLP_MAX_CONCURRENT 5)
 $(setting YTDLP_SEARCH_CACHE_MAX 1024)
 $(setting YTDLP_URL_CACHE_MAX 512)
@@ -681,50 +681,50 @@ $(setting YTDLP_URL_CACHE_TTL 3600)
 $(setting YTDLP_PLAYER_CLIENT visionos)
 $(lyrics_block)
 EOF
-# Every other line the old .env had goes back in as it was: settings this installer
-# never writes (LASTFM_API_SECRET, OCTO_CONFIG_DIR, one added by a later release),
-# so a re-run never drops something the user set.
+#  旧的 .env 中的每一行都按原样返回：settings this installer
+#  从不写入（LASTFM_API_SECRET、OCTO_CONFIG_DIR、后续版本添加的一个），
+#  因此重新运行永远不会丢失用户设置的内容。
 kept=()
 for key in "${OLD_KEYS[@]}"; do
   grep -q "^$key=" .env || kept+=("${OLD_LINE[$key]}")
 done
 if [ "${#kept[@]}" -gt 0 ]; then
-  printf '\n# === Kept from your earlier .env ===\n' >> .env
+  printf '\n# === 从你原有的 .env 保留的配置 ===\n' >> .env
   printf '%s\n' "${kept[@]}" >> .env
 fi
 chmod 600 .env
-green "✓ wrote .env (chmod 600)"
-# Mornye turned off: its container and image go (a profile left out is not stopped by up -d).
+green "✓ 编写.env (chmod 600)"
+#  Mornye 关闭：它的容器和图像继续运行（遗漏的配置文件不会被 up -d 停止）。
 if [ "$MORNYE_WAS_ON" = true ] && [ "$MORNYE_ON" = false ]; then
   mornye_image="$({ docker compose --profile spotiflac config --images spotiflac 2>/dev/null || true; } | awk 'NR==1{print}')"
   docker compose --profile spotiflac rm -sf spotiflac >/dev/null 2>&1 \
-    || yellow "  ⚠ Mornye's container was not removed; run: docker compose --profile spotiflac rm -sf spotiflac"
+    || yellow "  ⚠ Mornye的容器未被移除；运行： docker compose --profile Spotiflac rm -sf Spotiflac"
   if [ -n "$mornye_image" ]; then
     docker image rm "$mornye_image" >/dev/null 2>&1 \
-      || dim "  Mornye's image $mornye_image stays; docker image rm it to free about 2 GB."
+      || dim "  Mornye 的图像 $mornye_image 保留； docker image rm 可以释放大约 2 GB 的空间。"
   fi
 fi
 
-# Make sure the bind-mount targets exist so docker doesn't create them root-owned.
+#  确保绑定安装目标存在，这样 docker 就不会创建 root 拥有的目标。
 mkdir -p "$(existing OCTO_CONFIG_DIR octo-config)" "$(existing SLSKD_STATE_DIR slskd-state)"
-# Family members' music needs no folder here: Octo keeps it in the music folder.
+#  家庭成员的音乐在这里不需要文件夹：Soulcold 将其保存在音乐文件夹中。
 if [ "$STARTER" = true ]; then
   mkdir -p "$(existing NAVIDROME_DATA_DIR navidrome-data)"
 fi
-# Your own Mornye (SpotiFLAC), when its profile is on (the SPOTIFLAC_* lines are kept as they are).
+#  你自己的 Mornye (SpotiFLAC)，当其配置文件打开时（SPOTIFLAC_* 线保持原样）。
 case ",${COMPOSE_PROFILES// /}," in
   *,spotiflac,*) mkdir -p "$(existing SPOTIFLAC_DATA_DIR spotiflac-data)" ;;
 esac
 
 # ─────────────────────────────────────────────────────────────────
-# Images + start
+#  图片+开始
 # ─────────────────────────────────────────────────────────────────
-# Octo, the yt-dlp shim and octo-sonic are published with every release (amd64 and arm64), so
-# they are pulled, not built: nothing compiles on a small machine. True when pulling gives what
-# a build of this folder would: the folder's copy is the one its release published. On main,
-# a branch past the release, or with changes of your own it may differ, so it is built from
-# the folder instead, and the installer says so. OCTO_IMAGE_TAG in .env is the user's own
-# choice of image, and outside a git checkout there is nothing to compare, so both pull.
+#  Soulcold、yt-dlp shim 和 octo-sonic 随每个版本（amd64 和 arm64）一起发布，因此
+#  它们是拉取的，而不是构建的：在小型机器上没有任何东西可以编译。 True 当拉动时给出什么
+#  该文件夹的构建将：该文件夹的副本是其发布的版本。在主要方面，
+#  发布版本之后的分支，或者你自己的更改可能会有所不同，因此它是从
+#  文件夹，安装程序是这么说的。 .env 中的 OCTO_IMAGE_TAG 是用户自己的
+#  图像的选择，并且在 git checkout 之外没有什么可比较的，所以两者都拉。
 published_copy_matches() { # the folders the image is built from
   local release
   [ -z "$(existing OCTO_IMAGE_TAG)" ] || return 0
@@ -733,8 +733,8 @@ published_copy_matches() { # the folders the image is built from
   git diff --quiet "refs/tags/$release" -- "$@" 2> /dev/null
 }
 
-# The release this folder holds: the VERSION file, or octo/octo.csproj in a folder from before
-# there was one.
+#  此文件夹包含的版本：VERSION 文件，或之前文件夹中的 octo/octo.csproj
+#  有一个。
 folder_release() {
   if [ -f VERSION ]; then
     tr -d ' \r\n' < VERSION
@@ -743,40 +743,40 @@ folder_release() {
   fi
 }
 
-# What Octo's image is built from (the Dockerfile's COPY lines): the Rust crates (with the cover
-# design and the default settings), the dashboard and the images.
+#  Soulcold 的镜像是由什么构建的（Dockerfile 的 COPY 行）：Rust 板条箱（带有封面
+#  设计和默认设置）、仪表板和图像。
 OCTO_FILES=Dockerfile,Cargo.toml,Cargo.lock,crates,VERSION,wwwroot,Assets
 
 echo
-bold "─── Getting images ─────────────────────────────────────────"
+bold "──── 获取图像──────────────────────────────────────────"
 build=()
 for image in "octo:$OCTO_FILES" yt-dlp-shim:yt-dlp-shim octo-sonic:sonic; do
   service="${image%%:*}"
   IFS=, read -r -a folders <<< "${image#*:}"
   if ! published_copy_matches "${folders[@]}"; then
-    echo "  $service changed since its release, so it is built from this folder"
+    echo "  $service 自发布以来发生了变化，因此它是从此文件夹构建的"
     build+=("$service-source")
   elif docker compose pull "$service"; then
-    green "  ✓ pulled $service"
+    green "  ✓ 拉$service"
   else
-    # No network to ghcr.io, or the image is not published: build it from the folder.
-    yellow "  ⚠ could not pull $service, so it is built from this folder instead"
+    #  ghcr.io 没有网络，或者图像未发布：从文件夹构建它。
+    yellow "  ⚠ 无法拉取 $service，因此它是从此文件夹构建的"
     build+=("$service-source")
   fi
 done
 if [ "${#build[@]}" -gt 0 ]; then
   case " ${build[*]} " in
     *" octo-source "* | *" octo-sonic-source "*)
-      dim "  Building ${build[*]}: Octo and octo-sonic are Rust, so this takes 5 to 15 minutes and about 3 GB of memory the first time." ;;
-    *) dim "  Building ${build[*]}: 2-3 minutes the first time, ~10 seconds on re-runs." ;;
+      dim "  构建 ${build[*]}: Soulcold 和 octo-sonic 都是 Rust，所以第一次需要 5 到 15 分钟和大约 3 GB 内存。" ;;
+    *) dim "  构建 ${build[*]}：第一次 2-3 分钟，重新运行约 10 秒。" ;;
   esac
   docker compose --profile source build "${build[@]}"
 fi
 
-# Octo's Mornye images (the spotiflac service): every octo-mornye tag but the one this folder's
-# docker-compose.yml names, and the untagged ones earlier builds left (labeled
-# app.octo.mornye=1), whether or not the spotiflac profile is on. An image a container still
-# uses stays, and nothing here stops the install.
+#  Soulcold 的 Mornye 图像（spotiflac 服务）：每个 octo-mornye 标签，但此文件夹的标签除外
+#  docker-compose.yml 名称，以及之前构建的未标记的左侧（标记为
+#  app.octo.mornye=1)，无论 Spotiflac 配置文件是否打开。容器中的图像静止
+#  使用停留，这里没有任何东西可以阻止安装。
 remove_old_mornye() {
   local current image
   current="$({ docker compose --profile spotiflac config --images spotiflac 2>/dev/null || true; } | awk 'NR==1{print}')"
@@ -784,20 +784,20 @@ remove_old_mornye() {
   for image in $({ docker image ls --format '{{.Repository}}:{{.Tag}}' octo-mornye 2>/dev/null || true; }); do
     case "$image" in "$current" | *:"<none>") continue ;; esac
     if docker image rm "$image" > /dev/null 2>&1; then
-      dim "  removed $image, which this release no longer runs"
+      dim "  删除了 $image，此版本不再运行"
     fi
   done
   docker image prune -f --filter label=app.octo.mornye=1 > /dev/null 2>&1 || true
 }
 
 echo
-bold "─── Starting stack ─────────────────────────────────────────"
-# SPOTIFLAC_BUILD_REF once chose the Mornye commit compose built; nothing reads it now.
+bold "──── 起始堆栈──────────────────────────────────────────"
+# SPOTIFLAC_BUILD_REF 曾经选择构建 Mornye 提交撰写；现在没有人读它。
 if [ -n "$(existing SPOTIFLAC_BUILD_REF)" ]; then
-  yellow "  ⚠ SPOTIFLAC_BUILD_REF is no longer read; Octo's Mornye is 1.0.5. To run another Mornye, set SPOTIFLAC_IMAGE."
+  yellow "  ⚠ SPOTIFLAC_BUILD_REF 不再被读取； Soulcold 的 Mornye 是 1.0.5。要运行另一个 Mornye，请设置 SPOTIFLAC_IMAGE。"
 fi
-# Mornye (the spotiflac service) is not Octo's: one whose image does not get ready is
-# left out, so Octo still starts. Without its profile this is the plain up -d it always was.
+#  Mornye（spotiflac 服务）不是 Soulcold 的：其图像未准备好的是
+#  被遗漏了，所以Soulcold仍然开始。如果没有它的配置文件，这就是普通的 up -d 一直都是。
 case ",${COMPOSE_PROFILES// /}," in
   *,spotiflac,*)
     if docker compose build spotiflac || {
@@ -806,7 +806,7 @@ case ",${COMPOSE_PROFILES// /}," in
     }; then
       docker compose up -d
     else
-      yellow "  ⚠ Mornye (spotiflac) did not get ready, so Octo starts without it. Run docker compose build spotiflac later."
+      yellow "⚠ Mornye (spotiflac) 没有准备好，所以 Soulcold 在没有它的情况下开始。稍后运行 docker compose build spotiflac。"
       read -r -a keep <<< "$({ docker compose config --services || true; } | { grep -vx spotiflac || true; } | tr '\n' ' ')"
       docker compose up -d "${keep[@]}"
     fi ;;
@@ -815,47 +815,47 @@ esac
 remove_old_mornye
 
 # ─────────────────────────────────────────────────────────────────
-# Wait for Octo + verify each backend
+#  等待 Soulcold + 验证每个后端
 # ─────────────────────────────────────────────────────────────────
 echo
-echo -n "Waiting for Octo to come online "
+echo -n "等待Soulcold上线 "
 for i in $(seq 1 60); do
-  # Any answer means Octo is up: /rest/ping answers on Octo's own port even when the dashboard
-  # has a port of its own.
+  #  任何答案都意味着 Soulcold 已启动：/rest/ping 在 Soulcold 自己的端口上应答，即使仪表板也如此
+  #  有自己的港口。
   ping_code=$(curl -s -m 2 -o /dev/null -w '%{http_code}' "http://localhost:${OCTO_PORT}/rest/ping" 2>/dev/null || true)
   if [ -n "$ping_code" ] && [ "$ping_code" != 000 ]; then
     echo
-    green "✓ Octo responded on http://localhost:${OCTO_PORT}"
+    green "✓ Soulcold 回复 http://localhost:${OCTO_PORT}"
     break
   fi
   echo -n "."
   sleep 2
   if [ "$i" = "60" ]; then
     echo
-    red "Octo did not respond within 2 minutes."
-    echo "  Inspect:   docker compose logs octo"
-    echo "  Restart:   docker compose down && docker compose up -d"
+    red "Soulcold在2分钟内没有回复。"
+    echo "  检查：docker compose logs octo"
+    echo "  重启： docker compose down && docker compose up -d"
     exit 1
   fi
 done
 
 if [ "$SPLIT" = true ]; then
-  # The status route answers only on the dashboard's own port then, which may listen on
-  # another address, so each service's state is left to the dashboard.
+  #  状态路由仅在仪表板自己的端口上应答，该端口可能会侦听
+  #  另一个地址，因此每个服务的状态都留给仪表板。
   echo
-  dim "  The dashboard has a port of its own ($ADMIN_PORT): see each service on its Status page."
+  dim "  仪表板有自己的端口 ($ADMIN_PORT)：在其状态页面上查看每个服务。"
 else
   echo
-  bold "─── Service health ─────────────────────────────────────────"
-  # Octo answers within seconds of starting, before Navidrome, slskd or the shim may be up, so
-  # those get up to a minute (Octo's answer is fresh every 10 seconds). octo-sonic is not waited
-  # for: it says it cannot see the music folder for as long as the folder is empty, as on a
-  # fresh starter stack.
+  bold "──── 服务健康──────────────────────────────────────────"
+  #  Soulcold 在启动后几秒钟内回答，在 Navidrome、slskd 或 shim 可能启动之前，所以
+  #  这些最多一分钟（Soulcold 的答案每 10 秒更新一次）。 octo-sonic 不等人
+  #  for：它表示只要音乐文件夹为空，它就看不到该文件夹，就像在
+  #  新鲜的入门堆栈。
   waited=false
   for _ in $(seq 1 12); do
     status_json=$(curl -sS -m 5 "http://localhost:${OCTO_PORT}/api/admin/status" 2>/dev/null || echo "{}")
     grep -Eq '"(navidrome|slskd|ytDlpShim)":\{"ok":false' <<< "$status_json" || break
-    [ "$waited" = true ] || echo -n "  waiting for the other services to start "
+    [ "$waited" = true ] || echo -n "  等待其他服务启动 "
     waited=true
     echo -n "."
     sleep 5
@@ -864,15 +864,15 @@ else
   check_svc() {
     local name="$1" key="$2"
     if grep -Eq "\"$key\":\\{[^}]*\"configured\":false" <<< "$status_json"; then
-      printf "  %-14s " "$name"; dim "- off (optional)"
+      printf "  %-14s " "$name"; dim "- 关闭（可选）"
     elif grep -q "\"$key\":{\"ok\":true" <<< "$status_json"; then
-      printf "  %-14s " "$name"; green "✓ ok"
+      printf "  %-14s " "$name"; green "✓ 好的"
     else
       local detail
       detail=$(sed -n "s/.*\"$key\":{[^}]*\"detail\":\"\\([^\"]*\\)\".*/\\1/p" <<< "$status_json")
       detail="${detail%%$'\n'*}"
       detail="${detail:0:100}"
-      printf "  %-14s " "$name"; yellow "⚠ ${detail:-not reachable, see the dashboard for why}"
+      printf "  %-14s " "$name"; yellow "⚠ ${detail:-无法访问，原因请看仪表盘}"
     fi
   }
   check_svc "Navidrome"  "navidrome"
@@ -886,18 +886,18 @@ else
 fi
 
 # ─────────────────────────────────────────────────────────────────
-# Update helper (optional)
+#  更新助手（可选）
 # ─────────────────────────────────────────────────────────────────
-# Lets the dashboard's About page install a new release with one button. Linux
-# with systemd only; elsewhere the dashboard shows the command to run instead.
+#  让仪表板的“关于”页面一键安装新版本。 Linux
+#  仅使用 systemd；在其他地方，仪表板显示要运行的命令。
 if [ -d /run/systemd/system ]; then
   echo
-  bold "─── Updates ────────────────────────────────────────────────"
-  echo "  Octo can install new releases from its dashboard, through a small"
-  echo "  service on this machine (scripts/updater). Octo itself never gets"
-  echo "  access to Docker; it can only ask for the newest release."
-  if ask_yn "  Let the dashboard update Octo?" "y"; then
-    scripts/updater/install-updater.sh || yellow "  ⚠ The update helper was not installed; the dashboard will show the command instead."
+  bold "──── 更新────────────────────────────────────────────────"
+  echo "  Soulcold 可以通过一个小程序从其仪表板安装新版本"
+  echo "  本机上的服务（脚本/更新程序）。 Soulcold 本身永远不会得到"
+  echo "  访问 Docker；它只能请求最新版本。"
+  if ask_yn "  让仪表板更新Soulcold？" "y"; then
+    scripts/updater/install-updater.sh || yellow "  ⚠ 未安装更新助手；仪表板将显示该命令。"
   fi
 fi
 
@@ -906,61 +906,61 @@ fi
 # ─────────────────────────────────────────────────────────────────
 echo
 bold "═══════════════════════════════════════════════════════════"
-green "  Done. Three things to do next:"
+green "  完毕。接下来要做三件事："
 echo
 if [ "$SERVER_MODE" = "Octo" ]; then
-  echo "  1. Open the dashboard to create your owner account and scan your library:"
+  echo "  1. 打开仪表板创建你的所有者帐户并扫描你的曲库："
   bold  "       http://localhost:${DASHBOARD_PORT}/admin"
   echo
-  echo "  2. Listen right in your browser or point any OpenSubsonic app at:"
+  echo "  2. 直接在浏览器中收听或将任何 OpenSubsonic 应用程序指向："
   bold  "       http://<this-host>:${OCTO_PORT}"
-  echo "     Manage accounts and API keys under Users in the Admin Dashboard."
+  echo "     在管理仪表板的“用户”下管理帐户和 API 密钥。"
 else
   if [ "$STARTER" = true ]; then
-    echo "  Your music server is Navidrome, started beside Octo. Its admin login,"
-    echo "  for the dashboard and your music apps:"
-    bold  "       admin / $NAVIDROME_ADMIN_PASSWORD"
-    echo "     (also in .env as NAVIDROME_ADMIN_PASSWORD)"
+    echo "  你的音乐服务器是Navidrome，在Soulcold旁边启动。它的管理员登录，"
+    echo "对于仪表板和你的音乐应用程序："
+    bold  "       管理员 / $NAVIDROME_ADMIN_PASSWORD"
+    echo "     （也在 .env 中作为 NAVIDROME_ADMIN_PASSWORD）"
     echo
   fi
-  echo "  1. Open the dashboard to review settings (sign in with a Navidrome admin):"
+  echo "  1. 打开仪表板以查看设置（使用 Navidrome 管理员登录）："
   bold  "       http://localhost:${DASHBOARD_PORT}/admin"
   echo
-  echo "  2. Point your music apps (Octo's own, Feishin, Arpeggi, Narjo, …) at:"
+  echo "  2. 将你的音乐应用程序（Soulcold 自己的、Feishin、Arpeggi、Narjo 等）指向："
   bold  "       http://<this-host>:${OCTO_PORT}"
   if [ "$STARTER" = true ]; then
-    echo "     Add the people who listen in Navidrome's own pages: http://<this-host>:4533"
+    echo "     添加在Navidrome自己的页面中收听的人：http://<this-host>:4533"
   else
-    echo "     Sign in with your Navidrome login; Octo passes it through."
+    echo "     使用你的 Navidrome 登录名登录； Soulcold 通过它。"
   fi
 fi
 echo
-echo "  3. Test it: search for an artist you don't fully own. Owned tracks come"
-echo "     up first; recommendations from Last.fm fill the rest. Tap one to hear"
+echo "  3. 测试一下：搜索一位你不完全拥有的艺术家。拥有的曲目来了"
+echo "     先起来； Last.fm 的建议填补了其余部分。点按一个即可听到"
 first_source="Soulseek"
 [ "$SLSKD_ENABLED" = true ] || first_source="Mornye"
 if dashboard_has HeartDownloadSources; then
-  echo "     it. Heart it to download it from the sources in Heart download priority."
+  echo "     它。心之所至，从心之源下载优先。"
 else
   case "$DOWNLOAD_SOURCE" in
-    Lidarr) echo "     it. Heart it to send its full album to Lidarr." ;;
-    YouTube) echo "     it. Heart it to download it from YouTube." ;;
-    SoulseekThenYouTube) echo "     it. Heart it to download it via $first_source, or YouTube when $first_source has nothing." ;;
-    *) echo "     it. Heart it to download it via $first_source." ;;
+    Lidarr) echo "     它。心动吧，将完整专辑发送给 Lidarr。" ;;
+    YouTube) echo "     它。心动的话就从YouTube下载吧。" ;;
+    SoulseekThenYouTube) echo "     它。心动的话可以通过$first_source下载，或者当$first_source什么都没有的时候通过YouTube下载。" ;;
+    *) echo "     它。心动的话可以通过$first_source下载。" ;;
   esac
 fi
 echo
 if [ "$SLSKD_ENABLED" = true ]; then
-  dim "  slskd web UI:    http://<this-host>:5030    (SLSKD_USERNAME and SLSKD_PASSWORD in .env; or Open slskd on the dashboard)"
-  dim "  Sharing:         forward TCP 50300 to this machine; the dashboard's Soulseek page tests it"
+  dim "  slskd Web UI：http://<this-host>:5030（.env 中的 SLSKD_USERNAME 和 SLSKD_PASSWORD；或在仪表板上打开 slskd）"
+  dim "  共享：转发TCP 50300到本机；仪表板的 Soulseek 页面对其进行测试"
 fi
 if [ "$MORNYE_ON" = true ]; then
-  dim "  Mornye:          http://<this-host>:$(existing SPOTIFLAC_PORT 8010)   (open it with ?token= and SPOTIFLAC_WEB_TOKEN from .env)"
-  dashboard_has Spotiflac && dim "  Download with Mornye is managed on the dashboard's Mornye page; turn it on or off there."
+  dim "  Mornye: http://<this-host>:$(existing SPOTIFLAC_PORT 8010) （使用 ?token= 和 .env 中的 SPOTIFLAC_WEB_TOKEN 打开它）"
+  dashboard_has Spotiflac && dim "  使用 Mornye 进行的下载在仪表板的 Mornye 页面上进行管理；在那里打开或关闭它。"
 fi
 if [ "$STARTER" = true ]; then
-  dim "  Navidrome:       http://<this-host>:4533   (add people, change passwords; music apps use ${OCTO_PORT})"
+  dim "  Navidrome: http://<this-host>:4533（添加人员、更改密码；音乐应用程序使用 ${OCTO_PORT}）"
 fi
-dim "  Stop:            docker compose down"
-dim "  Update later:    admin dashboard, About (or see Updating in the README)"
+dim "  停止：docker compose down"
+dim "  稍后更新：管理仪表板、关于（或参阅自述文件中的更新）"
 bold "═══════════════════════════════════════════════════════════"

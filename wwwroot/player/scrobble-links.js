@@ -12,52 +12,52 @@
     tokenMissing: 'listenbrainz-token-missing',
   });
   const WORDS = Object.freeze({
-    loading: 'Checking your links…',
-    unreachable: "Octo couldn't load your links. Check your connection and try again.",
-    retry: 'Try again',
+    loading: "正在检查你的关联…",
+    unreachable: "Octo 无法加载你的关联。请检查连接后重试。",
+    retry: "再试一次",
     lastFm: 'Last.fm',
     listenBrainz: 'ListenBrainz',
-    linked: 'Linked',
-    notLinked: 'Not linked',
-    link: 'Link Last.fm',
-    linkAgain: 'Link again',
-    unlink: 'Unlink',
-    waiting: 'Waiting for you to approve Octo on last.fm…',
-    cancel: 'Stop waiting',
-    popupBlocked: 'Your browser blocked the last.fm tab. Use the button to open it.',
-    openLastFm: 'Open last.fm',
-    lastFmNote: 'Approve Octo on last.fm and your plays are scrobbled to your account.',
-    lastFmLinked: account => (account ? `Scrobbling to ${account}.` : 'Scrobbling to your Last.fm account.'),
-    lastFmDone: account => (account ? `Linked to Last.fm as ${account}.` : 'Linked to Last.fm.'),
-    lastFmNotYet: 'Last.fm is not linked yet. Approve Octo on last.fm, or try again.',
-    lastSent: play => `Last sent: ${play.artist}, ${play.title}`,
-    lastFmOff: 'Sending plays to Last.fm is switched off on this server right now. Your link is kept.',
-    listenBrainzNote: 'Paste your user token from your ListenBrainz settings. Octo checks it with ListenBrainz before keeping it.',
-    listenBrainzChoice: 'Link your own account and Octo sends what you play there.',
+    linked: "已关联",
+    notLinked: "未关联",
+    link: "关联 Last.fm",
+    linkAgain: "再次关联",
+    unlink: "取消关联",
+    waiting: "正在等待你在 Last.fm 上批准 Octo…",
+    cancel: "停止等待",
+    popupBlocked: "浏览器阻止了 Last.fm 标签页，请用按钮手动打开。",
+    openLastFm: "打开 Last.fm",
+    lastFmNote: "在 Last.fm 上批准 Octo 后，你的播放记录就会发送到你的账户。",
+    lastFmLinked: account => (account ? `正在向 ${account} 记录播放。` : "正在向你的 Last.fm 账户记录播放。"),
+    lastFmDone: account => (account ? `已关联 Last.fm 账户：${account}。` : "已关联 Last.fm。"),
+    lastFmNotYet: "Last.fm 尚未关联。请在 Last.fm 上批准 Octo，或重试。",
+    lastSent: play => `最后记录：${play.artist} - ${play.title}`,
+    lastFmOff: "目前服务器已关闭向 Last.fm 发送播放记录。你的关联仍然保留。",
+    listenBrainzNote: "从 ListenBrainz 设置中粘贴你的用户令牌。Octo 会先用 ListenBrainz 验证再保存。",
+    listenBrainzChoice: "关联你自己的账户后，Octo 就会把你在那里播放的内容发送过去。",
     listenBrainzLinked: (account, server) => {
-      if (server !== 'ListenBrainz') return `Sending your listens to ${account ? `${account} on ` : ''}${server}.`;
-      return account ? `Sending listens to ${account}.` : 'Sending your listens to ListenBrainz.';
+      if (server !== 'ListenBrainz') return `正在将你的收听记录发送到 ${server}${account ? ` 上的 ${account}` : ''}。`;
+      return account ? `正在将收听记录发送到 ${account}。` : "正在将你的收听记录发送到 ListenBrainz。";
     },
-    listenBrainzShared: server => `Your plays go to the ${server} account your admin set for this server. Link your own to send them to yours.`,
-    listenBrainzInvalid: server => `${server} no longer accepts your token. Paste a new one to keep sending listens.`,
-    listenBrainzOff: 'Sending listens is switched off on this server right now. Your link is kept.',
-    serverLabel: 'Your listens go to',
-    tokenLabel: 'ListenBrainz user token',
-    tokenPlaceholder: 'Paste your user token',
-    otherTokenLabel: server => `API key from ${server}`,
-    otherTokenPlaceholder: 'Paste your API key',
-    otherTokenWhere: server => `Make an API key in ${server}'s own settings, then paste it here. Octo checks it before keeping it.`,
-    tokenFirst: server => (server === 'ListenBrainz' ? 'Paste your ListenBrainz user token first.' : `Paste your API key from ${server} first.`),
-    tokenWhere: 'Find your token',
-    linkToken: 'Link',
-    replaceToken: 'Replace token',
-    keepToken: 'Cancel',
-    checking: 'Checking…',
-    lbDone: (account, server) => (account ? `Linked to ${server} as ${account}.` : `Linked to ${server}.`),
-    noAnswer: "Octo didn't answer. Check your connection and try again.",
-    openDashboard: 'Open the dashboard',
-    openLastFmPage: 'Last.fm page',
-    openListenBrainzPage: 'ListenBrainz page',
+    listenBrainzShared: server => `你的播放记录会发送到管理员为这台服务器设置的 ${server} 账户。关联你自己的账户后，就会改为发送到你的账户。`,
+    listenBrainzInvalid: server => `${server} 不再接受你的令牌。请粘贴新的令牌以继续发送播放记录。`,
+    listenBrainzOff: "目前这台服务器上的 ListenBrainz 发送已关闭。你的关联仍然保留。",
+    serverLabel: "你的收听记录发送到",
+    tokenLabel: "ListenBrainz 用户令牌",
+    tokenPlaceholder: "粘贴你的用户令牌",
+    otherTokenLabel: server => `来自 ${server} 的 API 密钥`,
+    otherTokenPlaceholder: "粘贴你的 API 密钥",
+    otherTokenWhere: server => `在 ${server} 自己的设置中创建一个 API 密钥，然后粘贴到此处。Octo 会先验证再保存。`,
+    tokenFirst: server => (server === 'ListenBrainz' ? "请先粘贴你的 ListenBrainz 用户令牌。" : `请先粘贴来自 ${server} 的 API 密钥。`),
+    tokenWhere: "找到你的代币",
+    linkToken: "关联",
+    replaceToken: "替换令牌",
+    keepToken: '取消',
+    checking: "检查中…",
+    lbDone: (account, server) => (account ? `已关联到 ${server}（${account}）。` : `已关联到 ${server}。`),
+    noAnswer: "Octo 没有回应。请检查连接后重试。",
+    openDashboard: "打开仪表板",
+    openLastFmPage: "Last.fm 页面",
+    openListenBrainzPage: "ListenBrainz 页面",
   });
 
   function esc(value) {
@@ -267,10 +267,10 @@
 
   function render() {
     return `
-      <div class="settings-group sl-group">
-        <div class="settings-group-title">Scrobbling</div>
-        <div class="sl-host" data-scrobble-links aria-live="polite">${contentHtml(null, { state: 'loading' })}</div>
-      </div>`;
+<div class="settings-group sl-group">
+<div class="settings-group-title">播放记录</div>
+<div class="sl-host" data-scrobble-links aria-live="polite">${contentHtml(null, { state: 'loading' })}</div>
+</div>`;
   }
 
   function mount(paneEl, deps = {}) {

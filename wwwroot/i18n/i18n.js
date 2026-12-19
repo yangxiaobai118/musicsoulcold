@@ -16,12 +16,12 @@
 (function () {
   'use strict';
 
-  var SUPPORTED = ['en', 'ru'];
-  var CHOICES = ['system', 'en', 'ru'];
-  var NATIVE_NAMES = { en: 'English', ru: 'Русский' };
+  var SUPPORTED = ['en', 'ru', 'zh'];
+  var CHOICES = ['system', 'en', 'ru', 'zh'];
+  var NATIVE_NAMES = { en: 'English', ru: 'Русский', zh: '简体中文' };
   var STORE_KEY = 'octo.language';
   var HEADER = 'X-Octo-Language';
-  var FAILED_LINE = 'Could not load this page. / Не удалось загрузить страницу.';
+  var FAILED_LINE = '无法加载此页面。请检查网络后重试。';
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var GLOBE_PATH = 'M128,24H128A104,104,0,1,0,232,128A104.12,104.12,0,0,0,128,24ZM215.62,120H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136H159.77C157.46,177.61,137.54,203.11,128,213C118.45,203.1,98.54,177.6,96.23,136ZM96.23,120C98.54,78.39,118.46,52.89,128,43C137.55,52.93,157.46,78.43,159.77,120ZM107.59,42.4C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21C82.03,172.51,96.06,198.33,107.59,213.6A88.19,88.19,0,0,1,40.37,136ZM148.37,213.6C159.9,198.33,173.93,172.51,175.75,136H215.59A88.19,88.19,0,0,1,148.41,213.6Z';
 
@@ -34,7 +34,7 @@
     listeners: [],
     globes: [],
     failure: null,
-    catalogs: { en: null, ru: null }
+    catalogs: { en: null, ru: null, zh: null }
   };
   var files = {};
 
@@ -61,7 +61,7 @@
     if (input.pin !== null && input.pin !== undefined) {
       return { lang: supported(input.pin) || 'en', choice: 'system', pinned: true, save: null };
     }
-    if (input.stored === 'en' || input.stored === 'ru') {
+    if (SUPPORTED.indexOf(input.stored) >= 0) {
       return { lang: input.stored, choice: input.stored, pinned: false, save: null };
     }
     if (input.stored !== 'system' && input.handover) {
@@ -260,8 +260,9 @@
     select.setAttribute('aria-label', t('shared.language.label'));
     var options = select.options;
     options[0].textContent = t('shared.language.browser');
-    options[1].textContent = NATIVE_NAMES.en;
-    options[2].textContent = NATIVE_NAMES.ru;
+    for (var i = 1; i < options.length; i += 1) {
+      options[i].textContent = NATIVE_NAMES[CHOICES[i]] || CHOICES[i];
+    }
     select.value = state.choice;
   }
 

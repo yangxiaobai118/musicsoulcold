@@ -35,37 +35,37 @@
   });
 
   const WORDS = Object.freeze({
-    'connect.playing_on': 'Playing on {device}',
-    'connect.paused_on': 'Paused on {device}',
-    'connect.last_played_on': 'Last played on {device}',
-    'connect.last_played_elsewhere': 'Last played on another device',
-    'connect.song_at': '{song} · {place} in',
-    'connect.resume': 'Resume',
-    'connect.not_now': 'Not now',
-    'connect.resume_here': 'Resume here',
+    'connect.playing_on': "正在播放 {device}",
+    'connect.paused_on': "暂停于 {device}",
+    'connect.last_played_on': "上次播放时间为 {device}",
+    'connect.last_played_elsewhere': "上次在其他设备上播放过",
+    'connect.song_at': "{song} · {place} 在",
+    'connect.resume': '继续',
+    'connect.not_now': "现在不行",
+    'connect.resume_here': "在这里继续",
     'connect.earlier': 'Earlier',
-    'connect.moving_here': 'Moving playback here...',
-    'connect.moving_to': 'Moving playback to {device}...',
-    'connect.starting_here': 'Still starting here...',
-    'connect.starting_on': 'Still starting on {device}...',
-    'action.cancel': 'Cancel',
-    'connect.device_offline': '{device} went offline',
-    'connect.play_here_from': 'Play here from {place}',
-    'connect.play_here': 'Play here',
-    'connect.move_here': 'Move playback here',
+    'connect.moving_here': "将播放移至此处...",
+    'connect.moving_to': "将播放移至 {device}...",
+    'connect.starting_here': "还是从这里开始...",
+    'connect.starting_on': "仍从 {device} 开始...",
+    'action.cancel': '取消',
+    'connect.device_offline': "{device}离线了",
+    'connect.play_here_from': "从 {place} 开始用此设备播放",
+    'connect.play_here': "用此设备播放",
+    'connect.move_here': "将播放移至此处",
     'connect.control': 'Control',
-    'connect.play_separately': 'Play separately',
-    'connect.play_separately_note': 'Play here without pausing other devices, or being paused by them.',
+    'connect.play_separately': "分别播放",
+    'connect.play_separately_note': "在此播放，无需暂停其他设备或被其他设备暂停。",
     'connect.separate_badge': 'Separate',
-    'connect.cant_reach': "Can't reach your server. Try again in a moment.",
-    'connect.err_no_place': "The place on {device} isn't saved anymore.",
-    'connect.err_target_slow': '{device} took too long to start, so the music stayed where it was.',
-    'connect.err_target_slow_here': 'This device took too long to start, so the music stayed where it was.',
-    'time.just_now': 'Just now',
-    'time.min_ago': '{count} min ago',
-    'time.hr_ago': '{count} hr ago',
+    'connect.cant_reach': "无法访问你的服务器。稍后再试一次。",
+    'connect.err_no_place': "{device} 上的位置不再保存。",
+    'connect.err_target_slow': "{device} 启动时间太长，因此音乐停留在原处。",
+    'connect.err_target_slow_here': "该设备启动时间太长，因此音乐停留在原处。",
+    'time.just_now': "刚才",
+    'time.min_ago': "{count} 分钟前",
+    'time.hr_ago': "{count} 小时前",
     'time.yesterday': 'Yesterday',
-    'time.days_ago': '{count} days ago',
+    'time.days_ago': "{count} 天前",
   });
 
   function words(key, vars = {}) {
@@ -695,45 +695,45 @@
   }
 
   const MOVE_WORDS = {
-    target_unresponsive: to => `${to} didn't respond. It may be asleep or offline.`,
-    target_offline: to => `${to} is offline.`,
-    target_busy: to => `${to} is busy. Try again in a moment.`,
-    target_cannot_play: to => `${to} can't play music from here.`,
-    target_failed: to => `${to} couldn't start playing.`,
-    autoplay_blocked: to => `${to} needs a click before it plays. Open Octo there and press play.`,
-    all_tracks_local: (to, from) => `These songs are only on ${from}, so they can't play on ${to}.`,
-    outside_music_disabled: to => `${to} can't play songs from outside your library.`,
-    radio_not_transferable: to => `This station can't move to ${to}. Save it on the server first.`,
-    nothing_playing: () => 'Nothing is playing to move.',
-    already_there: to => `${to} already has this music. Choose Control to play or pause it there.`,
-    source_offline: (to, from) => `${from} went offline.`,
-    transfer_expired: to => `${to} answered too late, so the music stayed where it was.`,
+    target_unresponsive: to => `${to}没有回应。它可能处于睡眠状态或离线状态。`,
+    target_offline: to => `${to} 离线。`,
+    target_busy: to => `${to} 正忙。稍后再试一次。`,
+    target_cannot_play: to => `${to} 无法从此处播放音乐。`,
+    target_failed: to => `${to} 无法开始播放。`,
+    autoplay_blocked: to => `${to} 需要点击才能播放。打开 Octo 并按播放。`,
+    all_tracks_local: (to, from) => `这些歌曲仅在 ${from} 上播放，因此无法在 ${to} 上播放。`,
+    outside_music_disabled: to => `${to} 无法播放你的曲库之外的歌曲。`,
+    radio_not_transferable: to => `该电台无法移动到 ${to}。先保存到服务器上。`,
+    nothing_playing: () => "没有任何东西可以移动。",
+    already_there: to => `${to}已经有这个音乐了。选择 Control 即可播放或暂停。`,
+    source_offline: (to, from) => `${from} 离线了。`,
+    transfer_expired: to => `${to} 回答得太晚了，所以音乐留在了原处。`,
     target_slow: to => words('connect.err_target_slow', { device: to }),
-    not_connected: () => 'Octo is reconnecting. Try again in a moment.',
-    rate_limited: () => 'Too many taps. Try again in a moment.',
-    unreachable: () => "Octo isn't answering. Check your connection.",
+    not_connected: () => "Octo 正在重新连接。稍后再试一次。",
+    rate_limited: () => "水龙头太多。稍后再试一次。",
+    unreachable: () => "Octo 没有应答。检查你的连接。",
   };
 
   function moveWords(code, to, from) {
     const words = MOVE_WORDS[code];
-    return words ? words(to, from) : `Playback couldn't move to ${to}.`;
+    return words ? words(to, from) : `播放无法移至 ${to}。`;
   }
 
   function commandWords(code, device) {
-    if (code === 'timeout' || code === 'target_offline' || code === 'unreachable') return `${device} didn't respond. It may be asleep or offline.`;
-    if (code === 'stale_revision') return `Queue updated on ${device}. Try again.`;
-    if (code === 'autoplay_blocked') return `${device} needs a click before it plays.`;
-    if (code === 'remote_off') return `Remote control is off on ${device}.`;
-    if (code === 'station_not_found' || code === 'radio_not_transferable') return `This station can't play on ${device}.`;
-    if (code === 'not_found') return `${device} couldn't find those songs.`;
-    if (code === 'rate_limited') return 'Too many taps. Try again in a moment.';
-    return `${device} couldn't do that.`;
+    if (code === 'timeout' || code === 'target_offline' || code === 'unreachable') return `${device}没有回应。它可能处于睡眠状态或离线状态。`;
+    if (code === 'stale_revision') return `队列已于 ${device} 更新。再试一次。`;
+    if (code === 'autoplay_blocked') return `${device} 需要点击才能播放。`;
+    if (code === 'remote_off') return `远程控制在 ${device} 上关闭。`;
+    if (code === 'station_not_found' || code === 'radio_not_transferable') return `该电台无法在 ${device} 上播放。`;
+    if (code === 'not_found') return `${device} 找不到这些歌曲。`;
+    if (code === 'rate_limited') return "水龙头太多。稍后再试一次。";
+    return `${device} 无法做到这一点。`;
   }
 
   function volumeWords(device, volume, muted = false) {
     const level = muted ? 'Muted' : `${Math.round(Math.max(0, Math.min(1, Number(volume) || 0)) * 100)}%`;
     if (!device) return { label: 'Volume', value: level, readout: '' };
-    return { label: `${device} volume`, value: level, readout: `${device} · ${level}` };
+    return { label: `${device} 音量`, value: level, readout: `${device} · ${level}` };
   }
 
   function subtitleOf(device) {
@@ -743,13 +743,13 @@
     const label = current.kind === 'radio'
       ? (current.stationName || current.title || 'Radio')
       : [current.title, current.artist].filter(Boolean).join(' · ');
-    return device.playing ? label : `Paused · ${label}`;
+    return device.playing ? label : `已暂停·${label}`;
   }
 
   function onDeviceNote(device, opts = {}) {
     if (!device) return { end: '.', opts };
     const { track, artUrl, ...rest } = opts;
-    return { end: ` on ${device}`, opts: { ...rest, ...DEVICE_NOTE } };
+    return { end: ` 在 ${device}`, opts: { ...rest, ...DEVICE_NOTE } };
   }
 
   function platformIcon(platform) {
@@ -760,7 +760,7 @@
   }
 
   function chipsFor(choice) {
-    if (choice.primary === 'choose') return [['control', 'Control', true], ['moveThere', 'Move playback there', false]];
+    if (choice.primary === 'choose') return [['control', 'Control', true], ['moveThere', "将播放移动到那里", false]];
     if (choice.primary === 'control') return [['control', 'Control', false]];
     if (choice.primary === 'moveHere' || choice.primary === 'moveThere') return [[choice.primary, choice.hint, false]];
     return [];
@@ -779,15 +779,15 @@
     const isSelf = device.deviceId === selfId;
     if (isSelf) {
       if (startingHere) return { primary: 'none', hint: '' };
-      if (targetId) return { primary: 'moveHere', hint: 'Move playback here' };
-      if (activeId && activeId !== selfId && activeHasMusic !== false) return { primary: 'moveHere', hint: 'Move playback here' };
-      return { primary: 'none', hint: selfPlaying ? 'Playing here' : '' };
+      if (targetId) return { primary: 'moveHere', hint: "将播放移至此处" };
+      if (activeId && activeId !== selfId && activeHasMusic !== false) return { primary: 'moveHere', hint: "将播放移至此处" };
+      return { primary: 'none', hint: selfPlaying ? "用此设备播放" : '' };
     }
     if (device.online === false) return { primary: 'none', hint: '' };
     if (device.deviceId === targetId) return { primary: 'none', hint: 'Controlling' };
     if (device.playing && selfPlaying && !targetId) return { primary: 'choose', hint: '' };
     if (device.playing || device.current) return { primary: 'control', hint: 'Control' };
-    return { primary: 'moveThere', hint: `Move playback to ${device.name || 'this device'}` };
+    return { primary: 'moveThere', hint: `将播放移至 ${device.name || "这个设备"}` };
   }
 
   function createConnectUi({
@@ -878,9 +878,9 @@
 
     function deviceName(id) {
       const view = connect.getView();
-      if (!id || id === view.selfDeviceId) return `this ${selfWord()}`;
+      if (!id || id === view.selfDeviceId) return `这个${selfWord()}`;
       const d = view.devices.find(x => x.deviceId === id);
-      return d?.name || 'the other device';
+      return d?.name || "另一个设备";
     }
 
     function movingWords(shown) {
@@ -897,9 +897,9 @@
       const fromPlaces = (view.places || []).find(p => p.live && p.playing && p.baseDeviceId !== base);
       const fromDevices = view.devices.find(d => d.deviceId !== view.selfDeviceId && d.online !== false && d.playing);
       const playing = fromPlaces || fromDevices;
-      if (playing) return { lit: true, text: words('connect.playing_on', { device: playing.name || 'another device' }) };
+      if (playing) return { lit: true, text: words('connect.playing_on', { device: playing.name || "另一个设备" }) };
       const active = view.devices.find(d => d.deviceId === view.activeDeviceId && d.deviceId !== view.selfDeviceId);
-      if (active && active.current) return { lit: false, text: words('connect.paused_on', { device: active.name || 'another device' }) };
+      if (active && active.current) return { lit: false, text: words('connect.paused_on', { device: active.name || "另一个设备" }) };
       return { lit: false, text: '' };
     }
 
@@ -909,10 +909,10 @@
       const separate = Boolean(settings.enabled && isSeparate(settings));
       const targetId = remote.targetId();
       const elsewhere = elsewhereWords();
-      const baseLabel = targetId ? `Devices. Controlling ${deviceName(targetId)}` : (elsewhere.text ? `Devices. ${elsewhere.text}` : 'Devices');
-      const label = separate ? `${baseLabel} · Playing separately` : baseLabel;
+      const baseLabel = targetId ? `设备。控制 ${deviceName(targetId)}` : (elsewhere.text ? `设备。 ${elsewhere.text}` : 'Devices');
+      const label = separate ? `${baseLabel} · 单独播放` : baseLabel;
       const baseTitle = elsewhere.text && !targetId ? elsewhere.text : 'Devices';
-      const title = separate ? `${baseTitle} · Playing separately` : baseTitle;
+      const title = separate ? `${baseTitle} · 单独播放` : baseTitle;
       for (const id of TRIGGERS) {
         const btn = $(id);
         if (!btn) continue;
@@ -939,9 +939,9 @@
       const name = remote.device()?.name || deviceName(targetId);
       const label = $('connect-banner-label');
       const away = connect.getStatus() !== 'online' || remote.device()?.online === false;
-      if (label) label.textContent = away ? `Controlling ${name} · Reconnecting…` : `Controlling ${name}`;
+      if (label) label.textContent = away ? `控制 ${name} · 重新连接...` : `控制 ${name}`;
       const title = $('queue-drawer-title');
-      if (title) title.textContent = `Up Next on ${name}`;
+      if (title) title.textContent = `下一个 ${name}`;
     }
 
     function offerLines(shown) {
@@ -951,7 +951,7 @@
       if (shown.kind === 'lost') {
         const l = shown.lost;
         const sub = l.title ? (shown.playHere ? words('connect.song_at', { song: l.title, place: placeText(l.positionMs) }) : l.title) : '';
-        return { head: words('connect.device_offline', { device: l.name || 'Another device' }), age: '', sub };
+        return { head: words('connect.device_offline', { device: l.name || "另一台设备" }), age: '', sub };
       }
       if (shown.kind === 'playing') {
         const artist = place.current?.artist || '';
@@ -977,8 +977,8 @@
       if (!note) return '';
       if (note.code === 'not_playable' && note.message) return note.message;
       const key = offerNoticeKey(note.code);
-      if (key) return words(key, { device: note.device || 'the other device' });
-      return moveWords(note.code, `this ${selfWord()}`, note.device || 'the other device');
+      if (key) return words(key, { device: note.device || "另一个设备" });
+      return moveWords(note.code, `这个${selfWord()}`, note.device || "另一个设备");
     }
 
     let shownKind = '';
@@ -1099,7 +1099,7 @@
     function syncQueueTitle() {
       if (remote.targetId()) return;
       const title = $('queue-drawer-title');
-      if (title && title.textContent !== 'Up Next') title.textContent = 'Up Next';
+      if (title && title.textContent !== "下一个") title.textContent = "下一个";
     }
 
     function syncAutoplay() {
@@ -1107,11 +1107,11 @@
       if (!bar) return;
       bar.hidden = !blockedFrom;
       const label = $('connect-autoplay-label');
-      if (label && blockedFrom) label.textContent = `Music from ${blockedFrom} is ready here.`;
+      if (label && blockedFrom) label.textContent = `${blockedFrom} 的音乐已准备就绪。`;
       const pause = $('connect-autoplay-pause');
       if (pause) {
         pause.hidden = !blockedFromId;
-        pause.textContent = blockedFromId ? `Pause ${blockedFrom}` : '';
+        pause.textContent = blockedFromId ? `暂停${blockedFrom}` : '';
       }
       measureStrips();
     }
@@ -1121,9 +1121,9 @@
       const sub = self && !device.current ? '' : esc(subtitleOf(device));
       const sepBadge = separate ? `<span class="connect-badge is-separate">${esc(words('connect.separate_badge'))}</span>` : '';
       const badge = self
-        ? `<span class="connect-badge">This ${selfWord()}</span>${sepBadge}`
-        : (siblings.has(device.deviceId) ? `<span class="connect-badge">Other tab</span>${sepBadge}` : '');
-      const check = active ? '<svg class="ic connect-check" aria-hidden="true"><use href="#pi-check"/></svg>' : '';
+        ? `<span class="connect-badge">这个${selfWord()}</span>${sepBadge}`
+        : (siblings.has(device.deviceId) ? `<span class="connect-badge">其他选项卡</span>${sepBadge}` : '');
+      const check = active ? "<svg class=\"ic connect-check\" aria-hidden=\"true\"><use href=\"#pi-check\"/></svg>" : '';
       const offline = device.online === false;
       const chips = chipsFor(choice).map(([act, label, primary]) => `<button type="button" class="connect-chip${primary ? ' is-primary' : ''}" role="menuitem" data-connect-act="${act}" data-device="${esc(device.deviceId)}">${esc(label)}</button>`);
       const note = !chips.length && choice.hint ? `<span class="connect-row-hint">${esc(choice.hint)}</span>` : '';
@@ -1155,17 +1155,17 @@
         : null;
       const head = state.kind === 'devices' || state.kind === 'alone'
         ? (separate && local.playing && otherPlaying
-          ? `Playing here · Also ${siblings.has(otherPlaying.deviceId)
-            ? 'in your other tab'
-            : `on ${esc(otherPlaying.name || 'another device')}`}`
+          ? `用此设备播放·也${siblings.has(otherPlaying.deviceId)
+            ? "在你的其他选项卡中"
+            : `在 ${esc(otherPlaying.name || "另一个设备")}`}`
           : (separate && local.playing
-            ? 'Playing here'
+            ? "用此设备播放"
             : (state.active && state.active.deviceId !== view.selfDeviceId
               ? `${state.active.playing ? 'Playing' : 'Paused'} ${siblings.has(state.active.deviceId)
-                ? 'in your other tab'
-                : `on ${esc(state.active.name || 'another device')}`}`
-              : `Ready on this ${selfWord()}`)))
-        : 'Octo devices';
+                ? "在你的其他选项卡中"
+                : `在 ${esc(state.active.name || "另一个设备")}`}`
+              : `准备好了${selfWord()}`)))
+        : "Octo 设备";
       const parts = [`<div class="connect-head"><span class="connect-head-title">${head}</span></div>`];
       const empty = (icon, title, detail, button) => `
           <div class="connect-empty">
@@ -1176,17 +1176,17 @@
             ${button}
           </div>`;
       if (state.kind === 'disabled') {
-        parts.push(empty('pi-device', 'Remote control is off', 'Turn it on to see and control your other Octo devices.',
-          '<button type="button" class="connect-chip is-primary" data-connect-act="turnOn">Turn on</button>'));
+        parts.push(empty('pi-device', "远程控制已关闭", "打开它即可查看和控制你的其他 Octo 设备。",
+          "<button type=\"button\" class=\"connect-chip is-primary\" data-connect-act=\"turnOn\">打开</button>"));
       } else if (state.kind === 'offline' && ['signed_out', 'revoked'].includes(connect.getStopReason?.())) {
         parts.push(connect.getStopReason() === 'revoked'
-          ? empty('pi-device', 'This device was removed', 'It was signed out from your account. Sign in again to use it.', '')
-          : empty('pi-device', 'Signed out of this server', 'Sign in again to see your other Octo devices.', ''));
+          ? empty('pi-device', "该设备已被删除", "它已从你的账户中注销。再次登录即可使用。", '')
+          : empty('pi-device', "已退出该服务器", "再次登录即可查看你的其他 Octo 设备。", ''));
       } else if (state.kind === 'offline') {
         parts.push(state.connecting
-          ? empty('pi-device', 'Connecting…', 'Looking for your other Octo devices.', '')
-          : empty('pi-device', "You're offline", 'Reconnect to see your other Octo devices.',
-            '<button type="button" class="connect-chip is-primary" data-connect-act="retry">Retry</button>'));
+          ? empty('pi-device', 'Connecting…', "正在寻找你的其他 Octo 设备。", '')
+          : empty('pi-device', "你离线了", "重新连接以查看你的其他 Octo 设备。",
+            "<button type=\"button\" class=\"connect-chip is-primary\" data-connect-act=\"retry\">重试</button>"));
       } else {
         const ctx = {
           selfId: view.selfDeviceId,
@@ -1196,7 +1196,7 @@
           targetId,
           startingHere: Boolean(offers?.startingHere?.()),
         };
-        parts.push('<div class="connect-list">');
+        parts.push("<div class=\"connect-list\">");
         parts.push(rowHtml({ ...state.self, name: identity.name }, rowChoice(state.self, ctx), {
           self: true,
           active: !targetId && (view.activeDeviceId === view.selfDeviceId || (separate && Boolean(local.playing)) || (!view.activeDeviceId && Boolean(local.playing))),
@@ -1211,7 +1211,7 @@
         }
         parts.push('</div>');
         if (state.kind === 'alone') {
-          parts.push('<p class="connect-note">No other devices online. Open Octo on another device signed into the same server and account.</p>');
+          parts.push("<p class=\"connect-note\">没有其他设备在线。在登录到同一服务器和账户的另一台设备上打开 Octo。</p>");
         }
       }
       const earlier = state.kind === 'disabled' ? [] : (offers?.earlier() || []);
@@ -1236,10 +1236,10 @@
       }
       if (targetId) {
         parts.push(`
-          <div class="menu-sep" role="separator"></div>
-          <button type="button" class="menu-item" role="menuitem" data-connect-act="release">
-            <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg><span>Stop controlling</span>
-          </button>`);
+ <div class="menu-sep" role="separator"></div>
+ <button type="button" class="menu-item" role="menuitem" data-connect-act="release">
+<svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg><span>停止控制</span>
+</button>`);
       }
       const showSeparate = state.kind !== 'disabled'
         && !(state.kind === 'offline' && ['signed_out', 'revoked'].includes(stoppedReason));
@@ -1364,18 +1364,18 @@
         if (result?.errorCode === 'superseded' || result?.errorCode === 'changed') return false;
         const retry = result?.errorCode === 'target_unresponsive' || result?.errorCode === 'unreachable';
         const slowHere = result?.errorCode === 'target_slow' && toId === connect.getView().selfDeviceId;
-        toast(slowHere ? words('connect.err_target_slow_here') : moveWords(result?.errorCode, to, from), 'error', retry ? { actionLabel: 'Retry', onAction: () => move(toId, fromId) } : {});
+        toast(slowHere ? words('connect.err_target_slow_here') : moveWords(result?.errorCode, to, from), 'error', retry ? { actionLabel: '重试', onAction: () => move(toId, fromId) } : {});
         return false;
       }
       const notes = [];
       const skipped = Number(result.skippedLocalCount) || 0;
-      if (skipped === 1) notes.push(`1 song stayed on ${from}.`);
-      if (skipped > 1) notes.push(`${skipped} songs stayed on ${from}.`);
+      if (skipped === 1) notes.push(`${from} 上保留了 1 首歌曲。`);
+      if (skipped > 1) notes.push(`${skipped} 歌曲保留在 ${from} 上。`);
       const albumTimerHere = fromId === connect.getView().selfDeviceId && localSnapshot().sleepMode === 'endOfAlbum';
-      if (result.sleepTimerDropped || albumTimerHere) notes.push(`Sleep timer didn't move to ${to}.`);
+      if (result.sleepTimerDropped || albumTimerHere) notes.push(`睡眠计时器未移至 ${to}。`);
       const total = fromId === connect.getView().selfDeviceId ? (localSnapshot().queue?.length || 0) : 0;
-      if (total > MOVE_QUEUE_MAX) notes.push(`Only ${MOVE_QUEUE_MAX} of ${total} songs moved.`);
-      toast(notes.length ? `Playing on ${to}. ${notes.join(' ')}` : `Playing on ${to}`, 'info', DEVICE_NOTE);
+      if (total > MOVE_QUEUE_MAX) notes.push(`仅 ${total} 首歌曲中的 ${MOVE_QUEUE_MAX} 被移动。`);
+      toast(notes.length ? `正在播放${to}。 ${notes.join(' ')}` : `正在播放 ${to}`, 'info', DEVICE_NOTE);
       return true;
     }
 
@@ -1389,7 +1389,7 @@
         || view.selfDeviceId;
       moving = true;
       const here = toId === view.selfDeviceId;
-      const slow = offers && stripVisible() ? null : later(() => toast(`Moving playback to ${deviceName(toId)}…`, 'info', DEVICE_NOTE), 700);
+      const slow = offers && stripVisible() ? null : later(() => toast(`将播放移动到 ${deviceName(toId)}...`, 'info', DEVICE_NOTE), 700);
       if (here) unlockAudio?.();
       else offers?.movingTo(deviceName(toId));
       let result;
@@ -1419,7 +1419,7 @@
       if (nextSeparate && remote.targetId()) {
         const prevName = deviceName(remote.targetId());
         remote.release();
-        toast(`Playing separately here. Stopped controlling ${prevName}`, 'info', DEVICE_NOTE);
+        toast(`这里分别播放。停止控制 ${prevName}`, 'info', DEVICE_NOTE);
       }
       const before = syncedCount;
       setSettings({ ...cur, pauseWhenElsewhere: !nextSeparate });
@@ -1553,7 +1553,7 @@
       const awayLong = hiddenSince && t - hiddenSince >= AWAY_UNLATCH_MS;
       if (t - pausedSince >= IDLE_UNLATCH_MS || awayLong) {
         const id = d.deviceId;
-        const name = d.name || 'the other device';
+        const name = d.name || "另一个设备";
         remote.release();
         unlatchedFrom = { id, name };
         if (!doc.hidden) tellUnlatched();
@@ -1564,9 +1564,9 @@
       if (!unlatchedFrom) return;
       const { id, name } = unlatchedFrom;
       unlatchedFrom = null;
-      toast(`Switched back to this ${selfWord()}. ${name} was paused.`, 'info', {
+      toast(`切换回这个${selfWord()}。 ${name} 已暂停。`, 'info', {
         ...DEVICE_NOTE,
-        actionLabel: `Control ${name}`,
+        actionLabel: `控制${name}`,
         onAction: () => {
           if (connect.getView().devices.some(dev => dev.deviceId === id)) remote.control(id);
         },
@@ -1586,7 +1586,7 @@
       const view = connect.getView();
       if (!id || id === view.selfDeviceId || moving) return;
       if (getSettings().enabled && remote.targetId() !== id) remote.control(id);
-      tellWhenSeen(`Playback moved to ${name || deviceName(id)}`);
+      tellWhenSeen(`播放移至 ${name || deviceName(id)}`);
     }
 
     function notice(text, info = {}) {
@@ -1627,8 +1627,8 @@
       }
       if (info.lost && (!onStrip || !stripVisible())) {
         toast(info.name
-          ? `${info.name} went offline. Controls are back on this ${selfWord()}.`
-          : `Switched back to this ${selfWord()}`, 'info', DEVICE_NOTE);
+          ? `${info.name} 离线了。控制权已恢复到此 ${selfWord()}。`
+          : `切换回这个${selfWord()}`, 'info', DEVICE_NOTE);
       }
       if (remote.targetId()) renderRemote();
       else renderChrome(localSnapshot());
@@ -1636,15 +1636,15 @@
     }
 
     function remoteFailed(device, action, result) {
-      toast(commandWords(result.errorCode, device.name || 'The other device'), 'error', {
+      toast(commandWords(result.errorCode, device.name || "其他设备"), 'error', {
         showArt: false,
-        actionLabel: result.retry && result.errorCode === 'timeout' ? 'Retry' : undefined,
+        actionLabel: result.retry && result.errorCode === 'timeout' ? '重试' : undefined,
         onAction: result.retry && result.errorCode === 'timeout' ? () => result.retry() : undefined,
       });
     }
 
     function playBlocked(fromName, fromId = '') {
-      blockedFrom = fromName || 'Another device';
+      blockedFrom = fromName || "另一台设备";
       blockedFromId = fromId && typeof pauseDevice === 'function' ? fromId : '';
       syncAutoplay();
     }
@@ -1660,32 +1660,32 @@
       const separate = isSeparate(settings);
       const custom = identity.customName;
       return `
-        <div class="settings-group" id="connect-settings">
-          <div class="settings-group-title">Devices</div>
-          <div class="settings-card">
-            <div class="settings-row">
-              <div class="settings-label-wrap">
-                <div class="settings-label" id="connect-set-enabled-label">Remote control</div>
-                <div class="settings-note" id="connect-set-enabled-note">Control playback across your devices signed into this server.</div>
-              </div>
-              <label class="switch"><input type="checkbox" data-connect-set="enabled" aria-labelledby="connect-set-enabled-label" aria-describedby="connect-set-enabled-note"${settings.enabled ? ' checked' : ''} /><span class="switch-track"></span></label>
-            </div>
-            <div class="settings-row settings-row-nested"${settings.enabled ? '' : ' hidden'}>
-              <div class="settings-label-wrap">
-                <div class="settings-label" id="connect-set-separate-label">${esc(words('connect.play_separately'))}</div>
-                <div class="settings-note" id="connect-set-separate-note">${esc(words('connect.play_separately_note'))}</div>
-              </div>
-              <label class="switch"><input type="checkbox" data-connect-set="playSeparately" aria-labelledby="connect-set-separate-label" aria-describedby="connect-set-separate-note"${separate ? ' checked' : ''} /><span class="switch-track"></span></label>
-            </div>
-            <div class="settings-row settings-row-nested"${settings.enabled ? '' : ' hidden'}>
-              <div class="settings-label-wrap">
-                <label class="settings-label" for="connect-device-name">Device name</label>
-                <div class="settings-note">How this browser shows on your other devices.</div>
-              </div>
-              <input type="text" class="settings-text" id="connect-device-name" data-connect-set="name" maxlength="64" autocomplete="off" spellcheck="false" placeholder="${esc(identity.fallbackName)}" value="${esc(custom)}" />
-            </div>
-          </div>
-        </div>`;
+ <div class="settings-group" id="connect-settings">
+ <div class="settings-group-title">设备</div>
+ <div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label" id="connect-set-enabled-label">远程控制</div>
+ <div class="settings-note" id="connect-set-enabled-note">控制登录此设备的播放服务器.</div>
+</div>
+<label class="switch"><input type="checkbox" data-connect-set="enabled" aria-labelledby="connect-set-enabled-label" aria-describedby="connect-set-enabled-note"${settings.enabled ? ' checked' : ''} /><span class="switch-track"></span></label>
+ </div>
+<div class="settings-row settings-row-nested"${settings.enabled ? '' : ' hidden'}>
+<div class="settings-label-wrap">
+<div class="settings-label" id="connect-set-separate-label">${esc(words('connect.play_separately'))}</div>
+ <div class="settings-note" id="connect-set-separate-note">${esc(words('connect.play_separately_note'))}</div>
+</div>
+ <label class="switch"><input type="checkbox" data-connect-set="playSeparately" aria-labelledby="connect-set-separate-label" aria-describedby="connect-set-separate-note"${separate ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+<div class="settings-row settings-row-nested"${settings.enabled ? '' : ' hidden'}>
+ <div class="settings-label-wrap">
+<label class="settings-label" for="connect-device-name">设备名称</label>
+<div class="settings-note">此浏览器在其他设备上的显示方式。</div>
+ </div>
+<input type="text" class="settings-text" id="connect-device-name" data-connect-set="name" maxlength="64" autocomplete="off" spellcheck="false" placeholder="${esc(identity.fallbackName)}" value="${esc(custom)}" />
+</div>
+</div>
+</div>`;
     }
 
     function syncSettings() {

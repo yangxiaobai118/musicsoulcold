@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "shared.outside.off": "在线找到的歌曲在此服务器上已关闭。",
+    "shared.outside.saves_off_waiting": "等待：该服务器不保存在线找到的歌曲。",
+    "shared.outside.stream_only": "该服务器播放在线找到的歌曲，但不保存它们。",
+    "shared.probe.sample": "{name}：此答案采用您的语言。"
+  },
+  "plurals": {
+    "shared.probe.songs": {
+      "other": "{count}歌曲已准备就绪。"
+    }
+  }
+}

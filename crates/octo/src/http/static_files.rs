@@ -360,7 +360,7 @@ pub const FAMILY_OFF_PAGE: &str = "<!doctype html>
 <head>
 <meta charset=\"utf-8\">
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
-<title>Octo Family</title>
+<title>Soulcold Family</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:48px 16px;text-align:center;color:#1f2328;background:#fff}@media (prefers-color-scheme: dark){body{color:#e6edf3;background:#0d1117}}</style>
 </head>
 <body>

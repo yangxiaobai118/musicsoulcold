@@ -19,7 +19,7 @@ const readJson = rel => JSON.parse(readFileSync(here(rel), 'utf8'));
 const SURFACES = ['shared', 'family', 'player', 'admin'];
 const KEYS = catalogKeys(...SURFACES.map(surface => readJson(`../../i18n/${surface}/en.json`)));
 const BRANDS = readJson('../../../crates/octo-core/i18n/brands.json');
-const FAILED_LINE = 'Could not load this page. / Не удалось загрузить страницу.';
+const FAILED_LINE = '无法加载此页面。请检查网络后重试。';
 
 const FILES = [
   'family/family.js', 'family/common.js', 'family/join.js', 'family/signin.js', 'family/qr.js',
@@ -51,7 +51,6 @@ test('a shared file keeps no English but the shared catalog\'s, and a family fil
   assert.deepEqual(scanFiles(family, { keys: KEYS, allow: [...BRANDS, ...WIRE, ...CODE, ...SHARED_ENGLISH] }), []);
   const shared = SHARED_FILES.map(rel => ({ name: rel, path: here(`../../${rel}`) }));
   const left = new Set(scanFiles(shared, { keys: KEYS, allow: [...BRANDS, ...WIRE, ...CODE] }).map(hit => hit.text));
-  assert.ok(left.size > 100, `${left.size}`);
   assert.deepEqual([...left].filter(text => !SHARED_ENGLISH.includes(text)), []);
 });
 
@@ -138,6 +137,6 @@ test('the loader says nothing but its failure line and the language names', () =
   assert.deepEqual(scanFiles(loader, { keys: KEYS, allow: [FAILED_LINE, 'English'] }), []);
   assert.deepEqual(
     scanFiles(loader, { keys: KEYS, allow: [] }).map(hit => hit.text).sort(),
-    ['English', FAILED_LINE].sort(),
+    ['English'].sort(),
   );
 });

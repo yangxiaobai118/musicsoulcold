@@ -7,19 +7,19 @@
   'use strict';
 
   const WORDS = Object.freeze({
-    title: 'Radio stations',
-    sub: 'Internet radio everyone on this server can tune in to from Live radio.',
-    adminsOnlyTitle: 'Only admins change stations',
-    adminsOnlyBody: 'Ask the person who runs this server to add the station you want. You can listen to every station in Live radio.',
-    emptyTitle: 'No stations yet',
-    emptyBody: 'Add a station with the web address of its stream, and everyone on this server can tune in from Live radio.',
-    madeByOcto: 'Made by Octo from what you play',
-    nameMissing: 'Give the station a name.',
-    streamMissing: 'Paste the full stream address, starting with http or https.',
-    homeBad: 'Use a full web address starting with http or https, or leave it empty.',
-    added: name => `Added ${name}.`,
-    saved: name => `Saved ${name}.`,
-    deleted: name => `Deleted ${name}.`,
+    title: "电台",
+    sub: "该服务器上的每个人都可以收听直播电台的网络电台。",
+    adminsOnlyTitle: "只有管理员才能更改电台",
+    adminsOnlyBody: "请运行此服务器的人员添加你想要的电台。你可以收听直播电台中的每个电台。",
+    emptyTitle: "还没有电台",
+    emptyBody: "添加一个电台及其流媒体的网址，该服务器上的每个人都可以从直播电台中收听。",
+    madeByOcto: "由 Octo 根据你所播放的内容制作",
+    nameMissing: "给电台起个名字。",
+    streamMissing: "粘贴完整的流地址，以 http 或 https 开头。",
+    homeBad: "使用以 http 或 https 开头的完整网址，或将其留空。",
+    added: name => `添加了${name}。`,
+    saved: name => `已保存${name}。`,
+    deleted: name => `已删除${name}。`,
   });
 
   function pagesKit() {
@@ -69,24 +69,24 @@
   function formHtml(esc, station) {
     const s = station || {};
     return `
-      <form class="pp-form" data-rs-form novalidate>
-        ${fieldHtml(esc, { key: 'name', label: 'Name', value: s.name || '' })}
-        ${fieldHtml(esc, { key: 'streamUrl', label: 'Stream address', value: s.streamUrl || '', type: 'url', inputmode: 'url', hint: 'The address your radio app or the station\'s site plays from.' })}
-        ${fieldHtml(esc, { key: 'homepageUrl', label: 'Home page', value: s.homePageUrl || s.homepageUrl || '', type: 'url', inputmode: 'url', hint: 'Optional. Shown under the station name.' })}
-        <div class="pp-alert" data-rs-alert role="alert" hidden></div>
-        <div class="pp-form-foot">
-          <button type="button" class="btn btn-ghost" data-close-modal="1">Cancel</button>
-          <button type="submit" class="btn btn-primary" data-rs-save>${station ? 'Save' : 'Add station'}</button>
-        </div>
-      </form>`;
+ <form class="pp-form" data-rs-form novalidate>
+ ${fieldHtml(esc, { key: 'name', label: 'Name', value: s.name || '' })}
+ ${fieldHtml(esc, { key: 'streamUrl', label: "码流地址", value: s.streamUrl || '', type: 'url', inputmode: 'url', hint: "你的电台应用程序或电台网站的播放地址。" })}
+${fieldHtml(esc, { key: 'homepageUrl', label: "主页", value: s.homePageUrl || s.homepageUrl || '', type: 'url', inputmode: 'url', hint: "可选。显示在电台名称下方。" })}
+ <div class="pp-alert" data-rs-alert role="alert" hidden></div>
+<div class="pp-form-foot">
+<button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+ <button type="submit" class="btn btn-primary" data-rs-save>${station ? '保存' : '添加电台'}</button>
+</div>
+</form>`;
   }
 
   const LOOKS = Object.freeze({
-    idle: { label: 'Listen', says: 'Listen to', icon: 'pi-play', press: 'play' },
-    connecting: { label: 'Connecting', says: 'Stop connecting to', icon: '', press: 'toggle' },
-    playing: { label: 'Pause', says: 'Pause', icon: 'pi-pause', press: 'toggle', chip: 'Playing now' },
-    paused: { label: 'Listen', says: 'Listen to', icon: 'pi-play', press: 'toggle', chip: 'Paused' },
-    failed: { label: 'Try again', says: 'Try again to listen to', icon: 'pi-play', press: 'play', chip: "Couldn't connect" },
+    idle: { label: 'Listen', says: "听", icon: 'pi-play', press: 'play' },
+    connecting: { label: 'Connecting', says: "停止连接到", icon: '', press: 'toggle' },
+    playing: { label: '暂停', says: '暂停', icon: 'pi-pause', press: 'toggle', chip: "正在播放" },
+    paused: { label: 'Listen', says: "听", icon: 'pi-play', press: 'toggle', chip: 'Paused' },
+    failed: { label: "再试一次", says: "再试听一下", icon: 'pi-play', press: 'play', chip: "无法连接" },
   });
 
   function stateOf(live, station) {
@@ -105,8 +105,8 @@
     const look = LOOKS[state];
     const mark = look.icon
       ? `<svg class="ic" aria-hidden="true"><use href="#${look.icon}"/></svg>`
-      : '<span class="rs-spin" aria-hidden="true"></span>';
-    return `<button type="button" class="btn btn-sm rs-listen${cls}" ${attrs} aria-label="${esc(`${look.says} ${station.name || 'this station'}`)}">${mark}<span>${look.label}</span></button>`;
+      : "<span class=\"rs-spin\" aria-hidden=\"true\"></span>";
+    return `<button type="button" class="btn btn-sm rs-listen${cls}" ${attrs} aria-label="${esc(`${look.says} ${station.name || "本站"}`)}">${mark}<span>${look.label}</span></button>`;
   }
 
   function sourceWords(station) {
@@ -122,23 +122,23 @@
     const state = stateOf(live, station);
     const made = isMadeByOcto(station);
     const home = station.homePageUrl || station.homepageUrl || '';
-    const name = station.name || 'this station';
+    const name = station.name || "本站";
     const where = made
       ? `<span>${esc(WORDS.madeByOcto)}</span>`
       : `<span>${esc(kit.hostOf(station.streamUrl))}</span>${home ? `<a class="rs-home" href="${esc(home)}" target="_blank" rel="noopener noreferrer">${esc(kit.hostOf(home))}</a>` : ''}`;
     const tools = made
-      ? '<span class="rs-tools-gap" aria-hidden="true"></span>'
-      : `<button type="button" class="icon-btn" data-rs-edit="${esc(id)}" aria-label="Edit ${esc(name)}" title="Edit">
+      ? "<span class=\"rs-tools-gap\" aria-hidden=\"true\"></span>"
+      : `<button type="button" class="icon-btn" data-rs-edit="${esc(id)}" aria-label="编辑 ${esc(name)}" title="编辑">
             <svg class="ic" aria-hidden="true"><use href="#pi-pencil"/></svg>
           </button>
-          <button type="button" class="icon-btn is-danger" data-rs-delete="${esc(id)}" aria-label="Delete ${esc(name)}" title="Delete">
+          <button type="button" class="icon-btn is-danger" data-rs-delete="${esc(id)}" aria-label="删除${esc(name)}" title="删除">
             <svg class="ic" aria-hidden="true"><use href="#pi-trash"/></svg>
           </button>`;
     return `
       <li class="pp-row rs-row${state === 'idle' ? '' : ' is-live'}${made ? ' is-made' : ''}" data-rs-row="${esc(id)}" data-rs-state="${state}">
         <span class="pp-art rs-art" aria-hidden="true"></span>
         <div class="pp-text">
-          <div class="pp-title">${esc(station.name || 'Unnamed station')} ${chipHtml(esc, state)}</div>
+          <div class="pp-title">${esc(station.name || "无名电台")} ${chipHtml(esc, state)}</div>
           <div class="pp-meta">${where}</div>
         </div>
         <div class="pp-actions">
@@ -150,16 +150,16 @@
 
   function headHtml(esc, { admin, count }) {
     return `
-      <button type="button" class="back-btn" data-go-back="explore"><svg class="ic"><use href="#pi-back"/></svg>Back</button>
-      <header class="page-head pp-head">
-        <h1>${esc(WORDS.title)}</h1>
-        <p class="pp-sub">${esc(WORDS.sub)}</p>
-        ${admin && count ? `<div class="page-controls">
-          <button type="button" class="btn btn-primary" data-rs-add><svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>Add station</button>
-          <span class="spacer"></span>
-          <span class="page-count">${esc(pagesKit().plural(count, 'station', 'stations'))}</span>
-        </div>` : ''}
-      </header>`;
+ <button type="button" class="back-btn" data-go-back="explore"><svg class="ic"><use href="#pi-back"/></svg>返回</button>
+<header class="page-head pp-head">
+ <h1>${esc(WORDS.title)}</h1>
+<p class="pp-sub">${esc(WORDS.sub)}</p>
+${admin && count ? `<div class="page-controls">
+ <button type="button" class="btn btn-primary" data-rs-add><svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>加站</button>
+ <span class="spacer"></span>
+ <span class="page-count">${esc(pagesKit().plural(count, 'station', 'stations'))}</span>
+</div>` : ''}
+</header>`;
   }
 
   function showProblems(form, problems) {
@@ -186,15 +186,15 @@
       if (!state.admin) {
         body = ctx.stateCard(WORDS.adminsOnlyTitle, WORDS.adminsOnlyBody, {
           icon: 'pi-radio',
-          action: '<a class="btn btn-primary" href="#/explore">Go to Live radio</a>',
+          action: "<a class=\"btn btn-primary\" href=\"#/explore\">前往电台直播</a>",
         });
       } else if (!state.stations.length) {
         body = ctx.stateCard(WORDS.emptyTitle, WORDS.emptyBody, {
           icon: 'pi-radio',
-          action: '<button type="button" class="btn btn-primary" data-rs-add>Add station</button>',
+          action: "<button type=\"button\" class=\"btn btn-primary\" data-rs-add>添加电台</button>",
         });
       } else {
-        body = `<ul class="pp-list" aria-label="Radio stations">${state.stations.map(st => rowHtml(ctx, st, live)).join('')}</ul>`;
+        body = `<ul class="pp-list" aria-label="电台">${state.stations.map(st => rowHtml(ctx, st, live)).join('')}</ul>`;
       }
       stage.innerHTML = `<div class="pp-page rs-page">${headHtml(esc, { admin: state.admin, count: state.stations.length })}${body}</div>`;
     }
@@ -217,7 +217,7 @@
     }
 
     function openForm(station, trigger) {
-      ctx.openModal(station ? 'Edit station' : 'Add a station', formHtml(ctx.esc, station), body => {
+      ctx.openModal(station ? "编辑电台" : "添加电台", formHtml(ctx.esc, station), body => {
         const form = body.querySelector('[data-rs-form]');
         const save = body.querySelector('[data-rs-save]');
         const alert = body.querySelector('[data-rs-alert]');
@@ -262,14 +262,14 @@
     }
 
     function openDelete(station, trigger) {
-      const name = station.name || 'this station';
-      ctx.openModal('Delete this station?', `
-        <p class="pp-note pp-note-lead"><strong>${ctx.esc(name)}</strong> leaves Live radio for everyone on this server. This can't be undone.</p>
-        <div class="pp-alert" data-rs-alert role="alert" hidden></div>
-        <div class="pp-form-foot">
-          <button type="button" class="btn btn-ghost" data-close-modal="1">Cancel</button>
-          <button type="button" class="btn btn-danger" data-rs-confirm-delete>Delete station</button>
-        </div>`, body => {
+      const name = station.name || "本站";
+      ctx.openModal("删除这个电台？", `
+ <p class="pp-note pp-note-lead"><strong>${ctx.esc(name)}</strong> 为该服务器上的每个人留下直播电台。此操作无法撤消。</p>
+ <div class="pp-alert" data-rs-alert role="alert" hidden></div>
+ <div class="pp-form-foot">
+<button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+ <button type="button" class="btn btn-danger" data-rs-confirm-delete>删除电台</button>
+</div>`, body => {
         const go = body.querySelector('[data-rs-confirm-delete]');
         go?.addEventListener('click', async () => {
           go.disabled = true;
@@ -331,19 +331,19 @@
       } catch (err) {
         if (!ctx.live() || err?.aborted) return;
         stage.innerHTML = `<div class="pp-page rs-page">${headHtml(ctx.esc, { admin: false, count: 0 })}
-          ${ctx.stateCard("Couldn't load the stations", kit.errorWords(err) || kit.WORDS.noAnswer, {
+${ctx.stateCard("无法加载电台", kit.errorWords(err) || kit.WORDS.noAnswer, {
             icon: 'pi-signal',
             tone: 'error',
-            action: '<button type="button" class="btn btn-primary" data-rs-retry>Try again</button>',
+            action: "<button type=\"button\" class=\"btn btn-primary\" data-rs-retry>再试一次</button>",
           })}</div>`;
         stage.querySelector('[data-rs-retry]')?.addEventListener('click', () => {
-          ctx.setLoading('Loading stations…', 'spinner');
+          ctx.setLoading("装载站...", 'spinner');
           load();
         });
       }
     }
 
-    ctx.setLoading('Loading stations…', 'spinner');
+    ctx.setLoading("装载站...", 'spinner');
     return (async () => {
       state.admin = isAdmin(await ctx.profile());
       if (!ctx.live()) return;

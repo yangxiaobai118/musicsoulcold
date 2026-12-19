@@ -9,19 +9,19 @@
   const TOO_MANY = /^Too many (sign-in|password) attempts/i;
 
   const WORDS = Object.freeze({
-    title: 'Your account',
-    currentMissing: 'Type your current password.',
-    currentWrong: "That isn't your current password.",
-    tooShort: `Use at least ${MIN_LENGTH} characters.`,
-    same: 'Pick a password different from the one you have now.',
-    mismatch: "The two new passwords don't match.",
-    editingOff: "This server doesn't let people change their own password. Ask the person who runs it.",
-    noUsername: 'This browser is signed in with an API key and no username. Sign in with your username and password to change your password here.',
-    changed: 'Password changed. You are still signed in here.',
-    signInAgain: 'Password changed. Sign out and sign in again with the new one.',
-    tooMany: 'Too many password attempts. Wait 15 minutes, then try again. Your password has not changed.',
-    tooManyNavidrome: 'Too many password attempts. Wait a minute, then try again. Your password has not changed.',
-    elsewhere: 'Apps and devices signed in with your old password will ask for the new one.',
+    title: "你的账户",
+    currentMissing: "输入你当前的密码。",
+    currentWrong: "这不是你当前的密码。",
+    tooShort: `至少使用 ${MIN_LENGTH} 个字符。`,
+    same: "选择一个与你现在使用的密码不同的密码。",
+    mismatch: "两个新密码不匹配。",
+    editingOff: "该服务器不允许人们更改自己的密码。询问运行它的人。",
+    noUsername: "该浏览器使用 API 密钥登录，没有用户名。使用你的用户名和密码登录以在此处更改密码。",
+    changed: "密码已更改。你仍在此登录。",
+    signInAgain: "密码已更改。注销并使用新的账户重新登录。",
+    tooMany: "密码尝试次数过多。等待 15 分钟，然后重试。你的密码没有更改。",
+    tooManyNavidrome: "密码尝试次数过多。稍等一下，然后重试。你的密码没有更改。",
+    elsewhere: "使用旧密码登录的应用程序和设备将要求输入新密码。",
   });
 
   function pagesKit() {
@@ -209,7 +209,7 @@
       busy = false;
       if (submit) {
         submit.disabled = false;
-        submit.textContent = 'Change password';
+        submit.textContent = "更改密码";
       }
       if (!ctx.live()) return;
       if (!result.ok) {

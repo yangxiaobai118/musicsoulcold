@@ -12,37 +12,37 @@
     song: [
       { key: 'title', label: 'Title' },
       { key: 'artist', label: 'Artist', multi: true },
-      { key: 'albumartist', label: 'Album artist', multi: true },
+      { key: 'albumartist', label: "专辑艺人", multi: true },
       { key: 'album', label: 'Album' },
       { key: 'track', label: 'Track', num: true, half: true },
       { key: 'disc', label: 'Disc', num: true, half: true },
       { key: 'year', label: 'Year', num: true, half: true },
-      { key: 'originaldate', label: 'Original date', half: true, date: true },
+      { key: 'originaldate', label: "原始日期", half: true, date: true },
       { key: 'genre', label: 'Genre', multi: true },
       { key: 'composer', label: 'Composer', multi: true },
       { key: 'lyricist', label: 'Lyricist', multi: true, more: true },
       { key: 'bpm', label: 'BPM', num: true, half: true, more: true },
-      { key: 'explicitstatus', label: 'Explicit', half: true, more: true, options: [['', 'Not set'], ['explicit', 'Explicit'], ['clean', 'Clean']] },
-      { key: 'compilation', label: 'Part of a compilation', bool: true, more: true },
+      { key: 'explicitstatus', label: 'Explicit', half: true, more: true, options: [['', "未设置"], ['explicit', 'Explicit'], ['clean', 'Clean']] },
+      { key: 'compilation', label: "汇编的一部分", bool: true, more: true },
       { key: 'label', label: 'Label', more: true },
       { key: 'isrc', label: 'ISRC', more: true },
       { key: 'comment', label: 'Comment', area: true, more: true },
     ],
     album: [
       { key: 'album', label: 'Album' },
-      { key: 'albumartist', label: 'Album artist', multi: true },
+      { key: 'albumartist', label: "专辑艺人", multi: true },
       { key: 'year', label: 'Year', num: true, half: true },
-      { key: 'originaldate', label: 'Original date', half: true, date: true },
+      { key: 'originaldate', label: "原始日期", half: true, date: true },
       { key: 'genre', label: 'Genre', multi: true },
-      { key: 'compilation', label: 'Part of a compilation', bool: true },
+      { key: 'compilation', label: "汇编的一部分", bool: true },
       { key: 'label', label: 'Label', more: true },
     ],
   };
 
   const LYRICS_SOURCES = {
-    embedded: 'In the file',
-    sidecar: 'In a file beside it',
-    folder: "In the album's lyrics folder",
+    embedded: "在文件中",
+    sidecar: "在它旁边的一个文件中",
+    folder: "在专辑的歌词文件夹中",
   };
 
   function same(a, b) {
@@ -244,11 +244,11 @@
       const n = changeCount();
       const count = target?.count || 1;
       const [one, many] = nounsOf(target?.kind);
-      const body = `You changed ${core.plural(n, 'field', 'fields')} on ${core.plural(count, one, many)}.`;
-      return confirmAsk('Save your changes?', body, [
-        { id: 'save', label: 'Save', primary: true },
-        { id: 'discard', label: 'Discard' },
-        { id: 'keep', label: 'Keep editing' },
+      const body = `你更改了 ${core.plural(count, one, many)} 上的 ${core.plural(n, 'field', 'fields')}。`;
+      return confirmAsk("保存你的更改吗？", body, [
+        { id: 'save', label: '保存', primary: true },
+        { id: 'discard', label: '放弃' },
+        { id: 'keep', label: "继续编辑" },
       ], 'keep');
     }
 
@@ -356,7 +356,7 @@
 
     function eyebrow() {
       const noun = { song: 'Song', album: 'Album', artist: 'Artist' }[target.kind] || 'Song';
-      return target.count === 1 ? noun : `${noun}s selected`;
+      return target.count === 1 ? noun : `已选择 ${noun}`;
     }
 
     function render() {
@@ -381,28 +381,28 @@
       }
       const n = changeCount();
       el.innerHTML = `
-        <header class="m-insp-head">
-          <div class="m-insp-titles">
-            <div class="m-insp-eyebrow">${esc(eyebrow())}</div>
-            <h2 class="m-insp-title" id="m-insp-title">${esc(titleText())}</h2>
-          </div>
-          <button type="button" class="icon-btn icon-btn-sm m-insp-close" data-m-insp-close aria-label="Close">
-            <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
-          </button>
-        </header>
-        <div class="m-insp-body" data-m-insp-body>
-          ${loading ? '<div class="m-insp-loading" role="status"><span class="sk-line"></span><span class="sk-line short"></span><span class="sr-only">Loading</span></div>' : ''}
-          ${message ? `<p class="m-insp-error" role="alert">${esc(message)}</p>` : ''}
-          ${writableBanner}
-          ${loading ? '' : sections.join('')}
-        </div>
-        <div class="m-more-cue" aria-hidden="true">More below</div>
-        ${target.kind === 'artist' ? '' : `
-        <footer class="m-insp-foot">
-          <span class="m-insp-status" role="status">${saving ? 'Sending your changes...' : (n ? esc(`${core.plural(n, 'change', 'changes')} not saved`) : '')}</span>
-          <button type="button" class="btn btn-ghost btn-sm" data-m-insp-discard${n ? '' : ' disabled'}>Discard</button>
-          <button type="button" class="btn btn-primary btn-sm" data-m-insp-save${n && !saving ? '' : ' disabled'}>Save</button>
-        </footer>`}`;
+<header class="m-insp-head">
+<div class="m-insp-titles">
+<div class="m-insp-eyebrow">${esc(eyebrow())}</div>
+ <h2 class="m-insp-title" id="m-insp-title">${esc(titleText())}</h2>
+</div>
+<button type="button" class="icon-btn icon-btn-sm m-insp-close" data-m-insp-close aria-label="关闭">
+ <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
+</button>
+</header>
+<div class="m-insp-body" data-m-insp-body>
+ ${loading ? "<div class=\"m-insp-loading\" role=\"status\"><span class=\"sk-line\"></span><span class=\"sk-line short\"></span><span class=\"sr-only\">加载中</span></div>" : ''}
+${message ? `<p class="m-insp-error" role="alert">${esc(message)}</p>` : ''}
+${writableBanner}
+${loading ? '' : sections.join('')}
+</div>
+ <div class="m-more-cue" aria-hidden="true">更多内容如下</div>
+${target.kind === 'artist' ? '' : `
+ <footer class="m-insp-foot">
+ <span class="m-insp-status" role="status">${saving ? "正在发送你的更改..." : (n ? esc(`${core.plural(n, 'change', 'changes')} 未保存`) : '')}</span>
+ <button type="button" class="btn btn-ghost btn-sm" data-m-insp-discard${n ? '' : ' disabled'}>丢弃</button>
+ <button type="button" class="btn btn-primary btn-sm" data-m-insp-save${n && !saving ? '' : ' disabled'}>保存</button>
+</footer>`}`;
       fitTitle(el.querySelector('.m-insp-title'));
       const body = el.querySelector('[data-m-insp-body]');
       if (body) {
@@ -437,7 +437,7 @@
       const why = blocked[0].writableWhy || blocked[0].why || '';
       const text = blocked.length === items.length
         ? why
-        : `${core.fmtCount(blocked.length)} of these songs can't be changed. ${why}`;
+        : `这些歌曲的 ${core.fmtCount(blocked.length)} 无法更改。 ${why}`;
       return `<p class="m-insp-note is-warn" role="note">${esc(text)}</p>`;
     }
 
@@ -462,7 +462,7 @@
       const id = `m-f-${field.key}`;
       const disabled = allBlocked() ? ' disabled' : '';
       const mixedChip = mixed
-        ? `<span class="m-mixed">Mixed</span><button type="button" class="m-link" data-m-clear="${field.key}"${disabled}>Clear for all</button>`
+        ? `<span class="m-mixed">不一致</span><button type="button" class="m-link" data-m-clear="${field.key}"${disabled}>全部清除</button>`
         : '';
       const cleared = changed && value === '';
       let control;
@@ -470,21 +470,21 @@
         control = `<input type="checkbox" class="m-check-input" id="${id}" data-m-field="${field.key}"${value === true ? ' checked' : ''}${disabled} />`;
       } else if (field.options) {
         control = `<select class="settings-select m-select" id="${id}" data-m-field="${field.key}"${disabled}>
-          ${mixed ? '<option value="" selected>Keep each one as it is</option>' : ''}
+          ${mixed ? "<option value=\"\" selected>保持每一个原样</option>" : ''}
           ${field.options.map(([v, label]) => `<option value="${esc(v)}"${!mixed && value === v ? ' selected' : ''}>${esc(label)}</option>`).join('')}
         </select>`;
       } else if (field.multi) {
         const tokens = mixed || cleared ? [] : value;
         control = `<div class="m-tokens" data-m-tokens="${field.key}">
-          ${tokens.map((t, i) => `<span class="m-token">${esc(t)}<button type="button" data-m-token-x="${field.key}" data-m-token-i="${i}" aria-label="Remove ${esc(t)}"${disabled}><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></span>`).join('')}
-          <input type="text" id="${id}" data-m-token-in="${field.key}" placeholder="${mixed ? 'Keep each one as it is' : (cleared ? 'Cleared when you save' : 'Add')}" autocomplete="off"${disabled} />
+          ${tokens.map((t, i) => `<span class="m-token">${esc(t)}<button type="button" data-m-token-x="${field.key}" data-m-token-i="${i}" aria-label="删除 ${esc(t)}"${disabled}><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></span>`).join('')}
+          <input type="text" id="${id}" data-m-token-in="${field.key}" placeholder="${mixed ? '各自保持不变' : (cleared ? '保存后清空' : '添加')}" autocomplete="off"${disabled} />
         </div>`;
       } else if (field.area) {
-        control = `<textarea id="${id}" data-m-field="${field.key}" rows="3" placeholder="${mixed ? 'Keep each one as it is' : (cleared ? 'Cleared when you save' : '')}"${disabled}>${esc(mixed ? '' : value)}</textarea>`;
+        control = `<textarea id="${id}" data-m-field="${field.key}" rows="3" placeholder="${mixed ? "保持每一个原样" : (cleared ? "保存时清除" : '')}"${disabled}>${esc(mixed ? '' : value)}</textarea>`;
       } else {
         const isYear = yearOnly(field);
         const mode = field.num || isYear ? ' inputmode="numeric"' : '';
-        control = `<input type="text"${mode} id="${id}" data-m-field="${field.key}" value="${esc(mixed ? '' : value)}" placeholder="${mixed ? 'Keep each one as it is' : (cleared ? 'Cleared when you save' : (isYear ? 'Year' : ''))}" autocomplete="off"${disabled} />`;
+        control = `<input type="text"${mode} id="${id}" data-m-field="${field.key}" value="${esc(mixed ? '' : value)}" placeholder="${mixed ? "保持每一个原样" : (cleared ? "保存时清除" : (isYear ? 'Year' : ''))}" autocomplete="off"${disabled} />`;
       }
       return `
         <div class="m-field${field.half ? ' is-half' : ''}${changed ? ' is-changed' : ''}${field.bool ? ' is-bool' : ''}">
@@ -501,15 +501,15 @@
       const more = all.filter(f => f.more);
       const moreChanged = more.some(f => Object.prototype.hasOwnProperty.call(changes, f.key));
       return `
-        <section class="m-insp-group" aria-labelledby="m-insp-tags">
-          <h3 class="m-insp-h" id="m-insp-tags">Tags</h3>
-          <div class="m-fields">${main.map(fieldHtml).join('')}</div>
-          ${more.length ? `
-          <details class="m-disclosure"${moreChanged ? ' open' : ''}>
-            <summary>More fields</summary>
-            <div class="m-fields">${more.map(fieldHtml).join('')}</div>
-          </details>` : ''}
-        </section>`;
+ <section class="m-insp-group" aria-labelledby="m-insp-tags">
+ <h3 class="m-insp-h" id="m-insp-tags">标签</h3>
+<div class="m-fields">${main.map(fieldHtml).join('')}</div>
+ ${more.length ? `
+ <details class="m-disclosure"${moreChanged ? ' open' : ''}>
+ <summary>更多字段</summary>
+ <div class="m-fields">${more.map(fieldHtml).join('')}</div>
+ </details>` : ''}
+</section>`;
     }
 
     function coverIdFor() {
@@ -527,16 +527,16 @@
     function coverZoneHtml() {
       const id = coverIdFor();
       if (!id) {
-        return `<section class="m-insp-group"><h3 class="m-insp-h">Cover</h3><p class="m-insp-note">These songs are on different albums. Open one album to change its cover.</p></section>`;
+        return `<section class="m-insp-group"><h3 class="m-insp-h">翻唱</h3><p class="m-insp-note">这些歌曲位于不同的专辑中。打开一张专辑即可更改封面。</p></section>`;
       }
-      return zoneHtml({ title: 'Cover', art: coverArtFor(), canFind: true, removeLabel: 'Remove cover', source: items[0]?.coverSource || '' });
+      return zoneHtml({ title: 'Cover', art: coverArtFor(), canFind: true, removeLabel: "取下封面", source: items[0]?.coverSource || '' });
     }
 
     function imageZoneHtml() {
       if (target.count !== 1) {
-        return '<section class="m-insp-group"><h3 class="m-insp-h">Picture</h3><p class="m-insp-note">Choose one artist to change their picture.</p></section>';
+        return "<section class=\"m-insp-group\"><h3 class=\"m-insp-h\">图片</h3><p class=\"m-insp-note\">选择一位艺人来更改其图片。</p></section>";
       }
-      return zoneHtml({ title: 'Picture', art: target.items?.[0]?.coverArt || '', canFind: false, removeLabel: 'Remove picture', source: '' });
+      return zoneHtml({ title: 'Picture', art: target.items?.[0]?.coverArt || '', canFind: false, removeLabel: "删除图片", source: '' });
     }
 
     function zoneHtml({ title, art, canFind, removeLabel, source }) {
@@ -544,40 +544,40 @@
       let inner;
       if (cover.mode === 'preview') {
         inner = `
-          <div class="m-cover-frame"><img src="${esc(cover.url)}" alt="The picture you chose" /></div>
-          <p class="m-cover-size">${esc(`${cover.width} × ${cover.height}`)}</p>
-          <div class="m-cover-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-m-cover-use${cover.busy ? ' disabled' : ''}>Use this picture</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-m-cover-cancel>Cancel</button>
-          </div>`;
+<div class="m-cover-frame"><img src="${esc(cover.url)}" alt="你选择的图片" /></div>
+<p class="m-cover-size">${esc(`${cover.width} × ${cover.height}`)}</p>
+<div class="m-cover-actions">
+ <button type="button" class="btn btn-primary btn-sm" data-m-cover-use${cover.busy ? ' disabled' : ''}>使用此图片</button>
+<button type="button" class="btn btn-ghost btn-sm" data-m-cover-cancel>取消</button>
+</div>`;
       } else if (cover.mode === 'candidates') {
         inner = `
-          <div class="m-cands" role="list">
-            ${cover.candidates.length ? cover.candidates.map(c => `
+ <div class="m-cands" role="list">
+ ${cover.candidates.length ? cover.candidates.map(c => `
               <button type="button" class="m-cand" role="listitem" data-m-cand="${esc(c.token)}"${cover.busy ? ' disabled' : ''}>
                 <img src="${esc(api.candidateUrl(c.token))}" alt="" loading="lazy" />
                 <span class="m-cand-cap">${esc([c.source, c.width && c.height ? `${c.width} × ${c.height}` : ''].filter(Boolean).join(' · '))}</span>
-              </button>`).join('') : '<p class="m-insp-note">No covers found for this album.</p>'}
-          </div>
-          <div class="m-cover-actions"><button type="button" class="btn btn-ghost btn-sm" data-m-cover-cancel>Back</button></div>`;
+              </button>`).join('') : "<p class=\"m-insp-note\">未找到该专辑的封面。</p>"}
+ </div>
+ <div class="m-cover-actions"><button type="button" class="btn btn-ghost btn-sm" data-m-cover-cancel>返回</button></div>`;
       } else {
         const url = art ? coverArtUrl(art, 600) : '';
         inner = `
-          <div class="m-cover-frame" data-m-cover-drop tabindex="0" aria-label="${esc(title)}: drop or paste a picture here">
-            ${url ? `<img src="${esc(url)}" alt="" />` : '<svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>'}
-            <span class="m-cover-hint">Drop or paste a picture</span>
-          </div>
-          ${source ? `<p class="m-cover-size">${esc(source)}</p>` : ''}
-          <div class="m-cover-actions">
-            <button type="button" class="btn btn-sm" data-m-cover-choose${cover.busy ? ' disabled' : ''}>Choose image</button>
-            <input type="file" accept="image/jpeg,image/png,image/webp" data-m-cover-file hidden />
-            ${canFind ? `<button type="button" class="btn btn-sm" data-m-cover-find${cover.busy ? ' disabled' : ''}>Find covers</button>` : ''}
-            ${art ? `<button type="button" class="btn btn-ghost btn-sm" data-m-cover-remove${cover.busy ? ' disabled' : ''}>${esc(removeLabel)}</button>` : ''}
-          </div>`;
+ <div class="m-cover-frame" data-m-cover-drop tabindex="0" aria-label="${esc(title)}：将图片拖放到或粘贴到此处">
+ ${url ? `<img src="${esc(url)}" alt="" />` : '<svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>'}
+ <span class="m-cover-hint">拖放或粘贴图片</span>
+ </div>
+ ${source ? `<p class="m-cover-size">${esc(source)}</p>` : ''}
+ <div class="m-cover-actions">
+ <button type="button" class="btn btn-sm" data-m-cover-choose${cover.busy ? ' disabled' : ''}>选择图片</button>
+ <input type="file" accept="image/jpeg,image/png,image/webp" data-m-cover-file hidden />
+${canFind ? `<button type="button" class="btn btn-sm" data-m-cover-find${cover.busy ? ' disabled' : ''}>寻找封面</button>` : ''}
+${art ? `<button type="button" class="btn btn-ghost btn-sm" data-m-cover-remove${cover.busy ? ' disabled' : ''}>${esc(removeLabel)}</button>` : ''}
+</div>`;
       }
       const err = cover.error ? `
-        <p class="m-insp-error" role="alert">${esc(cover.error)}</p>
-        ${cover.error === core.WORDS.candidateGone ? '<button type="button" class="btn btn-sm" data-m-cover-find>Search again</button>' : ''}` : '';
+<p class="m-insp-error" role="alert">${esc(cover.error)}</p>
+${cover.error === core.WORDS.candidateGone ? "<button type=\"button\" class=\"btn btn-sm\" data-m-cover-find>再次搜索</button>" : ''}` : '';
       return `<section class="m-insp-group m-cover-zone"${busy}><h3 class="m-insp-h">${esc(title)}</h3>${inner}${err}</section>`;
     }
 
@@ -589,39 +589,39 @@
       const add = (label, value) => { if (value !== undefined && value !== null && value !== '') rows.push([label, value]); };
       add('Format', f.suffix ? String(f.suffix).toUpperCase() : '');
       add('Bitrate', f.bitRate ? `${f.bitRate} kbps` : '');
-      add('Sample rate', f.sampleRate ? `${(Number(f.sampleRate) / 1000).toFixed(1).replace(/\.0$/, '')} kHz` : '');
-      add('Bit depth', f.bitDepth ? `${f.bitDepth}-bit` : '');
+      add("采样率", f.sampleRate ? `${(Number(f.sampleRate) / 1000).toFixed(1).replace(/\.0$/, '')} kHz` : '');
+      add("位深度", f.bitDepth ? `${f.bitDepth}-bit` : '');
       add('Channels', f.channels);
       add('Length', f.duration ? fmtTime(f.duration) : '');
       add('Size', f.size ? `${(Number(f.size) / 1048576).toFixed(1)} MB` : '');
       add('Library', f.library);
       add('File', f.path);
-      add('Links to this file', item.linkCount ? core.fmtCount(item.linkCount) : '');
-      if (item.lyrics) add('Lyrics', item.lyrics.present === false ? 'No lyrics yet' : (LYRICS_SOURCES[item.lyrics.source] || 'Yes'));
+      add("该文件的链接", item.linkCount ? core.fmtCount(item.linkCount) : '');
+      if (item.lyrics) add('Lyrics', item.lyrics.present === false ? "还没有歌词" : (LYRICS_SOURCES[item.lyrics.source] || '有'));
       if (!rows.length) return '';
       return `
-        <section class="m-insp-group" aria-labelledby="m-insp-file">
-          <h3 class="m-insp-h" id="m-insp-file">File</h3>
-          <dl class="m-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-        </section>`;
+<section class="m-insp-group" aria-labelledby="m-insp-file">
+<h3 class="m-insp-h" id="m-insp-file">文件</h3>
+<dl class="m-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+</section>`;
     }
 
     function versionsHtml() {
       const list = Array.isArray(items[0]?.versions) ? items[0].versions : [];
       if (list.length < 2) return '';
       return `
-        <section class="m-insp-group" aria-labelledby="m-insp-versions">
-          <h3 class="m-insp-h" id="m-insp-versions">Versions</h3>
-          <ul class="m-list-plain">${list.map(v => {
+ <section class="m-insp-group" aria-labelledby="m-insp-versions">
+ <h3 class="m-insp-h" id="m-insp-versions">版本</h3>
+ <ul class="m-list-plain">${list.map(v => {
             const detail = [
               v.suffix ? String(v.suffix).toUpperCase() : '',
-              v.bitDepth && v.sampleRate ? `${v.bitDepth}-bit ${(Number(v.sampleRate) / 1000).toFixed(1).replace(/\.0$/, '')} kHz` : (v.bitRate ? `${v.bitRate} kbps` : ''),
-              v.size ? `${(Number(v.size) / 1048576).toFixed(1)} MB` : '',
+              v.bitDepth && v.sampleRate ? `${v.bitDepth} 位 ${(Number(v.sampleRate) / 1000).toFixed(1).replace(/\.0$/, '')} kHz` : (v.bitRate ? `${v.bitRate}kbps` : ''),
+              v.size ? `${(Number(v.size) / 1048576).toFixed(1)}MB` : '',
               v.library || '',
             ].filter(Boolean).join(' · ');
-            return `<li><span>${esc(detail)}</span>${v.current ? '<span class="m-chip-quiet">This one</span>' : ''}</li>`;
+            return `<li><span>${esc(detail)}</span>${v.current ? "<span class=\"m-chip-quiet\">这个</span>" : ''}</li>`;
           }).join('')}</ul>
-        </section>`;
+ </section>`;
     }
 
     function historyHtml() {
@@ -632,10 +632,10 @@
         return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
       };
       return `
-        <section class="m-insp-group" aria-labelledby="m-insp-history">
-          <h3 class="m-insp-h" id="m-insp-history">History</h3>
-          <ul class="m-list-plain">${list.slice(0, 30).map(h => `<li><span>${esc(h.what || '')}</span><span class="m-quiet">${esc([h.who, when(h.at)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
-        </section>`;
+ <section class="m-insp-group" aria-labelledby="m-insp-history">
+ <h3 class="m-insp-h" id="m-insp-history">历史</h3>
+ <ul class="m-list-plain">${list.slice(0, 30).map(h => `<li><span>${esc(h.what || '')}</span><span class="m-quiet">${esc([h.who, when(h.at)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
+ </section>`;
     }
 
     function lookupTarget() {
@@ -649,26 +649,26 @@
       const t = lookupTarget();
       if (!t) return '';
       let inner = '';
-      if (lookup.state === 'loading') inner = '<p class="m-insp-note" role="status">Looking on MusicBrainz...</p>';
-      else if (lookup.state === 'done' && !lookup.candidates.length) inner = '<p class="m-insp-note">No matches found on MusicBrainz.</p>';
+      if (lookup.state === 'loading') inner = "<p class=\"m-insp-note\" role=\"status\">正在查看MusicBrainz...</p>";
+      else if (lookup.state === 'done' && !lookup.candidates.length) inner = "<p class=\"m-insp-note\">在 MusicBrainz 上找不到匹配项。</p>";
       else if (lookup.state === 'done') {
         inner = `<ul class="m-matches">${lookup.candidates.map(c => `
-          <li class="m-match">
-            <div class="m-match-text">
-              <strong>${esc(c.title || '')}</strong>
-              <span>${esc([c.artist, c.date, c.country, c.trackCount ? `${c.trackCount} tracks` : ''].filter(Boolean).join(' · '))}</span>
-              ${c.disambiguation ? `<span class="m-quiet">${esc(c.disambiguation)}</span>` : ''}
-            </div>
-            <button type="button" class="btn btn-sm" data-m-apply="${esc(c.releaseId || c.id || '')}">Use this</button>
-          </li>`).join('')}</ul>`;
+ <li class="m-match">
+ <div class="m-match-text">
+ <strong>${esc(c.title || '')}</strong>
+ <span>${esc([c.artist, c.date, c.country, c.trackCount ? `${c.trackCount} 曲目` : ''].filter(Boolean).join(' · '))}</span>
+${c.disambiguation ? `<span class="m-quiet">${esc(c.disambiguation)}</span>` : ''}
+</div>
+<button type="button" class="btn btn-sm" data-m-apply="${esc(c.releaseId || c.id || '')}">使用这个</button>
+</li>`).join('')}</ul>`;
       }
       if (lookup.error) inner += `<p class="m-insp-error" role="alert">${esc(lookup.error)}</p>`;
       return `
-        <section class="m-insp-group" aria-labelledby="m-insp-lookup">
-          <div class="m-insp-h-row"><h3 class="m-insp-h" id="m-insp-lookup">Fix match</h3>
-          <button type="button" class="btn btn-sm" data-m-lookup${lookup.state === 'loading' ? ' disabled' : ''}>Look up</button></div>
-          ${inner}
-        </section>`;
+ <section class="m-insp-group" aria-labelledby="m-insp-lookup">
+ <div class="m-insp-h-row"><h3 class="m-insp-h" id="m-insp-lookup">修复匹配</h3>
+<button type="button" class="btn btn-sm" data-m-lookup${lookup.state === 'loading' ? ' disabled' : ''}>查看向上</button></div>
+${inner}
+</section>`;
     }
 
     // ── Editing ─────────────────────────────────────────────────────
@@ -717,7 +717,7 @@
     function syncFoot() {
       const n = changeCount() + pendingTokens();
       const status = el?.querySelector('.m-insp-status');
-      if (status) status.textContent = saving ? 'Sending your changes...' : (n ? `${core.plural(n, 'change', 'changes')} not saved` : '');
+      if (status) status.textContent = saving ? "正在发送你的更改..." : (n ? `${core.plural(n, 'change', 'changes')} 未保存` : '');
       const saveBtn = el?.querySelector('[data-m-insp-save]');
       if (saveBtn) saveBtn.disabled = !n || saving;
       const discard = el?.querySelector('[data-m-insp-discard]');
@@ -816,7 +816,7 @@
 
     function trapTab(ev) {
       const raw = Array.from(el.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex="0"]'
+        "a[href]，按钮：not（[禁用]），输入：not（[禁用]）：not（[隐藏]），选择：not（[禁用]），textarea：not（[禁用]），摘要，[tabindex =“0”]"
       )).filter(isTabVisible);
       const hasLayout = raw.some(n => n.offsetParent !== null && n.offsetParent !== undefined);
       const list = hasLayout ? raw.filter(n => n.offsetParent !== null) : raw;
@@ -868,11 +868,11 @@
       for (const [key, value] of Object.entries(changes)) set[key] = value;
       if (count > core.CONFIRM_ABOVE) {
         const choice = await confirmAsk(
-          `Change ${core.plural(count, one, many)}?`,
+          `改变${core.plural(count, one, many)}？`,
           kind === 'song'
-            ? `This writes new tags into ${core.plural(count, 'file', 'files')}. You can put them back afterward.`
-            : `This writes new tags into the songs of ${core.plural(count, one, many)}. You can put them back afterward.`,
-          [{ id: 'go', label: `Change ${core.plural(count, one, many)}`, primary: true }, { id: 'cancel', label: 'Cancel' }],
+            ? `这会将新标签写入 ${core.plural(count, 'file', 'files')}。你可以稍后将它们放回去。`
+            : `这会将新标签写入${core.plural(count, one, many)}的歌曲中。你可以稍后将它们放回去。`,
+          [{ id: 'go', label: `更改${core.plural(count, one, many)}`, primary: true }, { id: 'cancel', label: '取消' }],
           'cancel',
         );
         if (choice !== 'go' || mine !== session) return false;
@@ -891,7 +891,7 @@
             onPart: (part, parts) => {
               if (mine !== session) return;
               const status = el?.querySelector('.m-insp-status');
-              if (status) status.textContent = `Preparing ${core.plural(count, one, many)}... part ${part} of ${parts}`;
+              if (status) status.textContent = `正在准备 ${parts} 的 ${core.plural(count, one, many)}...部分 ${part}`;
             },
           },
         );
@@ -899,7 +899,7 @@
         // The change is under way even when the inspector closed meanwhile, so its progress
         // still shows; the inspector itself is only redrawn while it holds the same songs
         onRunStarted(runId, { total: kind === 'song' ? count : 0, noun: 'songs' });
-        announce?.('Saving your changes.');
+        announce?.("保存你的更改。");
         if (mine === session && el) {
           for (const [key, value] of Object.entries(set)) base[key] = value;
           changes = {};
@@ -1032,7 +1032,7 @@
           cover = idleCover();
           render();
         }
-        startedOrSaved(runId, isArtist ? 'Picture saved.' : 'Cover saved.');
+        startedOrSaved(runId, isArtist ? "图片已保存。" : "封面已保存。");
       } catch (err) {
         if (mine !== session || !el) return;
         cover = { ...cover, busy: false, error: core.errorWords(err) };
@@ -1071,7 +1071,7 @@
           cover = idleCover();
           render();
         }
-        startedOrSaved(runId, 'Cover saved.');
+        startedOrSaved(runId, "封面已保存。");
       } catch (err) {
         if (mine !== session || !el) return;
         const words = core.errorWords(err);
@@ -1087,9 +1087,9 @@
       const id = isArtist ? String(target.ids[0]) : coverIdFor();
       if (!id) return;
       const choice = await confirmAsk(
-        isArtist ? 'Remove this picture?' : 'Remove this cover?',
-        isArtist ? 'The artist shows no picture until you add one.' : 'Songs on this album show no cover until you add one. You can put it back with Undo.',
-        [{ id: 'go', label: 'Remove', danger: true }, { id: 'cancel', label: 'Cancel' }],
+        isArtist ? "删除这张图片吗？" : "去掉这个封面？",
+        isArtist ? "在你添加一张图片之前，艺人不会显示任何图片。" : "此专辑中的歌曲在你添加一首歌曲之前不会显示封面。你可以使用“撤消”将其放回原处。",
+        [{ id: 'go', label: '移除', danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
       if (choice !== 'go' || mine !== session || !el || cover.busy) return;
@@ -1101,7 +1101,7 @@
           cover = idleCover();
           render();
         }
-        startedOrSaved(runId, isArtist ? 'Picture removed.' : 'Cover removed.');
+        startedOrSaved(runId, isArtist ? "图片已删除。" : "封面被移除。");
       } catch (err) {
         if (mine !== session || !el) return;
         cover = { ...cover, busy: false, error: core.errorWords(err) };
@@ -1139,7 +1139,7 @@
           lookup = { state: 'idle', candidates: [], error: '' };
           render();
         }
-        startedOrSaved(runId, 'Match saved.');
+        startedOrSaved(runId, "匹配已保存。");
       } catch (err) {
         if (mine !== session || !el) return;
         lookup = { ...lookup, error: core.errorWords(err) };
@@ -1197,10 +1197,10 @@
 
     // ── Merge and split ─────────────────────────────────────────────
     function rolesText(roles) {
-      const names = { artist: 'artist', albumartist: 'album artist', composer: 'composer', lyricist: 'lyricist', producer: 'producer', conductor: 'conductor', arranger: 'arranger', remixer: 'remixer', performer: 'performer', djmixer: 'DJ mixer', mixer: 'mixer' };
+      const names = { artist: 'artist', albumartist: "专辑艺人", composer: 'composer', lyricist: 'lyricist', producer: 'producer', conductor: 'conductor', arranger: 'arranger', remixer: 'remixer', performer: 'performer', djmixer: "DJ混音器", mixer: 'mixer' };
       return Object.entries(roles || {})
         .filter(([, n]) => Number(n) > 0)
-        .map(([role, n]) => `as ${names[role] || role} ${core.fmtCount(n)}`)
+        .map(([role, n]) => `作为 ${names[role] || role} ${core.fmtCount(n)}`)
         .join(', ');
     }
 
@@ -1211,42 +1211,42 @@
       let seq = 0;
       const nameOf = id => list.find(a => a.id === id)?.name || '';
       const html = `
-        <p class="m-modal-lead">Pick the name to keep. The others are merged into it.</p>
-        <div class="m-merge-choices" role="radiogroup" aria-label="Name to keep">
-          ${list.map(a => `
+ <p class="m-modal-lead">选择要保留的名称。其他的都合并进去。</p>
+ <div class="m-merge-choices" role="radiogroup" aria-label="保留的名称">
+ ${list.map(a => `
             <label class="m-merge-choice">
               <input type="radio" name="m-merge-into" value="${esc(a.id)}"${a.id === into ? ' checked' : ''} />
               <span class="m-merge-name">${esc(a.name)}</span>
               <span class="m-quiet">${esc(core.plural(a.songCount, 'song', 'songs'))}</span>
               ${a.mbid ? '<span class="m-chip-quiet">MusicBrainz</span>' : ''}
             </label>`).join('')}
-        </div>
-        <div class="m-merge-preview" data-m-merge-preview aria-live="polite"><p class="m-insp-note">Checking these names...</p></div>
-        <div class="m-modal-actions">
-          <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-          <button type="button" class="btn btn-primary" data-m-merge-go disabled>Merge into ${esc(nameOf(into))}</button>
-        </div>`;
-      openModal('Merge artists', html, body => {
+ </div>
+ <div class="m-merge-preview" data-m-merge-preview aria-live="polite"><p class="m-insp-note">检查这些名字...</p></div>
+<div class="m-modal-actions">
+<button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+ <button type="button" class="btn btn-primary" data-m-merge-go disabled>合并为${esc(nameOf(into))}</button>
+</div>`;
+      openModal("合并艺人", html, body => {
         const go = body.querySelector('[data-m-merge-go]');
         const box = body.querySelector('[data-m-merge-preview]');
         const preview = async () => {
           const mine = ++seq;
           const from = list.filter(a => a.id !== into).map(a => a.id);
           go.disabled = true;
-          go.textContent = `Merge into ${nameOf(into)}`;
-          box.innerHTML = '<p class="m-insp-note">Checking these names...</p>';
+          go.textContent = `合并到${nameOf(into)}`;
+          box.innerHTML = "<p class=\"m-insp-note\">检查这些名称...</p>";
           try {
             const p = await api.previewMerge(from, into);
             if (mine !== seq) return;
             const lines = [];
             for (const n of Array.isArray(p.names) ? p.names : []) {
               const roles = rolesText(n.roles);
-              lines.push(`<li><strong>${esc(n.name || '')}</strong> <span class="m-quiet">${esc(core.plural(n.visibleSongs || 0, 'song', 'songs'))}${roles ? ` (${esc(roles)})` : ''}</span></li>`);
+              lines.push(`<li><strong>${esc(n.name || '')}</strong><span class="m-quiet">${esc(core.plural(n.visibleSongs || 0, 'song', 'songs'))}${roles ? ` (${esc(roles)})` : ''}</span></li>`);
             }
             const notes = [];
             const keep = p.into || {};
             if (keep.starred || keep.hasImage) {
-              notes.push(`${keep.name || nameOf(into)} keeps ${[keep.starred ? 'its heart' : '', keep.hasImage ? 'its picture' : ''].filter(Boolean).join(' and ')}.`);
+              notes.push(`${keep.name || nameOf(into)} 保留 ${[keep.starred ? "它的心" : '', keep.hasImage ? "它的图片" : ''].filter(Boolean).join(' and ')}。`);
             }
             for (const n of Array.isArray(p.names) ? p.names : []) {
               const line = core.hiddenCreditLine(n.name || '', n.hiddenSongs || 0);
@@ -1254,8 +1254,8 @@
             }
             const unwritable = Number(p.unwritable) || 0;
             const linked = Number(p.linked) || 0;
-            if (linked) notes.push(`${core.plural(linked, 'song is a link', 'songs are links')} to files outside your libraries, so Octo can't change ${linked === 1 ? 'it' : 'them'}.`);
-            if (unwritable) notes.push(`${core.plural(unwritable, 'song is', 'songs are')} in a read-only library, so Octo can't merge these names.`);
+            if (linked) notes.push(`${core.plural(linked, "歌曲是一个链接", "歌曲是链接")} 到库之外的文件，因此 Octo 无法更改 ${linked === 1 ? 'it' : 'them'}。`);
+            if (unwritable) notes.push(`${core.plural(unwritable, "歌曲是", "歌曲是")} 在只读库中，因此 Octo 无法合并这些名称。`);
             box.innerHTML = `<ul class="m-list-plain">${lines.join('')}</ul>${notes.map(t => `<p class="m-insp-note">${esc(t)}</p>`).join('')}`;
             go.disabled = unwritable > 0;
           } catch (err) {
@@ -1291,18 +1291,18 @@
       let timer = null;
       let seq = 0;
       const html = `
-        <form class="m-split-form" data-m-split-form>
-          <label class="field">
-            <span>Move ${esc(core.plural(ids.length, 'song', 'songs'))} to an artist named</span>
-            <input type="text" data-m-split-name autocomplete="off" required />
-          </label>
-          <p class="m-insp-note" data-m-split-note aria-live="polite"></p>
-          <div class="m-modal-actions">
-            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-            <button type="submit" class="btn btn-primary" data-m-split-go disabled>Split</button>
-          </div>
-        </form>`;
-      openModal('Split artist', html, body => {
+ <form class="m-split-form" data-m-split-form>
+ <label class="field">
+ <span>将 ${esc(core.plural(ids.length, 'song', 'songs'))} 移至名为 </span>
+ 的艺人<input type="text" data-m-split-name autocomplete="off" required />
+</label>
+<p class="m-insp-note" data-m-split-note aria-live="polite"></p>
+<div class="m-modal-actions">
+ <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+<button type="submit" class="btn btn-primary" data-m-split-go disabled>分割</button>
+</div>
+</form>`;
+      openModal("分裂艺人", html, body => {
         const input = body.querySelector('[data-m-split-name]');
         const note = body.querySelector('[data-m-split-note]');
         const go = body.querySelector('[data-m-split-go]');
@@ -1311,7 +1311,7 @@
           try {
             const page = await api.list({ kind: 'artist', rules: { matchMode: 'all', rules: [{ field: 'artist', op: 'is', value: name }] }, size: 1 });
             if (mine !== seq) return;
-            note.textContent = page.items.length || page.total ? `${name} is already an artist here, so these songs will join that artist.` : '';
+            note.textContent = page.items.length || page.total ? `${name} 已经是这里的艺人，因此这些歌曲将加入该艺人。` : '';
           } catch {
             if (mine === seq) note.textContent = '';
           }

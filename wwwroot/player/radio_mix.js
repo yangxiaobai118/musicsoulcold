@@ -18,12 +18,12 @@
     Object.freeze({ key: 'library', label: 'Library', percent: 0 }),
     Object.freeze({ key: 'balanced', label: 'Balanced', percent: 50 }),
     Object.freeze({ key: 'discovery', label: 'Discovery', percent: 75 }),
-    Object.freeze({ key: 'allNew', label: 'All New', percent: 100 }),
+    Object.freeze({ key: 'allNew', label: "全新", percent: 100 }),
   ]);
 
-  const ALL_NEW_EMPTY_NOTICE = "Couldn't find new songs outside your library for this seed";
-  const HIGH_DISCOVERY_SHORTFALL_NOTICE = 'Fewer new matches were available for this seed, so your mix includes more library songs';
-  const LIBRARY_ONLY_EMPTY_NOTICE = 'No similar songs found in your library';
+  const ALL_NEW_EMPTY_NOTICE = "在你的曲库之外找不到该种子的新歌曲";
+  const HIGH_DISCOVERY_SHORTFALL_NOTICE = "此种子可用的新匹配较少，因此你的混音包含更多库歌曲";
+  const LIBRARY_ONLY_EMPTY_NOTICE = "在你的曲库中找不到类似的歌曲";
 
   const FILLER_TITLE_RE = /\b(intro|outro|interlude|skit|prologue|epilogue|commentary|interview)\b/i;
   const TALK_GENRE_RE = /\b(podcast|spoken\s*word|audiobook|talk|speech|comedy\s*skit)\b/i;
@@ -59,28 +59,28 @@
 
   function discoveryRatioCopy(percent, { adminCopy = false } = {}) {
     const p = clampDiscoveryPercent(percent);
-    const who = adminCopy ? 'the listener' : 'you';
-    if (p === 0) return adminCopy ? 'Only familiar songs' : 'Only songs already in your library';
-    if (p <= 7) return `About 1 of every 20 songs will be new to ${who}`;
-    if (p <= 12) return `About 1 of every 10 songs will be new to ${who}`;
-    if (p <= 17) return `About 1 of every 7 songs will be new to ${who}`;
-    if (p <= 22) return `About 1 of every 5 songs will be new to ${who}`;
-    if (p <= 27) return `About 1 of every 4 songs will be new to ${who}`;
-    if (p <= 32) return `About 3 of every 10 songs will be new to ${who}`;
-    if (p <= 37) return `About 1 of every 3 songs will be new to ${who}`;
-    if (p <= 42) return `About 2 of every 5 songs will be new to ${who}`;
-    if (p <= 47) return `Just under half of the songs will be new to ${who}`;
-    if (p <= 52) return `About 1 of every 2 songs will be new to ${who}`;
-    if (p <= 57) return `Just over half of the songs will be new to ${who}`;
-    if (p <= 62) return `About 3 of every 5 songs will be new to ${who}`;
-    if (p <= 68) return `About 2 of every 3 songs will be new to ${who}`;
-    if (p <= 72) return `About 7 of every 10 songs will be new to ${who}`;
-    if (p <= 77) return `About 3 of every 4 songs will be new to ${who}`;
-    if (p <= 82) return `About 4 of every 5 songs will be new to ${who}`;
-    if (p <= 87) return `About 5 of every 6 songs will be new to ${who}`;
-    if (p <= 92) return `About 9 of every 10 songs will be new to ${who}`;
-    if (p <= 99) return `Almost all songs will be new to ${who}`;
-    return adminCopy ? 'Only songs new to the listener' : 'Only songs you do not own yet';
+    const who = adminCopy ? "听者" : 'you';
+    if (p === 0) return adminCopy ? "只有熟悉的歌曲" : "仅限你的曲库中已有的歌曲";
+    if (p <= 7) return `大约每 20 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 12) return `大约每 10 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 17) return `大约每 7 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 22) return `大约每 5 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 27) return `大约每 4 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 32) return `每 10 首歌曲中约有 3 首是 ${who} 的新歌`;
+    if (p <= 37) return `大约每 3 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 42) return `每 5 首歌曲中约有 2 首是 ${who} 的新歌`;
+    if (p <= 47) return `不到一半的歌曲对于 ${who} 来说是新歌曲`;
+    if (p <= 52) return `大约每 2 首歌曲中就有 1 首是 ${who} 的新歌`;
+    if (p <= 57) return `超过一半的歌曲对于 ${who} 来说是新歌曲`;
+    if (p <= 62) return `每 5 首歌曲中约有 3 首是 ${who} 的新歌`;
+    if (p <= 68) return `每 3 首歌曲中约有 2 首是 ${who} 的新歌`;
+    if (p <= 72) return `每 10 首歌曲中约有 7 首是 ${who} 的新歌`;
+    if (p <= 77) return `每 4 首歌曲中大约有 3 首是 ${who} 的新歌`;
+    if (p <= 82) return `每 5 首歌曲中约有 4 首是 ${who} 的新歌`;
+    if (p <= 87) return `每 6 首歌曲中约有 5 首是 ${who} 的新歌`;
+    if (p <= 92) return `每 10 首歌曲中约有 9 首是 ${who} 的新歌`;
+    if (p <= 99) return `几乎所有歌曲对于 ${who} 来说都是新歌`;
+    return adminCopy ? "只播放对听众来说新的歌曲" : "仅限你尚未拥有的歌曲";
   }
 
   function isOutsideTrack(track) {
@@ -137,7 +137,7 @@
   }
 
   function retuneFailedNotice(appliedPercent) {
-    return `Couldn't update this radio, so it stays at ${clampDiscoveryPercent(appliedPercent)}%`;
+    return `无法更新此电台，因此它停留在 ${clampDiscoveryPercent(appliedPercent)}%`;
   }
 
   function settingsDiscoveryConflict(globalDefaultPercent, radioSession) {
@@ -148,12 +148,12 @@
     return {
       sessionPercent: active,
       defaultPercent: def,
-      message: `This radio is at ${active}%. Default changes apply to future radios.`,
+      message: `该电台处于 ${active}%。默认更改适用于未来的电台。`,
     };
   }
 
   function allNewPartialNotice(count) {
-    return `Found ${count} new ${count === 1 ? 'song' : 'songs'} outside your library (no more matches from providers)`;
+    return `在你的库外找到了 ${count} 新的 ${count === 1 ? 'song' : 'songs'}（不再有来自提供商的匹配项）`;
   }
 
   function radioShortfallNotice(effectivePercent, pickedCount, requestedCount, pickedOutsideCount = pickedCount) {

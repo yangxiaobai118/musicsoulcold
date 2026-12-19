@@ -5,18 +5,18 @@
   'use strict';
 
   const API = '/api/admin/libraries';
-  const NO_ANSWER = 'Octo did not answer. Try again in a moment.';
+  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
   const PEOPLE_SHOWN = 3;
   const BUSY_MS = 2000;
   // After a check is asked for, the server may still say "Up to date" for a moment.
   const ASKS_AFTER_A_CHECK = 3;
   const BUSY_STATES = ['scanning', 'waiting'];
   const STATES = {
-    ready: { words: 'Up to date', tone: 'ok' },
-    scanning: { words: 'Checking now', tone: 'busy' },
-    notMounted: { words: 'Folder not mounted', tone: 'warn' },
+    ready: { words: "最新", tone: 'ok' },
+    scanning: { words: "立即检查", tone: 'busy' },
+    notMounted: { words: "文件夹未安装", tone: 'warn' },
     waiting: { words: 'Starting', tone: 'busy' },
-    notFound: { words: 'Folder not found', tone: 'bad' },
+    notFound: { words: "找不到文件夹", tone: 'bad' },
   };
 
   function esc(value) {
@@ -36,18 +36,18 @@
   }
 
   function kindWords(lib) {
-    if (lib?.kind === 'main') return 'Music folder';
-    if (lib?.kind === 'member') return lib.owner ? `Family: ${lib.owner}` : 'Family';
+    if (lib?.kind === 'main') return "音乐文件夹";
+    if (lib?.kind === 'member') return lib.owner ? `家庭：${lib.owner}` : 'Family';
     return '';
   }
 
   function peopleWords(lib) {
     const people = Array.isArray(lib?.people) ? lib.people : [];
-    if (!people.length) return 'Admins only';
+    if (!people.length) return "仅限管理员";
     const shown = people.slice(0, PEOPLE_SHOWN).join(', ');
     const more = people.length - PEOPLE_SHOWN;
-    const words = more > 0 ? `Admins, ${shown} and ${plural(more, 'other', 'others')}` : `Admins, ${shown}`;
-    return lib.adminsOnly ? `${words}. New accounts don't get it.` : words;
+    const words = more > 0 ? `管理员，${shown} 和 ${plural(more, 'other', 'others')}` : `管理员，${shown}`;
+    return lib.adminsOnly ? `${words}。新账号看不懂。` : words;
   }
 
   function factsWords(lib) {
@@ -60,86 +60,86 @@
     const songs = Number(lib?.songs || 0);
     const parts = [];
     if (people.length) {
-      parts.push(`${people.length === 1 ? 'This person loses' : 'These people lose'} it: ${people.join(', ')}.`);
+      parts.push(`${people.length === 1 ? "这个人就输了" : "这些人输了"} it: ${people.join(', ')}.`);
     }
     if (songs > 0) {
-      parts.push(`${songs === 1 ? 'Its 1 song leaves' : `Its ${fmtNum(songs)} songs leave`} Octo and every app, with ${songs === 1 ? 'its' : 'their'} stars and play counts. Playlists keep their other songs.`);
+      parts.push(`${songs === 1 ? "它的 1 首歌离开" : `它的${fmtNum(songs)}歌曲离开了`} Octo 以及每个带有 ${songs === 1 ? 'its' : 'their'} 星和播放次数的应用。播放列表保留其他歌曲。`);
     }
-    parts.push(`The files stay where they are, in ${lib?.path || 'their folder'}.`);
+    parts.push(`文件保留在原来的位置，在 ${lib?.path || "他们的文件夹"} 中。`);
     return parts.join('\n\n');
   }
 
   function infoHtml(lib) {
     const state = stateOf(lib);
     const kind = kindWords(lib);
-    return '<div class="libs-name-line">'
+    return "<div class=\"libs-name-line\">"
       + `<span class="set-info-t libs-name">${esc(lib.name)}</span>`
       + (kind ? `<span class="libs-kind">${esc(kind)}</span>` : '')
       + `<span class="libs-state is-${esc(state.tone)}">${esc(state.words)}</span>`
       + '</div>'
       + `<div class="set-info-d libs-path">${esc(lib.path)}</div>`
       + `<div class="set-info-d libs-facts">${esc(factsWords(lib))}</div>`
-      + `<div class="set-info-d libs-people"><span class="libs-people-k">Who can play it</span> ${esc(peopleWords(lib))}</div>`;
+      + `<div class="set-info-d libs-people"><span class="libs-people-k">谁可以播放</span> ${esc(peopleWords(lib))}</div>`;
   }
 
   function rowHtml(lib) {
     const removable = lib.kind === 'added';
     return `<div class="set-row libs-row" data-lib-id="${esc(lib.id)}">`
       + `<div class="set-info libs-info">${infoHtml(lib)}</div>`
-      + '<div class="libs-actions">'
-      + `<button type="button" class="btn btn-ghost btn-sm" data-libs-action="scan" data-lib-id="${esc(lib.id)}">Check now</button>`
-      + `<button type="button" class="btn btn-ghost btn-sm" data-libs-action="rename" data-lib-id="${esc(lib.id)}">Rename</button>`
+      + "<div class=\"libs-actions\">"
+      + `<button type="button" class="btn btn-ghost btn-sm" data-libs-action="scan" data-lib-id="${esc(lib.id)}">立即查看</button>`
+      + `<button type="button" class="btn btn-ghost btn-sm" data-libs-action="rename" data-lib-id="${esc(lib.id)}">重命名</button>`
       + (removable
-        ? `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-libs-action="remove" data-lib-id="${esc(lib.id)}">Remove</button>`
+        ? `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-libs-action="remove" data-lib-id="${esc(lib.id)}">删除</button>`
         : '')
       + '</div>'
       + '</div>';
   }
 
   function sectionHtml(payload) {
-    const head = '<div class="set-head">'
-      + '<h3 class="set-title">Libraries</h3>'
-      + '<p class="set-desc">Each library is a folder apps show as its own music folder. Admins see every library. Choose who else does on the Users page, or on the Family page for its members.</p>'
+    const head = "<div class=\"set-head\">"
+      + "<h3 class=\"set-title\">库</h3>"
+      + "<p class=\"set-desc\">每个库都是应用程序显示为其自己的音乐文件夹的文件夹。管理员查看每个曲库。选择其他人在“用户”页面或其成员的“家庭”页面上执行的操作。</p>"
       + '</div>';
     if (!payload) {
-      return `${head}<div class="set-card libs-card"><div class="set-row"><div class="set-info-d">Loading libraries…</div></div></div>`;
+      return `${head}<div class="set-card libs-card"><div class="set-row"><div class="set-info-d">正在加载库...</div></div></div>`;
     }
     if (payload.octoMode === false) {
       return `${head}<div class="set-card libs-card"><div class="set-row"><div class="set-info-d">${esc(payload.words || '')}</div></div></div>`;
     }
     const libs = Array.isArray(payload.libraries) ? payload.libraries : [];
     if (!libs.length) {
-      return `${head}<div class="set-card libs-card"><div class="set-row"><div class="set-info-d">${esc(payload.words || 'No libraries yet.')}</div></div></div>`;
+      return `${head}<div class="set-card libs-card"><div class="set-row"><div class="set-info-d">${esc(payload.words || "还没有库。")}</div></div></div>`;
     }
     return `${head}<div class="set-card libs-card">${libs.map(rowHtml).join('')}`
-      + '<div class="set-row libs-foot">'
-      + '<div class="set-info-d">Add a folder of audiobooks, kids\' music or a second disk as its own library.</div>'
-      + '<button type="button" class="btn btn-sm" data-libs-action="add">'
-      + '<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add library</span></button>'
+      + "<div class=\"set-row libs-foot\">"
+      + "<div class=\"set-info-d\">添加有声读物、儿童音乐的文件夹或第二张磁盘作为自己的库。</div>"
+      + "<button type=\"button\" class=\"btn btn-sm\" data-libs-action=\"add\">"
+      + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-plus\"/></svg><span>添加库</span></button>"
       + '</div></div>';
   }
 
   function dialogHtml() {
-    return '<form class="modal libs-modal" id="libs-form" role="dialog" aria-modal="true" aria-labelledby="libs-title" novalidate>'
-      + '<div class="modal-title" id="libs-title">Add library</div>'
-      + '<div class="modal-desc" id="libs-desc">Octo reads the folder, keeps watching it, and shows it to apps as its own music folder.</div>'
-      + '<div class="modal-fields">'
-      + '<div class="libs-field"><label class="libs-label" for="libs-name">Name</label>'
-      + '<input class="set-input" id="libs-name" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Audiobooks" /></div>'
-      + '<div class="libs-field" id="libs-path-field"><label class="libs-label" for="libs-path">Folder</label>'
-      + '<input class="set-input" id="libs-path" type="text" autocomplete="off" spellcheck="false" placeholder="/audiobooks" />'
-      + '<div class="libs-hint">The full path as Octo sees it. In Docker, that is the path inside the container.</div></div>'
-      + '<fieldset class="libs-field libs-who" id="libs-who-field"><legend class="libs-label">Who can play it</legend>'
-      + '<label class="libs-choice"><input type="radio" name="libs-who" value="everyone" checked />'
-      + '<span><span class="libs-choice-t">Everyone</span><span class="libs-choice-d">Every account gets it now, and so do accounts you add later. You can take it away per person on the Users page.</span></span></label>'
-      + '<label class="libs-choice"><input type="radio" name="libs-who" value="admins" />'
-      + '<span><span class="libs-choice-t">Only admins for now</span><span class="libs-choice-d">Give it to people one by one on the Users page, or on the Family page for its members.</span></span></label>'
+    return "<form class=\"modal libs-modal\" id=\"libs-form\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"libs-title\" novalidate>"
+      + "<div class=\"modal-title\" id=\"libs-title\">添加库</div>"
+      + "<div class=\"modal-desc\" id=\"libs-desc\">Octo 读取该文件夹，持续监控，并将其作为自己的音乐文件夹显示给应用程序。</div>"
+      + "<div class=\"modal-fields\">"
+      + "<div class=\"libs-field\"><label class=\"libs-label\" for=\"libs-name\">姓名</label>"
+      + "<input class=\"set-input\" id=\"libs-name\" type=\"text\" autocomplete=\"off\" maxlength=\"80\" placeholder=\"例如有声读物\" /></div>"
+      + "<div class=\"libs-field\" id=\"libs-path-field\"><label class=\"libs-label\" for=\"libs-path\">文件夹</label>"
+      + "<input class=\"set-input\" id=\"libs-path\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"/audiobooks\" />"
+      + "<div class=\"libs-hint\">Octo 看到的完整路径。在 Docker 中，这是容器内的路径。</div></div>"
+      + "<fieldset class=\"libs-field libs-who\" id=\"libs-who-field\"><legend class=\"libs-label\">谁可以播放</legend>"
+      + "<label class=\"libs-choice\"><input type=\"radio\" name=\"libs-who\" value=\"everyone\" checked />"
+      + "<span><span class=\"libs-choice-t\">每个人</span><span class=\"libs-choice-d\">每个账户现在都会获得它，以后添加的账户也是如此。你可以在“用户”页面上将每个人拿走。</span></span></label>"
+      + "<label class=\"libs-choice\"><input type=\"radio\" name=\"libs-who\" value=\"admins\" />"
+      + "<span><span class=\"libs-choice-t\">目前仅限管理员</span><span class=\"libs-choice-d\">在“用户”页面上将其一一提供给其他人，或者在家庭页面上为其成员提供。</span></span></label>"
       + '</fieldset>'
       + '</div>'
-      + '<div class="modal-error" id="libs-error" role="alert"></div>'
-      + '<div class="modal-actions">'
-      + '<button type="button" class="btn btn-ghost" id="libs-cancel">Cancel</button>'
-      + '<button type="submit" class="btn btn-primary" id="libs-submit">Add library</button>'
+      + "<div class=\"modal-error\" id=\"libs-error\" role=\"alert\"></div>"
+      + "<div class=\"modal-actions\">"
+      + "<button type=\"button\" class=\"btn btn-ghost\" id=\"libs-cancel\">取消</button>"
+      + "<button type=\"submit\" class=\"btn btn-primary\" id=\"libs-submit\">添加库</button>"
       + '</div>'
       + '</form>';
   }
@@ -274,11 +274,11 @@
       if (!opened) doc.addEventListener('keydown', onKey);
       opened = { spot: spotOf(opener) };
       renaming = lib || null;
-      byId('libs-title').textContent = lib ? `Rename ${lib.name}` : 'Add library';
+      byId('libs-title').textContent = lib ? `重命名${lib.name}` : "添加库";
       byId('libs-desc').textContent = lib
-        ? 'Apps show this name for the library\'s music folder.'
-        : 'Octo reads the folder, keeps watching it, and shows it to apps as its own music folder.';
-      byId('libs-submit').textContent = lib ? 'Save name' : 'Add library';
+        ? "应用程序会显示库的音乐文件夹的名称。"
+        : "Octo 读取该文件夹，持续监控它，并将其作为自己的音乐文件夹显示给应用程序。";
+      byId('libs-submit').textContent = lib ? "保存名称" : "添加库";
       byId('libs-path-field').hidden = Boolean(lib);
       byId('libs-who-field').hidden = Boolean(lib);
       byId('libs-name').value = lib ? lib.name : '';
@@ -323,11 +323,11 @@
       const name = (byId('libs-name')?.value || '').trim();
       const path = (byId('libs-path')?.value || '').trim();
       if (!name) {
-        refuse('Give the library a name.', 'name');
+        refuse("给曲库起个名字。", 'name');
         return;
       }
       if (!lib && !path) {
-        refuse("Type the folder's full path, for example /audiobooks.", 'path');
+        refuse("键入文件夹的完整路径，例如 /audiobooks。", 'path');
         return;
       }
       const everyone = Boolean(doc.querySelector('#libs-form input[value="everyone"]')?.checked);
@@ -350,7 +350,7 @@
       }
       if (opened === at) close();
       const now = data.library?.name || name;
-      deps.toast?.(lib ? `Renamed to ${now}.` : `Added ${now}. Octo is reading its songs now.`, 'ok');
+      deps.toast?.(lib ? `重命名为${now}。` : `添加了${now}。 Octo正在阅读它的歌曲。`, 'ok');
       if (!lib) asksLeft = ASKS_AFTER_A_CHECK;
       await refresh();
     }
@@ -358,7 +358,7 @@
     async function scan(id) {
       try {
         const { ok, data } = await send(`${API}/${encodeURIComponent(id)}/scan`, 'POST', { full: false });
-        deps.toast?.(ok ? 'Checking this library now.' : (data.error || NO_ANSWER), ok ? 'ok' : 'error');
+        deps.toast?.(ok ? "现在检查这个库。" : (data.error || NO_ANSWER), ok ? 'ok' : 'error');
         if (!ok) return;
         asksLeft = ASKS_AFTER_A_CHECK;
         await refresh();
@@ -371,7 +371,7 @@
       const lib = findLib(id);
       if (!lib) return;
       if (typeof deps.confirm === 'function') {
-        const yes = await deps.confirm(`Remove ${lib.name}?`, removeWords(lib), 'Remove library', true);
+        const yes = await deps.confirm(`删除${lib.name}？`, removeWords(lib), "删除库", true);
         if (!yes) return;
       }
       try {
@@ -380,7 +380,7 @@
           deps.toast?.(data.error || NO_ANSWER, 'error');
           return;
         }
-        deps.toast?.(`Removed ${lib.name}. Its files are still in ${lib.path}.`, 'ok');
+        deps.toast?.(`删除了 ${lib.name}。它的文件仍在${lib.path}中。`, 'ok');
         await refresh();
       } catch {
         deps.toast?.(NO_ANSWER, 'error');

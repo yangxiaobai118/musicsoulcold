@@ -18,7 +18,7 @@ use super::catalog::{CatalogFile, parse};
 use super::{brands, latin_left};
 
 const SURFACES: [&str; 4] = ["shared", "family", "player", "admin"];
-const LANGS: [&str; 2] = ["en", "ru"];
+const LANGS: [&str; 3] = ["en", "ru", "zh"];
 const PERSON: [&str; 5] = ["name", "approver", "owner", "ownerName", "username"];
 const DASHES: [char; 2] = ['\u{2014}', '\u{2013}'];
 const NOT_RUSSIAN_QUOTES: [char; 4] = ['"', '\u{201c}', '\u{201d}', '\u{201e}'];
@@ -203,6 +203,8 @@ fn value_problems(value: &str) -> Vec<String> {
 fn required_forms(lang: &str) -> BTreeSet<String> {
     let forms: &[&str] = if lang == "ru" {
         &["one", "few", "many", "other"]
+    } else if lang == "zh" {
+        &["other"]
     } else {
         &["one", "other"]
     };
@@ -322,7 +324,8 @@ fn file(strings: &[(&str, &str)], plurals: &[(&str, &[(&str, &str)])]) -> Catalo
     }
 }
 
-/// A tree of empty files with `en` and `ru` put in `shared`.
+/// A tree of empty files with `en` and `ru` put in `shared`, and a Chinese copy of the English
+/// (CLDR zh has only the `other` plural form).
 fn tree_with(en: CatalogFile, ru: CatalogFile) -> BTreeMap<(String, String), CatalogFile> {
     let mut files = BTreeMap::new();
     for surface in SURFACES {
@@ -330,8 +333,13 @@ fn tree_with(en: CatalogFile, ru: CatalogFile) -> BTreeMap<(String, String), Cat
             files.insert((surface.to_string(), lang.to_string()), CatalogFile::default());
         }
     }
+    let mut zh = en.clone();
+    for forms in zh.plurals.values_mut() {
+        forms.retain(|form, _| form == "other");
+    }
     files.insert(("shared".to_string(), "en".to_string()), en);
     files.insert(("shared".to_string(), "ru".to_string()), ru);
+    files.insert(("shared".to_string(), "zh".to_string()), zh);
     files
 }
 
@@ -356,7 +364,7 @@ fn both_catalog_trees_keep_every_rule() {
         (root.join("wwwroot/i18n"), &["i18n.js"][..]),
     ] {
         let tree = read_tree(&dir, root_files);
-        assert_eq!(tree.files.len(), 8, "{}", dir.display());
+        assert_eq!(tree.files.len(), 12, "{}", dir.display());
         let mut problems = tree.problems;
         problems.extend(catalog_problems(&tree.files, &brands));
         assert!(problems.is_empty(), "{}:\n{}", dir.display(), problems.join("\n"));

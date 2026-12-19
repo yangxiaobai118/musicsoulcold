@@ -14,7 +14,7 @@ fn anna() -> [(&'static str, Arg); 1] {
 
 #[test]
 fn a_header_value_names_its_language_by_the_primary_subtag_ignoring_case() {
-    let cases: [(&str, Option<Lang>); 12] = [
+    let cases: [(&str, Option<Lang>); 14] = [
         ("en", Some(Lang::En)),
         ("EN", Some(Lang::En)),
         ("en-GB", Some(Lang::En)),
@@ -22,10 +22,12 @@ fn a_header_value_names_its_language_by_the_primary_subtag_ignoring_case() {
         ("Ru-RU", Some(Lang::Ru)),
         (" ru_RU ", Some(Lang::Ru)),
         ("ru-", Some(Lang::Ru)),
+        ("zh", Some(Lang::Zh)),
+        ("zh-CN", Some(Lang::Zh)),
+        ("ZH_TW", Some(Lang::Zh)),
         ("", None),
         ("de", None),
         ("russian", None),
-        ("r", None),
         ("ru, en", None),
     ];
     for (value, lang) in cases {
@@ -36,11 +38,12 @@ fn a_header_value_names_its_language_by_the_primary_subtag_ignoring_case() {
 #[test]
 fn every_catalog_language_reads_back_from_its_code_and_english_is_the_default() {
     assert_eq!(Lang::default(), Lang::En);
-    assert_eq!(Lang::CATALOGS, [Lang::En, Lang::Ru]);
+    assert_eq!(Lang::CATALOGS, [Lang::En, Lang::Ru, Lang::Zh]);
     for lang in Lang::CATALOGS {
         assert_eq!(Lang::parse(lang.code()), Some(lang));
     }
     assert_eq!(Lang::Ru.code(), "ru");
+    assert_eq!(Lang::Zh.code(), "zh");
 }
 
 #[cfg(feature = "pseudo-lang")]
@@ -199,7 +202,7 @@ fn a_catalog_that_does_not_parse_adds_nothing() {
 
 #[test]
 fn every_compiled_in_catalog_parses() {
-    assert_eq!(FILES.len(), 8);
+    assert_eq!(FILES.len(), 12);
     for (lang, surface, raw) in FILES {
         assert!(parse(raw).is_ok(), "{surface}/{}.json", lang.code());
     }

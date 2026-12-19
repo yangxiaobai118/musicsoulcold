@@ -11,14 +11,14 @@
   const ACTIVE_POLL_MS = 5000;
   const IDLE_POLL_MS = 60000;
   const TIMEOUT_MS = 20000;
-  const SOME_HIDDEN = 'Some releases are hidden for this account.';
-  const TRACKS_UNKNOWN = 'Track count not known';
+  const SOME_HIDDEN = "此账户的某些版本是隐藏的。";
+  const TRACKS_UNKNOWN = "曲目数量未知";
 
   // Release dates are MusicBrainz calendar text ("2026-12-08", "2026-12", "2026"), read as text and
   // never through Date, so a zone west of UTC never shows the day before.
   function formatReleaseDate(date, precision) {
     const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(String(date || '').trim());
-    if (!m) return 'Date not announced';
+    if (!m) return "日期未公布";
     const year = m[1];
     const month = m[2] ? Number(m[2]) : 0;
     const day = m[3] ? Number(m[3]) : 0;
@@ -36,44 +36,44 @@
     const detail = String(r.detail || '').trim();
     switch (r.state) {
       case 'waiting':
-        return { label: `Out ${formatReleaseDate(r.date, r.precision)}`, more: 'Octo gets it when it comes out.', tone: 'wait' };
+        return { label: `预计 ${formatReleaseDate(r.date, r.precision)} 发行`, more: "发行后 Octo 会自动获取。", tone: 'wait' };
       case 'not-on-provider-yet':
-        return { label: 'Out now', more: 'Not in stores yet. Octo checks again each day.', tone: 'wait' };
+        return { label: "现已发行", more: "尚未上架，Octo 每天会再检查。", tone: 'wait' };
       case 'waiting-approval':
-        return { label: 'Waiting for approval', more: 'A family manager decides on this request.', tone: 'wait' };
+        return { label: "等待批准", more: "家庭管理员会决定这个请求。", tone: 'wait' };
       case 'over-limit':
-        return { label: 'Weekly requests used up', more: 'Octo asks again when the week turns.', tone: 'wait' };
+        return { label: "本周请求次数已用完", more: "下一周开始后 Octo 会再次请求。", tone: 'wait' };
       case 'getting':
-        return { label: 'Getting it', more: 'It shows in your hearts while it downloads.', tone: 'busy' };
+        return { label: "正在获取", more: "下载期间会显示在你的红心列表中。", tone: 'busy' };
       case 'retrying':
-        return { label: "Couldn't get it yet", more: detail ? `${detail} Octo tries again each day.` : 'Octo tries again each day.', tone: 'warn' };
+        return { label: "暂时无法获取", more: detail ? `${detail} Octo 每天都会重试。` : "Octo 每天都会重试。", tone: 'warn' };
       case 'not-found-yet':
-        return { label: 'Not found yet', more: detail || 'Octo stopped looking. Retry to look again.', tone: 'bad', retry: true };
+        return { label: "尚未找到", more: detail || "Octo 已停止查找。重试可再次查找。", tone: 'bad', retry: true };
       case 'declined':
-        return { label: 'Declined', more: detail || 'A family manager said no to this request.', tone: 'bad' };
+        return { label: "已拒绝", more: detail || "家庭管理员拒绝了这个请求。", tone: 'bad' };
       case 'refused':
-        return { label: "Can't get this", more: detail || "This account can't get new music.", tone: 'bad' };
+        return { label: "无法获取", more: detail || "此账户无法获取新音乐。", tone: 'bad' };
       case 'here':
-        return { label: 'In your library', more: '', tone: 'good' };
+        return { label: "已在你的曲库中", more: '', tone: 'good' };
       case 'dropped':
-        return { label: 'Removed from MusicBrainz', more: 'MusicBrainz no longer lists this release.', tone: 'bad' };
+        return { label: "已从 MusicBrainz 移除", more: "MusicBrainz 不再列出这个发行版本。", tone: 'bad' };
       default:
-        return { label: 'Checking', more: '', tone: 'wait' };
+        return { label: "检查中", more: '', tone: 'wait' };
     }
   }
 
   // A heart on its way, in the person's words.
   function heartWords(state, progress) {
     switch (state) {
-      case 'queued': return 'Waiting to start';
-      case 'searching': return 'Looking for a copy';
+      case 'queued': return "等待开始";
+      case 'searching': return "正在寻找副本";
       case 'downloading': {
         const pct = Number.isFinite(progress) ? Math.max(0, Math.min(100, Math.round(progress * 100))) : null;
-        return pct === null ? 'Downloading' : `Downloading, ${pct}%`;
+        return pct === null ? "正在下载" : `正在下载，${pct}%`;
       }
-      case 'verifying': return 'Checking the file';
-      case 'importing': return 'Adding to your library';
-      default: return 'On its way';
+      case 'verifying': return "正在检查文件";
+      case 'importing': return "正在添加到曲库";
+      default: return "正在获取";
     }
   }
 
@@ -215,7 +215,7 @@
       if (!chosen) return;
       const autoGet = Boolean(picker.autoGet);
       const made = await act('watchArtist', { mbid: chosen.mbid, name: chosen.name, autoGet: autoGet ? 'true' : 'false' },
-        `watch:${chosen.mbid}`, `Watching ${chosen.name}`);
+        `watch:${chosen.mbid}`, `正在关注 ${chosen.name}`);
       // A refusal (MusicBrainz busy, Get it automatically not allowed) keeps the picker and its choice.
       if (alive() && made) {
         closePicker();
@@ -225,28 +225,28 @@
 
     async function unwatch(mbid, name) {
       const choice = await confirmAsk(
-        `Stop watching ${name}?`,
-        "Requests Octo made on its own that haven't started go away. Requests you made stay.",
-        [{ id: 'go', label: 'Stop watching', danger: true }, { id: 'cancel', label: 'Cancel' }],
+        `停止关注${name}？`,
+        "未开始自行发出的请求 Octo 将消失。你提出的留下来的请求。",
+        [{ id: 'go', label: "停止关注", danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
       if (!alive() || choice !== 'go') return;
-      await act('unwatchArtist', { mbid }, `artist:${mbid}`, `Stopped watching ${name}`);
+      await act('unwatchArtist', { mbid }, `artist:${mbid}`, `停止关注 ${name}`);
     }
 
     async function cancel(release) {
       if (release.state === 'getting' || release.state === 'waiting-approval') {
         const choice = await confirmAsk(
-          `Remove ${release.title}?`,
+          `删除${release.title}？`,
           release.state === 'getting'
-            ? 'Octo stops getting it for you. Anyone else who asked for it still gets it.'
-            : 'Your Family request for it is withdrawn.',
-          [{ id: 'go', label: 'Remove', danger: true }, { id: 'cancel', label: 'Keep it' }],
+            ? "Octo 不再为你提供信息。其他提出要求的人仍然会得到它。"
+            : "你家人的请求已被撤回。",
+          [{ id: 'go', label: '移除', danger: true }, { id: 'cancel', label: "保留它" }],
           'cancel',
         );
         if (!alive() || choice !== 'go') return;
       }
-      await act('cancelRequest', { rgMbid: release.rgMbid }, busyKey('', `rel:${release.rgMbid}`), `Removed ${release.title}`);
+      await act('cancelRequest', { rgMbid: release.rgMbid }, busyKey('', `rel:${release.rgMbid}`), `已删除 ${release.title}`);
     }
 
     // Gives a former name's rows to the chosen account, after the admin says yes: it can't be
@@ -256,13 +256,13 @@
       const to = giving?.to;
       if (!from || !to) return;
       const choice = await confirmAsk(
-        `Give ${from}'s items to ${to}?`,
-        `Their watched artists, release requests and failed downloads move to ${to}. This can't be undone.`,
-        [{ id: 'go', label: 'Give', danger: true }, { id: 'cancel', label: 'Cancel' }],
+        `将${from}的物品交给${to}？`,
+        `他们关注的艺人、发行请求和失败的下载均移至 ${to}。这无法撤消。`,
+        [{ id: 'go', label: '提供', danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
       if (!alive() || choice !== 'go') return;
-      const made = await act('moveWanted', { from, to }, busyKey('', `move:${from}`), `Gave ${from}'s items to ${to}`);
+      const made = await act('moveWanted', { from, to }, busyKey('', `move:${from}`), `将 ${from} 的物品交给 ${to}`);
       if (alive() && made) {
         giving = null;
         paint();
@@ -303,9 +303,9 @@
       } else if (w === 'retry') {
         const user = data('data-user');
         const key = data('data-key');
-        act('retryWanted', user ? { key, user } : { key }, busyKey(user, key), 'Trying again');
+        act('retryWanted', user ? { key, user } : { key }, busyKey(user, key), "再试一次");
       } else if (w === 'request') {
-        act('requestRelease', { rgMbid: data('data-rg') }, busyKey('', `rel:${data('data-rg')}`), "Octo gets it when it's out");
+        act('requestRelease', { rgMbid: data('data-rg') }, busyKey('', `rel:${data('data-rg')}`), "Octo 出来时得到它");
       } else if (w === 'cancel') {
         const release = findRelease(data('data-rg'));
         if (release) cancel(release);
@@ -316,7 +316,7 @@
         const artist = findArtist(data('data-mbid'));
         if (artist) {
           act('watchArtist', { mbid: artist.mbid, name: artist.name, autoGet: artist.autoGet ? 'false' : 'true' },
-            `artist:${artist.mbid}`, artist.autoGet ? 'Get it automatically is off' : 'Get it automatically is on');
+            `artist:${artist.mbid}`, artist.autoGet ? "自动获取已关闭" : "自动获取已开启");
         }
       } else if (w === 'watch-open') {
         searchSeq += 1;
@@ -384,7 +384,7 @@
     function onKeydown(ev) {
       if (!alive()) return;
       if (ev.key === 'Escape') {
-        if (page?.querySelector?.('#account-menu:not([hidden]), #modal-backdrop:not([hidden]), #immersive-view:not([hidden]), #queue-drawer-backdrop:not([hidden])')) return;
+        if (page?.querySelector?.("#account-menu:not([hidden])、#modal-backdrop:not([hidden])、#immersive-view:not([hidden])、#queue-drawer-backdrop:not([hidden])")) return;
         if (picker) {
           ev.preventDefault?.();
           ev.stopPropagation?.();
@@ -473,21 +473,21 @@
     }
 
     function forLine(item) {
-      return item.user ? `<span class="w-for">for ${esc(item.user)}</span>` : '';
+      return item.user ? `<span class="w-for">对于${esc(item.user)}</span>` : '';
     }
 
     function heartsHtml() {
       const hearts = asArray(doc?.hearts);
       if (!hearts.length) return '';
       const rows = hearts.map(h => `
-        <li class="w-row">
-          <div class="w-main">
-            <div class="w-title">${esc(h.title || h.album || 'Untitled')}</div>
-            <div class="w-sub">${esc([h.artist, h.album].filter(Boolean).join(', '))} ${forLine(h)}</div>
-          </div>
-          <div class="w-state is-busy">${esc(heartWords(h.state, h.progress))}</div>
-        </li>`).join('');
-      return `<section class="w-section glaze"><h3 class="w-h">On the way</h3><ul class="w-list">${rows}</ul></section>`;
+<li class="w-row">
+<div class="w-main">
+<div class="w-title">${esc(h.title || h.album || 'Untitled')}</div>
+<div class="w-sub">${esc([h.artist, h.album].filter(Boolean).join(', '))} ${forLine(h)}</div>
+</div>
+<div class="w-state is-busy">${esc(heartWords(h.state, h.progress))}</div>
+</li>`).join('');
+      return `<section class="w-section glaze"><h3 class="w-h">正在路上</h3><ul class="w-list">${rows}</ul></section>`;
     }
 
     function failedHtml() {
@@ -501,26 +501,26 @@
           <div class="w-main">
             <div class="w-title">${esc(f.title || 'Untitled')}</div>
             <div class="w-sub">${esc([f.artist, f.album].filter(Boolean).join(', '))} ${forLine(f)}</div>
-            <div class="w-why">${esc(f.kind === 'import' ? `Import: ${f.why || 'No source had this song.'}` : (f.why || "The download didn't finish."))}</div>
+            <div class="w-why">${esc(f.kind === 'import' ? `导入：${f.why || "没有来源有这首歌。"}` : (f.why || "下载未完成。"))}</div>
           </div>
-          <button class="btn btn-sm" data-w="retry" data-key="${esc(key)}"${f.user ? ` data-user="${esc(f.user)}"` : ''}${going ? ' disabled aria-busy="true"' : ''}>${going ? 'Trying' : 'Retry'}</button>
+          <button class="btn btn-sm" data-w="retry" data-key="${esc(key)}"${f.user ? ` data-user="${esc(f.user)}"` : ''}${going ? ' disabled aria-busy="true"' : ''}>${going ? '正在重试' : '重试'}</button>
         </li>`;
       }).join('');
-      return `<section class="w-section glaze"><h3 class="w-h">Couldn't get these</h3><ul class="w-list">${rows}</ul></section>`;
+      return `<section class="w-section glaze"><h3 class="w-h">无法获取这些</h3><ul class="w-list">${rows}</ul></section>`;
     }
 
     function releaseActions(r, words) {
       if (r.user) {
         const theirs = busy.has(busyKey(r.user, `rel:${r.rgMbid}`));
         return words.retry
-          ? `<button class="btn btn-sm" data-w="retry" data-key="rel:${esc(r.rgMbid)}" data-user="${esc(r.user)}"${theirs ? ' disabled aria-busy="true"' : ''}>${theirs ? 'Trying' : 'Retry'}</button>`
+          ? `<button class="btn btn-sm" data-w="retry" data-key="rel:${esc(r.rgMbid)}" data-user="${esc(r.user)}"${theirs ? ' disabled aria-busy="true"' : ''}>${theirs ? '正在重试' : '重试'}</button>`
           : '';
       }
       const going = busy.has(busyKey('', `rel:${r.rgMbid}`));
       const retry = words.retry
-        ? `<button class="btn btn-sm" data-w="retry" data-key="rel:${esc(r.rgMbid)}"${going ? ' disabled aria-busy="true"' : ''}>${going ? 'Trying' : 'Retry'}</button>`
+        ? `<button class="btn btn-sm" data-w="retry" data-key="rel:${esc(r.rgMbid)}"${going ? ' disabled aria-busy="true"' : ''}>${going ? '正在重试' : '重试'}</button>`
         : '';
-      const remove = r.state === 'here' || r.state === 'dropped' ? 'Clear' : 'Remove';
+      const remove = r.state === 'here' || r.state === 'dropped' ? '清除' : '移除';
       return `${retry}<button class="btn btn-sm btn-ghost" data-w="cancel" data-rg="${esc(r.rgMbid)}"${going ? ' disabled aria-busy="true"' : ''}>${remove}</button>`;
     }
 
@@ -541,7 +541,7 @@
           <div class="w-acts">${releaseActions(r, words)}</div>
         </li>`;
       }).join('');
-      return `<section class="w-section glaze"><h3 class="w-h">Releases</h3><ul class="w-list">${rows}</ul></section>`;
+      return `<section class="w-section glaze"><h3 class="w-h">发布</h3><ul class="w-list">${rows}</ul></section>`;
     }
 
     function groupRow(artist, g, upcoming) {
@@ -552,7 +552,7 @@
       if (asked) {
         right = `<div class="w-state is-${stateWords(g).tone}">${esc(stateWords(g).label)}</div>`;
       } else if (mine) {
-        right = `<button class="btn btn-sm${upcoming ? ' btn-primary' : ''}" data-w="request" data-rg="${esc(g.rgMbid)}"${going ? ' disabled aria-busy="true"' : ''}>${upcoming ? "Get it when it's out" : 'Get it'}</button>`;
+        right = `<button class="btn btn-sm${upcoming ? ' btn-primary' : ''}" data-w="request" data-rg="${esc(g.rgMbid)}"${going ? ' disabled aria-busy="true"' : ''}>${upcoming ? "出来后获取" : "得到它"}</button>`;
       }
       return `
         <li class="w-row is-sub">
@@ -572,45 +572,45 @@
       const accounts = asArray(doc?.accounts);
       const lower = n => String(n || '').toLowerCase();
       const line = (title, what) => `
-          <li class="w-row is-sub">
-            <div class="w-main">
-              <div class="w-title">${esc(title || 'Untitled')}</div>
-              <div class="w-sub">${esc(what)}</div>
-            </div>
-          </li>`;
+<li class="w-row is-sub">
+<div class="w-main">
+<div class="w-title">${esc(title || 'Untitled')}</div>
+ <div class="w-sub">${esc(what)}</div>
+</div>
+</li>`;
       const cards = names.map(name => {
         const theirs = item => lower(item.user) === lower(name);
-        const rows = asArray(doc.releases).filter(theirs).map(r => line(r.title, `Release, ${stateWords(r).label}`))
+        const rows = asArray(doc.releases).filter(theirs).map(r => line(r.title, `释放，${stateWords(r).label}`))
           .concat(asArray(doc.artists).filter(theirs).map(a => line(a.name, 'Watching')))
           .concat(asArray(doc.failed).filter(f => theirs(f) && String(f.key || '').startsWith('acq:'))
-            .map(f => line(f.title, "Couldn't get it")));
+            .map(f => line(f.title, "无法获取")));
         const going = busy.has(busyKey('', `move:${name}`));
         const open = giving && lower(giving.from) === lower(name);
         const control = open
-          ? `<div class="w-give" role="group" aria-label="Give ${esc(name)}'s items to an account">
-              <select class="w-input w-give-to" data-w-give-to aria-label="Account">
-                <option value=""${giving.to ? '' : ' selected'}>Choose an account</option>
-                ${accounts.map(a => `<option value="${esc(a)}"${a === giving.to ? ' selected' : ''}>${esc(a)}</option>`).join('')}
-              </select>
-              <button class="btn btn-sm btn-ghost" data-w="give-close">Cancel</button>
-              <button class="btn btn-sm btn-primary" data-w="give-go"${going || !giving.to ? ' disabled' : ''}${going ? ' aria-busy="true"' : ''}>Give</button>
-            </div>`
-          : `<button class="btn btn-sm" data-w="give-open" data-from="${esc(name)}"${going || !accounts.length ? ' disabled' : ''}>Give to...</button>`;
+          ? `<div class="w-give" role="group" aria-label="给予 ${esc(name)}的项目到账户">
+ <select class="w-input w-give-to" data-w-give-to aria-label="账户">
+ <option value=""${giving.to ? '' : ' selected'}>选择账户</option>
+${accounts.map(a => `<option value="${esc(a)}"${a === giving.to ? ' selected' : ''}>${esc(a)}</option>`).join('')}
+ </select>
+<button class="btn btn-sm btn-ghost" data-w="give-close">取消</button>
+<button class="btn btn-sm btn-primary" data-w="give-go"${going || !giving.to ? ' disabled' : ''}${going ? ' aria-busy="true"' : ''}>给予</button>
+</div>`
+          : `<button class="btn btn-sm" data-w="give-open" data-from="${esc(name)}"${going || !accounts.length ? ' disabled' : ''}>给予...</button>`;
         return `
-        <article class="w-artist glaze">
-          <div class="w-artist-head">
-            <div class="w-main"><div class="w-name">${esc(name)}</div></div>
-            <div class="w-acts">${control}</div>
-          </div>
-          ${rows.length ? `<ul class="w-list">${rows.join('')}</ul>` : ''}
-        </article>`;
+<article class="w-artist glaze">
+<div class="w-artist-head">
+<div class="w-main"><div class="w-name">${esc(name)}</div></div>
+ <div class="w-acts">${control}</div>
+</div>
+${rows.length ? `<ul class="w-list">${rows.join('')}</ul>` : ''}
+</article>`;
       }).join('');
-      return `<section class="w-section"><h3 class="w-h">Not a current account</h3>${cards}</section>`;
+      return `<section class="w-section"><h3 class="w-h">不是当前账户</h3>${cards}</section>`;
     }
 
     function artistsHtml() {
       const artists = asArray(doc?.artists).filter(a => !isFormer(a));
-      const head = `<div class="w-head-row"><h3 class="w-h">Watched artists</h3>${everyone ? '' : `<button class="btn btn-sm" data-w="watch-open"><svg class="ic" aria-hidden="true"><use href="#pi-bell"/></svg>Watch an artist</button>`}</div>`;
+      const head = `<div class="w-head-row"><h3 class="w-h">关注的艺人</h3>${everyone ? '' : `<button class="btn btn-sm" data-w="watch-open"><svg class="ic" aria-hidden="true"><use href="#pi-bell"/></svg>关注艺人</button>`}</div>`;
       const cards = artists.map(a => {
         const mine = !a.user;
         const going = busy.has(`artist:${a.mbid}`);
@@ -618,18 +618,18 @@
         const recent = asArray(a.recent);
         const groups = upcoming.map(g => groupRow(a, g, true)).join('') + recent.map(g => groupRow(a, g, false)).join('');
         const controls = mine ? `
-          <div class="w-acts">
-            <button class="m-switch-opt w-auto${a.autoGet ? ' is-on' : ''}" data-w="auto" data-mbid="${esc(a.mbid)}" role="switch" aria-checked="${a.autoGet ? 'true' : 'false'}"${going ? ' disabled' : ''}><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>Get it automatically</button>
-            <button class="btn btn-sm btn-ghost" data-w="unwatch" data-mbid="${esc(a.mbid)}"${going ? ' disabled' : ''}>Stop watching</button>
-          </div>` : '';
+ <div class="w-acts">
+ <button class="m-switch-opt w-auto${a.autoGet ? ' is-on' : ''}" data-w="auto" data-mbid="${esc(a.mbid)}" role="switch" aria-checked="${a.autoGet ? 'true' : 'false'}"${going ? ' disabled' : ''}><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>自动获取</button>
+<button class="btn btn-sm btn-ghost" data-w="unwatch" data-mbid="${esc(a.mbid)}"${going ? ' disabled' : ''}>停止关注</button>
+</div>` : '';
         return `
-        <article class="w-artist glaze">
-          <div class="w-artist-head">
-            <div class="w-main"><div class="w-name">${esc(a.name || 'Unknown artist')}</div>${a.user ? `<div class="w-sub">${forLine(a)}</div>` : ''}</div>
-            ${controls}
-          </div>
-          ${groups ? `<ul class="w-list">${groups}</ul>` : '<p class="m-quiet w-none">No new or coming albums or EPs right now.</p>'}
-        </article>`;
+<article class="w-artist glaze">
+<div class="w-artist-head">
+ <div class="w-main"><div class="w-name">${esc(a.name || "未知艺人")}</div>${a.user ? `<div class="w-sub">${forLine(a)}</div>` : ''}</div>
+${controls}
+</div>
+ ${groups ? `<ul class="w-list">${groups}</ul>` : "<p class=\"m-quiet w-none\">目前没有新的或即将推出的专辑或 EP。</p>"}
+</article>`;
       }).join('');
       return `<section class="w-section">${head}${pickerHtml()}${cards}</section>`;
     }
@@ -637,38 +637,38 @@
     function pickerHtml() {
       if (!picker) return '';
       const results = picker.state === 'searching'
-        ? '<p class="m-quiet">Searching MusicBrainz</p>'
+        ? "<p class=\"m-quiet\">搜索MusicBrainz</p>"
         : picker.state === 'error'
           ? `<p class="w-error" role="alert" tabindex="-1">${esc(picker.error)}</p>`
           : picker.results.length
-            ? `<ul class="w-picks" role="radiogroup" aria-label="Artists">${picker.results.map(a => `
+            ? `<ul class="w-picks" role="radiogroup" aria-label="艺人">${picker.results.map(a => `
                 <li><button class="w-pick${picker.chosen?.mbid === a.mbid ? ' is-on' : ''}" role="radio" aria-checked="${picker.chosen?.mbid === a.mbid ? 'true' : 'false'}" data-w="pick" data-mbid="${esc(a.mbid)}">
                   <span class="w-name">${esc(a.name)}</span>
                   <span class="w-sub">${esc([a.disambiguation, a.kind, a.country].filter(Boolean).join(', '))}</span>
                 </button></li>`).join('')}</ul>`
-            : picker.query ? '<p class="m-quiet" data-w-empty tabindex="-1">No artists by that name on MusicBrainz.</p>' : '';
+            : picker.query ? "<p class=\"m-quiet\" data-w-empty tabindex=\"-1\">MusicBrainz 上没有该名字的艺人。</p>" : '';
       const chosen = Boolean(picker.chosen);
       return `
-        <div class="w-picker glaze">
-          <form class="w-find" data-w-form="find">
-            <input class="w-input" data-w-query type="search" value="${esc(picker.query)}" placeholder="Artist name" aria-label="Artist name" autocomplete="off" />
-            <button class="btn btn-sm" type="submit" data-w-search>Search</button>
-          </form>
-          ${results}
-          <div class="w-picker-foot">
-            <button class="m-switch-opt w-auto${picker.autoGet ? ' is-on' : ''}" data-w="pick-auto" role="switch" aria-checked="${picker.autoGet ? 'true' : 'false'}"${chosen ? '' : ' disabled'}><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>Get it automatically</button>
-            <span class="m-quiet">Octo gets each new album and EP as it comes out.</span>
-            <span class="w-grow"></span>
-            <button class="btn btn-sm btn-ghost" data-w="watch-close">Cancel</button>
-            <button class="btn btn-sm btn-primary" data-w="watch-go"${chosen ? '' : ' disabled'}>Watch</button>
-          </div>
-        </div>`;
+<div class="w-picker glaze">
+<form class="w-find" data-w-form="find">
+<input class="w-input" data-w-query type="search" value="${esc(picker.query)}" placeholder="艺人名称" aria-label="艺人名称" autocomplete="off" />
+ <button class="btn btn-sm" type="submit" data-w-search>搜索</button>
+</form>
+${results}
+<div class="w-picker-foot">
+ <button class="m-switch-opt w-auto${picker.autoGet ? ' is-on' : ''}" data-w="pick-auto" role="switch" aria-checked="${picker.autoGet ? 'true' : 'false'}"${chosen ? '' : ' disabled'}><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>自动获取</button>
+<span class="m-quiet">Octo获取每张新专辑和EP。</span>
+ <span class="w-grow"></span>
+<button class="btn btn-sm btn-ghost" data-w="watch-close">取消</button>
+<button class="btn btn-sm btn-primary" data-w="watch-go"${chosen ? '' : ' disabled'}>关注</button>
+ </div>
+</div>`;
     }
 
     function scopeHtml() {
       if (!admin) return '';
       const opt = (v, label) => `<button class="m-switch-opt${(v === 'everyone') === everyone ? ' is-on' : ''}" data-w="scope" data-v="${v}" aria-pressed="${(v === 'everyone') === everyone ? 'true' : 'false'}"><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>${label}</button>`;
-      return `<div class="w-scope m-switch" role="group" aria-label="Whose items">${opt('mine', 'Mine')}${opt('everyone', 'Everyone')}</div>`;
+      return `<div class="w-scope m-switch" role="group" aria-label="谁的项目">${opt('mine', 'Mine')}${opt('everyone', 'Everyone')}</div>`;
     }
 
     function paint() {
@@ -676,8 +676,8 @@
       const savedFocus = captureFocus();
       if (!doc) {
         el.innerHTML = `<div class="w-view">${scopeHtml()}${loadError
-          ? `<div class="state-card is-error"><h3>Couldn't open Wanted</h3><p>${esc(loadError)}</p></div>`
-          : '<div class="state-card is-loading w-loading" role="status" aria-busy="true"><div class="state-mark" aria-hidden="true"></div><p>Loading Wanted</p></div>'}</div>`;
+          ? `<div class="state-card is-error"><h3>无法打开想听</h3><p>${esc(loadError)}</p></div>`
+          : "<div class=\"state-card is-loading w-loading\" role=\"status\" aria-busy=\"true\"><div class=\"state-mark\" aria-hidden=\"true\"></div><p>正在加载中</p></div>"}</div>`;
         restoreFocus(savedFocus);
         return;
       }
@@ -687,7 +687,7 @@
         <div class="w-view">
           ${scopeHtml()}
           ${loadError ? `<p class="w-error" role="alert">${esc(loadError)}</p>` : ''}
-          ${empty ? `<div class="state-card"><h3>Nothing wanted yet</h3><p>Watch an artist and Octo lists their new and coming albums here. Hearts on their way, and anything that couldn't be found, show here too.</p></div>` : ''}
+          ${empty ? `<div class="state-card"><h3>还没有想听内容</h3><p>关注艺人后，Octo 会在这里列出他们的新专辑和即将发行的专辑。正在下载的红心歌曲，以及找不到的歌曲，也会显示在这里。</p></div>` : ''}
           ${sections}
           ${doc.someHidden ? `<p class="w-hidden">${esc(SOME_HIDDEN)}</p>` : ''}
           ${artistsHtml()}

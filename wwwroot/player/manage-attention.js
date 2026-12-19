@@ -11,22 +11,22 @@
     'not-found-import', 'interrupted-edit', 'old-trash',
   ];
   const LABELS = {
-    missing: 'Missing files',
-    unreadable: "Can't play",
-    'no-cover': 'No cover',
-    'missing-tags': 'Tag problems',
-    'no-length': 'No length',
-    'tag-mismatch': 'Tags disagree',
-    versions: 'Other versions',
-    duplicates: 'Possible duplicates',
-    'split-album': 'Split albums',
-    'no-lyrics': 'No lyrics',
-    'better-copy': 'Better copies',
-    held: 'Waiting for a check',
-    'failed-download': 'Failed downloads',
-    'not-found-import': 'Not found in imports',
-    'interrupted-edit': 'Interrupted changes',
-    'old-trash': 'Old trash',
+    missing: "丢失文件",
+    unreadable: "无法播放",
+    'no-cover': "无盖",
+    'missing-tags': "标签问题",
+    'no-length': "无长度",
+    'tag-mismatch': "标签不同意",
+    versions: "其他版本",
+    duplicates: "可能重复",
+    'split-album': "分割专辑",
+    'no-lyrics': "没有歌词",
+    'better-copy': "更好的副本",
+    held: "等待检查",
+    'failed-download': "下载失败",
+    'not-found-import': "导入时未找到",
+    'interrupted-edit': "中断的变化",
+    'old-trash': "旧垃圾",
   };
   const ALIASES = { covers: 'no-cover', lyrics: 'no-lyrics' };
   const PAGE = 100;
@@ -37,37 +37,37 @@
   const LYRICS_BATCH = 50;
   const LYRICS_PAGE = 500;
   const WORDS = {
-    empty: 'Nothing needs your attention.',
-    emptyKind: 'Nothing of this kind needs your attention.',
-    trashEmpty: 'The trash is empty.',
-    loading: 'Looking through the library',
-    loadingTrash: 'Opening the trash',
-    failed: "Couldn't open this list",
-    tryAgain: 'Try again',
-    refresh: 'Refresh',
-    more: 'Show more',
-    capped: 'Only the first 5,000 of a kind show here. As you fix them, the rest move up.',
-    fine: 'Marked as fine.',
-    undo: 'Undo',
-    back: 'Back on the list.',
-    emptyTrash: 'Empty trash',
-    putBack: 'Put back',
-    puttingBack: 'Putting it back.',
-    allow: 'Allow downloading again',
-    keepCopy: 'Keep this one',
-    best: 'Best copy',
+    empty: "没有什么需要你注意的。",
+    emptyKind: "此类事情不需要你注意。",
+    trashEmpty: "垃圾桶是空的。",
+    loading: "翻阅曲库",
+    loadingTrash: "打开垃圾桶",
+    failed: "无法打开此列表",
+    tryAgain: "再试一次",
+    refresh: '刷新',
+    more: "显示更多",
+    capped: "这里仅展示前 5,000 名同类作品。当你修复它们时，其余的就会上升。",
+    fine: "标记为良好。",
+    undo: '撤消',
+    back: "回到名单上。",
+    emptyTrash: "清空垃圾箱",
+    putBack: "放回去",
+    puttingBack: "把它放回去。",
+    allow: "允许再次下载",
+    keepCopy: "保留这个",
+    best: "最佳副本",
     all: 'All',
     trash: 'Trash',
-    kept: 'Kept what already changed.',
-    finishing: 'Finishing the change.',
+    kept: "保留已经改变的内容。",
+    finishing: "完成变更。",
     done: 'Done.',
     fixed: 'Fixed.',
-    keptBoth: 'Kept as they are.',
+    keptBoth: "保持原样。",
     stop: 'Stop',
-    stopping: 'Stopping after these songs.',
-    lyricsList: 'Getting the songs with no lyrics.',
-    lyricsNone: 'No songs are waiting for lyrics.',
-    lyricsBusy: 'Octo is already looking for lyrics.',
+    stopping: "听完这些歌曲就停下来。",
+    lyricsList: "获取没有歌词的歌曲。",
+    lyricsNone: "没有歌曲等待歌词。",
+    lyricsBusy: "Octo 已经在寻找歌词。",
   };
 
   const arr = v => (Array.isArray(v) ? v : []);
@@ -120,26 +120,26 @@
   function removedLine(row) {
     const on = dateWords(row.removedAt);
     if (row.source === 'pool' && row.removedBy === 'family') {
-      return `Removed when no one in Family had it any more${on ? `, on ${on}` : ''}.`;
+      return `当家庭中不再有人拥有它时将其删除${on ? `，在 ${on}` : ''}。`;
     }
-    return `Removed by ${row.removedBy || 'someone'}${on ? ` on ${on}` : ''}.`;
+    return `已被 ${row.removedBy || 'someone'}${on ? ` 在 ${on}` : ''} 删除。`;
   }
 
   // Empty trash deletes everything the trash holds: songs removed in Octo, in the apps and from
   // Family alike
   function emptyAsk(total) {
     return {
-      title: `Delete ${plural(total, 'song', 'songs')} for good?`,
-      body: "This empties the trash. It can't be undone.",
+      title: `永久删除 ${plural(total, 'song', 'songs')} 吗？`,
+      body: "这会清空垃圾。它无法撤消。",
     };
   }
 
   function lyricsLine(looked, total) {
-    return `Looking for lyrics: ${fmtCount(looked)} of ${plural(total, 'song', 'songs')}.`;
+    return `寻找歌词：${plural(total, 'song', 'songs')}的${fmtCount(looked)}。`;
   }
 
   function lyricsDone(found, looked, stopped) {
-    return `Found lyrics for ${fmtCount(found)} of ${plural(looked, 'song', 'songs')}.${stopped ? ' Stopped.' : ''}`;
+    return `找到 ${plural(looked, 'song', 'songs')}.${stopped ? " 停了。" : ''} 的 ${fmtCount(found)} 的歌词`;
   }
 
   function chipHtml(id, label, n, hidden, active, esc) {
@@ -154,7 +154,7 @@
   function chipsHtml(counts, active, esc) {
     const c = counts || {};
     const kinds = KINDS.map(k => chipHtml(k, LABELS[k], Number(c[k]) || 0, !(Number(c[k]) > 0), active, esc)).join('');
-    return `<div class="ma-chips-wrap"><nav class="ma-chips" aria-label="What needs attention">`
+    return `<div class="ma-chips-wrap"><nav class="ma-chips" aria-label="需要注意">`
       + `${chipHtml('', WORDS.all, listTotal(c), false, active, esc)}${kinds}`
       + `<span class="ma-chip-gap" aria-hidden="true"></span>`
       + `${chipHtml('trash', WORDS.trash, Number(c.trash) || 0, false, active, esc)}</nav></div>`;
@@ -202,7 +202,7 @@
     const notes = arr(item.notes);
     const copies = arr(item.copies);
     return `<article class="ma-item" data-ma-row="${esc(rowId(item.kind, item.key))}">`
-      + '<div class="ma-item-text">'
+      + "<div class=\"ma-item-text\">"
       + `<h3 class="ma-title">${esc(item.title || '')}</h3>`
       + `${item.detail ? `<p class="ma-detail">${esc(item.detail)}</p>` : ''}`
       + `${item.why ? `<p class="ma-why">${esc(item.why)}</p>` : ''}`
@@ -211,33 +211,33 @@
       + '</div>'
       + `<div class="ma-fixes">${rowFixes(item).map(f => fixButton(item, f, main, esc)).join('')}</div>`
       + `<p class="ma-does" data-ma-does>${esc(main ? main.does || '' : '')}</p>`
-      + '<p class="ma-note" data-ma-note role="status"></p>'
+      + "<p class=\"ma-note\" data-ma-note role=\"status\"></p>"
       + '</article>';
   }
 
   // A row after its fix: a check only when the problem is gone; `undo` is `undo` (a mark) or
   // `undorun` (a Manage run)
   function settledHtml(item, words, how, esc) {
-    const icon = how.fixed ? '<svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>' : '';
+    const icon = how.fixed ? "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-check\"/></svg>" : '';
     return `<article class="ma-item is-settled${how.fixed ? ' is-fixed' : ''}" data-ma-row="${esc(rowId(item.kind, item.key))}">`
-      + `<p class="ma-settled">${icon}<span><strong>${esc(item.title || '')}</strong> ${esc(words)}</span></p>`
+      + `<p class="ma-settled">${icon}<span><strong>${esc(item.title || '')}</strong>${esc(words)}</span></p>`
       + `${how.undo ? `<button type="button" class="btn btn-ghost" data-ma-act="${how.undo}" ${rowAttrs(item, esc)}>${WORDS.undo}</button>` : ''}`
-      + '<p class="ma-note" data-ma-note role="status"></p></article>';
+      + "<p class=\"ma-note\" data-ma-note role=\"status\"></p></article>";
   }
 
   function trashRowHtml(row, esc) {
     const meta = [row.artist, row.album].filter(Boolean).join(' · ');
     const named = rowAttrs({ kind: 'trash', key: row.key }, esc);
     return `<article class="ma-item ma-trash-row" data-ma-row="${esc(rowId('trash', row.key))}">`
-      + '<div class="ma-item-text">'
+      + "<div class=\"ma-item-text\">"
       + `<h3 class="ma-title">${esc(row.title || '')}</h3>`
       + `${meta ? `<p class="ma-detail">${esc(meta)}</p>` : ''}`
       + `<p class="ma-why"><span class="ma-source" data-ma-source="${esc(row.source || '')}">${esc(sourceLabel(row))}</span>`
       + `<span>${esc(removedLine(row))}</span></p></div>`
-      + '<div class="ma-fixes">'
+      + "<div class=\"ma-fixes\">"
       + `<button type="button" class="btn" data-ma-act="trash" ${named} data-ma-do="restore">${WORDS.putBack}</button>`
       + `${row.blocksDownloads ? `<button type="button" class="btn btn-ghost" data-ma-act="trash" ${named} data-ma-do="allowDownloads">${WORDS.allow}</button>` : ''}`
-      + '</div><p class="ma-note" data-ma-note role="status"></p></article>';
+      + "</div><p class=\"ma-note\" data-ma-note role=\"status\"></p></article>";
   }
 
   function render(ctx) {
@@ -374,7 +374,7 @@
     }
 
     function trashSum() {
-      return `${plural(trashTotal(), 'song', 'songs')} in the trash`;
+      return `${plural(trashTotal(), 'song', 'songs')} 在垃圾箱中`;
     }
 
     function trashHtml() {
@@ -575,7 +575,7 @@
       const fallback = holdsFocus ? focusTargetForDrop(row) : null;
       dropRow(row);
       if (holdsFocus && fallback) {
-        if (!fallback.hasAttribute?.('tabindex') && !fallback.matches?.('button, a[href], input, select, textarea')) {
+        if (!fallback.hasAttribute?.('tabindex') && !fallback.matches?.("按钮、a[href]、输入、选择、文本区域")) {
           fallback.setAttribute?.('tabindex', '-1');
         }
         fallback.focus?.();
@@ -813,7 +813,7 @@
         const choice = await ctx.confirmAsk(
           fix.ask.title,
           fix.ask.body,
-          [{ id: 'go', label: fix.ask.go, danger: true }, { id: 'cancel', label: 'Cancel' }],
+          [{ id: 'go', label: fix.ask.go, danger: true }, { id: 'cancel', label: '取消' }],
           'cancel',
         );
         if (!alive() || choice !== 'go' || s.busy.has(id)) return;
@@ -904,7 +904,7 @@
       const choice = await ctx.confirmAsk(
         ask.title,
         ask.body,
-        [{ id: 'go', label: 'Delete for good', danger: true }, { id: 'cancel', label: 'Cancel' }],
+        [{ id: 'go', label: "永久删除", danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
       if (!alive() || choice !== 'go' || s.busy.has('empty')) return;

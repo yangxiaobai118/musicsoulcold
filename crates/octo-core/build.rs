@@ -25,20 +25,32 @@ fn main() {
         },
     };
     if !is_release(&version) {
-        panic!("the release version {version:?} is not a dated release like 2026.10.03 or 2026.10.03.2");
+        panic!("the release version {version:?} is not a release like 1.0.0 or 2026.10.03");
     }
     println!("cargo:rustc-env=OCTO_RELEASE_VERSION={version}");
 }
 
-/// `yyyy.MM.dd` or `yyyy.MM.dd.N`, optionally followed by `+build` metadata (which the
+/// A release version: upstream's dated `yyyy.MM.dd` (optionally `.N`) or this fork's semantic
+/// `major.minor.patch` (1.0.0 and on), optionally followed by `+build` metadata (which the
 /// User-Agent and the update check strip): the shape of a release tag.
 fn is_release(version: &str) -> bool {
     let tag = version.split('+').next().unwrap_or_default();
     let parts: Vec<&str> = tag.split('.').collect();
-    let widths_ok = match parts.as_slice() {
-        [y, m, d] => y.len() == 4 && m.len() == 2 && d.len() == 2,
-        [y, m, d, n] => y.len() == 4 && m.len() == 2 && d.len() == 2 && (1..=4).contains(&n.len()),
-        _ => false,
+    let all_digits = |ps: &[&str]| {
+        ps.iter()
+            .all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))
     };
-    widths_ok && parts.iter().all(|p| p.bytes().all(|b| b.is_ascii_digit()))
+    match parts.as_slice() {
+        // 1.0.0 (this fork) or upstream's dated 2026.10.03: three numeric parts.
+        [_, _, _] => all_digits(&parts),
+        // upstream's dated 2026.10.03.1
+        [y, m, d, n] => {
+            all_digits(&parts)
+                && y.len() == 4
+                && m.len() == 2
+                && d.len() == 2
+                && (1..=4).contains(&n.len())
+        }
+        _ => false,
+    }
 }

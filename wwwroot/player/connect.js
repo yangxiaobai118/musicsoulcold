@@ -74,7 +74,7 @@
               : /Mac OS X|Macintosh/.test(ua) ? 'Mac'
                 : /Linux/.test(ua) ? 'Linux'
                   : '';
-    return system ? `${browser} on ${system}` : browser;
+    return system ? `${browser} 在 ${system}` : browser;
   }
 
   function cleanName(name) {
@@ -529,7 +529,7 @@
 
     async function post(endpoint, body, { keepalive = false } = {}) {
       const url = client?.restUrl?.(endpoint) || '';
-      if (!url || !doFetch) throw codeError('Sign in first.', 40);
+      if (!url || !doFetch) throw codeError("首先登录。", 40);
       const res = await doFetch(url, {
         method: 'POST',
         headers: { ...deviceHeaders(identity), 'Content-Type': 'application/json' },
@@ -537,11 +537,11 @@
         credentials: 'same-origin',
         keepalive,
       });
-      if (!res.ok) throw codeError(`Server returned HTTP ${res.status}.`, 0);
+      if (!res.ok) throw codeError(`服务器返回 HTTP ${res.status}。`, 0);
       const env = (await res.json().catch(() => null))?.['subsonic-response'];
-      if (!env) throw codeError('Unexpected response from server.', 0);
+      if (!env) throw codeError("来自服务器的意外响应。", 0);
       if (env.status !== 'ok') {
-        const err = codeError(env.error?.message || 'Request failed.', Number(env.error?.code) || 0);
+        const err = codeError(env.error?.message || "请求失败。", Number(env.error?.code) || 0);
         if (STOP_CODES.has(err.code)) halt('stopped', 'signed_out');
         throw err;
       }
@@ -1006,9 +1006,9 @@
       if ((Number(view.activeRevision) || 0) <= selfActiveRevision) return;
       selfActiveRevision = Number(view.activeRevision) || 0;
       if (!engine.getSnapshot().playing) return;
-      const by = view.devices?.find(d => d.deviceId === view.activeDeviceId)?.name || 'another device';
+      const by = view.devices?.find(d => d.deviceId === view.activeDeviceId)?.name || "另一个设备";
       engine.pause();
-      onNotice?.(`Paused here. ${by} started playing`, { kind: 'elsewhere', byDeviceName: by });
+      onNotice?.(`这里暂停了。 ${by}开始播放`, { kind: 'elsewhere', byDeviceName: by });
     }
 
     function clearRemoteStart() {
@@ -1029,8 +1029,8 @@
       for (const check of Array.from(startWaiters)) check(snap);
     }
 
-    const BLOCKED = Object.freeze({ ok: false, errorCode: 'autoplay_blocked', message: 'This browser needs a click before it plays.' });
-    const NOT_PLAYABLE = Object.freeze({ ok: false, errorCode: 'not_playable', message: "This browser couldn't play that." });
+    const BLOCKED = Object.freeze({ ok: false, errorCode: 'autoplay_blocked', message: "该浏览器需要点击才能播放。" });
+    const NOT_PLAYABLE = Object.freeze({ ok: false, errorCode: 'not_playable', message: "该浏览器无法播放该内容。" });
 
     function started() {
       return new Promise(resolve => {
@@ -1241,7 +1241,7 @@
             const station = await resolveStation?.({ stationId: action.radioStationId, stationUuid: action.radioStationUuid });
             if (!wanted()) return quit();
             if (!station) {
-              mine.finish({ ok: false, errorCode: 'station_not_found', message: "This station isn't saved on the server." });
+              mine.finish({ ok: false, errorCode: 'station_not_found', message: "该电台未保存在服务器上。" });
               return null;
             }
             mine.started = true;
@@ -1272,8 +1272,8 @@
           const skipped = Number(action.skippedLocalCount) || 0;
           if (skipped > 0) {
             onNotice?.(skipped === 1
-              ? `1 song stayed on ${action.fromDeviceName || 'the other device'}: it's only on that device.`
-              : `${skipped} songs stayed on ${action.fromDeviceName || 'the other device'}: they're only on that device.`, { kind: 'skipped' });
+              ? `1 首歌曲保留在 ${action.fromDeviceName || "另一个设备"} 上：仅在该设备上。`
+              : `${skipped} 歌曲保留在 ${action.fromDeviceName || "另一个设备"} 上：它们仅位于该设备上。`, { kind: 'skipped' });
           }
           if (!play) {
             mine.finish({ ok: true });
@@ -1325,7 +1325,7 @@
 
     function pausedBy(command) {
       const action = command.action || {};
-      const by = String(action.byDeviceName || 'another device');
+      const by = String(action.byDeviceName || "另一个设备");
       if (action.reason === 'transfer_expired') {
         const moveId = String(action.commandId || '');
         if (run && !run.commandId) return;
@@ -1339,14 +1339,14 @@
       }
       if (action.reason === 'transferred') {
         engine.pause();
-        onNotice?.(`Playback moved to ${by}`, { kind: 'moved', byDeviceName: by, byDeviceId: String(command.fromDeviceId || '') });
+        onNotice?.(`播放移至 ${by}`, { kind: 'moved', byDeviceName: by, byDeviceId: String(command.fromDeviceId || '') });
         return;
       }
       if (!settings.pauseWhenElsewhere()) return;
       const snap = engine.getSnapshot();
       if (!snap.playing && !snap.loading) return;
       engine.pause();
-      onNotice?.(`Paused here. ${by} started playing`, { kind: 'elsewhere', byDeviceName: by });
+      onNotice?.(`这里暂停了。 ${by}开始播放`, { kind: 'elsewhere', byDeviceName: by });
     }
 
     function takeOver(command) {
@@ -1361,7 +1361,7 @@
 
     async function apply(command) {
       const action = command?.action || {};
-      if (!settings.enabled() && action.type !== 'pauseSystem') return { ok: false, errorCode: 'remote_off', message: 'Remote control is off on this browser.' };
+      if (!settings.enabled() && action.type !== 'pauseSystem') return { ok: false, errorCode: 'remote_off', message: "此浏览器上的远程控制已关闭。" };
       const snap = engine.getSnapshot();
       if (['play', 'jumpTo', 'playTracks', 'playRadio'].includes(action.type) || (action.type === 'togglePlay' && !snap.playing)) bump('superseded');
       switch (action.type) {
@@ -1440,7 +1440,7 @@
             tracks = await resolveTracks(ids.slice(wanted));
             startIndex = 0;
           }
-          if (!tracks.length) return { ok: false, errorCode: 'not_found', message: "Those songs aren't on this server." };
+          if (!tracks.length) return { ok: false, errorCode: 'not_found', message: "这些歌曲不在该服务器上。" };
           markRemoteStart();
           if (action.shuffle) {
             engine.setShuffle(true);
@@ -1484,7 +1484,7 @@
           return { ok: true };
         case 'playRadio': {
           const station = await resolveStation?.({ stationId: action.stationId, stationUuid: action.stationUuid });
-          if (!station) return { ok: false, errorCode: 'station_not_found', message: "This station isn't saved on the server." };
+          if (!station) return { ok: false, errorCode: 'station_not_found', message: "该电台未保存在服务器上。" };
           markRemoteStart();
           engine.playRadio(station);
           return started();
@@ -1493,7 +1493,7 @@
           engine.setSleepTimer('off');
           return { ok: true };
         default:
-          return { ok: false, errorCode: 'unsupported', message: 'This browser cannot do that yet.' };
+          return { ok: false, errorCode: 'unsupported', message: "该浏览器还不能做到这一点。" };
       }
     }
 

@@ -10,7 +10,7 @@ use serde::Deserialize;
 use super::Lang;
 
 /// Every compiled-in catalog file: its language, surface and text.
-pub(crate) const FILES: [(Lang, &str, &str); 8] = [
+pub(crate) const FILES: [(Lang, &str, &str); 12] = [
     (Lang::En, "shared", include_str!("../../i18n/shared/en.json")),
     (Lang::En, "family", include_str!("../../i18n/family/en.json")),
     (Lang::En, "player", include_str!("../../i18n/player/en.json")),
@@ -19,10 +19,14 @@ pub(crate) const FILES: [(Lang, &str, &str); 8] = [
     (Lang::Ru, "family", include_str!("../../i18n/family/ru.json")),
     (Lang::Ru, "player", include_str!("../../i18n/player/ru.json")),
     (Lang::Ru, "admin", include_str!("../../i18n/admin/ru.json")),
+    (Lang::Zh, "shared", include_str!("../../i18n/shared/zh.json")),
+    (Lang::Zh, "family", include_str!("../../i18n/family/zh.json")),
+    (Lang::Zh, "player", include_str!("../../i18n/player/zh.json")),
+    (Lang::Zh, "admin", include_str!("../../i18n/admin/zh.json")),
 ];
 
 /// One catalog file as written: sentences by key, and plurals by key and CLDR form.
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct CatalogFile {
     pub(crate) strings: BTreeMap<String, String>,
@@ -41,11 +45,12 @@ pub(crate) struct Table {
     plurals: HashMap<String, BTreeMap<String, String>>,
 }
 
-/// The English and Russian tables.
+/// The English, Russian and Chinese tables.
 #[derive(Debug, Default)]
 pub(crate) struct Tables {
     en: Table,
     ru: Table,
+    zh: Table,
 }
 
 impl Tables {
@@ -68,6 +73,7 @@ impl Tables {
     fn table(&self, lang: Lang) -> &Table {
         match lang {
             Lang::Ru => &self.ru,
+            Lang::Zh => &self.zh,
             _ => &self.en,
         }
     }
@@ -75,6 +81,7 @@ impl Tables {
     fn table_mut(&mut self, lang: Lang) -> &mut Table {
         match lang {
             Lang::Ru => &mut self.ru,
+            Lang::Zh => &mut self.zh,
             _ => &mut self.en,
         }
     }
@@ -103,6 +110,7 @@ impl Tables {
     fn written_in(lang: Lang) -> Lang {
         match lang {
             Lang::Ru => Lang::Ru,
+            Lang::Zh => Lang::Zh,
             _ => Lang::En,
         }
     }

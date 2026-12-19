@@ -128,10 +128,10 @@
         // Listeners go on this modal's own wrapper: the modal body element is shared by every
         // modal, so a listener on it would answer clicks in the next one too
         const html = `<div class="m-modal">
-          <p class="m-modal-lead">${esc(body)}</p>
-          <div class="m-modal-actions">
-            ${buttons.slice().reverse().map(b => `<button type="button" class="btn${b.primary ? ' btn-primary' : b.danger ? ' btn-danger' : ' btn-ghost'}" data-m-ask="${esc(b.id)}">${esc(b.label)}</button>`).join('')}
-          </div></div>`;
+<p class="m-modal-lead">${esc(body)}</p>
+<div class="m-modal-actions">
+${buttons.slice().reverse().map(b => `<button type="button" class="btn${b.primary ? ' btn-primary' : b.danger ? ' btn-danger' : ' btn-ghost'}" data-m-ask="${esc(b.id)}">${esc(b.label)}</button>`).join('')}
+ </div></div>`;
         openModal(title, html, bodyEl => {
           bodyEl.querySelector('.m-modal').addEventListener('click', ev => {
             const b = ev.target.closest('[data-m-ask]');
@@ -214,9 +214,9 @@
       const count = Number(target.count) || (Array.isArray(target.ids) ? target.ids.length : 1);
       const atLeast = Boolean(target.atLeast);
       const choice = await confirmAsk(
-        `Move ${core.countWords(count, atLeast, targetNouns[0], targetNouns[1])} to the library's trash?`,
-        'You can put them back from Needs attention, Trash.',
-        [{ id: 'go', label: 'Move to trash', danger: true }, { id: 'cancel', label: 'Cancel' }],
+        `将 ${core.countWords(count, atLeast, targetNouns[0], targetNouns[1])} 移至曲库的垃圾箱？`,
+        "你可以将它们从“需要注意”、“垃圾箱”中放回。",
+        [{ id: 'go', label: "移至垃圾箱", danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
       if (choice !== 'go' || destroyed) return false;
@@ -276,13 +276,13 @@
 
     function headHtml(active, controls) {
       return `
-        <header class="page-head m-head">
-          <h1>Library</h1>
-          <div class="m-control-line">
-            ${deps.libraryTabs(active)}
-            ${controls}
-          </div>
-        </header>`;
+ <header class="page-head m-head">
+ <h1>库</h1>
+<div class="m-control-line">
+${deps.libraryTabs(active)}
+ ${controls}
+</div>
+</header>`;
     }
 
     // ── Wiring ──────────────────────────────────────────────────────
@@ -315,7 +315,7 @@
       if (!pop) return;
       if (pop.el.contains(ev.target) || pop.anchor?.contains?.(ev.target)) return;
       const restoreFocus = Boolean(pop.el.contains?.(doc.activeElement))
-        && !ev.target?.closest?.('a[href], button, input, select, textarea, summary, label, [tabindex], [role="button"], [role="option"], [data-m-index]');
+        && !ev.target?.closest?.("a[href]、按钮、输入、选择、文本区域、摘要、标签、[tabindex]、[role=\"button\"]、[role=\"option\"]、[data-m-index]");
       closePop(restoreFocus);
     }
 
@@ -375,7 +375,7 @@
       stage.innerHTML = `${headHtml(name === 'trash' ? 'attention' : name, '')}<div class="m-mount" data-m-mount="${esc(name)}"></div>`;
       const box = stage.querySelector('[data-m-mount]');
       if (!view) {
-        box.innerHTML = '<div class="state-card"><h3>This part of the library is on its way</h3><p>It opens here in a coming update.</p></div>';
+        box.innerHTML = "<div class=\"state-card\"><h3>库的这一部分正在路上</h3><p>它将在即将到来的更新中在此处打开。</p></div>";
         mounted = { name, teardown: () => {} };
         return true;
       }
@@ -400,7 +400,7 @@
           signal: ctl ? ctl.signal : null,
         });
       } catch (err) {
-        box.innerHTML = `<div class="state-card is-error"><h3>Couldn't open this view</h3><p>${esc(core.errorWords(err))}</p></div>`;
+        box.innerHTML = `<div class="state-card is-error"><h3>无法打开此视图</h3><p>${esc(core.errorWords(err))}</p></div>`;
       }
       mounted = {
         name,
@@ -530,7 +530,7 @@
 
     function focusablesIn(container) {
       const raw = Array.from(container.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+        "a[href]、按钮：not（[禁用]）、输入：not（[禁用]）：not（[隐藏]）、选择：not（[禁用]）、文本区域：not（[禁用]）、摘要、[tabindex]：not（[tabindex =“-1”]）"
       )).filter(isFocusableVisible);
       const hasLayout = raw.some(n => n.offsetParent !== null && n.offsetParent !== undefined);
       return hasLayout ? raw.filter(n => n.offsetParent !== null) : raw;
@@ -542,7 +542,7 @@
       const el = doc.createElement('div');
       el.className = `m-pop m-pop-${kind}`;
       el.setAttribute('role', 'dialog');
-      el.setAttribute('aria-label', { filters: 'Filters', columns: 'Columns', more: 'More', bar: 'More actions' }[kind] || 'Options');
+      el.setAttribute('aria-label', { filters: '筛选', columns: '列', more: '更多', bar: "更多操作" }[kind] || '选项');
       el.innerHTML = html;
       el.addEventListener('keydown', ev => {
         if (ev.key !== 'Tab') return;
@@ -739,7 +739,7 @@
         const cleared = list ? list.reload() : false;
         deps.onRunCompleted?.({ hasList: Boolean(list), state: entry.state });
         const said = core.runView(entry.state).text;
-        announce(cleared ? `${said} The list changed, so the selection was cleared.` : said);
+        announce(cleared ? `${said} 列表已更改，因此选择被清除。` : said);
       } else if (entry.state.waiting && entry.state.waiting !== before.waiting) {
         // A change that starts waiting says so once, not on every poll.
         announce(core.runView(entry.state).text);
@@ -860,9 +860,9 @@
       const n = entry.state.changed;
       if (n > core.CONFIRM_ABOVE) {
         const choice = await confirmAsk(
-          `Put back changes to ${core.plural(n, 'song', 'songs')}?`,
-          `This puts back what that change did to ${core.plural(n, 'song', 'songs')}.`,
-          [{ id: 'go', label: 'Put back', primary: true }, { id: 'cancel', label: 'Cancel' }],
+          `将更改放回 ${core.plural(n, 'song', 'songs')}？`,
+          `这将恢复对 ${core.plural(n, 'song', 'songs')} 所做的更改。`,
+          [{ id: 'go', label: "放回去", primary: true }, { id: 'cancel', label: '取消' }],
           'cancel',
         );
         if (choice !== 'go') return;
@@ -890,10 +890,10 @@
       const s = entry.state;
       const row = item => `<li><strong>${esc(item.title || item.path || item.id || '')}</strong><span class="m-quiet">${esc(item.message || '')}</span></li>`;
       const parts = [];
-      if (s.failed.length) parts.push(`<h3 class="m-insp-h">Couldn't be changed (${esc(core.fmtCount(s.failedCount))})</h3><ul class="m-list-plain">${s.failed.map(row).join('')}</ul>`);
-      if (s.skipped.length) parts.push(`<h3 class="m-insp-h">Left as they were (${esc(core.fmtCount(s.skippedCount))})</h3><ul class="m-list-plain">${s.skipped.map(row).join('')}</ul>`);
-      if (s.changedSince.length) parts.push(`<h3 class="m-insp-h">Changed since (${esc(core.fmtCount(s.changedSinceCount))})</h3><ul class="m-list-plain">${s.changedSince.map(row).join('')}</ul>`);
-      openModal('Details', parts.join('') || '<p class="m-modal-lead">Nothing more to show.</p>', null, { wide: true });
+      if (s.failed.length) parts.push(`<h3 class="m-insp-h">无法更改(${esc(core.fmtCount(s.failedCount))})</h3><ul class="m-list-plain">${s.failed.map(row).join('')}</ul>`);
+      if (s.skipped.length) parts.push(`<h3 class="m-insp-h">保持原样 (${esc(core.fmtCount(s.skippedCount))})</h3><ul class="m-list-plain">${s.skipped.map(row).join('')}</ul>`);
+      if (s.changedSince.length) parts.push(`<h3 class="m-insp-h">自 (${esc(core.fmtCount(s.changedSinceCount))})</h3><ul class="m-list-plain">${s.changedSince.map(row).join('')}</ul> 更改`);
+      openModal('Details', parts.join('') || "<p class=\"m-modal-lead\">没有更多可显示的内容。</p>", null, { wide: true });
     }
 
     function runAction(entry, id) {
@@ -938,14 +938,14 @@
         const view = core.runView(state);
         const when = fmtDate(run.finishedAt || run.startedAt);
         return `<li class="m-run-row">
-          <div class="m-run-text"><strong>${esc(run.label || `Change to ${core.plural(Number(run.total) || 0, 'song', 'songs')}`)}</strong>
-          <span class="m-quiet">${esc([view.text, run.startedBy, when].filter(Boolean).join(' · '))}</span></div>
-          <div class="m-run-acts">${view.actions.filter(a => a.id !== 'details').map(a => `<button type="button" class="btn btn-sm" data-m-runlist="${esc(a.id)}" data-m-run-id="${esc(run.runId)}">${esc(a.label)}</button>`).join('')}</div>
-        </li>`;
+<div class="m-run-text"><strong>${esc(run.label || `改为${core.plural(Number(run.total) || 0, 'song', 'songs')}`)}</strong>
+<span class="m-quiet">${esc([view.text, run.startedBy, when].filter(Boolean).join(' · '))}</span></div>
+ <div class="m-run-acts">${view.actions.filter(a => a.id !== 'details').map(a => `<button type="button" class="btn btn-sm" data-m-runlist="${esc(a.id)}" data-m-run-id="${esc(run.runId)}">${esc(a.label)}</button>`).join('')}</div>
+</li>`;
       };
       openModal('Changes', `<div class="m-modal">${all.length
         ? `<ul class="m-run-list">${all.map(rowHtml).join('')}</ul>`
-        : '<p class="m-modal-lead">No library changes in the last 30 days.</p>'}</div>`, bodyEl => {
+        : "<p class=\"m-modal-lead\">过去 30 天内没有库更改。</p>"}</div>`, bodyEl => {
         bodyEl.querySelector('.m-modal').addEventListener('click', ev => {
           const btn = ev.target.closest('[data-m-runlist]');
           if (!btn) return;
@@ -1252,7 +1252,7 @@
         renderHeadRow();
         version += 1;
         paint(true);
-        announce(`${col.label} column ${pair.left} pixels`);
+        announce(`${col.label} 列 ${pair.left} 像素`);
       }
 
       function resetColumnWidth(colKey) {
@@ -1264,7 +1264,7 @@
         renderHeadRow();
         version += 1;
         paint(true);
-        if (col) announce(`${col.label} column reset to default width`);
+        if (col) announce(`${col.label} 列重置为默认宽度`);
       }
 
       function resetAllWidths(withUndo = false) {
@@ -1276,11 +1276,11 @@
         renderHeadRow();
         version += 1;
         paint(true);
-        announce('Column widths reset to default');
+        announce("列宽重置为默认值");
         if (withUndo) {
-          deps.toast?.('Column widths reset.', 'info', {
+          deps.toast?.("列宽重置。", 'info', {
             showArt: false,
-            actionLabel: 'Undo',
+            actionLabel: '撤消',
             onAction: () => {
               if (!alive) return;
               colWidths = { ...prev };
@@ -1356,25 +1356,25 @@
         const sorts = core.SORTS[kind] || [];
         const sortKnown = sorts.some(s => s.value === state.sort);
         controlsEl.innerHTML = `
-          <label class="m-search m-desk-only">
-            <svg class="ic" aria-hidden="true"><use href="#pi-search"/></svg>
-            <span class="sr-only">Filter ${esc(nouns[1])}</span>
-            <input type="search" data-m-text value="${esc(state.text)}" placeholder="Filter ${esc(nouns[1])}" autocomplete="off" />
-          </label>
-          <span class="m-active-chips m-desk-only">${chips.map(c => `<button type="button" class="pill active m-chip-on" data-m-chip-off="${c.id}" aria-label="Remove filter: ${esc(c.label)}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>${esc(c.label)}</button>`).join('')}${state.rules ? '<button type="button" class="pill active m-chip-on" data-m-rules-off aria-label="Remove the custom rules"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>Custom rules</button>' : ''}</span>
-          <button type="button" class="m-ctl" data-m-open="filters" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#pi-filter"/></svg>${n ? `Filters (${n})` : 'Filters'}</button>
-          <label class="m-sort"><span class="sr-only">Sort</span>
-            <select class="sort-select" data-m-sort>
-              ${sortKnown ? '' : `<option value="${esc(state.sort)}" selected>Custom order</option>`}
-              ${sorts.map(s => `<option value="${esc(s.value)}"${s.value === state.sort ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}
-            </select>
-          </label>
-          ${state.view === 'table' ? '<button type="button" class="m-ctl m-desk-only" data-m-open="columns" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#pi-columns"/></svg>Columns</button>' : ''}
-          ${caps.canManage ? `<button type="button" class="m-ctl${selectMode || sel.count() > 0 ? ' is-active' : ''}" data-m-toggle-select aria-pressed="${selectMode || sel.count() > 0}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>Select</button>` : ''}
-          <button type="button" class="icon-btn icon-btn-sm m-ctl-more" data-m-open="more" aria-haspopup="dialog" aria-expanded="false" aria-label="More"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>
-          <div class="m-switch" role="radiogroup" aria-label="View">
-            ${['grid', 'table'].map(v => `<button type="button" role="radio" class="m-switch-opt${state.view === v ? ' is-on' : ''}" aria-checked="${state.view === v}" data-m-view="${v}" aria-label="${v === 'grid' ? 'Grid' : 'Table'}"><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg><svg class="ic" aria-hidden="true"><use href="#${v === 'grid' ? 'pi-grid' : 'pi-rows'}"/></svg></button>`).join('')}
-          </div>`;
+ <label class="m-search m-desk-only">
+ <svg class="ic" aria-hidden="true"><use href="#pi-search"/></svg>
+<span class="sr-only">筛选${esc(nouns[1])}</span>
+<input type="search" data-m-text value="${esc(state.text)}" placeholder="过滤器 ${esc(nouns[1])}" autocomplete="off" />
+</label>
+ <span class="m-active-chips m-desk-only">${chips.map(c => `<button type="button" class="pill active m-chip-on" data-m-chip-off="${c.id}" aria-label="删除过滤器： ${esc(c.label)}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>${esc(c.label)}</button>`).join('')}${state.rules ? "<button type=\"button\" class=\"pill active m-chip-on\" data-m-rules-off aria-label=\"移除自定义规则\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-check\"/></svg>自定义规则</button>" : ''}</span>
+<button type="button" class="m-ctl" data-m-open="filters" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#pi-filter"/></svg>${n ? `过滤器 (${n})` : 'Filters'}</button>
+ <label class="m-sort"><span class="sr-only">排序</span>
+<select class="sort-select" data-m-sort>
+${sortKnown ? '' : `<option value="${esc(state.sort)}" selected>定制订单</option>`}
+${sorts.map(s => `<option value="${esc(s.value)}"${s.value === state.sort ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}
+ </select>
+</label>
+${state.view === 'table' ? "<button type=\"button\" class=\"m-ctl m-desk-only\" data-m-open=\"columns\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-columns\"/></svg>列</button>" : ''}
+${caps.canManage ? `<button type="button" class="m-ctl${selectMode || sel.count() > 0 ? ' is-active' : ''}" data-m-toggle-select aria-pressed="${selectMode || sel.count() > 0}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>选择</button>` : ''}
+ <button type="button" class="icon-btn icon-btn-sm m-ctl-more" data-m-open="more" aria-haspopup="dialog" aria-expanded="false" aria-label="更多"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>
+<div class="m-switch" role="radiogroup" aria-label="视图">
+${['grid', 'table'].map(v => `<button type="button" role="radio" class="m-switch-opt${state.view === v ? ' is-on' : ''}" aria-checked="${state.view === v}" data-m-view="${v}" aria-label="${v === 'grid' ? 'Grid' : 'Table'}"><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg><svg class="ic" aria-hidden="true"><use href="#${v === 'grid' ? 'pi-grid' : 'pi-rows'}"/></svg></button>`).join('')}
+</div>`;
       }
 
       function syncStickyHead() {
@@ -1417,19 +1417,19 @@
         const sortKey = state.sort.split(',')[0] || '';
         const cols = columns();
         headRow.innerHTML = `
-          <div class="m-cell m-c-check" role="columnheader"><button type="button" role="checkbox" aria-checked="${checkedState}" class="m-check${allOn ? ' is-on' : someOn ? ' is-some' : ''}" data-m-headcheck aria-label="${allOn ? 'Clear the selection' : `Select the loaded ${esc(nouns[1])}`}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg></button></div>
-          ${cols.map((col, idx) => {
+<div class="m-cell m-c-check" role="columnheader"><button type="button" role="checkbox" aria-checked="${checkedState}" class="m-check${allOn ? ' is-on' : someOn ? ' is-some' : ''}" data-m-headcheck aria-label="${allOn ? "清除选择" : `选择加载的${esc(nouns[1])}`}"><svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg></button></div>
+${cols.map((col, idx) => {
             const sorted = col.sort && (sortKey === col.sort || sortKey === `-${col.sort}`);
             const dir = sorted ? (sortKey.startsWith('-') ? 'descending' : 'ascending') : 'none';
             const label = col.sort ? `<button type="button" class="m-colhead" data-m-sortcol="${col.key}">${esc(col.label)}${sorted ? `<svg class="ic m-sort-dir${dir === 'descending' ? ' is-down' : ''}" aria-hidden="true"><use href="#pi-chev-up"/></svg>` : ''}</button>` : `<span class="m-colhead">${esc(col.label)}</span>`;
             const bounds = core.columnBounds(kind, col.key);
             const curW = colWidths[col.key] || bounds.min;
             const resizer = idx < cols.length - 1
-              ? `<span class="m-col-resize" role="separator" aria-orientation="vertical" aria-label="Resize ${esc(col.label)} column" aria-valuemin="${bounds.min}" aria-valuemax="${bounds.max}" aria-valuenow="${curW}" tabindex="0" data-m-resize="${col.key}" title="Drag to resize · Double-click to reset"></span>`
+              ? `<span class="m-col-resize" role="separator" aria-orientation="vertical" aria-label="调整大小 ${esc(col.label)} 专栏" aria-valuemin="${bounds.min}" aria-valuemax="${bounds.max}" aria-valuenow="${curW}" tabindex="0" data-m-resize="${col.key}" title="拖动调整大小，双击重置"></span>`
               : '';
             return `<div class="m-cell m-c-${col.key}${col.num ? ' is-num' : ''}" role="columnheader" data-m-col-cell="${col.key}" aria-sort="${dir}">${label}${resizer}</div>`;
           }).join('')}
-          <div class="m-cell m-c-act" role="columnheader"><span class="sr-only">Play</span></div>`;
+ <div class="m-cell m-c-act" role="columnheader"><span class="sr-only">播放</span></div>`;
         if (restoreSel) headRow.querySelector?.(restoreSel)?.focus?.({ preventScroll: true });
         syncStickyHead();
       }
@@ -1438,18 +1438,18 @@
         const total = model.total();
         const parts = [];
         if (model.started() && !error) parts.push(`<span class="page-count">${esc(core.countWords(total, model.totalAtLeast(), nouns[0], nouns[1]))}</span>`);
-        if (state.view === 'grid' && model.loadedCount() && !sel.count()) parts.push('<button type="button" class="m-link" data-m-select-mode>Select</button>');
-        if (error) parts.push(`<span class="m-status-error" role="alert">${esc(error)}</span><button type="button" class="btn btn-sm" data-m-retry>Try again</button>`);
+        if (state.view === 'grid' && model.loadedCount() && !sel.count()) parts.push("<button type=\"button\" class=\"m-link\" data-m-select-mode>选择</button>");
+        if (error) parts.push(`<span class="m-status-error" role="alert">${esc(error)}</span><button type="button" class="btn btn-sm" data-m-retry>重试</button>`);
         statusEl.innerHTML = parts.join('');
         const empty = model.started() && !loading && !error && model.loadedCount() === 0 && !model.hasMore();
         emptyEl.hidden = !empty;
         if (empty) {
           const filtered = core.filterCount(state) > 0;
           emptyEl.innerHTML = `<div class="state-card">
-            <h3>${filtered ? 'No results' : `No ${esc(nouns[1])} yet`}</h3>
-            <p>${filtered ? `No ${esc(nouns[1])} match these filters.` : `${esc(LIST_LABELS[kind])} appear once a library scan finds music.`}</p>
-            ${filtered ? '<button type="button" class="btn" data-m-clear-filters>Clear filters</button>' : ''}
-          </div>`;
+<h3>${filtered ? "没有结果" : `还没有${esc(nouns[1])}`}</h3>
+<p>${filtered ? `没有 ${esc(nouns[1])} 与这些过滤器匹配。` : `一旦库扫描找到音乐，${esc(LIST_LABELS[kind])}就会出现。`}</p>
+ ${filtered ? "<button type=\"button\" class=\"btn\" data-m-clear-filters>清除滤镜</button>" : ''}
+</div>`;
         }
       }
 
@@ -1497,8 +1497,8 @@
 
       function flagsHtml(item) {
         const flags = [];
-        if (item.missing) flags.push('<span class="m-flag">Missing</span>');
-        if (item.readError) flags.push('<span class="m-flag">Can\'t be read</span>');
+        if (item.missing) flags.push("<span class=\"m-flag\">失踪</span>");
+        if (item.readError) flags.push("<span class=\"m-flag\">无法读取</span>");
         return flags.join('');
       }
 
@@ -1540,14 +1540,14 @@
         const title = cellText('title', item);
         const cls = `m-row${on ? ' is-selected' : ''}${i === active ? ' is-active' : ''}${item.missing ? ' is-missing' : ''}`;
         const check = `<div class="m-cell m-c-check" role="gridcell" data-m-check><span class="m-check${on ? ' is-on' : ''}" aria-hidden="true"><svg class="ic"><use href="#pi-check"/></svg></span></div>`;
-        const menuBtn = `<button type="button" class="icon-btn icon-btn-sm m-row-menu" data-m-row-menu="${i}" tabindex="-1" aria-label="More actions for ${esc(title)}" title="More actions"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>`;
-        const play = `<div class="m-cell m-c-act" role="gridcell"><button type="button" class="icon-btn icon-btn-sm m-play" data-m-play="${i}" tabindex="-1" aria-label="Play ${esc(title)}"><svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg></button>${menuBtn}</div>`;
+        const menuBtn = `<button type="button" class="icon-btn icon-btn-sm m-row-menu" data-m-row-menu="${i}" tabindex="-1" aria-label="更多行动 ${esc(title)}" title="更多操作"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>`;
+        const play = `<div class="m-cell m-c-act" role="gridcell"><button type="button" class="icon-btn icon-btn-sm m-play" data-m-play="${i}" tabindex="-1" aria-label="播放 ${esc(title)}"><svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg></button>${menuBtn}</div>`;
         if (isPhone()) {
           const isSong = kind === 'song';
           const now = isSong ? deps.nowPlaying?.() : null;
           const playing = now && String(now.id) === id ? ` is-playing${now.playing ? '' : ' is-paused'}` : '';
-          const loved = item.starred ? '<svg class="ic track-loved is-on" role="img" aria-label="Favorite"><use href="#pi-heart-fill"/></svg>' : '';
-          const bars = isSong ? '<span class="m-now" aria-hidden="true"><span class="eq-bars"><i></i><i></i><i></i></span></span>' : '';
+          const loved = item.starred ? "<svg class=\"ic track-loved is-on\" role=\"img\" aria-label=\"喜欢\"><use href=\"#pi-heart-fill\"/></svg>" : '';
+          const bars = isSong ? "<span class=\"m-now\" aria-hidden=\"true\"><span class=\"eq-bars\"><i></i><i></i><i></i></span></span>" : '';
           const end = isSong ? `<div class="m-cell m-c-len" role="gridcell">${esc(cellText('duration', item))}</div><div class="m-cell m-c-act" role="gridcell">${menuBtn}</div>` : play;
           return `<div class="${cls} is-two${playing}" role="row" id="${rowId(i)}" aria-rowindex="${i + 2}" aria-selected="${on}" data-m-index="${i}" data-m-id="${esc(id)}" data-m-measure style="transform:translateY(${top}px)">
             ${check}
@@ -1576,15 +1576,15 @@
 
       function cardHtml(i) {
         const item = model.itemAt(i);
-        if (!item) return '<div class="m-card is-skeleton" role="gridcell" aria-hidden="true"><div class="m-card-art"></div><span class="sk-line"></span></div>';
+        if (!item) return "<div class=\"m-card is-skeleton\" role=\"gridcell\" aria-hidden=\"true\"><div class=\"m-card-art\"></div><span class=\"sk-line\"></span></div>";
         const id = String(item.id);
         const on = sel.has(id);
         const title = cellText('title', item);
         return `<div class="m-card${on ? ' is-selected' : ''}${i === active ? ' is-active' : ''}" role="gridcell" id="${rowId(i)}" aria-selected="${on}" data-m-index="${i}" data-m-id="${esc(id)}">
           <div class="m-card-art${kind === 'artist' ? ' is-round' : ''}">${thumbHtml(item, 320)}
             <span class="m-check${on ? ' is-on' : ''}" data-m-check aria-hidden="true"><svg class="ic"><use href="#pi-check"/></svg></span>
-            <button type="button" class="m-card-menu" data-m-row-menu="${i}" tabindex="-1" aria-label="More actions for ${esc(title)}" title="More actions"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>
-            <button type="button" class="m-card-play" data-m-play="${i}" tabindex="-1" aria-label="Play ${esc(title)}"><svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg></button>
+            <button type="button" class="m-card-menu" data-m-row-menu="${i}" tabindex="-1" aria-label="更多行动 ${esc(title)}" title="更多操作"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>
+            <button type="button" class="m-card-play" data-m-play="${i}" tabindex="-1" aria-label="播放 ${esc(title)}"><svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg></button>
           </div>
           <div class="m-card-title">${esc(title)}${flagsHtml(item)}</div>
           <div class="m-card-sub">${esc(subText(item))}</div>
@@ -1823,7 +1823,7 @@
       // ── Selection ─────────────────────────────────────────────────
       function announceCount() {
         const n = sel.count();
-        announce(n ? `${core.fmtCount(n)} selected` : 'Selection cleared');
+        announce(n ? `已选择 ${core.fmtCount(n)}` : "已清除选择");
       }
 
       function syncSelectButton() {
@@ -1970,20 +1970,20 @@
 
       function barActions() {
         const n = sel.count();
-        const out = [{ id: 'play', label: 'Play', icon: 'pi-play' }];
-        if (kind !== 'artist') out.push({ id: 'playlist', label: 'Add to playlist', icon: 'pi-plus' });
+        const out = [{ id: 'play', label: '播放', icon: 'pi-play' }];
+        if (kind !== 'artist') out.push({ id: 'playlist', label: "添加到播放列表", icon: 'pi-plus' });
         const hearted = allHearted();
-        out.push({ id: 'heart', label: hearted ? 'Remove heart' : 'Heart', icon: hearted ? 'pi-heart-fill' : 'pi-heart' });
+        out.push({ id: 'heart', label: hearted ? "去掉心" : 'Heart', icon: hearted ? 'pi-heart-fill' : 'pi-heart' });
         if (caps.canManage) {
           if (kind !== 'artist') {
-            out.push({ id: 'edit', label: 'Edit tags', icon: 'pi-pencil' });
-            out.push({ id: 'cover', label: 'Fix cover', icon: 'pi-image' });
-            out.push({ id: 'lookup', label: 'Look up', icon: 'pi-search' });
+            out.push({ id: 'edit', label: "编辑标签", icon: 'pi-pencil' });
+            out.push({ id: 'cover', label: "固定盖", icon: 'pi-image' });
+            out.push({ id: 'lookup', label: "抬头看", icon: 'pi-search' });
           }
           if (kind === 'artist' && n === 1) out.push({ id: 'picture', label: 'Picture', icon: 'pi-image' });
           if (kind === 'artist' && !sel.isAll() && n >= 2 && n <= 50) out.push({ id: 'merge', label: 'Merge', icon: 'pi-merge' });
-          if (kind === 'song' && !sel.isAll() && n <= core.MAX_ENTRIES) out.push({ id: 'split', label: 'Split artist', icon: 'pi-merge' });
-          if (kind !== 'artist') out.push({ id: 'remove', label: 'Remove', icon: 'pi-trash' });
+          if (kind === 'song' && !sel.isAll() && n <= core.MAX_ENTRIES) out.push({ id: 'split', label: "分裂艺人", icon: 'pi-merge' });
+          if (kind !== 'artist') out.push({ id: 'remove', label: '移除', icon: 'pi-trash' });
         }
         return out;
       }
@@ -2003,20 +2003,20 @@
           barEl = doc.createElement('div');
           barEl.className = 'm-bar';
           barEl.setAttribute('role', 'toolbar');
-          barEl.setAttribute('aria-label', 'Selected items');
+          barEl.setAttribute('aria-label', "所选项目");
           barEl.addEventListener('click', onBarClick);
         }
         const actions = barActions();
         const total = model.total();
         barEl.innerHTML = `
-          <span class="m-bar-count">${esc(`${core.fmtCount(n)}${sel.atLeast() ? '+' : ''} selected`)}</span>
-          ${offerAll && !sel.isAll() ? `<button type="button" class="m-link m-bar-all" data-m-bar="all">Select all ${esc(core.fmtCount(total))}${model.totalAtLeast() ? '+' : ''} matches</button>` : ''}
-          <span class="m-bar-status" data-m-bar-status role="status">${esc(preparing)}</span>
-          <div class="m-bar-actions">
-            ${actions.map((a, i) => `<button type="button" class="m-bar-btn${i >= 3 ? ' m-bar-extra' : ''}" data-m-bar="${a.id}"><svg class="ic" aria-hidden="true"><use href="#${a.icon}"/></svg><span>${esc(a.label)}</span></button>`).join('')}
-            ${actions.length > 3 ? '<button type="button" class="m-bar-btn m-bar-more" data-m-bar="more" aria-label="More actions" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>' : ''}
-          </div>
-          <button type="button" class="btn btn-sm m-bar-done" data-m-bar="done">Done</button>`;
+<span class="m-bar-count">${esc(`已选择${core.fmtCount(n)}${sel.atLeast() ? '+' : ''}`)}</span>
+${offerAll && !sel.isAll() ? `<button type="button" class="m-link m-bar-all" data-m-bar="all">选择所有${esc(core.fmtCount(total))}${model.totalAtLeast() ? '+' : ''}匹配项</button>` : ''}
+<span class="m-bar-status" data-m-bar-status role="status">${esc(preparing)}</span>
+ <div class="m-bar-actions">
+${actions.map((a, i) => `<button type="button" class="m-bar-btn${i >= 3 ? ' m-bar-extra' : ''}" data-m-bar="${a.id}"><svg class="ic" aria-hidden="true"><use href="#${a.icon}"/></svg><span>${esc(a.label)}</span></button>`).join('')}
+${actions.length > 3 ? '<button type="button" class="m-bar-btn m-bar-more" data-m-bar="more" aria-label="更多操作" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>' : ''}
+</div>
+<button type="button" class="btn btn-sm m-bar-done" data-m-bar="done">完成</button>`;
         placeBar();
         syncRunSurfaces();
       }
@@ -2079,7 +2079,7 @@
             if (cursor !== null && cursor !== undefined) p.cursor = cursor;
             return p;
           };
-          barStatus(`Getting ${core.countWords(matched, atLeast, nouns[0], nouns[1])} ready to play...`);
+          barStatus(`正在 ${core.countWords(matched, atLeast, nouns[0], nouns[1])} 准备开始播放...`);
           try {
             const items = await core.collectForQueue((cursor, signal) => api.list(params(cursor), { signal }), {
               exclude: snap.excludeIds,
@@ -2128,13 +2128,13 @@
       }
 
       function preparingWords(part, parts) {
-        barStatus(`Preparing ${core.countWords(sel.count(), sel.atLeast(), nouns[0], nouns[1])}... part ${part} of ${parts}`);
+        barStatus(`正在准备 ${parts} 的 ${core.countWords(sel.count(), sel.atLeast(), nouns[0], nouns[1])}...部分 ${part}`);
       }
 
       function bulkWords(res, verb) {
         const done = Number(res?.done ?? 0);
         const failed = Array.isArray(res?.failed) ? res.failed.length : Number(res?.failed || 0);
-        return { done, failed, text: `${verb(done)}${failed ? ` ${core.fmtCount(failed)} couldn't be changed.` : ''}` };
+        return { done, failed, text: `${verb(done)}${failed ? ` ${core.fmtCount(failed)} 无法更改。` : ''}` };
       }
 
       async function heartSelection() {
@@ -2145,8 +2145,8 @@
           const stamp = action === 'star' ? new Date().toISOString() : undefined;
           for (const it of selectedLoaded()) it.starred = stamp;
           const words = bulkWords(res, done => (action === 'star'
-            ? `Added ${core.plural(done, nouns[0], nouns[1])} to Favorites.`
-            : `Removed ${core.plural(done, nouns[0], nouns[1])} from Favorites.`));
+            ? `将 ${core.plural(done, nouns[0], nouns[1])} 添加到收藏。`
+            : `从收藏中删除了 ${core.plural(done, nouns[0], nouns[1])}。`));
           toast(words.text, words.failed && !words.done ? 'error' : 'info', { showArt: false });
           version += 1;
           paint(true);
@@ -2163,12 +2163,12 @@
         // A smart playlist fills itself from its rules, so songs can't be added to it by hand
         const mine = (deps.playlists() || []).filter(p => (!p.owner || p.owner === user) && p.octoSmart !== true);
         const html = `<div class="m-modal">
-          ${mine.length ? `<div class="modal-list">${mine.map(p => `<button type="button" class="modal-option" data-m-pl="${esc(p.id)}" data-m-pl-name="${esc(p.name)}"><span>${esc(p.name)}</span><span class="m-quiet">${esc(core.plural(Number(p.songCount) || 0, 'song', 'songs'))}</span></button>`).join('')}</div>` : '<p class="m-modal-lead">You have no playlist of your own yet. Make one here.</p>'}
-          <form class="m-new-pl" data-m-new-pl>
-            <label class="field"><span>New playlist</span><input type="text" data-m-new-pl-name autocomplete="off" placeholder="Name" /></label>
-            <button type="submit" class="btn btn-primary">Make it and add</button>
-          </form></div>`;
-        openModal('Add to playlist', html, bodyEl => {
+${mine.length ? `<div class="modal-list">${mine.map(p => `<button type="button" class="modal-option" data-m-pl="${esc(p.id)}" data-m-pl-name="${esc(p.name)}"><span>${esc(p.name)}</span><span class="m-quiet">${esc(core.plural(Number(p.songCount) || 0, 'song', 'songs'))}</span></button>`).join('')}</div>` : "<p class=\"m-modal-lead\">你还没有自己的播放列表。在这里做一个。</p>"}
+<form class="m-new-pl" data-m-new-pl>
+<label class="field"><span>新播放列表</span><input type="text" data-m-new-pl-name autocomplete="off" placeholder="名称" /></label>
+<button type="submit" class="btn btn-primary">制作并添加</button>
+</form></div>`;
+        openModal("添加到播放列表", html, bodyEl => {
           bodyEl.querySelector('.m-modal').addEventListener('click', ev => {
             const b = ev.target.closest('[data-m-pl]');
             if (!b) return;
@@ -2194,7 +2194,7 @@
         const plan = core.planSelection(sel.snapshot());
         try {
           const res = await core.runWithSelection(api, plan, (f, o) => api.bulk({ kind, action: 'addToPlaylist', playlistId, ...f }, o), { stagedKey: 'stage', onPart: preparingWords });
-          const words = bulkWords(res, done => `Added ${core.plural(done, 'song', 'songs')} to ${name}.`);
+          const words = bulkWords(res, done => `将 ${core.plural(done, 'song', 'songs')} 添加到 ${name}。`);
           toast(words.text, words.failed && !words.done ? 'error' : 'info', { showArt: false });
           if (deps.refreshPlaylists) deps.refreshPlaylists();
         } catch (err) {
@@ -2552,23 +2552,23 @@
       function filtersHtml() {
         const chips = core.chipsFor(kind, isAdmin);
         return `
-          <label class="m-search m-pop-search">
-            <svg class="ic" aria-hidden="true"><use href="#pi-search"/></svg>
-            <span class="sr-only">Filter ${esc(nouns[1])}</span>
-            <input type="search" data-m-pop-text value="${esc(state.text)}" placeholder="Filter ${esc(nouns[1])}" autocomplete="off" />
-          </label>
-          <div class="m-pop-h">Show only</div>
-          <div class="m-chip-grid">
-            ${chips.map(c => {
+ <label class="m-search m-pop-search">
+ <svg class="ic" aria-hidden="true"><use href="#pi-search"/></svg>
+<span class="sr-only">筛选${esc(nouns[1])}</span>
+ <input type="search" data-m-pop-text value="${esc(state.text)}" placeholder="过滤器 ${esc(nouns[1])}" autocomplete="off" />
+ </label>
+ <div class="m-pop-h">仅显示</div>
+ <div class="m-chip-grid">
+${chips.map(c => {
               const on = state.chips.includes(c.id);
               return `<button type="button" class="pill${on ? ' active' : ''}" aria-pressed="${on}" data-m-chip="${c.id}">${on ? '<svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>' : ''}${esc(c.label)}</button>`;
             }).join('')}
-          </div>
-          ${state.rules ? '<div class="m-pop-row"><span>Custom rules</span><button type="button" class="m-link" data-m-rules-off>Remove</button></div>' : ''}
-          <div class="m-pop-foot">
-            <button type="button" class="btn btn-ghost btn-sm" data-m-clear-filters${core.filterCount(state) ? '' : ' disabled'}>Clear all</button>
-            <button type="button" class="btn btn-sm" data-m-save-smart>Save as smart playlist</button>
-          </div>`;
+</div>
+${state.rules ? "<div class=\"m-pop-row\"><span>自定义规则</span><button type=\"button\" class=\"m-link\" data-m-rules-off>删除</button></div>" : ''}
+ <div class="m-pop-foot">
+ <button type="button" class="btn btn-ghost btn-sm" data-m-clear-filters${core.filterCount(state) ? '' : ' disabled'}>全部清除</button>
+<button type="button" class="btn btn-sm" data-m-save-smart>另存为智能播放列表</button>
+</div>`;
       }
 
       function openFilters(anchorBtn) {
@@ -2634,7 +2634,7 @@
 
       function openColumns(anchorBtn) {
         const all = core.columnsFor(kind, isAdmin);
-        const artLabel = kind === 'artist' ? 'Artwork' : 'Album art';
+        const artLabel = kind === 'artist' ? 'Artwork' : "专辑封面";
         const hasVisibleCustomWidths = () => columns().some(c => colWidths[c.key] !== undefined);
         const relayoutAnchored = mutate => {
           let anchorId = null;
@@ -2656,19 +2656,19 @@
           if (anchorId !== null) bringTo(anchorId, anchorTop);
         };
         const html = `
-          <div class="m-pop-scroll">
-            <div class="m-pop-h">Display</div>
-            <div class="m-pop-list">
-              <label class="m-pop-check"><input type="checkbox" data-m-art${showArt ? ' checked' : ''} /><span>${esc(artLabel)}</span></label>
-            </div>
-            <div class="m-pop-sep" role="separator"></div>
-            <div class="m-pop-h">Columns</div>
-            <div class="m-pop-list">${all.map(c => `
+ <div class="m-pop-scroll">
+ <div class="m-pop-h">显示</div>
+ <div class="m-pop-list">
+ <label class="m-pop-check"><input type="checkbox" data-m-art${showArt ? ' checked' : ''} /><span>${esc(artLabel)}</span></label>
+</div>
+ <div class="m-pop-sep" role="separator"></div>
+<div class="m-pop-h">列</div>
+<div class="m-pop-list">${all.map(c => `
               <label class="m-pop-check${c.fixed ? ' is-disabled' : ''}"><input type="checkbox" data-m-col="${c.key}"${state.cols.includes(c.key) ? ' checked' : ''}${c.fixed ? ' disabled' : ''} /><span>${esc(c.label)}</span></label>`).join('')}</div>
-          </div>
-          <div class="m-pop-foot m-pop-col-foot" data-m-widths-foot${hasVisibleCustomWidths() ? '' : ' hidden'}>
-            <button type="button" class="btn btn-ghost btn-sm" data-m-reset-widths>Reset column widths</button>
-          </div>`;
+ </div>
+ <div class="m-pop-foot m-pop-col-foot" data-m-widths-foot${hasVisibleCustomWidths() ? '' : ' hidden'}>
+ <button type="button" class="btn btn-ghost btn-sm" data-m-reset-widths>重置列宽</button>
+</div>`;
         openPop('columns', anchorBtn, html, el => {
           const syncFoot = () => {
             const foot = el.querySelector('[data-m-widths-foot]');
@@ -2706,7 +2706,7 @@
       function openMore(anchorBtn) {
         const items = [];
         if (!sel.count()) items.push(['select', 'Select']);
-        items.push(['smart', 'Save as smart playlist']);
+        items.push(['smart', "另存为智能播放列表"]);
         if (caps.canManage) items.push(['changes', 'Changes']);
         openPop('more', anchorBtn, `<div class="m-pop-list">${items.map(([id, label]) => `<button type="button" class="m-pop-item" data-m-more="${id}">${esc(label)}</button>`).join('')}</div>`, el => {
           el.addEventListener('click', ev => {
@@ -2899,7 +2899,7 @@
         if (!pl || destroyed || !container.isConnected || !isCurrent()) return;
         const actions = container.querySelector('.detail-actions');
         if (!actions || actions.querySelector('[data-m-edit-rules]')) return;
-        actions.insertAdjacentHTML('afterbegin', `<a class="btn in-more" data-m-edit-rules href="#/smart/${encodeURIComponent(String(playlistId))}"><svg class="ic" aria-hidden="true"><use href="#pi-sliders"/></svg>Edit rules</a>`);
+        actions.insertAdjacentHTML('afterbegin', `<a class="btn in-more" data-m-edit-rules href="#/smart/${encodeURIComponent(String(playlistId))}"><svg class="ic" aria-hidden="true"><use href="#pi-sliders"/></svg>编辑规则</a>`);
       } catch {
         // a manual playlist has no rules to edit
       }

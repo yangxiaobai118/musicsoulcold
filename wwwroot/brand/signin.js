@@ -10,11 +10,11 @@
 
   var WORDS = {
     strings: {
-      'shared.signin.show_password': 'Show password',
-      'shared.signin.hide_password': 'Hide password',
-      'shared.signin.show_api_key': 'Show API key',
-      'shared.signin.hide_api_key': 'Hide API key'
-    },
+    "shared.signin.show_password": "显示密码",
+    "shared.signin.hide_password": "隐藏密码",
+    "shared.signin.show_api_key": "显示 API 密钥",
+    "shared.signin.hide_api_key": "隐藏 API 密钥"
+  },
     plurals: {}
   };
 
@@ -108,7 +108,7 @@
   function matchScreen() {
     var density = window.devicePixelRatio || 1;
     document.documentElement.style.setProperty('--hz-dpr', String(density));
-    window.matchMedia(`(resolution: ${density}dppx)`).addEventListener('change', matchScreen, { once: true });
+    window.matchMedia(`（分辨率：${density}dppx）`).addEventListener('change', matchScreen, { once: true });
   }
   matchScreen();
 })();

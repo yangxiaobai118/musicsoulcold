@@ -19,7 +19,7 @@ const LOADER = read('../../i18n/i18n.js');
 const FAMILY_PAGES = ['../../family/index.html', '../../family/join.html', '../../family/signin.html'];
 
 function unpinned(html) {
-  return html.replace(/(<html[^>]*?) data-i18n-lang="en"/, '$1');
+  return html.replace(/(<html[^>]*?) data-i18n-lang="[^"]*"/, '$1');
 }
 
 async function loaderOn(html, { stored = null, search = '' } = {}) {
@@ -50,17 +50,17 @@ async function loaderOn(html, { stored = null, search = '' } = {}) {
   return { i18n: context.OctoI18n, doc, fetched, warnings, errors, saved: () => saved };
 }
 
-test('the dashboard and the player pin English on their <html>, and read English with octo.language=ru', async () => {
+test('the dashboard and the player pin Chinese on their <html>, and ignore octo.language=ru', async () => {
   for (const [file, surface] of [['../index.html', 'admin'], ['../../player/index.html', 'player']]) {
     const html = read(file);
-    assert.equal(html.split('\n')[1], `<html lang="en" data-i18n-surface="${surface}" data-i18n-lang="en">`, file);
+    assert.equal(html.split('\n')[1], `<html lang="zh" data-i18n-surface="${surface}" data-i18n-lang="zh">`, file);
     const page = await loaderOn(html, { stored: 'ru' });
-    assert.equal(page.i18n.lang, 'en', file);
-    assert.equal(page.doc.documentElement.getAttribute('lang'), 'en', file);
+    assert.equal(page.i18n.lang, 'zh', file);
+    assert.equal(page.doc.documentElement.getAttribute('lang'), 'zh', file);
     assert.equal(page.i18n.globe(), null, `${file} offers no language choice`);
     assert.equal(page.fetched.some(url => url.endsWith('/ru.json')), false, `${file} loads no Russian`);
     assert.deepEqual([...page.warnings, ...page.errors], [], file);
-    assert.equal(await page.i18n.choose('ru'), false, `${file} stays English`);
+    assert.equal(await page.i18n.choose('ru'), false, `${file} stays Chinese`);
   }
 });
 
@@ -75,34 +75,35 @@ test('each Family page declares the family surface and loads the words loader be
   }
 });
 
-test('the static noscript and loading words on the Family pages are in both languages', () => {
+test('the static noscript and loading words on the Family pages are in Chinese', () => {
   for (const file of FAMILY_PAGES) {
     const html = read(file);
     const noscript = /<noscript>([\s\S]*?)<\/noscript>/.exec(html)[1];
-    assert.match(noscript, /JavaScript\. \/ [^<]*нужен JavaScript\./, file);
-    assert.match(html, /Loading… \/ Загрузка…/, `${file} says it is loading in both`);
+    assert.match(noscript, /需要启用脚本。/, file);
+    assert.match(html, /加载中…/, `${file} says it is loading`);
   }
-  assert.match(read('../../family/index.html'), /aria-label="Messages \/ Сообщения"/);
+  assert.match(read('../../family/index.html'), /aria-label="消息"/);
 });
 
-test('1.18.0: every Family page pins English, so a Russian reader, a saved choice and a ?lang=ru link read English with no language control', async () => {
+test('every Family page pins Chinese, so a Russian reader, a saved choice and a ?lang=ru link read Chinese with no language control', async () => {
   const css = read('../../family/family.css');
   assert.match(css, /^\.fam-lang:empty \{ display: none; \}$/m, 'an empty control place takes no room');
   for (const file of FAMILY_PAGES) {
     const html = read(file);
-    assert.match(/<html[^>]*>/.exec(html)[0], / data-i18n-lang="en"[ >]/, `${file} is pinned to English`);
+    assert.match(/<html[^>]*>/.exec(html)[0], / data-i18n-lang="zh"[ >]/, `${file} is pinned to Chinese`);
     const page = await loaderOn(html, { stored: 'ru', search: '?lang=ru' });
-    assert.equal(page.i18n.lang, 'en', file);
+    assert.equal(page.i18n.lang, 'zh', file);
     assert.equal(page.i18n.pinned, true, file);
-    assert.equal(page.doc.documentElement.getAttribute('lang'), 'en', file);
+    assert.equal(page.doc.documentElement.getAttribute('lang'), 'zh', file);
     assert.equal(page.i18n.globe(), null, `${file} offers no language choice`);
     assert.equal(page.fetched.some(url => url.endsWith('/ru.json')), false, `${file} loads no Russian`);
+    assert.equal(page.fetched.some(url => url.endsWith('/zh.json')), true, `${file} loads Chinese`);
     assert.equal(page.saved(), 'ru', `${file} leaves the saved choice alone`);
     assert.deepEqual([...page.warnings, ...page.errors], [], file);
-    assert.equal(await page.i18n.choose('ru'), false, `${file} stays English`);
+    assert.equal(await page.i18n.choose('ru'), false, `${file} stays Chinese`);
   }
   const fresh = await loaderOn(read('../../family/signin.html'), { search: '?lang=ru' });
-  assert.equal(fresh.i18n.lang, 'en', 'the hand-over link does not switch a pinned page');
+  assert.equal(fresh.i18n.lang, 'zh', 'the hand-over link does not switch a pinned page');
   assert.equal(fresh.saved(), null, 'and saves nothing');
 });
 

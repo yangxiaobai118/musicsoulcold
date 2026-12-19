@@ -184,21 +184,21 @@
       ? 'Octo'
       : kind === 'navidrome'
         ? 'Navidrome'
-        : (rawName || 'Music Server');
-    const sidebarTitle = isOcto ? 'Web Player' : serverName;
-    const heroTitle = isOcto ? 'Web Player' : serverName;
+        : (rawName || "音乐服务器");
+    const sidebarTitle = isOcto ? "网页播放器" : serverName;
+    const heroTitle = isOcto ? "网页播放器" : serverName;
 
     let statusKind = 'ok';
     let statusLabel = isOcto ? 'Online' : 'Connected';
     if (!configured) {
       statusKind = 'off';
-      statusLabel = 'Not configured';
+      statusLabel = "未配置";
     } else if (!connected) {
       statusKind = 'bad';
       statusLabel = 'Offline';
     } else if (warning) {
       statusKind = 'warn';
-      statusLabel = 'Action needed';
+      statusLabel = "需要采取行动";
     } else if (scanning) {
       statusKind = 'scanning';
       statusLabel = 'Scanning';
@@ -206,44 +206,44 @@
 
     const host = hostLabelOf(webUrl);
     const subtitle = isOcto
-      ? 'Personal catalog & streaming library'
+      ? "个人目录和流媒体库"
       : !configured
-        ? 'Connect your external Navidrome or OpenSubsonic server to browse and listen.'
+        ? "连接你的外部 Navidrome 或 OpenSubsonic 服务器进行浏览和收听。"
         : !connected
-          ? (mb?.detail || navProbe?.detail || (host ? `Cannot reach ${host} right now.` : 'Server did not answer the connection check.'))
+          ? (mb?.detail || navProbe?.detail || (host ? `现在无法到达 ${host}。` : "服务器未应答连接检查。"))
           : warning
-            ? (navProbe?.detail || mb?.detail || host || 'External music server')
-            : (host || 'External music server');
+            ? (navProbe?.detail || mb?.detail || host || "外部音乐服务器")
+            : (host || "外部音乐服务器");
 
     const canLaunch = Boolean(webUrl) && (isOcto || connected);
     const ctaLabel = !configured
-      ? 'Set up server'
+      ? "设置服务器"
       : isOcto
-        ? 'Open Player'
+        ? "打开播放器"
         : !connected
-          ? 'Check server'
-          : 'Open Web Player';
+          ? "检查服务器"
+          : "打开网络播放器";
 
     let quickLine = '';
     if (!configured) {
-      quickLine = 'Set up your music server';
+      quickLine = "设置你的音乐服务器";
     } else if (!connected) {
-      quickLine = 'Check server connection';
+      quickLine = "检查服务器连接";
     } else if (scanning) {
       if (scanTotal !== null && scanTotal > 0) {
-        quickLine = `Scanning · ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)} tracks`;
+        quickLine = `扫描 ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)} 曲目`;
       } else if (scanListed !== null && scanListed > 0) {
-        quickLine = `Scanning · ${fmtNum(scanListed)} files found`;
+        quickLine = `正在扫描 · 找到 ${fmtNum(scanListed)} 文件`;
       } else if (tracks !== null && tracks > 0) {
-        quickLine = `Scanning · ${fmtNum(tracks)} ${tracks === 1 ? 'track' : 'tracks'}`;
+        quickLine = `扫描中·${fmtNum(tracks)}${tracks === 1 ? 'track' : 'tracks'}`;
       } else {
-        quickLine = 'Scanning library...';
+        quickLine = "正在扫描曲库...";
       }
     } else if (tracks !== null && albums !== null) {
       if (tracks === 0 && streamingTracks && streamingTracks > 0) {
-        quickLine = `${fmtNum(streamingTracks)} streaming ${streamingTracks === 1 ? 'track' : 'tracks'}`;
+        quickLine = `${fmtNum(streamingTracks)} 流媒体 ${streamingTracks === 1 ? 'track' : 'tracks'}`;
       } else if (tracks === 0) {
-        quickLine = 'Ready to add music';
+        quickLine = "准备添加音乐";
       } else if (tracks >= 10000) {
         quickLine = `${fmtCompact(tracks)} · ${fmtCompact(albums)} ${albums === 1 ? 'album' : 'albums'}`;
       } else {
@@ -251,12 +251,12 @@
       }
     } else if (tracks !== null) {
       quickLine = tracks === 0
-        ? 'Ready to add music'
+        ? "准备添加音乐"
         : tracks >= 10000
-          ? `${fmtCompact(tracks)} tracks`
+          ? `${fmtCompact(tracks)} 曲目`
           : `${fmtNum(tracks)} ${tracks === 1 ? 'track' : 'tracks'}`;
     } else {
-      quickLine = host || 'Open web library';
+      quickLine = host || "打开网络曲库";
     }
 
     const stats = [];
@@ -311,26 +311,26 @@
 
   function renderLiveIndicator(live) {
     if (live && live.playing) {
-      return '<span class="lp-live-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+      return "<span class=\"lp-live-eq\" aria-hidden=\"true\"><i></i><i></i><i></i></span>";
     }
-    return '<span class="lp-live-paused" aria-hidden="true"></span>';
+    return "<span class=\"lp-live-paused\" aria-hidden=\"true\"></span>";
   }
 
   function renderArrowIcon(isExternal) {
     if (isExternal) {
-      return '<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+      return "<svg class=\"lp-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><polyline points=\"15 3 21 3 21 9\"/><line x1=\"10\" y1=\"14\" x2=\"21\" y2=\"3\"/></svg>";
     }
-    return '<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    return "<svg class=\"lp-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 4 20 12 6 20 6 4\"/></svg>";
   }
 
   function renderWebPlayerSideCard(model) {
     const live = model.livePlayback;
     if (live) {
-      const statusPrefix = live.playing ? 'Now playing' : 'Paused';
-      const tooltip = `Web Player - ${statusPrefix}: ${live.title}${live.artist ? ` by ${live.artist}` : ''}`;
+      const statusPrefix = live.playing ? "正在播放" : 'Paused';
+      const tooltip = `网络播放器 - ${statusPrefix}: ${live.title}${live.artist ? ` 通过 ${live.artist}` : ''}`;
       const metaText = live.playing
-        ? (live.artist || 'Playing in Web Player')
-        : `Paused · ${live.artist || 'Web Player'}`;
+        ? (live.artist || "在网络播放器中播放")
+        : `已暂停·${live.artist || "网页播放器"}`;
       const liveClass = live.playing ? ' is-live-playing' : ' is-live-paused';
       return `
       <a class="lp-side-card is-octo is-state-${esc(model.statusKind)}${liveClass}" href="${esc(model.playerUrl)}" aria-label="${esc(tooltip)}" title="${esc(tooltip)}">
@@ -348,7 +348,7 @@
       </a>`;
     }
 
-    const title = model.isOcto ? model.sidebarTitle : 'Web Player';
+    const title = model.isOcto ? model.sidebarTitle : "网页播放器";
     const ariaLabel = `${title} (${model.statusLabel}) - ${model.quickLine}`;
     return `
       <a class="lp-side-card is-octo is-state-${esc(model.statusKind)}" href="${esc(model.playerUrl)}" aria-label="${esc(ariaLabel)}" title="${esc(ariaLabel)}">
@@ -395,55 +395,55 @@
   }
 
   function renderGearIcon() {
-    return '<svg class="lp-settings-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    return "<svg class=\"lp-settings-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg>";
   }
 
   function renderUpgradeCardMarkup(model) {
     if (!model || !model.showUpgradeCard) return '';
-    const hasSpecificServer = (model.kind === 'navidrome' || Boolean(model.rawName)) && model.serverName !== 'Music Server';
+    const hasSpecificServer = (model.kind === 'navidrome' || Boolean(model.rawName)) && model.serverName !== "音乐服务器";
     const title = hasSpecificServer
-      ? `Move from ${model.serverName} to Octo`
-      : 'Run your whole library in Octo';
+      ? `从 ${model.serverName} 移动到 Octo`
+      : "在 Octo 中运行整个库";
 
     return `
-      <aside class="lp-upgrade-card" data-lp-upgrade-card aria-label="Move to Octo built-in server">
-        <button type="button" class="lp-upgrade-dismiss" data-lp-dismiss-upgrade aria-label="Dismiss Move to Octo card" title="Dismiss">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <div class="lp-upgrade-body">
-          <span class="lp-upgrade-kicker">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            <span>All-in-one server</span>
-          </span>
-          <h3 class="lp-upgrade-title">${esc(title)}</h3>
-          <p class="lp-upgrade-desc">Drop the second server and unlock direct library control. Edit tags and artwork in place, catch missing metadata in Needs attention, build live smart playlists, and keep every playlist, favorite, rating, and play count intact.</p>
-          <div class="lp-upgrade-chips">
-            <span class="lp-upgrade-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span>Tag &amp; cover editor</span>
-            </span>
-            <span class="lp-upgrade-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
-              <span>Needs attention</span>
-            </span>
-            <span class="lp-upgrade-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
-              <span>Smart playlists</span>
-            </span>
-            <span class="lp-upgrade-chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>
-              <span>One server</span>
-            </span>
-          </div>
-        </div>
-        <div class="lp-upgrade-actions">
-          <button type="button" class="btn btn-primary lp-upgrade-cta" data-lp-open-tab="migration">
-            <span>Move to Octo</span>
-            <svg class="lp-upgrade-cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-          <span class="lp-upgrade-trust">Read-only on your source · Backs up first</span>
-        </div>
-      </aside>`;
+ <aside class="lp-upgrade-card" data-lp-upgrade-card aria-label="迁移到内置服务器">
+ <button type="button" class="lp-upgrade-dismiss" data-lp-dismiss-upgrade aria-label="关闭“迁移到内置服务器”卡片" title="忽略">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+ </button>
+<div class="lp-upgrade-body">
+<span class="lp-upgrade-kicker">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+<span>一体化服务器</span>
+</span>
+ <h3 class="lp-upgrade-title">${esc(title)}</h3>
+<p class="lp-upgrade-desc">删除第二个服务器并解锁直接库控制。就地编辑标签和封面，捕捉需要注意中缺失的元数据，构建实时智能播放列表，并保持每个播放列表、收藏、评分和播放计数完好无损。</p>
+<div class="lp-upgrade-chips">
+<span class="lp-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+<span>标签&amp;封面编辑器</span>
+ </span>
+<span class="lp-upgrade-chip">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+<span>需要注意</span>
+</span>
+<span class="lp-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
+<span>智能播放列表</span>
+</span>
+<span class="lp-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>
+<span>一台服务器</span>
+ </span>
+</div>
+</div>
+<div class="lp-upgrade-actions">
+ <button type="button" class="btn btn-primary lp-upgrade-cta" data-lp-open-tab="migration">
+ <span>移至 Octo</span>
+ <svg class="lp-upgrade-cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </button>
+ <span class="lp-upgrade-trust">源上只读 · 备份第一</span>
+</div>
+</aside>`;
   }
 
   function renderHeroMarkup(model) {
@@ -462,78 +462,78 @@
 
     if (model.isOcto) {
       primaryCta = `<a class="btn btn-primary lp-hero-cta" id="status-player-launch-btn" href="${esc(model.playerUrl)}">
-          ${renderArrowIcon(false)}
-          <span>Open Player</span>
-        </a>`;
+${renderArrowIcon(false)}
+<span>打开播放器</span>
+</a>`;
     } else if (!model.configured) {
       primaryCta = `<button type="button" class="btn btn-primary lp-hero-cta" id="status-player-launch-btn" data-lp-open-tab="subsonic">
-          <span>Set up server</span>
-        </button>`;
+ <span>设置服务器</span>
+ </button>`;
     } else if (!model.connected) {
       primaryCta = `<button type="button" class="btn btn-primary lp-hero-cta" id="status-player-launch-btn" data-lp-open-tab="subsonic">
-          <span>Check server</span>
-        </button>`;
+ <span>检查服务器</span>
+ </button>`;
       secondaryCta = `<a class="btn lp-hero-secondary" href="${esc(model.playerUrl)}">
-          ${renderArrowIcon(false)}
-          <span>Open Web Player</span>
-        </a>`;
+ ${renderArrowIcon(false)}
+ <span>打开网页播放器</span>
+</a>`;
     } else if (model.warning) {
       primaryCta = `<button type="button" class="btn btn-primary lp-hero-cta" id="status-player-launch-btn" data-lp-open-tab="subsonic">
-          <span>Fix server</span>
-        </button>`;
+ <span>修复服务器</span>
+ </button>`;
       secondaryCta = `<a class="btn lp-hero-secondary" href="${esc(model.playerUrl)}">
-          ${renderArrowIcon(false)}
-          <span>Open Web Player</span>
-        </a>`;
+ ${renderArrowIcon(false)}
+ <span>打开网页播放器</span>
+</a>`;
     } else {
       primaryCta = `<a class="btn btn-primary lp-hero-cta" id="status-player-launch-btn" href="${esc(model.playerUrl)}">
-          ${renderArrowIcon(false)}
-          <span>Open Web Player</span>
-        </a>`;
+ ${renderArrowIcon(false)}
+ <span>打开网页播放器</span>
+</a>`;
       if (model.canLaunch) {
         secondaryCta = `<a class="btn lp-hero-secondary" href="${esc(model.webUrl)}" target="_blank" rel="noopener noreferrer">
-          ${renderArrowIcon(true)}
-          <span>Open ${esc(model.serverName)}</span>
-        </a>`;
+ ${renderArrowIcon(true)}
+ <span>打开${esc(model.serverName)}</span>
+</a>`;
       }
     }
 
     const moveShortcut = model.showMoveShortcut
-      ? '<button type="button" class="lp-settings-link" data-lp-open-tab="migration">Move music here</button>'
+      ? "<button type=\"button\" class=\"lp-settings-link\" data-lp-open-tab=\"migration\">将音乐移至此处</button>"
       : '';
 
     return `
-      <div class="lp-hero-card is-${esc(model.kind)} is-state-${esc(model.statusKind)}" data-backend="${esc(model.kind)}">
-        <div class="lp-hero-top">
-          <div class="lp-hero-main">
-            ${renderEmblem(model.kind, 'lp-emblem-lg')}
-            <div class="lp-hero-copy">
-              <div class="lp-hero-kicker-row">
-                <span class="lp-status-pill is-${esc(model.statusKind)}">
-                  <span class="lp-dot is-${esc(model.statusKind)}" aria-hidden="true"></span>
-                  <span>${esc(model.statusLabel)}</span>
-                </span>
-              </div>
-              <h2 class="lp-hero-title">${esc(model.heroTitle)}</h2>
-              <p class="lp-hero-sub">${esc(model.subtitle)}</p>
-            </div>
-          </div>
-          <div class="lp-hero-actions">
-            <div class="lp-hero-cta-row">
-              ${primaryCta}
-              ${secondaryCta}
-            </div>
-            <div class="lp-hero-links">
-              ${moveShortcut}
-              <button type="button" class="lp-settings-link" data-lp-open-tab="subsonic" title="Configure music server settings">
-                ${renderGearIcon()}
-                <span>Server settings</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        ${metricStripHtml}
-      </div>${renderUpgradeCardMarkup(model)}`;
+<div class="lp-hero-card is-${esc(model.kind)} is-state-${esc(model.statusKind)}" data-backend="${esc(model.kind)}">
+<div class="lp-hero-top">
+<div class="lp-hero-main">
+${renderEmblem(model.kind, 'lp-emblem-lg')}
+ <div class="lp-hero-copy">
+<div class="lp-hero-kicker-row">
+<span class="lp-status-pill is-${esc(model.statusKind)}">
+<span class="lp-dot is-${esc(model.statusKind)}" aria-hidden="true"></span>
+ <span>${esc(model.statusLabel)}</span>
+</span>
+</div>
+ <h2 class="lp-hero-title">${esc(model.heroTitle)}</h2>
+<p class="lp-hero-sub">${esc(model.subtitle)}</p>
+</div>
+ </div>
+<div class="lp-hero-actions">
+<div class="lp-hero-cta-row">
+${primaryCta}
+ ${secondaryCta}
+</div>
+<div class="lp-hero-links">
+${moveShortcut}
+ <button type="button" class="lp-settings-link" data-lp-open-tab="subsonic" title="配置音乐服务器设置">
+ ${renderGearIcon()}
+ <span>服务器设置</span>
+ </button>
+ </div>
+</div>
+</div>
+${metricStripHtml}
+ </div>${renderUpgradeCardMarkup(model)}`;
   }
 
   function wireOpenTabDelegation(el, onOpenTab, doc, storage) {
@@ -571,18 +571,18 @@
 
   function renderWebPlayerMobilePill(model) {
     const live = model.livePlayback;
-    const title = model.isOcto ? model.sidebarTitle : 'Web Player';
+    const title = model.isOcto ? model.sidebarTitle : "网页播放器";
     const ariaLabel = live
-      ? `Web Player - ${live.playing ? 'Now playing' : 'Paused'}: ${live.title}${live.artist ? ` by ${live.artist}` : ''}`
+      ? `网络播放器 - ${live.playing ? "正在播放" : 'Paused'}: ${live.title}${live.artist ? ` 通过 ${live.artist}` : ''}`
       : `${title} (${model.statusLabel}) - ${model.quickLine}`;
     const liveClass = live ? (live.playing ? ' is-live-playing' : ' is-live-paused') : '';
     const badge = live ? renderLiveIndicator(live) : `<span class="lp-dot is-${esc(model.statusKind)}" aria-hidden="true"></span>`;
     return `
-      <a class="lp-mobile-pill is-octo is-state-${esc(model.statusKind)}${liveClass}" href="${esc(model.playerUrl)}" aria-label="${esc(ariaLabel)}" title="${esc(ariaLabel)}">
-        ${renderEmblem('octo', 'lp-emblem-xs', live ? live.coverUrl : '')}
-        <span class="lp-mobile-label">Player</span>
-        ${badge}
-      </a>`;
+ <a class="lp-mobile-pill is-octo is-state-${esc(model.statusKind)}${liveClass}" href="${esc(model.playerUrl)}" aria-label="${esc(ariaLabel)}" title="${esc(ariaLabel)}">
+ ${renderEmblem('octo', 'lp-emblem-xs', live ? live.coverUrl : '')}
+ <span class="lp-mobile-label">播放器</span>
+ ${badge}
+</a>`;
   }
 
   function renderMobilePillMarkup(model) {
@@ -601,10 +601,10 @@
     const extAria = `${model.serverName} (${model.statusLabel}) - ${model.quickLine}`;
 
     return `${playerPill}
-      <${extTag} class="lp-mobile-pill is-${esc(model.kind)} is-secondary is-state-${esc(model.statusKind)}" ${extAttrs} aria-label="${esc(extAria)}" title="${esc(extAria)}">
-        ${renderEmblem(model.kind, 'lp-emblem-xs')}
-        <span class="lp-mobile-label">${esc(shortLabel)}</span>
-      </${extTag}>`;
+ <${extTag} class="lp-mobile-pill is-${esc(model.kind)} is-secondary is-state-${esc(model.statusKind)}" ${extAttrs} aria-label="${esc(extAria)}" title="${esc(extAria)}">
+ ${renderEmblem(model.kind, 'lp-emblem-xs')}
+<span class="lp-mobile-label">${esc(shortLabel)}</span>
+</${extTag}>`;
   }
 
   function rerenderLiveSlots(overrideLive) {

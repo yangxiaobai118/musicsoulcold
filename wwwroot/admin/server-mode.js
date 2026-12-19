@@ -6,8 +6,8 @@
     return String(value || '').trim().toLowerCase() === 'octo' ? 'octo' : 'navidrome';
   }
 
-  const OCTO_ICON_HTML = '<img src="/Assets/octo_logo.png" alt="" class="icon brand octo-mode-icon" />';
-  const NAVIDROME_ICON_HTML = '<svg class="icon brand" aria-hidden="true"><use href="#b-navidrome"/></svg>';
+  const OCTO_ICON_HTML = "<img src=\"/Assets/octo_logo.png\" alt=\"\" class=\"icon brand octo-mode-icon\" />";
+  const NAVIDROME_ICON_HTML = "<svg class=\"icon brand\" aria-hidden=\"true\"><use href=\"#b-navidrome\"/></svg>";
 
   function applyStatusMode(doc, modeValue) {
     if (!doc) return;
@@ -20,8 +20,8 @@
       const title = card.querySelector?.('.status-card-title');
       const foot = card.querySelector?.('.status-card-foot');
       if (mark) mark.innerHTML = iconHtml;
-      if (title) title.textContent = isOcto ? 'Octo library' : 'Navidrome';
-      if (foot) foot.textContent = isOcto ? 'Built-in OpenSubsonic server' : 'Your music library';
+      if (title) title.textContent = isOcto ? "Octo 曲库" : 'Navidrome';
+      if (foot) foot.textContent = isOcto ? "内置开放Subsonic服务器" : "你的曲库";
     }
 
     const navBtn = doc.querySelector?.('.sidebar-nav-item[data-tab="subsonic"]');
@@ -46,14 +46,14 @@
     const lead = doc.getElementById?.('point-at-octo-lead');
     if (lead) {
       lead.innerHTML = isOcto
-        ? 'In your music app, use this address as the server. Any OpenSubsonic app works.'
-        : 'In your music app, use this address as the server, not Navidrome\'s.';
+        ? "在你的音乐应用程序中，使用此地址作为服务器。任何 OpenSubsonic 应用程序都可以使用。"
+        : "在你的音乐应用程序中，使用此地址作为服务器，而不是 Navidrome 的。";
     }
     const fine = doc.getElementById?.('point-at-octo-fine');
     if (fine) {
       fine.textContent = isOcto
-        ? 'Sign in with an Octo account from the Users page, or with an OpenSubsonic API key.'
-        : 'Sign in with your usual Navidrome username and password. An app pointed straight at Navidrome skips Octo: no discovery, and hearts download nothing.';
+        ? "使用用户页面中的 Octo 账户或 OpenSubsonic API 密钥登录。"
+        : "使用你常用的 Navidrome 用户名和密码登录。直接指向 Navidrome 的应用程序会跳过 Octo：没有发现，并且 Hearts 不会下载任何内容。";
     }
   }
 
@@ -63,8 +63,8 @@
     const subtitle = doc.getElementById('music-server-subtitle');
     if (subtitle) {
       subtitle.textContent = isOcto
-        ? 'Octo serves your music library directly over OpenSubsonic, with no external music server required.'
-        : 'The Navidrome server Octo sits in front of. Octo needs this before anything else.';
+        ? "Octo 直接通过 OpenSubsonic 为你的曲库提供服务，无需外部音乐服务器。"
+        : "Navidrome服务器Octo位于前面。 Octo 首先需要这个。";
     }
 
     const navSection = doc.getElementById('navidrome-connection-section');
@@ -76,8 +76,8 @@
     const proxyDesc = doc.querySelector?.('#trusted-proxies-form .set-info-d');
     if (proxyDesc) {
       proxyDesc.textContent = isOcto
-        ? 'Addresses or networks, separated by commas. A request from one of them may name the real client address behind it.'
-        : 'Addresses or networks, separated by commas. A request from one of them may name the person behind it, and Octo passes that address on to Navidrome.';
+        ? "地址或网络，以逗号分隔。来自其中之一的请求可能会说出其背后的真实客户端地址。"
+        : "地址或网络，以逗号分隔。其中一个请求可能会说出其背后的人的名字，并且 Octo 将该地址传递给 Navidrome。";
     }
   }
 

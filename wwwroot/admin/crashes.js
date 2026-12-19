@@ -13,15 +13,15 @@
   const CLOSED_AS = ['duplicate', 'not_planned'];
   const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
-  const EMPTY_WORDS = 'No crashes yet. When an Octo app closes unexpectedly, the details arrive here on its next start.';
-  const NEW_COPIED = 'The crash details are on your clipboard. Paste them where the issue says. Copy them again with Copy details.';
-  const COPY_FAILED_TEXT = 'Copying did not work. Use Download .txt and attach the file.';
-  const COPY_FAILED_NO_TEXT = 'Copying did not work. Copy the message and the top of the stack from this page.';
+  const EMPTY_WORDS = "还没有崩溃。当 Octo 应用程序意外关闭时，详细信息会在下次启动时到达此处。";
+  const NEW_COPIED = "崩溃详细信息位于你的剪贴板上。将它们粘贴到问题所在的位置。使用复制详细信息再次复制它们。";
+  const COPY_FAILED_TEXT = "复制无效。使用下载 .txt 并附加文件。";
+  const COPY_FAILED_NO_TEXT = "复制无效。从此页面复制消息和堆栈顶部。";
   // What each request says when it fails and the server gave no words a person can use.
-  const LIST_FAILED = 'Octo could not load the crashes. Try Refresh.';
-  const DETAIL_FAILED = 'Octo could not load this crash. Go back to the list and open it again.';
-  const LINK_FAILED = 'Octo could not save the link. Try again.';
-  const UNLINK_FAILED = 'Octo could not forget the link. Try again.';
+  const LIST_FAILED = "Octo 无法加载崩溃。尝试刷新。";
+  const DETAIL_FAILED = "Octo 无法加载此崩溃。返回列表并再次打开它。";
+  const LINK_FAILED = "Octo 无法保存链接。再试一次。";
+  const UNLINK_FAILED = "Octo 无法忘记该链接。再试一次。";
 
   // ---- text helpers ----------------------------------------------------------------------------
 
@@ -54,7 +54,9 @@
   }
 
   function looksLikeLine(number) {
-    return `This looks like #${number} again.\n\n`;
+    return `这看起来又像#${number}。
+
+`;
   }
 
   // The new-issue address with the looks-like line in front of the body. A failed copy starts from
@@ -71,9 +73,9 @@
       case 'iphone': return 'iPhone';
       case 'server': return 'Server';
       case 'desktop':
-        if (os === 'windows') return 'Desktop (Windows)';
-        if (os === 'linux') return 'Desktop (Linux)';
-        if (os === 'mac') return 'Desktop (Mac)';
+        if (os === 'windows') return "桌面（Windows）";
+        if (os === 'linux') return "桌面（Linux）";
+        if (os === 'mac') return "桌面（Mac）";
         return 'Desktop';
       default: return String(platform ?? '');
     }
@@ -85,9 +87,9 @@
 
   function seenWords(group) {
     const last = dateOf(group.lastSeen);
-    if (group.count === 1) return `once, ${last}`;
+    if (group.count === 1) return `一次，${last}`;
     const first = dateOf(group.firstSeen);
-    return first === last ? `${group.count} times, ${last}` : `${group.count} times, ${first} to ${last}`;
+    return first === last ? `${group.count}次，${last}` : `${group.count} 次，${first} 至 ${last}`;
   }
 
   // The facts table, with the words the copied details use.
@@ -109,12 +111,12 @@
   function relWhen(ms, now) {
     const diff = Math.max(0, now - ms);
     const minutes = Math.floor(diff / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 1) return "刚才";
+    if (minutes < 60) return `${minutes} 分钟前`;
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours} h ago`;
+    if (hours < 24) return `${hours} 小时前`;
     const days = Math.floor(hours / 24);
-    return days === 1 ? 'yesterday' : `${days} days ago`;
+    return days === 1 ? 'yesterday' : `${days} 天前`;
   }
 
   function isSig(value) {
@@ -155,11 +157,11 @@
       const versions = (group.versions || []).map(cell).filter(Boolean);
       const parts = [
         appWords(group.platform, group.os),
-        group.count === 1 ? 'Seen once' : `Seen ${group.count} times`,
+        group.count === 1 ? "见过一次" : `看过 ${group.count} 次`,
         relWhen(group.lastSeen, now),
       ];
       if (versions.length) parts.push(versions[0]);
-      const tags = (group.new ? '<span class="cr-chip">New</span>' : '')
+      const tags = (group.new ? "<span class=\"cr-chip\">新</span>" : '')
         + (group.issue && ISSUE_PAGE.test(group.issue.url || '') ? `<span class="cr-pill">#${esc(group.issue.number)}</span>` : '');
       return `<button type="button" class="cr-row" data-cr="open" data-sig="${esc(group.signature)}">`
         + `<span class="cr-ic">${ic('i-warning')}</span>`
@@ -169,7 +171,7 @@
     }).join('');
     const limits = data.limits;
     const foot = limits && limits.maxGroups && limits.maxAgeDays
-      ? `<p class="cr-foot">Octo keeps the newest ${esc(limits.maxGroups)} crashes and removes reports older than ${esc(limits.maxAgeDays)} days.</p>`
+      ? `<p class="cr-foot">Octo 保留最新的 ${esc(limits.maxGroups)} 崩溃并删除早于 ${esc(limits.maxAgeDays)} 天的报告。</p>`
       : '';
     return `<div class="set-card cr-list">${rows}</div>${foot}`;
   }
@@ -177,20 +179,20 @@
   function issueHtml(group) {
     const issue = group.issue;
     if (issue && ISSUE_PAGE.test(issue.url || '')) {
-      return `<div class="cr-link-row"><a href="${esc(issue.url)}" target="_blank" rel="noopener noreferrer">#${esc(issue.number)} on GitHub</a>`
-        + '<button type="button" class="btn btn-ghost btn-sm" data-cr="unlink">Forget</button></div>';
+      return `<div class="cr-link-row"><a href="${esc(issue.url)}" target="_blank" rel="noopener noreferrer">#${esc(issue.number)}于GitHub</a>`
+        + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-cr=\"unlink\">忘记</button></div>";
     }
-    return '<details class="cr-more"><summary>' + ic('i-caret-right') + '<span>Already on GitHub? Paste the issue’s link</span></summary>'
+    return "<details class=\"cr-more\"><summary>" + ic('i-caret-right') + "<span>已经在GitHub上？粘贴问题的链接</span></summary>"
       + '<div class="cr-link-row"><input type="text" class="set-input" id="cr-link" autocomplete="off" spellcheck="false" '
-      + 'aria-label="Issue link" placeholder="https://github.com/winters27/octo-player/issues/12 or 12" />'
-      + '<button type="button" class="btn btn-sm" data-cr="save">Save link</button></div></details>';
+      + "aria-label=\"问题链接\" placeholder=\"https://github.com/winters27/octo-player/issues/12 或 12\" />"
+      + "<button type=\"button\" class=\"btn btn-sm\" data-cr=\"save\">保存链接</button></div></details>";
   }
 
   function section(title, inner, attrs) {
     return `<div class="set-section"${attrs || ''}><div class="set-head"><h3 class="set-title">${esc(title)}</h3></div>${inner}</div>`;
   }
 
-  const SERVER_TEXT_NOTICE = 'Song, artist, album or playlist names in these lines can stay.';
+  const SERVER_TEXT_NOTICE = "这些行中的歌曲、艺人、专辑或播放列表名称可以保留。";
 
   function renderDetail(detail, now) {
     const group = detail.group;
@@ -199,20 +201,20 @@
     const hasText = detail.text != null;
     const parts = [];
     parts.push(
-      '<header class="page-header cr-detail-head">'
-      + `<button type="button" class="btn btn-ghost btn-icon" data-cr="back" aria-label="Back to crashes" title="Back to crashes">${ic('i-caret-right', 'cr-flip')}</button>`
+      "<header class=\"page-header cr-detail-head\">"
+      + `<button type="button" class="btn btn-ghost btn-icon" data-cr="back" aria-label="返回崩溃列表" title="返回崩溃列表">${ic('i-caret-right', 'cr-flip')}</button>`
       + `<div><h1 class="cr-h1">${esc(oneLine(group.title))}</h1>`
-      + `<p>${esc(appWords(group.platform, group.os))} · ${esc(seenWords(group))} · last ${esc(relWhen(group.lastSeen, now))}</p></div>`
+      + `<p>${esc(appWords(group.platform, group.os))} · ${esc(seenWords(group))} · 最后 ${esc(relWhen(group.lastSeen, now))}</p></div>`
       + '</header>');
     parts.push(
-      '<div class="cr-bar" id="cr-bar">'
-      + '<button type="button" class="btn btn-primary" data-cr="report">Report on GitHub</button>'
-      + '<button type="button" class="btn" data-cr="copy">Copy details</button>'
-      + (hasText ? '<button type="button" class="btn" data-cr="download">Download .txt</button>' : '')
-      + '<button type="button" class="btn btn-ghost cr-remove" data-cr="remove">Remove</button>'
+      "<div class=\"cr-bar\" id=\"cr-bar\">"
+      + "<button type=\"button\" class=\"btn btn-primary\" data-cr=\"report\">关于GitHub</button>的报告"
+      + "<button type=\"button\" class=\"btn\" data-cr=\"copy\">复制详细信息</button>"
+      + (hasText ? "<button type=\"button\" class=\"btn\" data-cr=\"download\">下载.txt</button>" : '')
+      + "<button type=\"button\" class=\"btn btn-ghost cr-remove\" data-cr=\"remove\">删除</button>"
       + '</div>');
     parts.push(section('Summary', `<div class="set-card cr-facts">${facts}</div>`));
-    parts.push(section('On GitHub', `<div class="set-card cr-issue" data-cr-issue>${issueHtml(group)}</div>`));
+    parts.push(section("关于 GitHub", `<div class="set-card cr-issue" data-cr-issue>${issueHtml(group)}</div>`));
     if (group.message != null && group.message !== '') {
       const notice = group.platform === 'server' && !(hasText && detail.text.includes(SERVER_TEXT_NOTICE))
         ? `<p class="cr-none">${esc(SERVER_TEXT_NOTICE)}</p>`
@@ -220,16 +222,16 @@
       parts.push(section('Message', `<div class="set-card"><pre class="cr-pre">${esc(breaks(group.message))}</pre>${notice}</div>`));
     }
     const top = (group.top || []).map(breaks).join('\n');
-    if (top) parts.push(section('Top of the stack', `<div class="set-card"><pre class="cr-pre">${esc(top)}</pre></div>`));
-    parts.push(section('Full log', hasText
+    if (top) parts.push(section("堆栈顶部", `<div class="set-card"><pre class="cr-pre">${esc(top)}</pre></div>`));
+    parts.push(section("完整日志", hasText
       ? `<div class="set-card"><pre class="cr-pre cr-log">${esc(breaks(detail.text))}</pre></div>`
-      : '<div class="set-card"><p class="cr-none">The full log was not kept.</p></div>'));
+      : "<div class=\"set-card\"><p class=\"cr-none\">未保留完整日志。</p></div>"));
     return parts.join('');
   }
 
   function placeholderPage(message, href, label) {
-    return '<!doctype html><meta charset="utf-8"><title>Octo crash report</title>'
-      + '<body style="font:16px/1.5 system-ui,sans-serif;margin:2rem;max-width:36rem">'
+    return "<!doctype html><meta charset=\"utf-8\"><title>Octo 崩溃报告</title>"
+      + "<body style=\"font:16px/1.5 system-ui,sans-serif;margin:2rem;max-width:36rem\">"
       + `<p>${esc(message)}</p><p><a id="go" href="${esc(href)}" rel="noreferrer">${esc(label)}</a></p></body>`;
   }
 
@@ -305,7 +307,7 @@
     try { tab.opener = null; } catch { /* already detached */ }
     const first = safeLink(draft.url, '', draft.repo);
     const shown = paint(tab, placeholderPage(
-      'Looking for this crash on GitHub. If nothing happens, use the link below.', first, 'Open the new issue'));
+      "在 GitHub 上查找此崩溃。如果没有任何反应，请使用下面的链接。", first, "打开新问题"));
     if (!shown) return tab;
     try {
       const link = tab.document.getElementById('go');
@@ -411,16 +413,16 @@
 
   const LOG_API = '/api/admin/logs?lines=500';
   const LOG_ISSUE_API = '/api/admin/logs/for-issue';
-  const LOG_EMPTY_WORDS = 'The log has no lines yet.';
-  const LOG_PAUSED_WORDS = 'Octo is not writing a log file right now.';
-  const LOG_FAILED = 'Octo could not load the log. Try Refresh.';
+  const LOG_EMPTY_WORDS = "日志还没有行。";
+  const LOG_PAUSED_WORDS = "Octo 现在没有写入日志文件。";
+  const LOG_FAILED = "Octo 无法加载日志。尝试刷新。";
   // One line under the bar per mode, saying what the text on screen is for.
   const LOG_CAPTIONS = {
-    everything: "Not cleaned: holds this server's names and folders. Use Warnings and errors for an issue.",
-    issue: "Ready to paste into an issue: only warnings and errors, with this server's names and folders taken out.",
+    everything: "未清理：保存该服务器的名称和文件夹。使用警告和错误来解决问题。",
+    issue: "准备粘贴到问题中：只有警告和错误，并删除了该服务器的名称和文件夹。",
   };
   const LOG_COPIED = 'Copied.';
-  const LOG_COPY_BLOCKED = 'Your browser blocked copying. Use Download instead.';
+  const LOG_COPY_BLOCKED = "你的浏览器阻止了复制。请改用下载。";
 
   // Warnings and errors keeps the name it always had; Everything says so in its own.
   function logFileName(ms, mode = 'issue') {
@@ -441,11 +443,11 @@
           + `${ic('i-check')}<span>${esc(label)}</span></button>`;
       };
       const ready = st.text ? '' : ' hidden';
-      const actions = '<span class="cr-log-actions">'
-        + `<button type="button" class="btn cr-log-copy" data-cr-log="copy"${ready}>Copy</button>`
-        + `<button type="button" class="btn cr-log-download" data-cr-log="download"${ready}>Download</button>`
+      const actions = "<span class=\"cr-log-actions\">"
+        + `<button type="button" class="btn cr-log-copy" data-cr-log="copy"${ready}>复制</button>`
+        + `<button type="button" class="btn cr-log-download" data-cr-log="download"${ready}>下载</button>`
         + '</span>';
-      bar.innerHTML = `<span class="cr-log-segs">${seg('everything', 'Everything') + seg('issue', 'Warnings and errors')}</span>${actions}`;
+      bar.innerHTML = `<span class="cr-log-segs">${seg('everything', 'Everything') + seg('issue', "警告和错误")}</span>${actions}`;
     }
 
     // The newest lines are at the end, so the log opens there.
@@ -459,7 +461,7 @@
       if (!holder) return;
       const token = ++st.token;
       st.text = '';
-      holder.innerHTML = stateHtml('loading', 'Loading the log');
+      holder.innerHTML = stateHtml('loading', "加载日志");
       drawBar();
       const issue = st.mode === 'issue';
       let data = null;
@@ -521,7 +523,7 @@
 
     return {
       id: 'server',
-      label: 'Server log',
+      label: "服务器日志",
       show(holder) {
         st.holder = holder;
         st.shown = true;
@@ -573,7 +575,7 @@
       st.detail = null;
       env.header.hidden = false;
       drawViews();
-      container.innerHTML = stateHtml('loading', 'Loading crashes');
+      container.innerHTML = stateHtml('loading', "加载崩溃");
       let data = null;
       try {
         const r = await env.api(API);
@@ -604,13 +606,13 @@
       env.header.hidden = true;
       // A crash's page starts with Back and its title, so the views row waits for the list.
       if (env.viewsBar) env.viewsBar.hidden = true;
-      container.innerHTML = stateHtml('loading', 'Loading this crash');
-      const failed = words => `<div class="cr-bar"><button type="button" class="btn btn-ghost" data-cr="back">Back to crashes</button></div>${stateHtml('error', words)}`;
+      container.innerHTML = stateHtml('loading', "加载这个崩溃");
+      const failed = words => `<div class="cr-bar"><button type="button" class="btn btn-ghost" data-cr="back">返回崩溃</button></div>${stateHtml('error', words)}`;
       try {
         const r = await env.api(`${API}/${sig}`);
         if (token !== st.token) return;
         if (r.status === 404) {
-          env.toast('That crash is not here anymore.', 'error');
+          env.toast("那个崩溃已经不在这里了。", 'error');
           env.history.replaceState(null, '', '#crashes');
           loadList();
           return;
@@ -646,16 +648,16 @@
       const d = st.detail;
       if (!d) return;
       const ok = await within(env, copyText(env, d.draft.clipboard), false);
-      if (ok) say('Copied. Paste the details where the issue asks for them.', 'ok');
+      if (ok) say("已复制。将详细信息粘贴到问题要求的位置。", 'ok');
       else say(d.text != null ? COPY_FAILED_TEXT : COPY_FAILED_NO_TEXT, 'error');
     }
 
     async function askLink(href, label, message) {
       await env.askDialog({
-        title: 'Report on GitHub',
+        title: "关于GitHub的报告",
         message,
-        confirm: 'Open GitHub',
-        cancel: 'Close',
+        confirm: "打开GitHub",
+        cancel: '关闭',
         link: { href, label },
       });
     }
@@ -670,7 +672,7 @@
         const copying = copyText(env, draft.clipboard);
         const tab = openPlaceholder(env, gate, draft);
         env.api(`${API}/${d.group.signature}/opened`, { method: 'POST' }).catch(() => {});
-        say('Opening GitHub', 'busy');
+        say("开幕GitHub", 'busy');
 
         const [copied, found] = await Promise.all([
           within(env, copying, false),
@@ -681,15 +683,15 @@
         const copyFailedWords = d.text != null ? COPY_FAILED_TEXT : COPY_FAILED_NO_TEXT;
         if (found.kind === 'existing') {
           const n = found.number;
-          let words = `This crash is already on GitHub as #${n}.${found.closed ? ' It is closed.' : ''} `
+          let words = `此崩溃已在 GitHub 上显示为 #${n}.${found.closed ? "它已关闭。" : ''} `
             + (copied
-              ? `The crash details are on your clipboard. Open #${n} and paste them as a comment.`
-              : `Copying did not work. ${d.text != null ? 'Use Download .txt and attach the file as a comment.' : 'Copy the message and the top of the stack from this page into a comment.'}`);
-          if (found.gone) words += ` The linked issue #${found.gone} is gone.`;
+              ? `崩溃详细信息位于你的剪贴板上。打开 #${n} 并将它们粘贴为评论。`
+              : `复制无效。 ${d.text != null ? "使用“下载 .txt”并将该文件作为注释附加。" : "将此页面中的消息和堆栈顶部复制到评论中。"}`);
+          if (found.gone) words += ` 链接的问题#${found.gone} 消失了。`;
           const href = safeLink(found.url, '', draft.repo);
-          const shown = !!href && usable(tab) && paint(tab, placeholderPage(words, href, `Open #${n} on GitHub`));
+          const shown = !!href && usable(tab) && paint(tab, placeholderPage(words, href, `在 GitHub 上打开#${n}`));
           say(words, copied ? 'info' : 'error');
-          if (!shown && href) await askLink(href, `Open #${n} on GitHub`, `Your browser did not open a new tab. ${words}`);
+          if (!shown && href) await askLink(href, `在 GitHub 上打开#${n}`, `你的浏览器未打开新选项卡。 ${words}`);
           return;
         }
 
@@ -697,14 +699,14 @@
           ? looksLikeUrl(draft, found.number, !copied)
           : (copied ? draft.url : draft.urlNoCopy);
         const href = safeLink(target, draft.url, draft.repo);
-        const words = (copied ? NEW_COPIED : copyFailedWords) + (found.gone ? ` The linked issue #${found.gone} is gone.` : '');
+        const words = (copied ? NEW_COPIED : copyFailedWords) + (found.gone ? ` 链接的问题#${found.gone} 消失了。` : '');
         say(words, copied ? 'ok' : 'error');
         if (!href) return;
         if (gate.cancelled) return;
         if (usable(tab)) {
           try { tab.location = href; return; } catch { /* fall through to the dialog */ }
         }
-        await askLink(href, 'Open GitHub', `Your browser did not open a new tab. ${words}`);
+        await askLink(href, "打开GitHub", `你的浏览器未打开新选项卡。 ${words}`);
       } finally {
         st.reporting = false;
       }
@@ -718,11 +720,11 @@
       const sig = d.group.signature;
       try {
         const r = await env.api(`${API}/${sig}/reports/${encodeURIComponent(row.id)}`);
-        if (!r.ok) { say('That report has no saved text.', 'error'); return; }
+        if (!r.ok) { say("该报告没有保存的文本。", 'error'); return; }
         const blob = await r.blob();
         env.saveBlob(blob, fileNameFrom(r.headers.get('Content-Disposition'), sig, row.receivedAt));
       } catch {
-        say('Octo did not answer. Try again.', 'error');
+        say("Octo没有回答。再试一次。", 'error');
       }
     }
 
@@ -735,17 +737,17 @@
     async function remove() {
       const d = st.detail;
       if (!d) return;
-      const yes = await env.askConfirm('Remove this crash?',
-        'Octo forgets this crash and its saved logs. If it happens again, it shows up here as new.', 'Remove', true);
+      const yes = await env.askConfirm("删除这个崩溃吗？",
+        "Octo 忘记了这次崩溃及其保存的日志。如果再次发生这种情况，它会在此处显示为新的。", '移除', true);
       if (!yes) return;
       try {
         const r = await env.api(`${API}/${d.group.signature}`, { method: 'DELETE' });
-        if (!r.ok) { say('Octo could not remove it. Try again.', 'error'); return; }
+        if (!r.ok) { say("Octo 无法删除它。再试一次。", 'error'); return; }
       } catch {
-        say('Octo did not answer. Try again.', 'error');
+        say("Octo没有回答。再试一次。", 'error');
         return;
       }
-      env.toast('Crash removed.', 'ok');
+      env.toast("崩溃已删除。", 'ok');
       back();
     }
 
@@ -755,7 +757,7 @@
       if (!d || !field) return;
       const link = String(field.value || '').trim();
       const row = container.querySelector('.cr-link-row');
-      if (!link) { env.note(row, 'Paste the issue’s address or its number first.', 'error'); return; }
+      if (!link) { env.note(row, "首先粘贴问题的地址或其编号。", 'error'); return; }
       try {
         const r = await env.api(`${API}/${d.group.signature}/issue`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify({ link }) });
         if (!r.ok) throw await env.failure(r, LINK_FAILED);

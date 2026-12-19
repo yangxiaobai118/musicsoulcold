@@ -138,125 +138,143 @@
 
   const WORDS = {
     strings: {
-      'shared.listening.title': 'Listening',
-      'shared.listening.range_year': '1 year',
-      'shared.listening.no_answer': "Octo didn't answer. Check that it's running, then try again.",
-      'shared.listening.recording_off_here': 'Recording is off on this server, so new plays are not kept.',
-      'shared.listening.recording_off': "Recording is off, so new plays aren't kept.",
-      'shared.listening.turn_on': 'Turn on recording',
-      'shared.listening.whose': 'Whose listening',
-      'shared.listening.time_range': 'Time range',
-      'shared.listening.everyone': 'Everyone',
-      'shared.listening.lede_person': "{name}'s listening on this server.",
-      'shared.listening.lede_own': 'Your listening on this server.',
-      'shared.listening.lede_all': 'What everyone on this server has been playing.',
-      'shared.listening.people': 'People',
-      'shared.listening.people_sub': 'Everyone who listens through this server. Open a person to see their own page.',
-      'shared.listening.loading': 'Loading listening',
-      'shared.listening.over_time': 'Listening over time',
-      'shared.listening.over_time_sub': 'Hours per day.',
-      'shared.listening.highlights': 'Highlights',
-      'shared.listening.highlights_sub': 'The moments that stood out.',
-      'shared.listening.when_people': 'When people listen',
-      'shared.listening.when_you': 'When you listen',
-      'shared.listening.top_artists': 'Top artists',
-      'shared.listening.top_songs': 'Top songs',
-      'shared.listening.by_plays': 'By plays.',
-      'shared.listening.hidden': 'Listening is hidden',
-      'shared.listening.sign_in': 'Sign in to see listening.',
-      'shared.listening.not_loaded': "Listening didn't load",
-      'shared.listening.try_again': 'Try again',
-      'shared.listening.still_here_person': "{name}'s listening is still here; a longer range shows it.",
-      'shared.listening.still_here_own': 'Your listening is still here; a longer range shows it.',
-      'shared.listening.still_here_all': 'Earlier listening is still here; a longer range shows it.',
-      'shared.listening.show_year': 'Show the last year',
-      'shared.listening.none_person': "{name} hasn't played anything yet",
-      'shared.listening.none_own': 'Your listening will show up here',
-      'shared.listening.none_all': 'Listening will show up here',
-      'shared.listening.fills_person': 'Once {name} plays songs through this server, this page fills in.',
-      'shared.listening.fills_own': 'Once you play songs through Octo, this page fills in with what you played and when.',
-      'shared.listening.fills_all': 'Once people play songs through this server, this page fills in with what everyone played and when.',
-      'shared.listening.list_hours': 'Hours listened',
-      'shared.listening.list_top': 'Top artists and songs',
-      'shared.listening.genres': 'Genres',
-      'shared.listening.list_week': 'Your week',
-      'shared.listening.longest_session': 'Longest session',
-      'shared.listening.apps': 'Apps and devices',
-      'shared.listening.internet_radio': 'Internet radio',
-      'shared.listening.summary': 'Summary',
-      'shared.listening.unit_hours': 'hours',
-      'shared.listening.fact_plays': 'plays',
-      'shared.listening.fact_songs': 'different songs',
-      'shared.listening.fact_artists': 'artists',
-      'shared.listening.most_played': 'Most played',
-      'shared.listening.less': 'Less',
-      'shared.listening.more': 'More',
-      'shared.listening.genres_sub': 'Share of listening time.',
-      'shared.listening.apps_sub': 'Where the music played.',
-      'shared.listening.open_person': 'Open {name}',
-      'shared.listening.mostly': 'mostly {genre}',
-      'shared.listening.hours_short': '{hours} h',
-      'shared.listening.minutes': '{minutes} min',
-      'shared.listening.hours_minutes': '{hours} h {minutes} min',
-      'shared.listening.from_library': 'from the library',
-      'shared.listening.from_your_library': 'from your library',
-      'shared.listening.since': 'Listening on record since {date}',
-      'shared.listening.on_record': 'Listening on record',
-      'shared.listening.new': 'New',
-      'shared.listening.cover': '{title} cover',
-      'shared.listening.tick': '{hours}h',
-      'shared.listening.chart_label': 'Hours listened per day, the most {hours} hours on {date}',
-      'shared.listening.no_sessions': 'No sessions yet',
-      'shared.listening.session_rule': 'Plays less than 20 minutes apart make a session',
-      'shared.listening.best_streak': 'Best streak',
-      'shared.listening.streak_now': '{now} now',
-      'shared.listening.hearted': 'Hearted while playing',
-      'shared.listening.now_your_top': 'now your top song',
-      'shared.listening.now_the_top': 'now the top song',
-      'shared.listening.hearts_own': 'Songs you heart while they play show up here',
-      'shared.listening.hearts_all': 'Songs hearted while they play show up here',
-      'shared.listening.heat_cell': '{day} {hour} · {minutes} min',
-      'shared.listening.heat_sub_utc': 'Minutes played in each hour of the week, in UTC.',
-      'shared.listening.heat_sub_zone': 'Minutes played in each hour of the week, {zone} time.',
-      'shared.listening.busiest': 'Busiest hour:',
-      'shared.listening.busiest_when': '{days} around {hour}',
-      'shared.listening.weekdays.mon': 'Mons',
-      'shared.listening.weekdays.tue': 'Tues',
-      'shared.listening.weekdays.wed': 'Weds',
-      'shared.listening.weekdays.thu': 'Thus',
-      'shared.listening.weekdays.fri': 'Fris',
-      'shared.listening.weekdays.sat': 'Sats',
-      'shared.listening.weekdays.sun': 'Suns',
-      'shared.listening.no_busiest': 'No busiest hour yet',
-      'shared.listening.outside': 'Outside',
-      'shared.listening.none_yet': 'None yet',
-      'shared.listening.share_time': '{percent}% of the time',
-      'shared.listening.untagged': "{hours} h of songs have no genre at all, from the song, its album or its artist, so they aren't counted here.",
-    },
+    "shared.listening.title": "收听",
+    "shared.listening.range_year": "1年",
+    "shared.listening.no_answer": "Soulcold没有回答。检查它是否正在运行，然后重试。",
+    "shared.listening.recording_off_here": "此服务器上的录制已关闭，因此不会保留新的播放记录。",
+    "shared.listening.recording_off": "录制已关闭，因此不会保留新的播放记录。",
+    "shared.listening.turn_on": "开启记录",
+    "shared.listening.whose": "查看谁的收听记录",
+    "shared.listening.time_range": "时间范围",
+    "shared.listening.everyone": "大家",
+    "shared.listening.lede_person": "{name} 在此服务器上的收听记录。",
+    "shared.listening.lede_own": "你在此服务器上的收听记录。",
+    "shared.listening.lede_all": "此服务器上的每个人都在播放什么。",
+    "shared.listening.people": "人",
+    "shared.listening.people_sub": "所有通过此服务器收听的人。打开某个人可以查看其自己的页面。",
+    "shared.listening.loading": "正在加载收听",
+    "shared.listening.over_time": "随时间的收听变化",
+    "shared.listening.over_time_sub": "每天几个小时。",
+    "shared.listening.highlights": "亮点",
+    "shared.listening.highlights_sub": "那些突出的时刻。",
+    "shared.listening.when_people": "大家收听的时间",
+    "shared.listening.when_you": "你的收听时间",
+    "shared.listening.top_artists": "播放最多的艺人",
+    "shared.listening.top_songs": "播放最多的歌曲",
+    "shared.listening.by_plays": "按播放次数。",
+    "shared.listening.hidden": "收听已隐藏",
+    "shared.listening.sign_in": "登录以查看收听记录。",
+    "shared.listening.not_loaded": "收听记录未能加载",
+    "shared.listening.try_again": "再试一次",
+    "shared.listening.still_here_person": "{name} 的收听记录仍在这里；选择更长的范围即可查看。",
+    "shared.listening.still_here_own": "你的收听记录仍在这里；选择更长的范围即可查看。",
+    "shared.listening.still_here_all": "更早的收听记录仍在这里；选择更长的范围即可查看。",
+    "shared.listening.show_year": "显示去年",
+    "shared.listening.none_person": "{name} 尚未播放任何内容",
+    "shared.listening.none_own": "你的收听将显示在这里",
+    "shared.listening.none_all": "收听将显示在这里",
+    "shared.listening.fills_person": "一旦 {name} 通过此服务器播放歌曲，此页面就会显示内容。",
+    "shared.listening.fills_own": "一旦你通过 Soulcold 播放歌曲，此页面就会显示你播放了什么、何时播放。",
+    "shared.listening.fills_all": "一旦有人通过此服务器播放歌曲，此页面就会显示每个人播放了什么、何时播放。",
+    "shared.listening.list_hours": "聆听时间",
+    "shared.listening.list_top": "顶级艺人和歌曲",
+    "shared.listening.genres": "流派",
+    "shared.listening.list_week": "你的一周",
+    "shared.listening.longest_session": "最长收听会话",
+    "shared.listening.apps": "应用程序和设备",
+    "shared.listening.internet_radio": "网络电台",
+    "shared.listening.summary": "摘要",
+    "shared.listening.unit_hours": "小时",
+    "shared.listening.fact_plays": "播放次数",
+    "shared.listening.fact_songs": "不同歌曲",
+    "shared.listening.fact_artists": "艺人",
+    "shared.listening.most_played": "播放最多",
+    "shared.listening.less": "更少",
+    "shared.listening.more": "更多",
+    "shared.listening.genres_sub": "分享聆听时间。",
+    "shared.listening.apps_sub": "播放音乐的位置。",
+    "shared.listening.open_person": "打开{name}",
+    "shared.listening.mostly": "主要是{genre}",
+    "shared.listening.hours_short": "{hours} 小时",
+    "shared.listening.minutes": "{minutes} 分钟",
+    "shared.listening.hours_minutes": "{hours} 小时 {minutes} 分钟",
+    "shared.listening.from_library": "从曲库",
+    "shared.listening.from_your_library": "从你的曲库",
+    "shared.listening.since": "自 {date} 起有收听记录",
+    "shared.listening.on_record": "收听记录",
+    "shared.listening.new": "新",
+    "shared.listening.cover": "{title} 封面",
+    "shared.listening.tick": "{hours}小时",
+    "shared.listening.chart_label": "每天收听的小时数，{date} 上最多 {hours} 小时",
+    "shared.listening.no_sessions": "还没有收听会话",
+    "shared.listening.session_rule": "两次播放相隔不到 20 分钟，即算作同一次收听会话",
+    "shared.listening.best_streak": "最长连续收听",
+    "shared.listening.streak_now": "现在{now}",
+    "shared.listening.hearted": "播放时添加红心",
+    "shared.listening.now_your_top": "现在是你播放最多的歌曲",
+    "shared.listening.now_the_top": "现在排名第一的歌曲",
+    "shared.listening.hearts_own": "你在播放时添加红心的歌曲会显示在这里",
+    "shared.listening.hearts_all": "播放时添加红心的歌曲会显示在这里",
+    "shared.listening.heat_cell": "{day} {hour} · {minutes} 分钟",
+    "shared.listening.heat_sub_utc": "一周中每个小时的播放分钟数（UTC）。",
+    "shared.listening.heat_sub_zone": "一周中每个小时的播放分钟数，{zone} 时间。",
+    "shared.listening.busiest": "最忙时间：",
+    "shared.listening.busiest_when": "{days} 约 {hour}",
+    "shared.listening.weekdays.mon": "周一",
+    "shared.listening.weekdays.tue": "周二",
+    "shared.listening.weekdays.wed": "周三",
+    "shared.listening.weekdays.thu": "周四",
+    "shared.listening.weekdays.fri": "周五",
+    "shared.listening.weekdays.sat": "周六",
+    "shared.listening.weekdays.sun": "周日",
+    "shared.listening.no_busiest": "还没有最忙的时间",
+    "shared.listening.outside": "外部",
+    "shared.listening.none_yet": "还没有",
+    "shared.listening.share_time": "{percent}% 的时间",
+    "shared.listening.untagged": "{hours} 小时的歌曲完全没有流派信息（歌曲、专辑和艺人标签都没有），因此不计入此处。"
+  },
     plurals: {
-      'shared.listening.range_days': { one: '{count} day', other: '{count} days' },
-      'shared.listening.kept_days': { one: 'Plays are kept on this server for {count} day.', other: 'Plays are kept on this server for {count} days.' },
-      'shared.listening.nothing_days': { one: 'Nothing played in the last {count} day', other: 'Nothing played in the last {count} days' },
-      'shared.listening.show_days': { one: 'Show {count} day', other: 'Show {count} days' },
-      'shared.listening.last_days': { one: 'Last {count} day', other: 'Last {count} days' },
-      'shared.listening.vs_before': { one: 'vs the {count} day before ({hours} h)', other: 'vs the {count} days before ({hours} h)' },
-      'shared.listening.plays': { one: '{count} play', other: '{count} plays' },
-      'shared.listening.streak': { one: '{count} day', other: '{count} days in a row' },
-      'shared.listening.no_hearts': { one: 'No hearts in {count} day', other: 'No hearts in {count} days' },
+    "shared.listening.range_days": {
+      "other": "{count} 天"
     },
+    "shared.listening.kept_days": {
+      "other": "播放记录会在此服务器保留 {count} 天。"
+    },
+    "shared.listening.nothing_days": {
+      "other": "过去 {count} 天没有播放任何内容"
+    },
+    "shared.listening.show_days": {
+      "other": "显示 {count} 天"
+    },
+    "shared.listening.last_days": {
+      "other": "最近 {count} 天"
+    },
+    "shared.listening.vs_before": {
+      "other": "与之前 {count} 天（{hours} 小时）相比"
+    },
+    "shared.listening.plays": {
+      "other": "{count} 次播放"
+    },
+    "shared.listening.streak": {
+      "other": "连续 {count} 天"
+    },
+    "shared.listening.no_hearts": {
+      "other": "{count} 天没有红心"
+    }
+  }
   };
 
   const loader = () => (typeof window !== 'undefined' && window.OctoI18n) || null;
-  const lang = () => (loader() ? loader().lang : 'en');
+  const lang = () => (loader() ? loader().lang : 'zh');
   const fillIn = (template, values) => String(template).replace(/\{([A-Za-z0-9_]+)\}/g, (all, name) => {
     if (!Object.prototype.hasOwnProperty.call(values, name)) return all;
-    return typeof values[name] === 'number' ? new Intl.NumberFormat('en').format(values[name]) : String(values[name]);
+    return typeof values[name] === 'number' ? new Intl.NumberFormat('zh').format(values[name]) : String(values[name]);
   });
   const say = (key, args) => (loader() ? loader().t(key, args) : fillIn(WORDS.strings[key], args || {}));
   const sayCount = (key, n, args) => {
     if (loader()) return loader().plural(key, n, args);
     const forms = WORDS.plurals[key];
-    return fillIn(forms[new Intl.PluralRules('en').select(n)] || forms.other, Object.assign({}, args || {}, { count: n }));
+    return fillIn(forms[new Intl.PluralRules('zh').select(n)] || forms.other, Object.assign({}, args || {}, { count: n }));
   };
 
   // The line about recording. While it is on, how long plays are kept. While it is off, the family
@@ -265,7 +283,7 @@
   function recordingNote(d, canTurnOn) {
     if (d.recording) return `<p class="ls-note">${esc(sayCount('shared.listening.kept_days', d.keepDays || 90))}</p>`;
     if (!canTurnOn) return `<p class="ls-note">${esc(say('shared.listening.recording_off_here'))}</p>`;
-    return `<p class="ls-note">${esc(say('shared.listening.recording_off'))} <button type="button" class="btn ls-turn-on">${esc(say('shared.listening.turn_on'))}</button><span class="ls-turn-on-error" role="alert"></span></p>`;
+    return `<p class="ls-note">${esc(say('shared.listening.recording_off'))}<button type="button" class="btn ls-turn-on">${esc(say('shared.listening.turn_on'))}</button><span class="ls-turn-on-error" role="alert"></span></p>`;
   }
 
   // Runs the page's turn-on for a pressed button. `true` means recording is on and the page reads
@@ -419,7 +437,7 @@
         <div class="ls-heat-foot">${sk('180px', 14)}</div>`;
       const people = o.canSeeEveryone && !state.who && state.people.length !== 1
         ? `<section class="ls-panel">${head(say('shared.listening.people'), say('shared.listening.people_sub'))}
-            <div class="ls-people">${[0, 1, 2].map(() => sk('100%', 88, 'border-radius:16px')).join('')}</div></section>`
+<div class="ls-people">${[0, 1, 2].map(() => sk('100%', 88, 'border-radius:16px')).join('')}</div></section>`
         : '';
       body.innerHTML = `${people}
         <section class="ls-panel ls-hero" aria-busy="true" aria-label="${esc(say('shared.listening.loading'))}">
@@ -471,11 +489,11 @@
       state.layout = 'locked';
       rangeSeg.hidden = true;
       body.innerHTML = `
-        <section class="ls-panel ls-state ls-rise">
-          <span class="ls-state-ic">${svg('headphones')}</span>
-          <h2>${esc(say('shared.listening.hidden'))}</h2>
-          <p>${esc(message || say('shared.listening.sign_in'))}</p>
-        </section>`;
+ <section class="ls-panel ls-state ls-rise">
+ <span class="ls-state-ic">${svg('headphones')}</span>
+ <h2>${esc(say('shared.listening.hidden'))}</h2>
+<p>${esc(message || say('shared.listening.sign_in'))}</p>
+ </section>`;
       applyPalette(null);
       state.top = null;
     }
@@ -484,12 +502,12 @@
       state.layout = 'error';
       rangeSeg.style.visibility = '';
       body.innerHTML = `
-        <section class="ls-panel ls-state ls-error ls-rise" role="alert">
-          <span class="ls-state-ic">${svg('warning')}</span>
-          <h2>${esc(say('shared.listening.not_loaded'))}</h2>
-          <p>${esc(message || NO_ANSWER_WORDS)}</p>
-          <button type="button" class="btn ls-retry">${esc(say('shared.listening.try_again'))}</button>
-        </section>`;
+ <section class="ls-panel ls-state ls-error ls-rise" role="alert">
+ <span class="ls-state-ic">${svg('warning')}</span>
+ <h2>${esc(say('shared.listening.not_loaded'))}</h2>
+<p>${esc(message || NO_ANSWER_WORDS)}</p>
+ <button type="button" class="btn ls-retry">${esc(say('shared.listening.try_again'))}</button>
+</section>`;
       body.querySelector('.ls-retry').addEventListener('click', () => load());
     }
 
@@ -515,14 +533,14 @@
       }
       const note = recordingNote(d, typeof o.turnOnRecording === 'function');
       body.innerHTML = `
-        <section class="ls-panel ls-state ls-rise">
-          <span class="ls-state-ic">${svg('headphones')}</span>
-          <h2>${esc(title)}</h2>
-          <p>${esc(text)}</p>
-          ${onRecord ? '' : `<div class="ls-list">${['shared.listening.list_hours', 'shared.listening.list_top', 'shared.listening.genres', 'shared.listening.list_week', 'shared.listening.longest_session', 'shared.listening.apps'].map((key) => `<span>${esc(say(key))}</span>`).join('')}</div>`}
-          ${action}
-          ${note}
-        </section>`;
+ <section class="ls-panel ls-state ls-rise">
+ <span class="ls-state-ic">${svg('headphones')}</span>
+ <h2>${esc(title)}</h2>
+<p>${esc(text)}</p>
+ ${onRecord ? '' : `<div class="ls-list">${['shared.listening.list_hours', 'shared.listening.list_top', 'shared.listening.genres', 'shared.listening.list_week', 'shared.listening.longest_session', 'shared.listening.apps'].map((key) => `<span>${esc(say(key))}</span>`).join('')}</div>`}
+ ${action}
+ ${note}
+ </section>`;
       const longer = body.querySelector('.ls-longer');
       if (longer) longer.addEventListener('click', () => rangeSeg.querySelector(`[data-days="${longer.dataset.days}"]`).click());
       rangeSeg.hidden = !onRecord;
@@ -647,7 +665,7 @@
         delta.innerHTML = `<span class="ls-chip ${pct < 0 ? 'down' : ''}">${pct >= 0 ? '+' : '\u2212'}${Math.abs(pct)}%</span> ${esc(sayCount('shared.listening.vs_before', r.days, { hours: fmt1(r.hoursBefore) }))}`;
       } else {
         const record = r.change.since ? say('shared.listening.since', { date: shortDate(dayOf(r.change.since)) }) : say('shared.listening.on_record');
-        delta.innerHTML = `<span class="ls-chip none">${esc(say('shared.listening.new'))}</span> ${esc(record)}`;
+        delta.innerHTML = `<span class="ls-chip none">${esc(say('shared.listening.new'))}</span>${esc(record)}`;
       }
       const top = r.topArtists[0];
       const img = part('top-img');
@@ -791,7 +809,7 @@
       const C = 2 * Math.PI * 66;
       const ring = part('ring');
       if (!ring.children.length) {
-        ring.innerHTML = '<circle cx="84" cy="84" r="66" stroke="rgba(255,255,255,.06)"/>' +
+        ring.innerHTML = "<circle cx=\"84\" cy=\"84\" r=\"66\" stroke=\"rgba(255,255,255,.06)\"/>" +
           GENRE_SHADES.map((_, i) => `<circle cx="84" cy="84" r="66" data-seg="${i}" stroke-dasharray="0 ${C}" stroke-dashoffset="0"/>`).join('');
       }
       let off = 0;

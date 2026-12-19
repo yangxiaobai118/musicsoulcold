@@ -127,8 +127,8 @@
     const s = Math.max(0, Math.floor(Number(sec) || 0));
     const h = Math.floor(s / 3600);
     const m = Math.floor((s % 3600) / 60);
-    if (h > 0) return `${h} hr ${m} min`;
-    return `${Math.max(1, m)} min`;
+    if (h > 0) return `${h} 小时 ${m} 分钟`;
+    return `${Math.max(1, m)} 分钟`;
   }
 
   function fmtCompactDuration(sec) {
@@ -294,15 +294,15 @@
 
   function describeSongFilterRules(rules = {}) {
     const pills = [];
-    if (rules.added === 'week') pills.push({ key: 'added', label: 'Added in the last week' });
-    else if (rules.added === 'month') pills.push({ key: 'added', label: 'Added in the last month' });
-    else if (rules.added === 'year') pills.push({ key: 'added', label: 'Added in the last year' });
-    if (rules.played === 'never') pills.push({ key: 'played', label: 'Never played' });
+    if (rules.added === 'week') pills.push({ key: 'added', label: "上周添加" });
+    else if (rules.added === 'month') pills.push({ key: 'added', label: "上个月添加" });
+    else if (rules.added === 'year') pills.push({ key: 'added', label: "去年添加的" });
+    if (rules.played === 'never') pills.push({ key: 'played', label: "没播放过" });
     if (rules.favorites) pills.push({ key: 'favorites', label: 'Favorites' });
     if (rules.lossless) pills.push({ key: 'lossless', label: 'Lossless' });
     const rating = Number(rules.rating) || 0;
     if (rating >= 1 && rating <= 5) {
-      pills.push({ key: 'rating', label: rating === 5 ? '5 stars' : `${rating}+ stars` });
+      pills.push({ key: 'rating', label: rating === 5 ? "5 星" : `${rating}+ 星级` });
     }
     if (rules.genre) pills.push({ key: 'genre', label: String(rules.genre) });
     if (Number(rules.decade) > 0) pills.push({ key: 'decade', label: `${Number(rules.decade)}s` });
@@ -326,10 +326,10 @@
   }
 
   function greetingForHour(hour) {
-    if (hour < 5) return 'Late night listening';
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (hour < 5) return "深夜听";
+    if (hour < 12) return "早上好";
+    if (hour < 18) return "下午好";
+    return "晚上好";
   }
 
   function formatCodecBadge(track, streamSpec = null) {
@@ -337,12 +337,12 @@
     if (streamSpec && streamSpec.isTranscoded) {
       const src = track.suffix ? String(track.suffix).toUpperCase() : '';
       const dst = streamSpec.label || (streamSpec.format ? String(streamSpec.format).toUpperCase() : 'Transcoded');
-      return src ? `${src} → ${dst}` : `${dst} (Transcoded)`;
+      return src ? `${src} → ${dst}` : `${dst}（转码）`;
     }
     const parts = [];
     if (track.suffix) parts.push(String(track.suffix).toUpperCase());
     if (track.bitDepth && track.samplingRate) {
-      parts.push(`${track.bitDepth}-bit / ${(track.samplingRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`);
+      parts.push(`${track.bitDepth} 位 / ${(track.samplingRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`);
     }
     if (track.bitRate) parts.push(`${track.bitRate} kbps`);
     return parts.join(' · ');
@@ -366,8 +366,8 @@
   function signInWords(err) {
     const words = String(err?.message || '');
     const unanswered = err?.name === 'TypeError' || /^(Server returned HTTP|Unexpected response)/.test(words);
-    if (unanswered) return 'Octo didn’t answer. Check your connection and try again.';
-    return words || 'Couldn’t sign in. Try again in a moment.';
+    if (unanswered) return "Octo没有回答。检查你的连接并重试。";
+    return words || "无法登录。请稍后重试。";
   }
 
   function hasRadioDiscoveryExtension(extensions) {
@@ -395,30 +395,30 @@
   ]);
 
   const SONG_FIX_WORDS = Object.freeze({
-    menuFix: 'Fix this song',
-    menuDetails: 'Song details',
-    menuPlayNext: 'Play next',
-    menuAddQueue: 'Add to queue',
-    menuAddPlaylist: 'Add to playlist',
-    menuShare: 'Share link',
-    menuStartRadio: 'Start radio',
-    menuDiscoveryRadio: 'Discovery radio',
-    menuGoAlbum: 'Go to album',
-    menuGoArtist: 'Go to artist',
+    menuFix: "修复这首歌",
+    menuDetails: "歌曲详情",
+    menuPlayNext: "播放下一个",
+    menuAddQueue: "添加到队列",
+    menuAddPlaylist: "添加到播放列表",
+    menuShare: "分享链接",
+    menuStartRadio: "启动电台",
+    menuDiscoveryRadio: "探索电台",
+    menuGoAlbum: "前往专辑",
+    menuGoArtist: "前往艺人",
     menuFavorite: 'Favorite',
-    menuQueueRemove: 'Remove from queue',
-    menuQueueUp: 'Move up',
-    menuQueueDown: 'Move down',
-    menuUnfavorite: 'Remove from favorites',
-    menuAddLibrary: 'Add to library',
-    modalTitle: 'Fix this song',
-    modalPrompt: 'What is wrong with this song?',
-    detailsTitle: 'Song details',
-    detailsFixButton: 'Fix this song',
-    detailsCloseButton: 'Close',
+    menuQueueRemove: "从队列中删除",
+    menuQueueUp: "向上移动",
+    menuQueueDown: "下移",
+    menuUnfavorite: "从收藏中删除",
+    menuAddLibrary: "添加到库",
+    modalTitle: "修复这首歌",
+    modalPrompt: "这首歌有什么问题吗？",
+    detailsTitle: "歌曲详情",
+    detailsFixButton: "修复这首歌",
+    detailsCloseButton: '关闭',
     detailsUnknown: 'Unknown',
-    detailsOriginLibrary: 'In your library',
-    detailsOriginStream: 'Outside stream',
+    detailsOriginLibrary: "在你的曲库里",
+    detailsOriginStream: "外流",
     detailsLabelTitle: 'Title',
     detailsLabelArtist: 'Artist',
     detailsLabelAlbum: 'Album',
@@ -428,111 +428,111 @@
     detailsLabelLength: 'Length',
     detailsLabelFormat: 'Format',
     detailsLabelSource: 'Source',
-    loadingOptions: 'Checking fix options...',
-    offlineNotice: 'Connect to your Octo server to fix this song.',
-    loadOptionsError: 'Could not load fix options for this song.',
-    lostConnection: 'Lost connection to server. Checking again...',
-    pollTimedOut: 'This is taking longer than expected. You can keep listening and check back shortly.',
-    unsupportedReason: 'This server does not support song fixes yet.',
-    noPermissionFallback: 'You do not have permission to change files for this song.',
-    retryButton: 'Try again',
-    cancelButton: 'Cancel',
-    doneButton: 'Done',
+    loadingOptions: "正在检查修复选项...",
+    offlineNotice: "连接到你的 Octo 服务器来修复这首歌曲。",
+    loadOptionsError: "无法加载这首歌曲的修复选项。",
+    lostConnection: "与服务器失去连接。再次检查...",
+    pollTimedOut: "这花费的时间比预期的要长。你可以继续收听并稍后回来查看。",
+    unsupportedReason: "该服务器尚不支持歌曲修复。",
+    noPermissionFallback: "你无权更改这首歌曲的文件。",
+    retryButton: "再试一次",
+    cancelButton: '取消',
+    doneButton: '完成',
     backButton: 'Back',
-    putBackTitle: 'Put back previous copy',
-    putBackAction: 'Put back',
-    putBackWorking: 'Putting back previous copy...',
-    putBackToast: 'Put back previous copy.',
-    putBackFallbackSummary: 'A previous copy of this song can be restored.',
-    issueInstrumentalTitle: 'Instrumental or no vocals',
-    issueInstrumentalSub: 'Plays a backing beat or karaoke track instead of the vocals.',
-    issueWrongVersionTitle: 'Wrong version',
-    issueWrongVersionSub: 'Clean edit, live take, remix, sped-up copy, or a different song.',
-    issueQualityTitle: 'Glitchy, cut off, or low quality',
-    issueQualitySub: 'Skips, cuts off early, distorts, or sounds rough.',
-    issueMetadataTitle: 'Wrong tags, cover art, or lyrics',
-    issueMetadataSub: 'Audio is right, but the title, artwork, or synced lyrics need fixing.',
-    mismatchPrompt: 'Which kind of mismatch?',
-    mismatchClean: 'Clean instead of explicit',
-    mismatchLive: 'Live or acoustic',
-    mismatchRemix: 'Remix or sped up',
-    mismatchDifferent: 'Different song',
-    findAndReplace: 'Find and replace',
-    pickManually: 'Pick a copy yourself',
-    startingFix: 'Starting fix...',
-    queuedStage: 'Queued for replacement...',
-    downloadingStage: 'Downloading replacement copy...',
-    searchingStage: 'Looking for a better copy...',
-    checkingStage: 'Checking candidate copy...',
-    replacingStage: 'Updating your library...',
-    candidateCounterPrefix: 'Checking copy ',
+    putBackTitle: "放回之前的副本",
+    putBackAction: "放回去",
+    putBackWorking: "放回之前的副本...",
+    putBackToast: "放回之前的副本。",
+    putBackFallbackSummary: "可以恢复这首歌的先前副本。",
+    issueInstrumentalTitle: "有器乐或无人声",
+    issueInstrumentalSub: "播放伴奏节拍或卡拉 OK 曲目而不是人声。",
+    issueWrongVersionTitle: "版本错误",
+    issueWrongVersionSub: "干净的编辑、现场拍摄、混音、加速复制或不同的歌曲。",
+    issueQualityTitle: "有故障、被切断或质量低劣",
+    issueQualitySub: "跳过、过早中断、扭曲或听起来粗糙。",
+    issueMetadataTitle: "标签、封面或歌词错误",
+    issueMetadataSub: "音频是正确的，但标题、封面或同步歌词需要修复。",
+    mismatchPrompt: "哪一种不匹配？",
+    mismatchClean: "干净而不是明确",
+    mismatchLive: "现场或原声",
+    mismatchRemix: "混音或变速",
+    mismatchDifferent: "不一样的歌",
+    findAndReplace: "查找并替换",
+    pickManually: "自己选一份",
+    startingFix: "开始修复...",
+    queuedStage: "排队等候更换...",
+    downloadingStage: "正在下载替换副本...",
+    searchingStage: "寻找更好的副本...",
+    checkingStage: "检查候选副本...",
+    replacingStage: "正在更新你的曲库...",
+    candidateCounterPrefix: "检查副本 ",
     candidateCounterJoin: ' of ',
-    fixedHeadline: 'Song updated',
-    fixedDetail: 'Your library copy has been updated.',
-    notFoundHeadline: 'No matching replacement found',
-    notFoundDetail: 'Your original file was left untouched. You can pick a copy yourself instead.',
-    failedHeadline: 'Could not fix this song',
-    failedDetail: 'Your original file was left untouched.',
-    undoAction: 'Undo',
+    fixedHeadline: "歌曲已更新",
+    fixedDetail: "你的库副本已更新。",
+    notFoundHeadline: "未找到匹配的替代品",
+    notFoundDetail: "你的原始文件保持不变。你可以自己选择一份副本。",
+    failedHeadline: "无法修复这首歌",
+    failedDetail: "你的原始文件保持不变。",
+    undoAction: '撤消',
     replacedToastPrefix: 'Replaced ',
-    requestHeading: 'Request a fix from the library owner',
-    requestSub: 'This song is in the shared library. Send a quick note so the owner can review and replace it.',
-    requestNoteLabel: 'Optional note',
-    requestNotePlaceholder: 'Describe what sounded wrong (optional)',
-    requestSubmit: 'Send fix request',
-    requestSending: 'Sending fix request...',
-    requestSentHeadline: 'Fix request sent',
-    requestSentDetail: 'The library owner will review this song and replace it.',
-    requestSentToast: 'Fix request sent to the library owner.',
-    metaChooseLyrics: 'Choose synced lyrics',
-    metaLookupTags: 'Look up tags',
-    metaFixCover: 'Fix cover art',
-    metaOpenManage: 'Open in Manage',
-    metaLookingUpTags: 'Looking up tags...',
-    metaTagsFound: 'Tag lookup complete.',
-    metaTagsNoMatch: 'No tag changes suggested.',
-    metaTagsSuggestHeading: 'Suggested tag updates',
-    metaTagsApplyButton: 'Apply suggested tags',
-    metaTagsApplying: 'Applying tags...',
-    metaTagsApplied: 'Tags updated.',
-    metaTagsQueued: 'Tag update queued.',
-    metaTagsApplyFailed: 'Could not update tags.',
-    metaTagsUndone: 'Tag changes undone.',
-    metaTagsUndoFailed: 'Could not undo tag changes.',
-    metaFixingCover: 'Updating cover art...',
-    metaCoverUpdated: 'Cover art updated.',
-    metaCoverQueued: 'Cover art update queued.',
-    metaCoverFailed: 'Could not update cover art.',
-    metaLookupFailed: 'Could not look up tags right now.',
-    lyricsHeading: 'Choose synced lyrics',
-    lyricsLoading: 'Looking for lyrics...',
-    lyricsEmpty: 'No alternate lyrics were found for this song.',
-    lyricsAuto: 'Use Octo automatic lyrics',
-    lyricsHide: 'Hide lyrics for this song',
+    requestHeading: "向库所有者请求修复",
+    requestSub: "这首歌在共享库中。发送快速注释，以便所有者可以查看并更换它。",
+    requestNoteLabel: "可选备注",
+    requestNotePlaceholder: "描述听起来有问题的地方（可选）",
+    requestSubmit: "发送修复请求",
+    requestSending: "正在发送修复请求...",
+    requestSentHeadline: "已发送修复请求",
+    requestSentDetail: "曲库所有者将审查这首歌曲并替换它。",
+    requestSentToast: "发送给库所有者的修复请求。",
+    metaChooseLyrics: "选择同步歌词",
+    metaLookupTags: "查找标签",
+    metaFixCover: "修复封面图",
+    metaOpenManage: "在管理中打开",
+    metaLookingUpTags: "正在查找标签...",
+    metaTagsFound: "标签查找完成。",
+    metaTagsNoMatch: "不建议更改标签。",
+    metaTagsSuggestHeading: "建议的标签更新",
+    metaTagsApplyButton: "应用建议的标签",
+    metaTagsApplying: "正在应用标签...",
+    metaTagsApplied: "标签已更新。",
+    metaTagsQueued: "标记更新已排队。",
+    metaTagsApplyFailed: "无法更新标签。",
+    metaTagsUndone: "标记更改已撤消。",
+    metaTagsUndoFailed: "无法撤消标签更改。",
+    metaFixingCover: "正在更新封面...",
+    metaCoverUpdated: "封面图已更新。",
+    metaCoverQueued: "封面图更新已排队。",
+    metaCoverFailed: "无法更新封面。",
+    metaLookupFailed: "现在无法查找标签。",
+    lyricsHeading: "选择同步歌词",
+    lyricsLoading: "正在找歌词...",
+    lyricsEmpty: "没有找到这首歌的替代歌词。",
+    lyricsAuto: "使用Octo自动歌词",
+    lyricsHide: "隐藏这首歌的歌词",
     lyricsWordSyncedTag: 'Word-synced',
     lyricsSyncedTag: 'Synced',
     lyricsPlainTag: 'Plain',
     lyricsInstrumentalTag: 'Instrumental',
-    lyricsAppliedToast: 'Lyrics choice saved.',
-    lyricsApplyError: 'Could not save lyrics choice.',
-    manualHeading: 'Pick a copy yourself',
-    manualSearching: 'Searching sources for copies...',
-    manualEmpty: 'No copies found yet.',
-    manualPickButton: 'Use this copy',
-    manualReadyButton: 'Replace copy',
-    manualConfirmButton: 'Replace anyway',
-    manualQueuedToast: 'Replacement started.',
-    manualError: 'Could not load matching copies.',
-    streamHeading: 'Choose a stream version',
-    streamSub: 'Pick which recording plays for this song.',
-    streamLoading: 'Loading available versions...',
-    streamEmpty: 'No other stream versions were found for this song.',
-    streamCurrentBadge: 'Playing now',
-    streamResetPick: 'Go back to Octo\'s pick',
-    streamWrongLyrics: 'Wrong lyrics?',
-    streamUpdatedToast: 'Stream version updated.',
-    streamError: 'Could not load stream versions.',
-    streamPickError: 'Could not switch stream version.',
+    lyricsAppliedToast: "歌词选择已保存。",
+    lyricsApplyError: "无法保存歌词选择。",
+    manualHeading: "自己选一份",
+    manualSearching: "正在搜索副本来源...",
+    manualEmpty: "尚未找到副本。",
+    manualPickButton: "使用此副本",
+    manualReadyButton: "替换副本",
+    manualConfirmButton: "无论如何都要更换",
+    manualQueuedToast: "更换开始了。",
+    manualError: "无法加载匹配的副本。",
+    streamHeading: "选择流版本",
+    streamSub: "选择为这首歌曲播放哪个录音。",
+    streamLoading: "正在加载可用版本...",
+    streamEmpty: "没有找到这首歌的其他流版本。",
+    streamCurrentBadge: "正在播放",
+    streamResetPick: "返回Octo的选择",
+    streamWrongLyrics: "歌词写错了？",
+    streamUpdatedToast: "流版本已更新。",
+    streamError: "无法加载流版本。",
+    streamPickError: "无法切换流版本。",
   });
 
   function hasOpenSubsonicExtension(extensions, name, minVersion = 1) {
@@ -593,7 +593,7 @@
     ['title', 'Title'],
     ['artist', 'Artist'],
     ['album', 'Album'],
-    ['albumArtist', 'Album artist'],
+    ['albumArtist', "专辑艺人"],
     ['year', 'Year'],
     ['genre', 'Genre'],
     ['track', 'Track'],
@@ -712,24 +712,24 @@
 
   function phaseLabel(entry) {
     const phase = typeof entry === 'string' ? entry : (entry?.phase || 'none');
-    if (phase === 'waiting') return 'Waiting its turn';
-    if (phase === 'searching') return 'Searching for a source';
+    if (phase === 'waiting') return "等待轮到";
+    if (phase === 'searching') return "寻找来源";
     if (phase === 'downloading') {
       const p = entry && typeof entry === 'object' ? entry.progress : null;
       if (p !== null && p !== undefined && p !== '' && Number.isFinite(Number(p))) {
         const clamped = Math.max(0, Math.min(100, Math.round(Number(p))));
-        return `Downloading ${clamped}%`;
+        return `正在下载 ${clamped}%`;
       }
       return 'Downloading';
     }
-    if (phase === 'checking') return 'Checking it is the right song';
-    if (phase === 'adding') return 'Adding to your library';
-    if (phase === 'done') return 'In your library';
+    if (phase === 'checking') return "检查歌曲是否正确";
+    if (phase === 'adding') return "添加到你的曲库";
+    if (phase === 'done') return "在你的曲库里";
     if (phase === 'failed') {
       const err = entry && typeof entry === 'object' && entry.error ? String(entry.error).trim() : '';
-      return err ? `Could not add it: ${err}. Click to try again.` : 'Could not add it. Click to try again.';
+      return err ? `无法添加：${err}。单击重试。` : "无法添加。单击重试。";
     }
-    return 'Add to library';
+    return "添加到库";
   }
 
   function normalizeMatchText(s) {
@@ -820,10 +820,10 @@
   function renderAddButtonInner(entry, size = 18) {
     const phase = typeof entry === 'string' ? entry : (entry?.phase || 'none');
     if (phase === 'done') {
-      return '<svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>';
+      return "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-check\"/></svg>";
     }
     if (phase === 'failed') {
-      return '<svg class="ic" aria-hidden="true"><use href="#pi-alert"/></svg>';
+      return "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-alert\"/></svg>";
     }
     if (phase === 'downloading') {
       const p = entry && typeof entry === 'object' ? entry.progress : null;
@@ -838,14 +838,14 @@
     if (isInFlightPhase(phase)) {
       return `<svg class="add-ring is-indeterminate" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle class="add-ring-track" cx="12" cy="12" r="9" pathLength="100"/><circle class="add-ring-fill" cx="12" cy="12" r="9" pathLength="100"/></svg>`;
     }
-    return '<svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>';
+    return "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-plus\"/></svg>";
   }
 
-  function renderDetailAddAlbumContent(entry, defaultLabel = 'Add to library') {
+  function renderDetailAddAlbumContent(entry, defaultLabel = "添加到库") {
     const phase = typeof entry === 'string' ? entry : (entry?.phase || 'none');
     const text = phase === 'none'
       ? defaultLabel
-      : (phase === 'failed' ? 'Try again' : phaseLabel(entry));
+      : (phase === 'failed' ? "再试一次" : phaseLabel(entry));
     return `${renderAddButtonInner(entry, 16)}<span class="detail-add-label">${esc(text)}</span>`;
   }
 
@@ -1077,8 +1077,8 @@
     return { name: 'home' };
   }
 
-  const DEFAULT_ART_FALLBACK = '<svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>';
-  const PLAYLIST_ART_FALLBACK = '<svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg>';
+  const DEFAULT_ART_FALLBACK = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-note\"/></svg>";
+  const PLAYLIST_ART_FALLBACK = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-playlist\"/></svg>";
 
   function buildArtHtml(url, fallbackHtml = DEFAULT_ART_FALLBACK, { lazy = true } = {}) {
     const fallback = `<span class="art-fallback" aria-hidden="true">${fallbackHtml}</span>`;
@@ -1114,21 +1114,21 @@
   function formatScanningLibraryMessage(scanStatus) {
     const count = Math.max(0, Math.floor(Number(scanStatus?.count) || 0));
     if (count > 0) {
-      return `Indexed ${count.toLocaleString('en-US')} ${count === 1 ? 'song' : 'songs'} so far. Your music will appear automatically as soon as the scan finishes.`;
+      return `到目前为止已索引 ${count.toLocaleString('en-US')} ${count === 1 ? 'song' : 'songs'}。扫描完成后，你的音乐将自动出现。`;
     }
-    return 'Finding and indexing songs in your music folder. Your music will appear automatically as soon as tracks are ready.';
+    return "在音乐文件夹中查找歌曲并为其建立索引。曲目准备好后，你的音乐就会自动出现。";
   }
 
   function renderScanningLibraryCard(scanStatus) {
     const count = Math.max(0, Math.floor(Number(scanStatus?.count) || 0));
     const msg = formatScanningLibraryMessage(scanStatus);
     return `
-      <div class="state-card is-scanning" role="status" aria-live="polite">
-        <div class="state-mark" aria-hidden="true"></div>
-        <h3>Octo is scanning your library</h3>
-        <p id="scan-live-count">${esc(msg)}</p>
-        <button type="button" class="btn btn-ghost" id="btn-scan-show-now" data-scan-show-now${count > 0 ? '' : ' hidden'}>Show songs indexed so far</button>
-      </div>`;
+ <div class="state-card is-scanning" role="status" aria-live="polite">
+ <div class="state-mark" aria-hidden="true"></div>
+ <h3>Octo 正在扫描你的曲库</h3>
+ <p id="scan-live-count">${esc(msg)}</p>
+ <button type="button" class="btn btn-ghost" id="btn-scan-show-now" data-scan-show-now${count > 0 ? '' : ' hidden'}>显示目前已索引的歌曲</button>
+</div>`;
   }
 
   function normalizeCommandText(value) {
@@ -1172,48 +1172,48 @@
     const includeWanted = octoAdmin && ctx.hasWanted !== false;
 
     const actionDefs = [
-      { id: 'act-home', title: 'Home', subtitle: 'Library overview', icon: 'pi-home', route: 'home', keywords: 'start overview jump back' },
-      { id: 'act-songs', title: 'Songs', subtitle: 'Browse all tracks', icon: 'pi-note', route: 'songs', keywords: 'tracks library music' },
-      { id: 'act-albums', title: 'Albums', subtitle: 'Browse album grid', icon: 'pi-disc', route: 'albums', keywords: 'records library' },
-      { id: 'act-artists', title: 'Artists', subtitle: 'Browse artists', icon: 'pi-users', route: 'artists', keywords: 'musicians bands' },
-      { id: 'act-genres', title: 'Genres', subtitle: 'Browse by genre', icon: 'pi-tag', route: 'genres', keywords: 'styles' },
-      { id: 'act-playlists', title: 'Playlists', subtitle: 'Your playlists', icon: 'pi-playlist', route: 'playlists', keywords: 'mixes smart' },
-      { id: 'act-favorites', title: 'Favorites', subtitle: 'Starred music', icon: 'pi-heart', route: 'favorites', keywords: 'starred loved hearts' },
-      { id: 'act-recent', title: 'Recently added', subtitle: 'Latest additions', icon: 'pi-clock', route: 'recent', keywords: 'new albums latest' },
-      { id: 'act-radio', title: 'Live radio', subtitle: 'Internet radio stations', icon: 'pi-radio', route: 'explore', keywords: 'stations stream explore' },
-      { id: 'act-account', title: 'Change password', subtitle: 'Your account', icon: 'pi-key', route: 'account', keywords: 'password account security sign in' },
-      { id: 'act-shares', title: 'Your shares', subtitle: 'Listening links you made', icon: 'pi-share', route: 'shares', keywords: 'share links public copy' },
-      { id: 'act-shuffle', title: 'Shuffle library', subtitle: 'Play 50 random songs', icon: 'pi-shuffle', action: 'shuffle', keywords: 'random mix play' },
-      { id: 'act-settings', title: 'Open Settings', subtitle: 'Audio, EQ, appearance, shortcuts', icon: 'pi-gear', action: 'settings', keywords: 'preferences equalizer audio theme' },
-      { id: 'act-theme-dark', title: 'Switch theme: Dark', subtitle: currentTheme === 'dark' ? 'Active theme' : 'Smoked dark appearance', icon: 'pi-moon', action: 'theme', value: 'dark', keywords: 'switch theme dark mode appearance' },
-      { id: 'act-theme-oled', title: 'Switch theme: OLED', subtitle: currentTheme === 'oled' ? 'Active theme' : 'True black appearance', icon: 'pi-moon', action: 'theme', value: 'oled', keywords: 'switch theme oled black amoled appearance' },
-      { id: 'act-theme-daylight', title: 'Switch theme: Daylight', subtitle: currentTheme === 'daylight' ? 'Active theme' : 'Light paper appearance', icon: 'pi-moon', action: 'theme', value: 'daylight', keywords: 'switch theme daylight light mode appearance' },
+      { id: 'act-home', title: "首页", subtitle: "曲库概览", icon: 'pi-home', route: 'home', keywords: "开始 概览 返回" },
+      { id: 'act-songs', title: "歌曲", subtitle: "浏览所有曲目", icon: 'pi-note', route: 'songs', keywords: "曲目 曲库 音乐" },
+      { id: 'act-albums', title: "专辑", subtitle: "浏览专辑封面", icon: 'pi-disc', route: 'albums', keywords: "专辑 曲库" },
+      { id: 'act-artists', title: "艺人", subtitle: "浏览艺人", icon: 'pi-users', route: 'artists', keywords: "音乐人 乐队" },
+      { id: 'act-genres', title: "流派", subtitle: "按流派浏览", icon: 'pi-tag', route: 'genres', keywords: 'styles' },
+      { id: 'act-playlists', title: "播放列表", subtitle: "你的播放列表", icon: 'pi-playlist', route: 'playlists', keywords: "巧妙混音" },
+      { id: 'act-favorites', title: "收藏", subtitle: "标星的音乐", icon: 'pi-heart', route: 'favorites', keywords: "标星 收藏 红心" },
+      { id: 'act-recent', title: "最近添加", subtitle: "最新加入的歌曲", icon: 'pi-clock', route: 'recent', keywords: "新专辑 最新" },
+      { id: 'act-radio', title: "直播电台", subtitle: "网络电台", icon: 'pi-radio', route: 'explore', keywords: "电台 串流 探索" },
+      { id: 'act-account', title: "更改密码", subtitle: "你的账户", icon: 'pi-key', route: 'account', keywords: "密码 账户 安全 登录" },
+      { id: 'act-shares', title: "你的分享", subtitle: "你创建的播放分享链接", icon: 'pi-share', route: 'shares', keywords: "分享 链接 公开 副本" },
+      { id: 'act-shuffle', title: "随机播放库", subtitle: "随机播放 50 首歌曲", icon: 'pi-shuffle', action: 'shuffle', keywords: "随机混音播放" },
+      { id: 'act-settings', title: "打开设置", subtitle: "音频、EQ、外观、快捷键", icon: 'pi-gear', action: 'settings', keywords: "首选项均衡器音频主题" },
+      { id: 'act-theme-dark', title: "切换主题：深色", subtitle: currentTheme === 'dark' ? "当前主题" : "烟熏深色外观", icon: 'pi-moon', action: 'theme', value: 'dark', keywords: "切换主题深色模式外观" },
+      { id: 'act-theme-oled', title: "切换主题：OLED", subtitle: currentTheme === 'oled' ? "当前主题" : "纯黑外观", icon: 'pi-moon', action: 'theme', value: 'oled', keywords: "切换主题 oled 黑色 amoled 外观" },
+      { id: 'act-theme-daylight', title: "切换主题：浅色", subtitle: currentTheme === 'daylight' ? "当前主题" : "浅色纸张外观", icon: 'pi-moon', action: 'theme', value: 'daylight', keywords: "切换主题日光灯模式外观" },
     ];
 
     if (isAdmin) {
-      actionDefs.push({ id: 'act-radio-stations', title: 'Edit radio stations', subtitle: 'Add, change or delete stations', icon: 'pi-radio', route: 'radio-stations', keywords: 'radio stations stream add internet' });
+      actionDefs.push({ id: 'act-radio-stations', title: "编辑电台", subtitle: "添加、更改或删除电台", icon: 'pi-radio', route: 'radio-stations', keywords: "电台串流添加互联网" });
       actionDefs.push({
         id: 'act-admin',
-        title: 'Server dashboard',
-        subtitle: 'Open /admin console',
+        title: "服务器仪表板",
+        subtitle: "打开 /admin 控制台",
         icon: 'pi-sliders',
         action: 'admin',
-        keywords: 'admin server dashboard manage',
+        keywords: "管理服务器仪表板管理",
       });
     }
     if (octoAdmin) {
       actionDefs.push(
-        { id: 'act-attention', title: 'Needs attention', subtitle: 'Library health and fixes', icon: 'pi-bell', route: 'attention', keywords: 'issues duplicates missing lyrics library' },
-        { id: 'act-trash', title: 'Trash', subtitle: 'Removed items you can restore', icon: 'pi-trash', route: 'trash', keywords: 'deleted removed restore put back' },
+        { id: 'act-attention', title: "需要注意", subtitle: "曲库健康状况和修复", icon: 'pi-bell', route: 'attention', keywords: "问题重复丢失歌词库" },
+        { id: 'act-trash', title: "回收站", subtitle: "恢复已删除的项目", icon: 'pi-trash', route: 'trash', keywords: "删除 恢复 放回" },
       );
       if (includeWanted) {
         actionDefs.push({
           id: 'act-wanted',
-          title: 'Wanted',
-          subtitle: 'Tracked downloads and missing music',
+          title: "想听",
+          subtitle: "跟踪下载和缺失的音乐",
           icon: 'pi-signal',
           route: 'wanted',
-          keywords: 'downloads missing acquisitions wanted',
+          keywords: "下载 缺失内容 想听",
         });
       }
     }
@@ -1255,7 +1255,7 @@
       group: 'actions',
       title: a.title,
       subtitle: a.subtitle,
-      tag: a.route ? 'Go to' : 'Action',
+      tag: a.route ? "前往" : 'Action',
       icon: a.icon,
       route: a.route || '',
       action: a.action || '',
@@ -1273,7 +1273,7 @@
         id: `pl-${pl.id}`,
         kind: 'playlist',
         group: 'playlists',
-        title: pl.name || 'Untitled playlist',
+        title: pl.name || "无标题播放列表",
         subtitle: pl.songCount !== undefined ? `${pl.songCount} ${Number(pl.songCount) === 1 ? 'song' : 'songs'}` : 'Playlist',
         tag: 'Playlist',
         icon: 'pi-playlist',
@@ -1313,7 +1313,7 @@
         id: `song-${s.id}`,
         kind: 'song',
         group: 'songs',
-        title: s.title || 'Untitled',
+        title: s.title || '未命名',
         subtitle: [s.artist, s.album].filter(Boolean).join(' · '),
         tag: 'Play',
         icon: 'pi-note',
@@ -1326,7 +1326,7 @@
         id: `album-${a.id}`,
         kind: 'album',
         group: 'albums',
-        title: a.name || a.title || 'Untitled Album',
+        title: a.name || a.title || "无题专辑",
         subtitle: [a.artist, a.year ? String(a.year) : ''].filter(Boolean).join(' · '),
         tag: 'Album',
         icon: 'pi-disc',
@@ -1339,7 +1339,7 @@
         id: `artist-${ar.id}`,
         kind: 'artist',
         group: 'artists',
-        title: ar.name || 'Unknown Artist',
+        title: ar.name || "未知艺人",
         subtitle: ar.albumCount !== undefined ? `${ar.albumCount} ${Number(ar.albumCount) === 1 ? 'album' : 'albums'}` : 'Artist',
         tag: 'Artist',
         icon: 'pi-users',
@@ -1353,7 +1353,7 @@
         id: `pl-${pl.id}`,
         kind: 'playlist',
         group: 'playlists',
-        title: pl.name || 'Untitled playlist',
+        title: pl.name || "无标题播放列表",
         subtitle: pl.songCount !== undefined ? `${pl.songCount} ${Number(pl.songCount) === 1 ? 'song' : 'songs'}` : 'Playlist',
         tag: 'Playlist',
         icon: 'pi-playlist',
@@ -1544,7 +1544,7 @@
     };
 
     function makeAbortError() {
-      const err = new Error('Request cancelled.');
+      const err = new Error("请求已取消。");
       err.name = 'AbortError';
       err.aborted = true;
       return err;
@@ -1795,11 +1795,11 @@
         delete btn.dataset.addSongId;
         applyAddPhaseClasses(btn, 'none');
         btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', 'Love track');
+        btn.setAttribute('aria-label', "爱情轨迹");
         btn.title = 'Love';
         if (btn.dataset.renderSig !== 'heart:empty') {
           btn.dataset.renderSig = 'heart:empty';
-          btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>';
+          btn.innerHTML = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-heart\"/></svg>";
         }
         return;
       }
@@ -1808,7 +1808,7 @@
         const id = String(track.id || '');
         const entry = acq.phases.get(id) || null;
         const phase = entry?.phase || 'none';
-        const label = phase === 'none' ? 'Not in your library. Click to add it' : phaseLabel(entry);
+        const label = phase === 'none' ? "不在你的曲库里。点击添加" : phaseLabel(entry);
         const sig = `add:${id}:${phase}:${entry?.progress ?? ''}`;
         btn.dataset.mode = 'add';
         btn.dataset.addSongId = id;
@@ -1829,8 +1829,8 @@
       delete btn.dataset.addSongId;
       applyAddPhaseClasses(btn, 'none');
       btn.setAttribute('aria-pressed', lovedStr);
-      btn.setAttribute('aria-label', loved ? 'Remove from favorites' : 'Love track');
-      btn.title = loved ? 'Remove from favorites' : 'Love';
+      btn.setAttribute('aria-label', loved ? "从收藏中删除" : "爱情轨迹");
+      btn.title = loved ? "从收藏中删除" : 'Love';
       if (btn.dataset.renderSig !== sig) {
         btn.dataset.renderSig = sig;
         btn.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${loved ? 'pi-heart-fill' : 'pi-heart'}"/></svg>`;
@@ -1847,11 +1847,11 @@
         const entry = findAlbumAcquisition(id, name, artist, missingIds);
         const phase = entry?.phase || 'none';
         const isDetail = btn.id === 'btn-detail-add-album';
-        let defaultLabel = btn.dataset.defaultLabel || (isDetail ? 'Add to library' : `Add ${name || 'album'} to library`);
+        let defaultLabel = btn.dataset.defaultLabel || (isDetail ? "添加到库" : `将 ${name || 'album'} 添加到库`);
         if (isDetail && missingIds && missingIds.length > 0 && phase === 'none') {
           const remaining = missingIds.filter(tid => !acq.landed.has(tid) && acq.phases.get(tid)?.phase !== 'done').length;
           if (remaining > 0) {
-            defaultLabel = remaining === 1 ? 'Add missing song' : `Add ${remaining} missing songs`;
+            defaultLabel = remaining === 1 ? "添加缺失的歌曲" : `添加 ${remaining} 缺少的歌曲`;
           }
         }
         const label = phase === 'none' ? defaultLabel : phaseLabel(entry);
@@ -1878,17 +1878,17 @@
           btn.dataset.toggleStar = landedId;
           btn.setAttribute('data-toggle-star', landedId);
           btn.setAttribute('aria-pressed', 'false');
-          btn.setAttribute('aria-label', 'Love track');
+          btn.setAttribute('aria-label', "爱情轨迹");
           btn.title = 'Love';
           btn.dataset.renderSig = `heart:${landedId}:false`;
-          btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>';
+          btn.innerHTML = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-heart\"/></svg>";
           return;
         }
         const entry = acq.phases.get(id)
           || (acq.landed.has(id) ? { phase: 'done', progress: 100, error: '', libraryId: acq.landed.get(id) } : null);
         const phase = entry?.phase || 'none';
         const label = phase === 'none'
-          ? (isSignalBtn ? 'Add to library' : 'Not in your library. Click to add it')
+          ? (isSignalBtn ? "添加到库" : "不在你的曲库里。点击添加")
           : phaseLabel(entry);
         applyAddPhaseClasses(btn, phase);
         btn.setAttribute('aria-label', label);
@@ -2062,7 +2062,7 @@
           }
           const bd = $('modal-backdrop');
           const modalOpen = Boolean(bd && !bd.hidden && !bd.classList?.contains('is-closing'));
-          const isSignalModal = Boolean($('sp-add-library') || $('modal-title')?.textContent === 'Audio Signal Path');
+          const isSignalModal = Boolean($('sp-add-library') || $('modal-title')?.textContent === "音频信号路径");
           if (modalOpen && isSignalModal && typeof openSignalPathModal === 'function') {
             openSignalPathModal();
           }
@@ -2082,7 +2082,7 @@
               ...entry,
               phase: 'failed',
               progress: null,
-              error: 'Could not check download status',
+              error: "无法检查下载状态",
             });
             mutated = true;
           }
@@ -2119,7 +2119,7 @@
       const id = String(songId || '');
       if (!id) return;
       if (acq.landed.has(id)) {
-        toast('In your library');
+        toast("在你的曲库里");
         return;
       }
       const existing = acq.phases.get(id);
@@ -2145,11 +2145,11 @@
       try {
         await client.star({ id });
         if (gen !== acq.gen) return;
-        toast('Adding to your library');
+        toast("添加到你的曲库");
         scheduleAcquisitionPoll();
       } catch (err) {
         if (gen !== acq.gen) return;
-        const msg = err?.message || 'Request failed';
+        const msg = err?.message || "请求失败";
         acq.phases.set(id, {
           phase: 'failed',
           progress: null,
@@ -2209,11 +2209,11 @@
       try {
         await client.star({ id: pendingIds });
         if (gen !== acq.gen) return;
-        toast('Adding to your library');
+        toast("添加到你的曲库");
         scheduleAcquisitionPoll();
       } catch (err) {
         if (gen !== acq.gen) return;
-        const msg = err?.message || 'Request failed';
+        const msg = err?.message || "请求失败";
         const errAt = Date.now();
         for (const tid of pendingIds) {
           acq.phases.set(tid, {
@@ -2248,7 +2248,7 @@
           const detail = await client.getAlbum(id);
           if (gen !== acq.gen) return;
           if (!detail) {
-            toast('Album not found.', 'error');
+            toast("找不到专辑。", 'error');
             return;
           }
           const missingIds = (detail.song || []).filter(isExternalLive).map(s => String(s.id || '')).filter(Boolean);
@@ -2261,12 +2261,12 @@
             );
           }
           if (!isExternalLive(detail)) {
-            toast('In your library');
+            toast("在你的曲库里");
             return;
           }
         } catch (err) {
           if (gen !== acq.gen) return;
-          toast(err?.message || 'Request failed', 'error');
+          toast(err?.message || "请求失败", 'error');
           return;
         }
       }
@@ -2300,11 +2300,11 @@
       try {
         await client.star({ albumId: id });
         if (gen !== acq.gen) return;
-        toast('Adding to your library');
+        toast("添加到你的曲库");
         scheduleAcquisitionPoll();
       } catch (err) {
         if (gen !== acq.gen) return;
-        const msg = err?.message || 'Request failed';
+        const msg = err?.message || "请求失败";
         acq.phases.set(id, {
           phase: 'failed',
           progress: null,
@@ -2477,7 +2477,7 @@
 
     function openBackLayer(id) {
       if (!BACK_CLOSES[id]) return;
-      if (BACK_TOUCH_ONLY.has(id) && !window.matchMedia?.('(max-width: 768px), (pointer: coarse)').matches) return;
+      if (BACK_TOUCH_ONLY.has(id) && !window.matchMedia?.("（最大宽度：768px），（指针：粗）").matches) return;
       ui.backLayers.open(id, BACK_CLOSES[id]);
     }
 
@@ -2679,7 +2679,7 @@
     }
 
     function syncNavThumb(instant = false) {
-      syncSlidingThumb(doc.querySelector('.nav-list'), $('nav-pill-thumb'), '.nav-item.active, .sidebar-pl-btn.active', instant);
+      syncSlidingThumb(doc.querySelector('.nav-list'), $('nav-pill-thumb'), ".nav-item.active，.sidebar-pl-btn.active", instant);
     }
 
     function syncImmTabThumb(instant = false) {
@@ -2837,7 +2837,7 @@
       } else if (opts.mark === 'device') {
         const mark = doc.createElement('span');
         mark.className = 'toast-mark';
-        mark.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>';
+        mark.innerHTML = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-device\"/></svg>";
         el.appendChild(mark);
         el.classList.add('has-mark');
       }
@@ -2936,7 +2936,7 @@
       const entry = ui.lastUndo;
       ui.lastUndo = null;
       entry.restore();
-      toast(`Restored ${entry.label}.`);
+      toast(`已恢复${entry.label}。`);
       return true;
     }
 
@@ -3023,12 +3023,12 @@
       onPersonPause: personPaused,
       onLocalOnly: (what, args = []) => {
         if (what === 'setSleepTimer') {
-          toast('Set a sleep timer on the device that is playing.', 'info', { showArt: false });
+          toast("在正在播放的设备上设置睡眠计时器。", 'info', { showArt: false });
           return;
         }
-        toast('Song radio plays on this browser only.', 'info', {
+        toast("歌曲电台仅在此浏览器上播放。", 'info', {
           showArt: false,
-          actionLabel: 'Start here',
+          actionLabel: "从这里开始",
           onAction: () => {
             remote.release();
             Promise.resolve(localEngine.startSongRadio(...args)).catch(() => {});
@@ -3061,7 +3061,7 @@
       capabilities: () => connectBridge.capabilities(),
       startLocal: async action => {
         const result = await connectBridge.startLocal(action);
-        if (result?.errorCode === 'autoplay_blocked') connectUi?.playBlocked(action.fromDeviceName || 'another device');
+        if (result?.errorCode === 'autoplay_blocked') connectUi?.playBlocked(action.fromDeviceName || "另一个设备");
         return result;
       },
       abandonStart: () => connectBridge.abandonStart(),
@@ -3181,8 +3181,8 @@
         const art = track ? client.coverArtUrl?.(track.coverArt || track.id, 512) : '';
         ms.metadata = new MediaMetadata({
           title: track?.title || snap.activeRadio?.name || 'Octo',
-          artist: track?.artist || (snap.activeRadio ? 'Live Radio' : ''),
-          album: `On ${snap.deviceName || 'another device'}`,
+          artist: track?.artist || (snap.activeRadio ? "直播电台" : ''),
+          album: `关于 ${snap.deviceName || "另一个设备"}`,
           artwork: art ? [{ src: art, sizes: '512x512', type: 'image/jpeg' }] : [],
         });
       }
@@ -3195,9 +3195,9 @@
         const track = tracks[startIndex] || tracks[0] || null;
         Promise.resolve(engine.playTracks(tracks, startIndex)).then(result => {
           if (!result?.ok) return;
-          toast(`Playing on ${target}`, 'info', {
+          toast(`正在播放 ${target}`, 'info', {
             track,
-            actionLabel: 'Play here instead',
+            actionLabel: "改为用此设备播放",
             onAction: () => {
               remote.release();
               localEngine.playTracks(tracks, startIndex);
@@ -3213,10 +3213,10 @@
         const prevKey = prev.queue.map(t => t.id).join(',');
         const nextKey = tracks.map(t => t.id).join(',');
         if (prevKey !== nextKey) {
-          recordUndo('previous queue', () => engine.restoreQueueState(prev));
-          toast(opts.toastMessage || 'Queue replaced.', 'info', {
+          recordUndo("前一个队列", () => engine.restoreQueueState(prev));
+          toast(opts.toastMessage || "队列被替换。", 'info', {
             track: activeTrack,
-            actionLabel: 'Undo',
+            actionLabel: '撤消',
             onAction: () => runUndo({ ignoreExpiry: true }),
           });
           return true;
@@ -3230,10 +3230,10 @@
       if (!prev.queue.length && !engine.getSnapshot().activeRadio) return;
       engine.clearQueue();
       if (prev.queue.length > 0) {
-        recordUndo('cleared queue', () => engine.restoreQueueState(prev));
+        recordUndo("清除队列", () => engine.restoreQueueState(prev));
         const where = prev.remoteDeviceId ? connectUi.deviceName(prev.remoteDeviceId) : '';
-        toast(where ? `Cleared Up Next on ${where}.` : 'Queue cleared.', 'info', {
-          actionLabel: 'Undo',
+        toast(where ? `在 ${where} 上清除下一个。` : "队列已清空。", 'info', {
+          actionLabel: '撤消',
           onAction: () => runUndo({ ignoreExpiry: true }),
         });
       }
@@ -3262,7 +3262,7 @@
     function getFocusable(rootEl) {
       if (!rootEl) return [];
       return Array.from(rootEl.querySelectorAll(
-        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        "按钮：not（[禁用]），a[href]，输入：not（[禁用]），选择：not（[禁用]），文本区域：not（[禁用]），[tabindex]：not（[tabindex =“-1”]）"
       )).filter(el => el.offsetParent !== null || el === doc.activeElement);
     }
 
@@ -3599,7 +3599,7 @@
       let html = '';
       for (let star = 1; star <= 5; star += 1) {
         const filled = star <= rating;
-        html += `<button type="button" class="star-btn${filled ? ' filled' : ''}" data-rate-song="${esc(songId)}" data-rate-val="${star}" aria-label="Rate ${star} star${star === 1 ? '' : 's'}">&#9733;</button>`;
+        html += `<button type="button" class="star-btn${filled ? ' filled' : ''}" data-rate-song="${esc(songId)}" data-rate-val="${star}" aria-label="率 ${star} 星级${star === 1 ? '' : 's'}">&#9733;</button>`;
       }
       return html;
     }
@@ -3613,7 +3613,7 @@
         if (numEl) {
           if (active) {
             if (!numEl.querySelector('.eq-bars')) {
-              numEl.innerHTML = '<span class="eq-bars" aria-label="Playing"><i></i><i></i><i></i></span>';
+              numEl.innerHTML = "<span class=\"eq-bars\" aria-label=\"播放中\"><i></i><i></i><i></i></span>";
             }
           } else if (numEl.querySelector('.eq-bars')) {
             numEl.textContent = numEl.dataset.trackNum || '';
@@ -3629,8 +3629,8 @@
 
     function formatSleepBadge(snap) {
       if (!snap || snap.sleepMode === 'off') return '';
-      if (snap.sleepMode === 'endOfTrack') return 'End of track';
-      if (snap.sleepMode === 'endOfAlbum') return 'End of album';
+      if (snap.sleepMode === 'endOfTrack') return "曲目结束";
+      if (snap.sleepMode === 'endOfAlbum') return "专辑结束";
       const sec = Math.max(0, Number(snap.sleepRemainingSec) || 0);
       return fmtTime(sec);
     }
@@ -3739,8 +3739,8 @@
       if (announcedId && announcedId !== ui.lastAnnouncedTrackId) {
         ui.lastAnnouncedTrackId = announcedId;
         announce(radio
-          ? `Now playing radio: ${radio.name}`
-          : `Now playing: ${track.title}${track.artist ? ` by ${track.artist}` : ''}`);
+          ? `正在播放电台：${radio.name}`
+          : `正在播放：${track.title}${track.artist ? ` 通过 ${track.artist}` : ''}`);
       }
 
       doc.body.classList.toggle('has-track', Boolean(track || radio));
@@ -3761,10 +3761,10 @@
       }
 
       // Dock track info
-      $('dock-title').textContent = radio ? radio.name : (track ? track.title : 'Nothing playing');
+      $('dock-title').textContent = radio ? radio.name : (track ? track.title : "没有正在播放的内容");
       $('dock-sub').textContent = radio
-        ? 'Live Internet Radio'
-        : (track ? [track.artist, track.album].filter(Boolean).join(' · ') : 'Pick an album or press Shuffle library');
+        ? "现场网络电台"
+        : (track ? [track.artist, track.album].filter(Boolean).join(' · ') : "选择一个专辑或按随机播放库");
 
       const artUrl = artId ? client.coverArtUrl(artId, 160) : '';
       const liveSig = radio
@@ -3776,8 +3776,8 @@
         lastLiveSig = liveSig;
         const livePayload = radio
           ? {
-              title: String(radio.name || 'Live Radio'),
-              artist: 'Live Internet Radio',
+              title: String(radio.name || "直播电台"),
+              artist: "现场网络电台",
               album: '',
               coverUrl: '',
               playing: Boolean(snap.playing),
@@ -3786,7 +3786,7 @@
             }
           : (track
             ? {
-                title: String(track.title || 'Unknown Track'),
+                title: String(track.title || "未知曲目"),
                 artist: String(track.artist || ''),
                 album: String(track.album || ''),
                 coverUrl: artUrl || '',
@@ -3819,7 +3819,7 @@
 
       const playIconName = snap.playing ? 'pi-pause' : 'pi-play';
       const playingStr = String(Boolean(snap.playing));
-      const playLabel = snap.playing ? 'Pause' : 'Play';
+      const playLabel = snap.playing ? '暂停' : '播放';
       const dockPlay = $('dock-play');
       const immPlay = $('imm-play');
       if (dockPlay) {
@@ -3900,14 +3900,14 @@
       }
 
       // Immersive view updates
-      const immTitleText = radio ? radio.name : (track ? track.title : 'Nothing playing');
+      const immTitleText = radio ? radio.name : (track ? track.title : "没有正在播放的内容");
       if ($('imm-title').textContent !== immTitleText) {
         $('imm-title').textContent = immTitleText;
         if (!$('immersive-view').hidden) window.requestAnimationFrame(() => fitTitles($('immersive-view')));
       }
       const immArtist = $('imm-artist');
       if (immArtist) {
-        immArtist.textContent = radio ? 'Live Internet Radio' : (track ? [track.artist, track.album].filter(Boolean).join(' · ') : '');
+        immArtist.textContent = radio ? "现场网络电台" : (track ? [track.artist, track.album].filter(Boolean).join(' · ') : '');
         const artistId = !radio && track?.artistId ? String(track.artistId) : '';
         immArtist.dataset.artistId = artistId;
         immArtist.classList.toggle('is-link', Boolean(artistId));
@@ -3986,7 +3986,7 @@
       ui.lyricsSongId = songId;
       ui.activeLyricIdx = -1;
       ui.lyrics = { synced: false, lines: [] };
-      $('imm-lyrics-panel').innerHTML = '<div class="lyrics-empty is-loading"><span class="sr-only">Loading lyrics</span></div>';
+      $('imm-lyrics-panel').innerHTML = "<div class=\"lyrics-empty is-loading\"><span class=\"sr-only\">加载歌词</span></div>";
       const structured = await client.getLyricsBySongId(songId).catch(() => []);
       if (ui.lyricsSongId !== songId) return;
       ui.lyrics = root.OctoPlayerEngine.normalizeStructuredLyrics(structured);
@@ -4002,11 +4002,11 @@
       const panel = $('imm-lyrics-panel');
       if (!ui.lyrics.lines.length) {
         panel.innerHTML = `
-          <div class="lyrics-empty">
-            <svg class="ic" aria-hidden="true"><use href="#pi-lyrics"/></svg>
-            <span>No lyrics for this song</span>
-            <small>Lyrics show here when the file carries them or a lyrics file sits beside it.</small>
-          </div>`;
+ <div class="lyrics-empty">
+ <svg class="ic" aria-hidden="true"><use href="#pi-lyrics"/></svg>
+ <span>这首歌没有歌词</span>
+ <small>当文件携带歌词或歌词文件位于其旁边时，歌词会显示在此处。</small>
+ </div>`;
         return;
       }
       panel.innerHTML = ui.lyrics.lines.map((line, i) => {
@@ -4058,7 +4058,7 @@
       if (show) {
         const mix = root.OctoRadioMix;
         const modeText = mix ? mix.radioDiscoveryLabel(rs.effectivePercent) : `${rs.effectivePercent}%`;
-        label.textContent = `Radio mix · ${modeText} (${rs.effectivePercent}%)`;
+        label.textContent = `电台混音·${modeText} (${rs.effectivePercent}%)`;
         pill.classList.toggle('is-retuning', Boolean(snap.radioRetuning));
       }
     }
@@ -4068,14 +4068,14 @@
       const showHistory = !forceUpNext && ui.queueTab === 'history';
       if (!forceUpNext) {
         const titleEl = $('queue-drawer-title');
-        const on = snap.remote ? ` on ${snap.deviceName || 'the other device'}` : '';
-        if (titleEl) titleEl.textContent = showHistory ? `Recently Played${on}` : `Up Next${on}`;
+        const on = snap.remote ? ` 在 ${snap.deviceName || "另一个设备"}` : '';
+        if (titleEl) titleEl.textContent = showHistory ? `最近播放过${on}` : `下一个${on}`;
         const saveBtn = $('queue-save-btn');
         if (saveBtn) saveBtn.hidden = showHistory;
         const total = snap.remote ? (Number(snap.queueTotal) || snap.queue.length) : snap.queue.length;
         const subText = showHistory
-          ? (snap.remote ? `History stays on ${snap.deviceName || 'the other device'}` : `${(snap.history || []).length} recently played`)
-          : `${total} ${total === 1 ? 'track' : 'tracks'} in queue`;
+          ? (snap.remote ? `历史保留在 ${snap.deviceName || "另一个设备"}` : `${(snap.history || []).length}最近播放过`)
+          : `${total} ${total === 1 ? 'track' : 'tracks'} 在队列中`;
         $('queue-drawer-sub').textContent = subText;
         const autoRadioBox = $('queue-autoradio-toggle');
         if (autoRadioBox) autoRadioBox.checked = prefs?.getUser?.().autoRadio !== false;
@@ -4085,7 +4085,7 @@
       if (showHistory) {
         const hist = snap.history || [];
         if (!hist.length) {
-          container.innerHTML = '<div class="state-card"><h3>No session history yet</h3><p>Tracks you finish or skip appear here for quick replay.</p></div>';
+          container.innerHTML = "<div class=\"state-card\"><h3>尚无会话历史记录</h3><p>你完成或跳过的曲目将显示在此处以便快速重播。</p></div>";
           return;
         }
         container.innerHTML = hist.map((t, i) => `
@@ -4101,7 +4101,7 @@
       }
 
       if (!snap.queue.length) {
-        container.innerHTML = '<div class="state-card"><h3>Queue is empty</h3><p>Start an album, playlist, or press Shuffle library.</p></div>';
+        container.innerHTML = "<div class=\"state-card\"><h3>队列为空</h3><p>开始专辑、播放列表或按随机播放库。</p></div>";
         return;
       }
       const rs = !snap.activeRadio ? snap.radioSession : null;
@@ -4109,32 +4109,32 @@
         const mix = root.OctoRadioMix;
         const modeText = mix ? mix.radioDiscoveryLabel(rs.effectivePercent) : `${rs.effectivePercent}%`;
         return `
-          <div class="imm-radio-mix-bar">
-            <button type="button" class="radio-mix-pill${snap.radioRetuning ? ' is-retuning' : ''}" id="imm-radio-mix-pill" data-open-radio-mix="imm" aria-haspopup="dialog" aria-expanded="${!$('radio-mix-popover')?.hidden}" aria-controls="radio-mix-popover" title="Tune radio discovery">
-              <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg>
-              <span>Radio mix · ${esc(modeText)} (${rs.effectivePercent}%)</span>
-            </button>
-          </div>`;
+ <div class="imm-radio-mix-bar">
+ <button type="button" class="radio-mix-pill${snap.radioRetuning ? ' is-retuning' : ''}" id="imm-radio-mix-pill" data-open-radio-mix="imm" aria-haspopup="dialog" aria-expanded="${!$('radio-mix-popover')?.hidden}" aria-controls="radio-mix-popover" title="调整电台发现">
+ <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg>
+<span>电台混音· ${esc(modeText)} (${rs.effectivePercent}%)</span>
+ </button>
+ </div>`;
       })() : '';
       container.innerHTML = immBarHtml + snap.queue.map((t, i) => `
         <div class="q-item${i === snap.index ? ' is-current' : ''}" data-q-jump="${i}" data-q-song="${esc(t.id)}" tabindex="0" role="button">
           <div class="track-thumb">${artImgTag(t.coverArt || t.albumId || t.id, 96)}</div>
           <div class="q-item-meta">
-            <div class="q-item-title">${esc(t.title)}${t.autoRadio ? '<span class="q-autoradio-tag">Radio</span>' : ''}</div>
+            <div class="q-item-title">${esc(t.title)}${t.autoRadio ? "<span class=\"q-autoradio-tag\">电台</span>" : ''}</div>
             <div class="q-item-sub"><span class="track-sub-len">${esc(fmtTime(t.duration))} · </span>${esc([t.artist, t.album].filter(Boolean).join(' · '))}</div>
           </div>
           <span class="time-label">${esc(fmtTime(t.duration))}</span>
           <span class="icon-btn-sm q-grip" data-q-drag aria-hidden="true"><svg class="ic"><use href="#pi-grip"/></svg></span>
-          <button type="button" class="icon-btn-sm q-menu" data-q-menu="${i}" aria-haspopup="menu" aria-label="More actions for ${esc(t.title)}" title="More actions"><svg class="ic"><use href="#pi-dots"/></svg></button>
+          <button type="button" class="icon-btn-sm q-menu" data-q-menu="${i}" aria-haspopup="menu" aria-label="更多行动 ${esc(t.title)}" title="更多操作"><svg class="ic"><use href="#pi-dots"/></svg></button>
           <div class="q-reorder-btns">
-            <button type="button" class="icon-btn-sm" data-q-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move up" title="Move up (Alt+Up)">
+            <button type="button" class="icon-btn-sm" data-q-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="上移" title="上移 (Alt+↑)">
               <svg class="ic"><use href="#pi-chev-up"/></svg>
             </button>
-            <button type="button" class="icon-btn-sm" data-q-down="${i}" ${i === snap.queue.length - 1 ? 'disabled' : ''} aria-label="Move down" title="Move down (Alt+Down)">
+            <button type="button" class="icon-btn-sm" data-q-down="${i}" ${i === snap.queue.length - 1 ? 'disabled' : ''} aria-label="下移" title="下移 (Alt+↓)">
               <svg class="ic"><use href="#pi-chev-down"/></svg>
             </button>
           </div>
-          <button type="button" class="icon-btn-sm" data-q-remove="${i}" aria-label="Remove from queue" title="Remove">
+          <button type="button" class="icon-btn-sm" data-q-remove="${i}" aria-label="从队列中移除" title="移除">
             <svg class="ic"><use href="#pi-close"/></svg>
           </button>
         </div>`).join('');
@@ -4153,7 +4153,7 @@
       const addEntry = showAdd ? findAlbumAcquisition(album.id, albumName, albumArtist) : null;
       const addPhase = addEntry?.phase || 'none';
       const addLabel = addPhase === 'none'
-        ? `Add ${albumName || 'album'} to library`
+        ? `将 ${albumName || 'album'} 添加到库`
         : phaseLabel(addEntry);
       const addCls = addPhase !== 'none'
         ? ` is-${addPhase}${isInFlightPhase(addPhase) ? ' is-busy' : ''}`
@@ -4168,15 +4168,15 @@
             ${art}
             <span class="album-art-scrim" aria-hidden="true"></span>
             ${addBtnHtml}
-            <button type="button" class="card-more-btn" data-card-menu="album" data-card-id="${esc(album.id)}" aria-label="More actions for ${esc(albumName || 'album')}" title="More actions">
+            <button type="button" class="card-more-btn" data-card-menu="album" data-card-id="${esc(album.id)}" aria-label="更多行动 ${esc(albumName || 'album')}" title="更多操作">
               <svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg>
             </button>
-            <button type="button" class="album-card-play" data-play-album="${esc(album.id)}" aria-label="Play ${esc(album.name || album.title)}">
+            <button type="button" class="album-card-play" data-play-album="${esc(album.id)}" aria-label="播放 ${esc(album.name || album.title)}">
               <svg class="ic"><use href="#pi-play"/></svg>
             </button>
           </div>
-          <div class="album-card-title">${esc(album.name || album.title || 'Untitled Album')}</div>
-          <div class="album-card-sub">${esc(sub || 'Unknown artist')}</div>
+          <div class="album-card-title">${esc(album.name || album.title || "无题专辑")}</div>
+          <div class="album-card-sub">${esc(sub || "未知艺人")}</div>
         </article>`;
     }
 
@@ -4190,10 +4190,10 @@
           <div class="artist-media">
             <div class="artist-avatar">${artImgTag(artist.coverArt, 240, esc(initials(artist.name)))}</div>
             <div class="card-action-strip artist-card-actions">
-              <button type="button" class="card-more-btn" data-card-menu="artist" data-card-id="${esc(artist.id)}" aria-label="More actions for ${esc(artist.name)}" title="More actions">
+              <button type="button" class="card-more-btn" data-card-menu="artist" data-card-id="${esc(artist.id)}" aria-label="更多行动 ${esc(artist.name)}" title="更多操作">
                 <svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg>
               </button>
-              <button type="button" class="album-card-play artist-card-play" data-play-artist="${esc(artist.id)}" aria-label="Play ${esc(artist.name)}" title="Play ${esc(artist.name)}">
+              <button type="button" class="album-card-play artist-card-play" data-play-artist="${esc(artist.id)}" aria-label="播放 ${esc(artist.name)}" title="播放 ${esc(artist.name)}">
                 <svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg>
               </button>
             </div>
@@ -4204,7 +4204,7 @@
     }
 
     function pageMoreHtml() {
-      return '<button type="button" class="icon-btn phone-act" data-page-more aria-haspopup="menu" aria-expanded="false" aria-label="More actions" title="More actions"><svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg></button>';
+      return "<button type=\"button\" class=\"icon-btn phone-act\" data-page-more aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"更多操作\" title=\"更多操作\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-dots\"/></svg></button>";
     }
 
     function detailHeartIcon(on) {
@@ -4213,7 +4213,7 @@
 
     function detailHeartHtml(kind, item) {
       const on = Boolean(item.starred);
-      return `<button type="button" class="icon-btn phone-act" data-detail-heart="${kind}" aria-pressed="${on}" aria-label="Favorite" title="Favorite">${detailHeartIcon(on)}</button>`;
+      return `<button type="button" class="icon-btn phone-act" data-detail-heart="${kind}" aria-pressed="${on}" aria-label="收藏" title="收藏">${detailHeartIcon(on)}</button>`;
     }
 
     function trackRowHtml(song, idx, { showThumb = false, showNumber = true, hideAlbum = false, useListIndex = false, albumArtist = '', showColumns = false } = {}) {
@@ -4249,12 +4249,12 @@
         : '';
       const rawNum = useListIndex ? String(idx + 1) : String(song.track || (idx + 1));
       const numCell = isPlaying
-        ? '<span class="eq-bars" aria-label="Playing"><i></i><i></i><i></i></span>'
+        ? "<span class=\"eq-bars\" aria-label=\"播放中\"><i></i><i></i><i></i></span>"
         : esc(rawNum);
       const isExtSong = isExternalLive(song);
       const songAcq = isExtSong ? (acq.phases.get(String(song.id || '')) || null) : null;
       const songPhase = songAcq?.phase || 'none';
-      const songAddTitle = songPhase === 'none' ? 'Not in your library. Click to add it' : phaseLabel(songAcq);
+      const songAddTitle = songPhase === 'none' ? "不在你的曲库里。点击添加" : phaseLabel(songAcq);
       const songAddCls = songPhase !== 'none'
         ? ` is-${songPhase}${isInFlightPhase(songPhase) ? ' is-busy' : ''}`
         : '';
@@ -4262,10 +4262,10 @@
       const starTargetId = resolveLandedSongId(song.id);
       const subLength = isExtSong && Number(song.duration) > 0 ? fmtTime(song.duration) : '';
       const hasSub = Boolean(sub || mobileAlbum);
-      const lovedMark = '<svg class="ic track-loved" role="img" aria-label="Favorite"><use href="#pi-heart-fill"/></svg>';
+      const lovedMark = "<svg class=\"ic track-loved\" role=\"img\" aria-label=\"喜欢\"><use href=\"#pi-heart-fill\"/></svg>";
       const primaryActionBtn = isExtSong
         ? `<button type="button" class="icon-btn-sm add-lib-btn${songAddCls}" data-add-library-song="${esc(song.id)}" data-song-title="${esc(song.title || '')}" data-render-sig="${esc(songAddSig)}" aria-label="${esc(songAddTitle)}" title="${esc(songAddTitle)}">${renderAddButtonInner(songAcq, 16)}</button>`
-        : `<button type="button" class="icon-btn-sm${loved ? ' is-active' : ''}" data-toggle-star="${esc(starTargetId)}" aria-pressed="${loved}" aria-label="Love track" title="Love">
+        : `<button type="button" class="icon-btn-sm${loved ? ' is-active' : ''}" data-toggle-star="${esc(starTargetId)}" aria-pressed="${loved}" aria-label="喜欢这首歌" title="喜欢">
               <svg class="ic"><use href="#${loved ? 'pi-heart-fill' : 'pi-heart'}"/></svg>
             </button>`;
       return `
@@ -4273,7 +4273,7 @@
           ${showNumber ? `<span class="track-num" data-track-num="${esc(rawNum)}">${numCell}</span>` : ''}
           ${showThumb ? `<div class="track-thumb">${artImgTag(song.coverArt || song.albumId || song.id, 96)}</div>` : ''}
           <div class="track-main">
-            <div class="track-title">${esc(song.title || 'Untitled')}${fmtTag}${hasSub ? '' : lovedMark}</div>
+            <div class="track-title">${esc(song.title || '未命名')}${fmtTag}${hasSub ? '' : lovedMark}</div>
             ${hasSub || subLength ? `<div class="track-sub${hasSub ? '' : ' is-phone-only'}">${hasSub ? lovedMark : ''}${subLength ? `<span class="track-sub-len">${esc(subLength)}${hasSub ? ' · ' : ''}</span>` : ''}${esc(sub)}${mobileAlbum}</div>` : ''}
           </div>
           ${albumCell}
@@ -4281,13 +4281,13 @@
           <div class="track-tools">
             <div class="star-rating">${renderStarButtons(song.id, song.userRating)}</div>
             ${primaryActionBtn}
-            <button type="button" class="icon-btn-sm" data-add-to-pl="${esc(song.id)}" aria-label="Add to playlist" title="Add to playlist">
+            <button type="button" class="icon-btn-sm" data-add-to-pl="${esc(song.id)}" aria-label="添加到播放列表" title="添加到播放列表">
               <svg class="ic"><use href="#pi-playlist-add"/></svg>
             </button>
-            <button type="button" class="icon-btn-sm" data-play-next="${idx}" aria-label="Play next" title="Play next">
+            <button type="button" class="icon-btn-sm" data-play-next="${idx}" aria-label="下一首播放" title="下一首播放">
               <svg class="ic"><use href="#pi-queue"/></svg>
             </button>
-            <button type="button" class="icon-btn-sm track-more-btn" data-track-menu="${idx}" aria-haspopup="menu" aria-label="More actions" title="More actions">
+            <button type="button" class="icon-btn-sm track-more-btn" data-track-menu="${idx}" aria-haspopup="menu" aria-label="更多操作" title="更多操作">
               <svg class="ic"><use href="#pi-dots"/></svg>
             </button>
           </div>
@@ -4311,7 +4311,7 @@
         else settingsBtn.removeAttribute('aria-current');
       }
       if (viewName === 'search' || isSettings || viewName === 'playlist') {
-        doc.querySelectorAll('.nav-item, .mobile-tab').forEach(btn => {
+        doc.querySelectorAll(".nav-item、.mobile-tab").forEach(btn => {
           btn.classList.remove('active');
           btn.removeAttribute('aria-current');
         });
@@ -4351,8 +4351,8 @@
       const caps = manage && capabilities ? capabilities.current() : null;
       const octo = Boolean(caps?.octoMode);
       const tabs = [['songs', 'Songs'], ['albums', 'Albums'], ['artists', 'Artists'], ['playlists', 'Playlists']];
-      if (wantedOffered(caps)) tabs.push(['wanted', 'Wanted']);
-      if (octo && caps.canManage && manage.hasView('attention')) tabs.push(['attention', 'Needs attention']);
+      if (wantedOffered(caps)) tabs.push(['wanted', "想听"]);
+      if (octo && caps.canManage && manage.hasView('attention')) tabs.push(['attention', "需要注意"]);
       const on = active === 'trash' ? 'attention' : active;
       const count = key => {
         if (key !== 'attention') return '';
@@ -4361,11 +4361,11 @@
       };
       const many = tabs.length > 4;
       const select = many
-        ? `<label class="lib-tab-select"><span class="sr-only">Library</span><select class="sort-select" data-lib-select>${tabs.map(([key, label]) => (
+        ? `<label class="lib-tab-select"><span class="sr-only">库</span><select class="sort-select" data-lib-select>${tabs.map(([key, label]) => (
           `<option value="${key}"${key === on ? ' selected' : ''}>${label}</option>`
         )).join('')}</select></label>`
         : '';
-      return `<nav class="lib-tabs${many ? ' has-select' : ''}" aria-label="Library">${tabs.map(([key, label]) => (
+      return `<nav class="lib-tabs${many ? ' has-select' : ''}" aria-label="曲库">${tabs.map(([key, label]) => (
         `<button type="button" class="lib-tab${key === on ? ' active' : ''}" data-lib-view="${key}"${key === on ? ' aria-current="page"' : ''}>${label}${count(key)}</button>`
       )).join('')}${select}</nav>`;
     }
@@ -4443,24 +4443,24 @@
 
     function renderOctoToolsBannerMarkup() {
       return `
-        <aside class="octo-tools-banner" aria-label="Octo built-in library tools">
-          <div class="octo-tools-banner-left">
-            <span class="octo-tools-banner-emblem" aria-hidden="true">
-              <img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
-            </span>
-            <div class="octo-tools-banner-copy">
-              <strong class="octo-tools-banner-title">Octo built-in library tools are unlocked</strong>
-              <span class="octo-tools-banner-sub">Right-click any song or album, or click ··· to edit tags, fix covers, look up metadata, and manage files.</span>
-            </div>
-          </div>
-          <div class="octo-tools-banner-actions">
-            <a class="btn btn-sm btn-primary octo-tools-banner-cta" href="#/songs">Browse songs</a>
-            <a class="btn btn-sm btn-ghost octo-tools-banner-cta" href="#/attention">Needs attention</a>
-            <button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-octo-tools aria-label="Dismiss Octo library tools banner" title="Dismiss">
-              <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
-            </button>
-          </div>
-        </aside>`;
+ <aside class="octo-tools-banner" aria-label="Soulcold 内置曲库工具">
+ <div class="octo-tools-banner-left">
+ <span class="octo-tools-banner-emblem" aria-hidden="true">
+<img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
+ </span>
+ <div class="octo-tools-banner-copy">
+ <strong class="octo-tools-banner-title">Octo内置库工具已解锁</strong>
+<span class="octo-tools-banner-sub">右键单击任何歌曲或专辑，或单击 ··· 可编辑标签、修复封面、查找元数据和管理文件。</span>
+ </div>
+ </div>
+ <div class="octo-tools-banner-actions">
+ <a class="btn btn-sm btn-primary octo-tools-banner-cta" href="#/songs">浏览歌曲</a>
+<a class="btn btn-sm btn-ghost octo-tools-banner-cta" href="#/attention">需要注意</a>
+<button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-octo-tools aria-label="关闭内置曲库工具提示" title="忽略">
+ <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
+</button>
+</div>
+</aside>`;
     }
 
     function shouldShowUpgradePromo() {
@@ -4477,68 +4477,68 @@
     function renderUpgradePromoMarkup(variant) {
       if (variant === 'compact') {
         return `
-          <aside class="octo-upgrade-strip" aria-label="Move to Octo built-in server">
-            <div class="octo-upgrade-strip-left">
-              <span class="octo-upgrade-strip-emblem" aria-hidden="true">
-                <img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
-              </span>
-              <div class="octo-upgrade-strip-copy">
-                <strong class="octo-upgrade-strip-title">Want to edit tags, fix covers, and manage this library directly?</strong>
-                <span class="octo-upgrade-strip-sub">Switch to Octo's built-in server to unlock power tools and drop the second server.</span>
-              </div>
-            </div>
-            <div class="octo-upgrade-strip-right">
-              <a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">Move to Octo</a>
-              <button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-upgrade aria-label="Dismiss Move to Octo banner" title="Dismiss">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-          </aside>`;
+ <aside class="octo-upgrade-strip" aria-label="迁移到内置服务器">
+ <div class="octo-upgrade-strip-left">
+ <span class="octo-upgrade-strip-emblem" aria-hidden="true">
+ <img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
+ </span>
+ <div class="octo-upgrade-strip-copy">
+ <strong class="octo-upgrade-strip-title">想直接编辑标签、修复封面并管理这个曲库吗？</strong>
+<span class="octo-upgrade-strip-sub">切换到Octo的内置服务器可解锁电动工具并掉落第二个服务器。</span>
+</div>
+</div>
+ <div class="octo-upgrade-strip-right">
+<a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">移至Octo</a>
+<button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-upgrade aria-label="关闭迁移提示" title="忽略">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+</button>
+</div>
+</aside>`;
       }
       return `
-        <aside class="octo-upgrade-card" aria-label="Move to Octo built-in server">
-          <button type="button" class="octo-upgrade-dismiss" data-dismiss-upgrade aria-label="Dismiss Move to Octo card" title="Dismiss">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-          <div class="octo-upgrade-main">
-            <div class="octo-upgrade-emblem" aria-hidden="true">
-              <img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
-            </div>
-            <div class="octo-upgrade-copy">
-              <span class="octo-upgrade-kicker">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>All-in-one server</span>
-              </span>
-              <h2 class="octo-upgrade-title">Unlock full library control in Octo</h2>
-              <p class="octo-upgrade-desc">Run Octo as your only music server to edit tags and covers right here, catch issues in Needs attention, build smart playlists, and drop the second server. Playlists, favorites, ratings, and play history move over read-only.</p>
-              <div class="octo-upgrade-chips">
-                <span class="octo-upgrade-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                  <span>Edit tags &amp; art</span>
-                </span>
-                <span class="octo-upgrade-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
-                  <span>Needs attention</span>
-                </span>
-                <span class="octo-upgrade-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
-                  <span>Smart playlists</span>
-                </span>
-                <span class="octo-upgrade-chip">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>
-                  <span>One server</span>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div class="octo-upgrade-actions">
-            <a class="btn btn-primary octo-upgrade-cta" href="${esc(adminHref('/admin#migration'))}">
-              <span>Move to Octo</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <span class="octo-upgrade-trust">Read-only on your source</span>
-          </div>
-        </aside>`;
+<aside class="octo-upgrade-card" aria-label="迁移到内置服务器">
+<button type="button" class="octo-upgrade-dismiss" data-dismiss-upgrade aria-label="关闭“迁移到内置服务器”卡片" title="忽略">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+ </button>
+<div class="octo-upgrade-main">
+<div class="octo-upgrade-emblem" aria-hidden="true">
+<img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
+ </div>
+<div class="octo-upgrade-copy">
+<span class="octo-upgrade-kicker">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+<span>一体化服务器</span>
+ </span>
+<h2 class="octo-upgrade-title">解锁Octo</h2>
+<p class="octo-upgrade-desc">运行Octo作为你唯一的音乐服务器来编辑标签和封面，在需要注意中捕获问题，构建智能播放列表，然后删除第二个服务器。播放列表、收藏、评分和播放历史记录以只读方式移动。</p>
+ <div class="octo-upgrade-chips">
+ <span class="octo-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+<span>编辑标签&amp;艺人</span>
+ </span>
+<span class="octo-upgrade-chip">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+<span>需要注意</span>
+</span>
+<span class="octo-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
+<span>智能播放列表</span>
+</span>
+<span class="octo-upgrade-chip">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>
+<span>一台服务器</span>
+ </span>
+</div>
+</div>
+</div>
+ <div class="octo-upgrade-actions">
+<a class="btn btn-primary octo-upgrade-cta" href="${esc(adminHref('/admin#migration'))}">
+<span>移至Octo</span>
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </a>
+ <span class="octo-upgrade-trust">只读来源</span>
+</div>
+</aside>`;
     }
 
     function syncUpgradePromo() {
@@ -4579,11 +4579,11 @@
       if (updateHash) pushHash(routeHash(route));
       setNavActive(route.name);
       $('main-stage').innerHTML = `
-        <header class="page-head">
-          <h1>Library</h1>
-          ${libraryTabs(route.name)}
-        </header>
-        ${stateCard(title, body, { icon: 'pi-sliders', action })}`;
+ <header class="page-head">
+ <h1>库</h1>
+ ${libraryTabs(route.name)}
+ </header>
+ ${stateCard(title, body, { icon: 'pi-sliders', action })}`;
     }
 
     // Decides whether the library tools draw this route. Albums and Artists keep the classic
@@ -4592,7 +4592,7 @@
       const core = root.OctoManageCore;
       if (!manage || !capabilities || !core) {
         if (!MANAGE_ONLY.has(route.name)) return false;
-        showToolsCard(route, updateHash, "Library tools didn't load", 'Reload the page to try again.');
+        showToolsCard(route, updateHash, "库工具未加载", "重新加载页面以重试。");
         return true;
       }
       if (capabilities.status() === 'loading') {
@@ -4601,7 +4601,7 @@
         ui.view = route.name;
         if (updateHash) pushHash(routeHash(route));
         setNavActive(route.name);
-        setLoading('Loading library…');
+        setLoading("正在加载库...");
         capabilities.ready().then(() => {
           if (nonce === ui.viewNonce) openRoute(route, { updateHash: false });
         });
@@ -4611,12 +4611,12 @@
       if (caps.state === 'none') return false;
       if (caps.state === 'unknown') {
         showToolsCard(route, updateHash, core.WORDS.capsTitle, core.WORDS.capsBody,
-          '<button type="button" class="btn btn-primary" data-caps-retry>Try again</button>');
+          "<button type=\"button\" class=\"btn btn-primary\" data-caps-retry>再试一次</button>");
         return true;
       }
       // Wanted opens in either mode once the server offers it; until then it says so
       if (route.name === 'wanted' && !wantedOffered(caps)) {
-        showToolsCard(route, updateHash, 'This part of the library is on its way', 'It opens here in a coming update.');
+        showToolsCard(route, updateHash, "曲库的这一部分正在路上", "它在即将到来的更新中在此处打开。");
         return true;
       }
       // Navidrome mode keeps the classic pages; Songs, Needs attention and Trash say why they
@@ -4625,18 +4625,18 @@
         if (!MANAGE_ONLY.has(route.name)) return false;
         const canAdmin = ui.userProfile?.adminRole !== false;
         const body = canAdmin
-          ? `${core.WORDS.navidromeLine} Switch to Octo's built-in server to edit tags and artwork, run Needs attention, and build live smart playlists.`
+          ? `${core.WORDS.navidromeLine} 切换到Octo的内置服务器来编辑标签和封面、运行“需要注意”并构建实时智能播放列表。`
           : core.WORDS.navidromeLine;
         const action = canAdmin
-          ? `<a class="btn btn-primary" href="${esc(adminHref('/admin#migration'))}">Move to Octo</a>`
+          ? `<a class="btn btn-primary" href="${esc(adminHref('/admin#migration'))}">移动到Octo</a>`
           : '';
-        showToolsCard(route, updateHash, 'Library tools', body, action);
+        showToolsCard(route, updateHash, "曲库工具", body, action);
         return true;
       }
       if ((route.name === 'attention' || route.name === 'trash') && !caps.canManage) {
         const name = client.getSession()?.username || '';
-        showToolsCard(route, updateHash, 'Library tools', core.listenerLine(name),
-          '<button type="button" class="btn" data-caps-switch>Switch account</button>');
+        showToolsCard(route, updateHash, "曲库工具", core.listenerLine(name),
+          "<button type=\"button\" class=\"btn\" data-caps-switch>切换账户</button>");
         return true;
       }
       ++ui.viewNonce;
@@ -4734,7 +4734,7 @@
       if (ui.view !== 'playlists') showPlaylists({ updateHash: false });
       const core = root.OctoManageCore;
       if (!manage || !capabilities || !core) {
-        toast("Library tools didn't load. Reload the page to try again.", 'error');
+        toast("库工具未加载。重新加载页面以重试。", 'error');
         return;
       }
       const mine = manage;
@@ -4776,9 +4776,9 @@
         if (!songs.length) return;
         for (let i = songs.length - 1; i >= 0; i -= 1) engine.playNext(songs[i]);
         if (songs.length === 1) {
-          toast(`Playing "${songs[0].title || 'song'}" next${onDevice()}`, 'info', queueNote({ track: songs[0] }));
+          toast(`接下来播放“${songs[0].title || 'song'}”${onDevice()}`, 'info', queueNote({ track: songs[0] }));
         } else {
-          toast(`Playing ${songs.length} songs next${onDevice()}`, 'info', queueNote({ showArt: false }));
+          toast(`接下来播放 ${songs.length} 首歌曲${onDevice()}`, 'info', queueNote({ showArt: false }));
         }
       } catch (err) {
         toast(err.message, 'error');
@@ -4791,9 +4791,9 @@
         if (!songs.length) return;
         engine.enqueue(songs);
         if (songs.length === 1) {
-          toast(`Added "${songs[0].title || 'song'}" to queue${onDevice()}`, 'info', queueNote({ track: songs[0] }));
+          toast(`将“${songs[0].title || 'song'}”添加到队列${onDevice()}`, 'info', queueNote({ track: songs[0] }));
         } else {
-          toast(`Added ${songs.length} songs to queue${onDevice()}`, 'info', queueNote({ showArt: false }));
+          toast(`将 ${songs.length} 歌曲添加到队列 ${onDevice()}`, 'info', queueNote({ showArt: false }));
         }
       } catch (err) {
         toast(err.message, 'error');
@@ -4925,7 +4925,7 @@
           if (typeof syncManageChrome === 'function') syncManageChrome();
           if (typeof refreshSidebarPlaylists === 'function') refreshSidebarPlaylists();
           if (next.octoMode && !prevSnap.octoMode) {
-            toast('Octo built-in library tools are now active.', 'info', { showArt: false });
+            toast("Octo 内置库工具现已激活。", 'info', { showArt: false });
           }
           const currentRoute = parseRouteHash(window.location?.hash || '');
           openRoute(currentRoute, { updateHash: false });
@@ -5014,7 +5014,7 @@
       ui.pages?.hold();
       const sr = `<span class="sr-only" role="status">${esc(label)}</span>`;
       if (kind === 'grid') {
-        const card = '<div class="skeleton-card"><div class="sk-art"></div><div class="sk-line"></div><div class="sk-line short"></div></div>';
+        const card = "<div class=\"skeleton-card\"><div class=\"sk-art\"></div><div class=\"sk-line\"></div><div class=\"sk-line short\"></div></div>";
         $('main-stage').innerHTML = `${sr}<div class="sk-title" aria-hidden="true"></div><div class="skeleton-grid" aria-hidden="true">${card.repeat(10)}</div>`;
         return;
       }
@@ -5022,15 +5022,15 @@
     }
 
     function setError(problem, onRetry = null) {
-      const message = typeof problem === 'string' ? problem : problem?.message || 'Something went wrong.';
+      const message = typeof problem === 'string' ? problem : problem?.message || "出了点问题。";
       if (onRetry && Number(problem?.code) !== 70 && keepsStage()) {
-        toast(`This page could not be refreshed. ${message}`, 'error', { showArt: false, actionLabel: 'Try again', onAction: onRetry });
+        toast(`该页面无法刷新。 ${message}`, 'error', { showArt: false, actionLabel: "再试一次", onAction: onRetry });
         return;
       }
-      $('main-stage').innerHTML = stateCard('Could not load this page', message, {
+      $('main-stage').innerHTML = stateCard("无法加载此页面", message, {
         icon: 'pi-signal',
         tone: 'error',
-        action: onRetry ? '<button type="button" class="btn btn-primary" id="btn-retry-stage">Try again</button>' : '',
+        action: onRetry ? "<button type=\"button\" class=\"btn btn-primary\" id=\"btn-retry-stage\">再试一次</button>" : '',
       });
       if (onRetry) {
         $('btn-retry-stage')?.addEventListener('click', onRetry);
@@ -5061,13 +5061,13 @@
       const box = $('sidebar-playlist-list');
       if (!box) return;
       if (!list.length) {
-        box.innerHTML = '<div class="sidebar-empty">Playlists you make show up here.</div>';
+        box.innerHTML = "<div class=\"sidebar-empty\">你制作的播放列表显示在此处。</div>";
         if (typeof syncNavThumb === 'function') syncNavThumb(true);
         return;
       }
       box.innerHTML = list.map(pl => {
         const coverUrl = pl.coverArt ? client.coverArtUrl(pl.coverArt, 64) : '';
-        const coverFallback = '<span class="art-fallback" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg></span>';
+        const coverFallback = "<span class=\"art-fallback\" aria-hidden=\"true\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-playlist\"/></svg></span>";
         const cover = coverUrl
           ? `${coverFallback}<img src="${esc(coverUrl)}" alt="" data-art-img="1" loading="lazy" decoding="async" />`
           : coverFallback;
@@ -5110,7 +5110,7 @@
       const maxCatalog = typeof SONGS_MAX_CATALOG === 'number' && SONGS_MAX_CATALOG > 0 ? SONGS_MAX_CATALOG : 50000;
       const desiredConcurrency = Math.max(1, Math.min(4, Number(concurrency) || 1));
       const abortErr = () => {
-        const err = new Error('Request cancelled.');
+        const err = new Error("请求已取消。");
         err.name = 'AbortError';
         err.aborted = true;
         return err;
@@ -5443,10 +5443,10 @@
             <article class="feature-tile" data-open-album="${esc(album.id)}" tabindex="0" role="button" aria-label="${esc(album.name || album.title || 'Album')}">
               <div class="feature-art">${artImgTag(album.coverArt || album.id, 160)}</div>
               <div class="feature-text">
-                <div class="feature-title">${esc(album.name || album.title || 'Untitled Album')}</div>
-                <div class="feature-sub">${esc(sub || 'Unknown artist')}</div>
+                <div class="feature-title">${esc(album.name || album.title || "无题专辑")}</div>
+                <div class="feature-sub">${esc(sub || "未知艺人")}</div>
               </div>
-              <button type="button" class="feature-play" data-play-album="${esc(album.id)}" aria-label="Play ${esc(album.name || album.title || 'album')}">
+              <button type="button" class="feature-play" data-play-album="${esc(album.id)}" aria-label="播放 ${esc(album.name || album.title || 'album')}">
                 <svg class="ic"><use href="#pi-play"/></svg>
               </button>
             </article>`;
@@ -5455,54 +5455,54 @@
         const renderShelf = (title, albums, sortKey) => {
           if (!albums.length) return '';
           return `
-            <section class="shelf">
-              <div class="shelf-head">
-                <h2>${esc(title)}</h2>
-                <button type="button" class="shelf-link" data-open-albums-sort="${esc(sortKey)}">See all<svg class="ic"><use href="#pi-chev-right"/></svg></button>
-              </div>
-              <div class="carousel-wrap">
-                <button type="button" class="carousel-arrow prev" data-carousel-dir="-1" aria-label="Scroll left">
-                  <svg class="ic"><use href="#pi-chev-left"/></svg>
-                </button>
-                <div class="carousel-track">${albums.slice(0, 12).map(albumCardHtml).join('')}</div>
-                <button type="button" class="carousel-arrow next" data-carousel-dir="1" aria-label="Scroll right">
-                  <svg class="ic"><use href="#pi-chev-right"/></svg>
-                </button>
-              </div>
-            </section>`;
+<section class="shelf">
+<div class="shelf-head">
+<h2>${esc(title)}</h2>
+<button type="button" class="shelf-link" data-open-albums-sort="${esc(sortKey)}">参见全部<svg class="ic"><use href="#pi-chev-right"/></svg></button>
+</div>
+<div class="carousel-wrap">
+ <button type="button" class="carousel-arrow prev" data-carousel-dir="-1" aria-label="向左滚动">
+<svg class="ic"><use href="#pi-chev-left"/></svg>
+</button>
+ <div class="carousel-track">${albums.slice(0, 12).map(albumCardHtml).join('')}</div>
+<button type="button" class="carousel-arrow next" data-carousel-dir="1" aria-label="向右滚动">
+<svg class="ic"><use href="#pi-chev-right"/></svg>
+ </button>
+</div>
+</section>`;
         };
 
         const jumpBackIn = featureTiles ? `
-          <section class="shelf">
-            <div class="shelf-head">
-              <h2>Jump back in</h2>
-              <button type="button" class="shelf-link" data-open-albums-sort="recent">See all<svg class="ic"><use href="#pi-chev-right"/></svg></button>
-            </div>
-            <div class="feature-grid">${featureTiles}</div>
-          </section>` : '';
-        const upgradeSlot = '<div id="octo-upgrade-slot" data-upgrade-variant="home" hidden></div>';
-        const recentShelf = renderShelf('Recently added', newest, 'newest');
-        const frequentShelf = renderShelf('Most played', frequent, 'frequent');
+ <section class="shelf">
+ <div class="shelf-head">
+ <h2>跳回</h2>
+ <button type="button" class="shelf-link" data-open-albums-sort="recent">参见全部<svg class="ic"><use href="#pi-chev-right"/></svg></button>
+</div>
+<div class="feature-grid">${featureTiles}</div>
+ </section>` : '';
+        const upgradeSlot = "<div id=\"octo-upgrade-slot\" data-upgrade-variant=\"home\" hidden></div>";
+        const recentShelf = renderShelf("最近添加", newest, 'newest');
+        const frequentShelf = renderShelf("播放最多的", frequent, 'frequent');
         const hasShelves = Boolean(jumpBackIn || recentShelf || frequentShelf);
         const homeShuffleBtn = hasShelves
-          ? `<button type="button" class="btn btn-sm home-shuffle-btn hide-mobile" id="btn-home-shuffle" data-action="quick-shuffle" aria-label="Shuffle library"><svg class="ic" aria-hidden="true"><use href="#pi-shuffle"/></svg><span>Shuffle library</span></button>`
+          ? `<button type="button" class="btn btn-sm home-shuffle-btn hide-mobile" id="btn-home-shuffle" data-action="quick-shuffle" aria-label="随机播放曲库"><svg class="ic" aria-hidden="true"><use href="#pi-shuffle"/></svg><span>随机播放库</span></button>`
           : '';
         let html = `
-          <header class="page-head home-page-head">
-            <div class="home-head-row">
-              <h1>${esc(greet)}</h1>
-              ${homeShuffleBtn}
-            </div>
-          </header>`;
+<header class="page-head home-page-head">
+<div class="home-head-row">
+<h1>${esc(greet)}</h1>
+ ${homeShuffleBtn}
+</div>
+</header>`;
 
         if (!hasShelves) {
           if (data.scanStatus?.scanning && typeof renderScanningLibraryCard === 'function') {
             html += upgradeSlot + renderScanningLibraryCard(data.scanStatus);
           } else {
             html += upgradeSlot + stateCard(
-              'No music here yet',
-              'Point Octo at your music folder in the admin dashboard and run a scan. Your albums show up here as soon as it finishes.',
-              { icon: 'pi-disc', action: `<a class="btn btn-primary" href="${esc(adminHref())}">Open admin</a>` },
+              "这里还没有音乐",
+              "将 Octo 指向管理仪表板中的音乐文件夹并运行扫描。完成后你的专辑就会显示在此处。",
+              { icon: 'pi-disc', action: `<a class="btn btn-primary" href="${esc(adminHref())}">打开管理</a>` },
             );
           }
         } else {
@@ -5580,7 +5580,7 @@
         return;
       }
 
-      setLoading('Loading your library…');
+      setLoading("正在加载你的库...");
       try {
         const fresh = await fetchHome();
         if (cache && (typeof client.isSignedIn !== 'function' || client.isSignedIn())) {
@@ -5722,7 +5722,7 @@
           const titlePart = titleAttr ? ` title="${safeEsc(titleAttr)}"` : '';
           return `<button type="button" class="songs-col-btn ${cls}${on ? ' is-active' : ''}" data-songs-col="${key}" aria-sort="${ariaSort}"${titlePart}><span>${label}</span>${on ? chev : ''}</button>`;
         };
-        headEl.innerHTML = `${colBtn('default', '#', 'songs-col-num', 'Reset to Recently added')}<span class="songs-col-thumb-spacer" aria-hidden="true"></span>${colBtn('title', 'Title', 'songs-col-title')}${colBtn('album', 'Album', 'songs-col-album')}${colBtn('playCount', 'Plays', 'songs-col-plays')}<span class="songs-col-tools-spacer" aria-hidden="true"></span>${colBtn('duration', 'Time', 'songs-col-dur')}`;
+        headEl.innerHTML = `${colBtn('default', '#', 'songs-col-num', "重置为最近添加")}<span class="songs-col-thumb-spacer" aria-hidden="true"></span>${colBtn('title', 'Title', 'songs-col-title')}${colBtn('album', 'Album', 'songs-col-album')}${colBtn('playCount', 'Plays', 'songs-col-plays')}<span class="songs-col-tools-spacer" aria-hidden="true"></span>${colBtn('duration', 'Time', 'songs-col-dur')}`;
       };
 
       const appendMoreRows = () => {
@@ -5749,7 +5749,7 @@
         const moreEl = $('songs-load-more');
         if (!moreEl) return;
         if (renderedCount < currentVisible.length) {
-          moreEl.innerHTML = `<button type="button" class="btn btn-ghost" id="btn-load-more-songs">Show more songs (${renderedCount.toLocaleString('en-US')} of ${currentVisible.length.toLocaleString('en-US')})</button>`;
+          moreEl.innerHTML = `<button type="button" class="btn btn-ghost" id="btn-load-more-songs">显示更多歌曲（${currentVisible.length.toLocaleString('en-US')}的${renderedCount.toLocaleString('en-US')}）</button>`;
           if (typeof IntersectionObserver === 'function') {
             try {
               const obs = new IntersectionObserver(entries => {
@@ -5794,8 +5794,8 @@
         if (dirBtn) {
           dirBtn.hidden = activeSort === 'default';
           const label = activeSort === 'created'
-            ? (activeDir === 'desc' ? 'Newest first (click to reverse)' : 'Oldest first (click to reverse)')
-            : (activeDir === 'desc' ? 'Sort ascending' : 'Sort descending');
+            ? (activeDir === 'desc' ? "最新的在前（点击可反向）" : "最旧的在前（点击可反向）")
+            : (activeDir === 'desc' ? "升序排序" : "降序排序");
           dirBtn.setAttribute?.('aria-label', label);
           dirBtn.title = label;
           dirBtn.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${activeDir === 'desc' ? 'pi-chev-down' : 'pi-chev-up'}"/></svg>`;
@@ -5805,7 +5805,7 @@
         const pillsHost = $('songs-filter-pills');
         if (pillsHost) {
           pillsHost.innerHTML = activePills.map(p => (
-            `<button type="button" class="filter-pill" data-remove-filter="${safeEsc(p.key)}" aria-label="Remove filter ${safeEsc(p.label)}"><span>${safeEsc(p.label)}</span><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>`
+            `<button type="button" class="filter-pill" data-remove-filter="${safeEsc(p.key)}" aria-label="移除过滤器 ${safeEsc(p.label)}"><span>${safeEsc(p.label)}</span><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>`
           )).join('');
         }
         const clearBtn = $('songs-clear-filters');
@@ -5819,12 +5819,12 @@
           if (!songs.length) {
             countEl.textContent = '';
           } else if (usedFallback) {
-            const noun = songs.length === 1 ? 'random song' : 'random songs';
+            const noun = songs.length === 1 ? "随机歌曲" : "随机歌曲";
             countEl.textContent = isFiltered
-              ? `${visible.length.toLocaleString('en-US')} of ${songs.length.toLocaleString('en-US')} ${noun} (fallback)${durSuffix}`
-              : `${songs.length.toLocaleString('en-US')} ${noun} (fallback)${durSuffix}`;
+              ? `${songs.length.toLocaleString('en-US')} ${noun} 的 ${visible.length.toLocaleString('en-US')}（后备）${durSuffix}`
+              : `${songs.length.toLocaleString('en-US')} ${noun}（后备）${durSuffix}`;
           } else if (isFiltered) {
-            countEl.textContent = `${visible.length.toLocaleString('en-US')} of ${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} songs${durSuffix}`;
+            countEl.textContent = `${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} 歌曲的 ${visible.length.toLocaleString('en-US')}${durSuffix}`;
           } else {
             countEl.textContent = `${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} ${songs.length === 1 ? 'song' : 'songs'}${durSuffix}`;
           }
@@ -5836,13 +5836,13 @@
             if (initialScanStatus?.scanning && typeof renderScanningLibraryCard === 'function') {
               tableEl.innerHTML = renderScanningLibraryCard(initialScanStatus);
             } else {
-              tableEl.innerHTML = stateCard('No songs yet', 'Songs appear once your music server has scanned your library.', { icon: 'pi-disc' });
+              tableEl.innerHTML = stateCard("还没有歌曲", "一旦你的音乐服务器扫描了你的曲库，歌曲就会出现。", { icon: 'pi-disc' });
             }
           } else if (!visible.length) {
             renderedCount = 0;
-            tableEl.innerHTML = stateCard('No songs match these filters', 'Take a filter off, or clear them all.', {
+            tableEl.innerHTML = stateCard("没有歌曲符合这些过滤器", "取下过滤器，或将其全部清除。", {
               icon: 'pi-filter',
-              action: '<button type="button" class="btn btn-ghost" data-clear-song-filters>Clear filters</button>',
+              action: "<button type=\"button\" class=\"btn btn-ghost\" data-clear-song-filters>清除过滤器</button>",
             });
           } else {
             const slice = visible.slice(0, renderLimit);
@@ -5865,7 +5865,7 @@
         menu.id = 'songs-filter-menu';
         menu.className = 'filter-menu';
         menu.setAttribute('role', 'menu');
-        menu.setAttribute('aria-label', 'Add song filter');
+        menu.setAttribute('aria-label', "添加歌曲过滤器");
 
         const toggleRule = (key, value) => {
           if (filterRules[key] === value) delete filterRules[key];
@@ -5875,8 +5875,8 @@
           renderList();
         };
 
-        const checkMark = active => (active ? '<svg class="ic filter-menu-check" aria-hidden="true"><use href="#pi-check"/></svg>' : '');
-        const moreMark = '<svg class="ic filter-menu-more" aria-hidden="true"><use href="#pi-chev-right"/></svg>';
+        const checkMark = active => (active ? "<svg class=\"ic filter-menu-check\" aria-hidden=\"true\"><use href=\"#pi-check\"/></svg>" : '');
+        const moreMark = "<svg class=\"ic filter-menu-more\" aria-hidden=\"true\"><use href=\"#pi-chev-right\"/></svg>";
 
         const positionMenu = () => {
           const rect = anchorBtn.getBoundingClientRect();
@@ -5906,42 +5906,42 @@
           const facets = facetsFn(songs);
           if (menuPage === 'rating') {
             menu.innerHTML = `
-              <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">Back</span></button>
-              <div class="filter-menu-sep" role="separator"></div>
-              ${[5, 4, 3, 2, 1].map(stars => {
-                const label = stars === 5 ? '5 stars' : `${stars}+ stars`;
+ <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">返回</span></button>
+<div class="filter-menu-sep" role="separator"></div>
+ ${[5, 4, 3, 2, 1].map(stars => {
+                const label = stars === 5 ? "5 星" : `${stars}+ 星级`;
                 return `<button type="button" class="filter-menu-row" data-fm-key="rating" data-fm-val="${stars}" role="menuitem"><span class="filter-menu-label">${label}</span>${checkMark(filterRules.rating === stars)}</button>`;
               }).join('')}`;
           } else if (menuPage === 'genre') {
             menu.innerHTML = `
-              <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">Back</span></button>
-              <div class="filter-menu-sep" role="separator"></div>
-              ${facets.genres.map(g => (
+ <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">返回</span></button>
+<div class="filter-menu-sep" role="separator"></div>
+ ${facets.genres.map(g => (
                 `<button type="button" class="filter-menu-row" data-fm-key="genre" data-fm-val="${safeEsc(g)}" role="menuitem"><span class="filter-menu-label">${safeEsc(g)}</span>${checkMark(filterRules.genre === g)}</button>`
               )).join('')}`;
           } else if (menuPage === 'year') {
             menu.innerHTML = `
-              <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">Back</span></button>
-              <div class="filter-menu-sep" role="separator"></div>
-              ${facets.decades.map(dec => (
+ <button type="button" class="filter-menu-row" data-fm-page="main" role="menuitem"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg><span class="filter-menu-label">返回</span></button>
+<div class="filter-menu-sep" role="separator"></div>
+ ${facets.decades.map(dec => (
                 `<button type="button" class="filter-menu-row" data-fm-key="decade" data-fm-val="${dec}" role="menuitem"><span class="filter-menu-label">${dec}s</span>${checkMark(filterRules.decade === dec)}</button>`
               )).join('')}`;
           } else {
             menu.innerHTML = `
-              <div class="filter-menu-title">Added</div>
-              <button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="week" role="menuitem"><span class="filter-menu-label">In the last week</span>${checkMark(filterRules.added === 'week')}</button>
-              <button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="month" role="menuitem"><span class="filter-menu-label">In the last month</span>${checkMark(filterRules.added === 'month')}</button>
-              <button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="year" role="menuitem"><span class="filter-menu-label">In the last year</span>${checkMark(filterRules.added === 'year')}</button>
-              <div class="filter-menu-sep" role="separator"></div>
-              <div class="filter-menu-title">Played</div>
-              <button type="button" class="filter-menu-row" data-fm-key="played" data-fm-val="never" role="menuitem"><span class="filter-menu-label">Never played</span>${checkMark(filterRules.played === 'never')}</button>
-              <div class="filter-menu-sep" role="separator"></div>
-              <button type="button" class="filter-menu-row" data-fm-key="favorites" data-fm-val="true" role="menuitem"><span class="filter-menu-label">Favorites</span>${checkMark(Boolean(filterRules.favorites))}</button>
-              <button type="button" class="filter-menu-row" data-fm-key="lossless" data-fm-val="true" role="menuitem"><span class="filter-menu-label">Lossless</span>${checkMark(Boolean(filterRules.lossless))}</button>
-              <div class="filter-menu-sep" role="separator"></div>
-              <button type="button" class="filter-menu-row" data-fm-page="rating" role="menuitem"><span class="filter-menu-label">Rating</span>${moreMark}</button>
-              <button type="button" class="filter-menu-row" data-fm-page="genre" role="menuitem"${facets.genres.length ? '' : ' disabled'}><span class="filter-menu-label">Genre</span>${moreMark}</button>
-              <button type="button" class="filter-menu-row" data-fm-page="year" role="menuitem"${facets.decades.length ? '' : ' disabled'}><span class="filter-menu-label">Year</span>${moreMark}</button>`;
+<div class="filter-menu-title">新增</div>
+<button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="week" role="menuitem"><span class="filter-menu-label">上周</span>${checkMark(filterRules.added === 'week')}</button>
+ <button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="month" role="menuitem"><span class="filter-menu-label">上个月</span>${checkMark(filterRules.added === 'month')}</button>
+<button type="button" class="filter-menu-row" data-fm-key="added" data-fm-val="year" role="menuitem"><span class="filter-menu-label">最后一个月年</span>${checkMark(filterRules.added === 'year')}</button>
+<div class="filter-menu-sep" role="separator"></div>
+<div class="filter-menu-title">已播放</div>
+ <button type="button" class="filter-menu-row" data-fm-key="played" data-fm-val="never" role="menuitem"><span class="filter-menu-label">没播放过</span>${checkMark(filterRules.played === 'never')}</button>
+<div class="filter-menu-sep" role="separator"></div>
+ <button type="button" class="filter-menu-row" data-fm-key="favorites" data-fm-val="true" role="menuitem"><span class="filter-menu-label">收藏</span>${checkMark(Boolean(filterRules.favorites))}</button>
+ <button type="button" class="filter-menu-row" data-fm-key="lossless" data-fm-val="true" role="menuitem"><span class="filter-menu-label">无损</span>${checkMark(Boolean(filterRules.lossless))}</button>
+<div class="filter-menu-sep" role="separator"></div>
+ <button type="button" class="filter-menu-row" data-fm-page="rating" role="menuitem"><span class="filter-menu-label">评分</span>${moreMark}</button>
+<button type="button" class="filter-menu-row" data-fm-page="genre" role="menuitem"${facets.genres.length ? '' : ' disabled'}><span class="filter-menu-label">流派</span>${moreMark}</button>
+ <button type="button" class="filter-menu-row" data-fm-page="year" role="menuitem"${facets.decades.length ? '' : ' disabled'}><span class="filter-menu-label">年</span>${moreMark}</button>`;
           }
           if (menu.isConnected || menu.parentNode) positionMenu();
         };
@@ -6040,69 +6040,69 @@
       const mountSongsStage = animate => {
         closeFilterMenu();
         const sortOptions = [
-          ['created', 'Recently added'],
+          ['created', "最近添加"],
           ['title', 'Title'],
           ['artist', 'Artist'],
           ['album', 'Album'],
-          ['playCount', 'Most played'],
-          ['rating', 'Highest rated'],
+          ['playCount', "播放最多的"],
+          ['rating', "最高评价"],
           ['duration', 'Duration'],
           ['year', 'Year'],
-          ['default', 'Server order'],
+          ['default', "服务器顺序"],
         ].map(([k, l]) => `<option value="${k}"${k === ui.songsSort ? ' selected' : ''}>${l}</option>`).join('');
 
         const initDirLabel = ui.songsSort === 'created'
-          ? (ui.songsDir === 'desc' ? 'Newest first (click to reverse)' : 'Oldest first (click to reverse)')
-          : (ui.songsDir === 'desc' ? 'Sort ascending' : 'Sort descending');
+          ? (ui.songsDir === 'desc' ? "最新的在前（点击可反向）" : "最旧的在前（点击可反向）")
+          : (ui.songsDir === 'desc' ? "升序排序" : "降序排序");
         const initDirIcon = ui.songsDir === 'desc' ? 'pi-chev-down' : 'pi-chev-up';
 
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <div class="songs-page-top">
-              <div class="songs-page-heading">
-                <h1>Songs</h1>
-                <p class="page-count songs-page-sub" id="songs-count"></p>
-              </div>
-              <div class="songs-page-actions">
-                ${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button>
-                <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>
-                <button type="button" class="btn btn-ghost" id="btn-shuffle-library"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle library</button>` : ''}
-                <button type="button" class="icon-btn songs-sort-dir" id="songs-refresh" aria-label="Refresh songs" title="Refresh library">
-                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></g></svg>
-                </button>
-              </div>
-            </div>
-            ${libraryTabs('songs')}
-            ${songs.length ? `<div class="page-controls songs-controls filter-bar">
-              <div class="filter-field">
-                <svg class="ic filter-field-ic" aria-hidden="true"><use href="#pi-filter"/></svg>
-                <input type="search" id="songs-filter-input" class="filter-field-input" placeholder="Filter these songs" aria-label="Filter these songs" autocomplete="off" />
-                <button type="button" class="filter-field-clear" id="songs-filter-clear" aria-label="Clear filter text" hidden>
-                  <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
-                </button>
-              </div>
-              <div class="filter-pills" id="songs-filter-pills"></div>
-              <button type="button" class="filter-text-action" id="songs-add-filter" aria-haspopup="menu" aria-expanded="false">
-                <svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>
-                <span>Add filter</span>
-              </button>
-              <button type="button" class="filter-text-action" id="songs-clear-filters" hidden>Clear all</button>
-              <div class="filter-bar-sort">
-                <div class="songs-sort-group">
-                  <label class="sort-wrap"><span class="sr-only">Sort songs</span><select class="sort-select" id="songs-sort-select">${sortOptions}</select></label>
-                  <button type="button" class="icon-btn songs-sort-dir" id="songs-sort-dir" aria-label="${safeEsc(initDirLabel)}" title="${safeEsc(initDirLabel)}"${ui.songsSort === 'default' ? ' hidden' : ''}>
-                    <svg class="ic" aria-hidden="true"><use href="#${initDirIcon}"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>` : ''}
-          </header>
-          <div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
-          <div class="songs-sheet">
-            <div class="songs-col-head" id="songs-col-head" hidden></div>
-            <section class="track-table" id="songs-table"></section>
-          </div>
-          <div class="load-more" id="songs-load-more"></div>`;
+ <header class="page-head">
+ <div class="songs-page-top">
+ <div class="songs-page-heading">
+ <h1>歌曲</h1>
+ <p class="page-count songs-page-sub" id="songs-count"></p>
+</div>
+<div class="songs-page-actions">
+${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
+<button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>
+ <button type="button" class="btn btn-ghost" id="btn-shuffle-library"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放库</button>` : ''}
+ <button type="button" class="icon-btn songs-sort-dir" id="songs-refresh" aria-label="刷新歌曲" title="刷新曲库">
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></g></svg>
+</button>
+ </div>
+</div>
+${libraryTabs('songs')}
+${songs.length ? `<div class="page-controls songs-controls filter-bar">
+<div class="filter-field">
+<svg class="ic filter-field-ic" aria-hidden="true"><use href="#pi-filter"/></svg>
+<input type="search" id="songs-filter-input" class="filter-field-input" placeholder="筛选这些歌曲" aria-label="筛选这些歌曲" autocomplete="off" />
+ <button type="button" class="filter-field-clear" id="songs-filter-clear" aria-label="清除筛选文字" hidden>
+<svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
+</button>
+</div>
+ <div class="filter-pills" id="songs-filter-pills"></div>
+<button type="button" class="filter-text-action" id="songs-add-filter" aria-haspopup="menu" aria-expanded="false">
+<svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>
+<span>添加筛选</span>
+ </button>
+ <button type="button" class="filter-text-action" id="songs-clear-filters" hidden>全部清除</button>
+ <div class="filter-bar-sort">
+ <div class="songs-sort-group">
+ <label class="sort-wrap"><span class="sr-only">排序歌曲</span><select class="sort-select" id="songs-sort-select">${sortOptions}</select></label>
+ <button type="button" class="icon-btn songs-sort-dir" id="songs-sort-dir" aria-label="${safeEsc(initDirLabel)}" title="${safeEsc(initDirLabel)}"${ui.songsSort === 'default' ? ' hidden' : ''}>
+<svg class="ic" aria-hidden="true"><use href="#${initDirIcon}"/></svg>
+</button>
+</div>
+ </div>
+</div>` : ''}
+</header>
+ <div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
+<div class="songs-sheet">
+<div class="songs-col-head" id="songs-col-head" hidden></div>
+ <section class="track-table" id="songs-table"></section>
+</div>
+<div class="load-more" id="songs-load-more"></div>`;
 
         renderList();
         if (typeof syncUpgradePromo === 'function') syncUpgradePromo();
@@ -6244,10 +6244,10 @@
               const randomSongs = await client.getRandomSongs(100);
               if (nonce !== ui.viewNonce) return;
               if (!randomSongs || !randomSongs.length) {
-                toast('No songs in your library yet.');
+                toast("你的曲库中还没有歌曲。");
                 return;
               }
-              const msg = `Shuffling ${randomSongs.length} library tracks.`;
+              const msg = `随机播放 ${randomSongs.length} 库曲目。`;
               if (typeof playTracksWithUndo === 'function') {
                 const toasted = playTracksWithUndo(randomSongs, 0, { toastMessage: msg });
                 if (!toasted) toast(msg, 'info', { track: randomSongs[0] });
@@ -6306,14 +6306,14 @@
       const stageEl = $('main-stage');
       if (stageEl) {
         stageEl.innerHTML = `
-          <header class="page-head">
-            <h1>Library</h1>
-            ${libraryTabs('songs')}
-          </header>
-          <div class="state-card is-loading">
-            <div class="state-mark" aria-hidden="true"></div>
-            <p id="songs-loading-status" role="status">Loading library…</p>
-          </div>`;
+ <header class="page-head">
+ <h1>库</h1>
+ ${libraryTabs('songs')}
+ </header>
+ <div class="state-card is-loading">
+<div class="state-mark" aria-hidden="true"></div>
+<p id="songs-loading-status" role="status">正在加载库…</p>
+</div>`;
       }
 
       try {
@@ -6325,7 +6325,7 @@
             if (nonce !== ui.viewNonce) return;
             const statusEl = $('songs-loading-status');
             if (statusEl && loaded > 0) {
-              statusEl.textContent = `Loading library… ${loaded.toLocaleString('en-US')} ${loaded === 1 ? 'song' : 'songs'}`;
+              statusEl.textContent = `正在加载库... ${loaded.toLocaleString('en-US')} ${loaded === 1 ? 'song' : 'songs'}`;
             }
           },
         });
@@ -6358,11 +6358,11 @@
       const signal = typeof beginViewLoad === 'function' ? beginViewLoad() : null;
       ui.view = 'albums';
       const sorts = [
-        { key: 'newest', label: 'Recently added' },
-        { key: 'recent', label: 'Recently played' },
-        { key: 'frequent', label: 'Most played' },
-        { key: 'alphabeticalByName', label: 'A to Z' },
-        { key: 'alphabeticalByArtist', label: 'By artist' },
+        { key: 'newest', label: "最近添加" },
+        { key: 'recent', label: "最近播放过" },
+        { key: 'frequent', label: "播放最多的" },
+        { key: 'alphabeticalByName', label: "从头到尾" },
+        { key: 'alphabeticalByArtist', label: "按艺人" },
         { key: 'starred', label: 'Favorites' },
         { key: 'random', label: 'Random' },
       ];
@@ -6406,7 +6406,7 @@
           if (!count) {
             countEl.textContent = '';
           } else if (term) {
-            countEl.textContent = `${visible.length} of ${count}${currentHasMore ? '+' : ''} albums`;
+            countEl.textContent = `${count}${currentHasMore ? '+' : ''} 专辑中的 ${visible.length}`;
           } else {
             countEl.textContent = `${count}${currentHasMore ? '+' : ''} ${count === 1 ? 'album' : 'albums'}`;
           }
@@ -6418,17 +6418,17 @@
               gridHost.innerHTML = renderScanningLibraryCard(initialScanStatus);
             } else {
               gridHost.innerHTML = stateCard(
-                ui.albumSort === 'starred' ? 'No favorite albums yet' : 'No albums here yet',
+                ui.albumSort === 'starred' ? "还没有最喜欢的专辑" : "这里还没有专辑",
                 ui.albumSort === 'starred'
-                  ? 'Heart an album and it shows up under this sort.'
-                  : 'Try another sort, or scan your music folder from the admin dashboard.',
+                  ? "收藏一张专辑，它就会出现在这种类型下。"
+                  : "尝试其他排序，或从管理仪表板扫描你的音乐文件夹。",
                 { icon: ui.albumSort === 'starred' ? 'pi-heart' : 'pi-disc' },
               );
             }
           } else if (!visible.length) {
-            gridHost.innerHTML = stateCard('No matching albums', 'Try a different word, or clear the filter to see loaded albums.', { icon: 'pi-search' });
+            gridHost.innerHTML = stateCard("没有匹配的专辑", "尝试使用不同的单词，或清除过滤器以查看加载的专辑。", { icon: 'pi-search' });
           } else {
-            gridHost.innerHTML = `<div class="album-grid">${visible.map(albumCardHtml).join('')}</div>${currentHasMore ? '<div class="load-more"><button type="button" class="btn btn-ghost" id="btn-load-more-albums">Show more albums</button></div>' : ''}`;
+            gridHost.innerHTML = `<div class="album-grid">${visible.map(albumCardHtml).join('')}</div>${currentHasMore ? "<div class=\"load-more\"><button type=\"button\" class=\"btn btn-ghost\" id=\"btn-load-more-albums\">显示更多专辑</button></div>" : ''}`;
           }
         }
       };
@@ -6447,19 +6447,19 @@
         const filterVal = ui.albumsFilter || '';
 
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Library</h1>
-            ${libraryTabs('albums')}
-            <div class="page-controls">
-              <div class="pill-bar is-sort" role="group" aria-label="Sort albums">${pills}</div>
-              <label class="sort-wrap"><span class="sr-only">Sort albums</span><select class="sort-select" data-album-sort-select>${options}</select></label>
-              ${count ? `<input type="search" id="albums-filter-input" class="inline-filter" placeholder="Filter loaded albums…" aria-label="Filter loaded albums" autocomplete="off" value="${safeEsc(filterVal)}" />` : ''}
-              <span class="spacer"></span>
-              <span class="page-count" id="albums-count"></span>
-            </div>
-          </header>
-          <div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
-          <div id="albums-grid-host"></div>`;
+ <header class="page-head">
+ <h1>库</h1>
+${libraryTabs('albums')}
+<div class="page-controls">
+ <div class="pill-bar is-sort" role="group" aria-label="排序专辑">${pills}</div>
+ <label class="sort-wrap"><span class="sr-only">专辑排序</span><select class="sort-select" data-album-sort-select>${options}</select></label>
+ ${count ? `<input type="search" id="albums-filter-input" class="inline-filter" placeholder="筛选已加载的专辑…" aria-label="筛选已加载的专辑" autocomplete="off" value="${safeEsc(filterVal)}" />` : ''}
+<span class="spacer"></span>
+<span class="page-count" id="albums-count"></span>
+</div>
+ </header>
+<div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
+<div id="albums-grid-host"></div>`;
 
         renderAlbumsGrid();
         if (!count && ui.albumSort !== 'starred' && initialScanStatus?.scanning) {
@@ -6523,7 +6523,7 @@
         }
         ui.albumOffset = 0;
         ui.albumsLoaded = [];
-        setLoading('Loading albums…');
+        setLoading("正在加载专辑...");
       }
 
       try {
@@ -6555,11 +6555,11 @@
       const reqOpts = signal ? { signal } : {};
       ui.view = 'album';
       if (updateHash) pushHash(`#/album/${encodeURIComponent(albumId)}`);
-      if (!preloaded) setLoading('Loading album…', 'detail');
+      if (!preloaded) setLoading("正在加载专辑...", 'detail');
       try {
         const album = preloaded || await client.getAlbum(albumId, reqOpts);
         if (nonce !== ui.viewNonce) return;
-        if (!album) { setError('Album not found.'); return; }
+        if (!album) { setError("找不到专辑。"); return; }
         const songs = album.song || [];
         ui.detailAlbum = album;
         ui.detailSongs = songs;
@@ -6576,7 +6576,7 @@
           const d = Number(s.discNumber) || 1;
           if (multiDisc && d !== lastDisc) {
             lastDisc = d;
-            prefix = `<div class="disc-header">Disc ${d}</div>`;
+            prefix = `<div class="disc-header">光盘 ${d}</div>`;
           }
           return prefix + trackRowHtml(s, idx, { showThumb: false, showNumber: true, hideAlbum: true, useListIndex: false, albumArtist: album.artist || '' });
         }).join('');
@@ -6602,8 +6602,8 @@
         const activeMissingIds = missingTrackIds.length > 0 ? missingTrackIds : existingTrackedIds;
         const albumShowAdd = albumIsExternal || activeMissingIds.length > 0 || albumNeedsLibraryAdd(album);
         const defaultDetailLabel = isPartialLocalAlbum
-          ? (missingTrackIds.length === 1 ? 'Add missing song' : `Add ${missingTrackIds.length} missing songs`)
-          : 'Add to library';
+          ? (missingTrackIds.length === 1 ? "添加缺失的歌曲" : `添加 ${missingTrackIds.length} 缺少的歌曲`)
+          : "添加到库";
         const rawAlbumAddEntry = albumShowAdd
           ? findAlbumAcquisition(album.id, detailAlbumName, detailAlbumArtist, activeMissingIds)
           : null;
@@ -6622,7 +6622,7 @@
         const missingAttr = activeMissingIds.length > 0
           ? ` data-add-library-missing-tracks="${esc(activeMissingIds.join(','))}"`
           : '';
-        const defaultLabelAttr = defaultDetailLabel !== 'Add to library'
+        const defaultLabelAttr = defaultDetailLabel !== "添加到库"
           ? ` data-default-label="${esc(defaultDetailLabel)}"`
           : '';
         const albumAddSig = `detail:${albumAddPhase}:${albumAddEntry?.progress ?? ''}:${albumAddEntry?.error ?? ''}:${defaultDetailLabel}`;
@@ -6631,42 +6631,42 @@
           : '';
         const canManageAlbum = Boolean(typeof capabilities !== 'undefined' && capabilities?.current?.()?.canManage && !albumIsExternal);
         const albumManageBtns = canManageAlbum
-          ? `<button type="button" class="btn btn-ghost in-more" data-edit-album-tags="${esc(album.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-pencil"/></svg>Edit tags</button>
-             <button type="button" class="btn btn-ghost in-more" data-edit-album-cover="${esc(album.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>Fix cover</button>`
+          ? `<button type="button" class="btn btn-ghost in-more" data-edit-album-tags="${esc(album.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-pencil"/></svg>编辑标签</button>
+<button type="button" class="btn btn-ghost in-more" data-edit-album-cover="${esc(album.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>修复封面</button>`
           : '';
         $('main-stage').innerHTML = `
-          <div class="detail-hero-bg" aria-hidden="true"></div>
-          <button type="button" class="back-btn" data-go-back="albums"><svg class="ic"><use href="#pi-back"/></svg>Back</button>
-          <section class="album-layout">
-            <aside class="album-side">
-              <div class="detail-art">${artImgTag(artId, 600)}</div>
-              <dl class="colophon">${colophon.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-            </aside>
-            <div class="album-main">
-              <header class="detail-info">
-                <div class="detail-eyebrow">${esc(eyebrow)}</div>
-                <h1>${esc(album.name || album.title || 'Untitled Album')}</h1>
-                <div class="detail-byline">
-                  ${album.artistId
-                    ? `<button type="button" class="detail-artist-link" data-open-artist="${esc(album.artistId)}">${esc(album.artist || 'Unknown artist')}</button>`
-                    : `<strong>${esc(album.artist || 'Unknown artist')}</strong>`}
-                </div>
-                <div class="detail-actions">
-                  <button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button>
-                  <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>
-                  ${albumIsExternal ? '' : detailHeartHtml('album', album)}
-                  ${pageMoreHtml()}
-                  <button type="button" class="btn in-more" data-album-radio="${esc(album.name || album.title || 'Album')}"><svg class="ic"><use href="#pi-radio"/></svg>Start radio</button>
-                  ${ui.supportsRadioDiscovery ? `<button type="button" class="btn in-more" data-album-discovery-radio="${esc(album.name || album.title || 'Album')}"><svg class="ic"><use href="#pi-signal"/></svg>Discovery radio</button>` : ''}
-                  ${detailAddAlbumBtn}
-                  ${albumManageBtns}
-                  <button type="button" class="btn btn-icon-sm in-more" data-enqueue-detail="1" aria-label="Add to queue" title="Add to queue"><svg class="ic"><use href="#pi-queue"/></svg><span class="btn-label">Add to queue</span></button>
-                  ${ui.userProfile?.shareRole !== false ? `<button type="button" class="btn btn-icon-sm in-more" data-share-detail="${esc(album.name || 'Shared Album')}" aria-label="Share" title="Share"><svg class="ic"><use href="#pi-share"/></svg><span class="btn-label">Share</span></button>` : ''}
-                </div>
-              </header>
-              <section class="track-table">${rows || stateCard('This album has no songs', 'Its files may have moved. A fresh library scan picks them up again.', { icon: 'pi-disc' })}</section>
-            </div>
-          </section>`;
+<div class="detail-hero-bg" aria-hidden="true"></div>
+<button type="button" class="back-btn" data-go-back="albums"><svg class="ic"><use href="#pi-back"/></svg>返回</button>
+ <section class="album-layout">
+<aside class="album-side">
+<div class="detail-art">${artImgTag(artId, 600)}</div>
+ <dl class="colophon">${colophon.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ''}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+</aside>
+<div class="album-main">
+<header class="detail-info">
+ <div class="detail-eyebrow">${esc(eyebrow)}</div>
+<h1>${esc(album.name || album.title || "无题专辑")}</h1>
+<div class="detail-byline">
+ ${album.artistId
+                    ? `<button type="button" class="detail-artist-link" data-open-artist="${esc(album.artistId)}">${esc(album.artist || "未知艺人")}</button>`
+                    : `<strong>${esc(album.artist || "未知艺人")}</strong>`}
+</div>
+<div class="detail-actions">
+ <button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
+ <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>
+${albumIsExternal ? '' : detailHeartHtml('album', album)}
+${pageMoreHtml()}
+ <button type="button" class="btn in-more" data-album-radio="${esc(album.name || album.title || 'Album')}"><svg class="ic"><use href="#pi-radio"/></svg>开始电台</button>
+${ui.supportsRadioDiscovery ? `<button type="button" class="btn in-more" data-album-discovery-radio="${esc(album.name || album.title || 'Album')}"><svg class="ic"><use href="#pi-signal"/></svg>探索电台</button>` : ''}
+${detailAddAlbumBtn}
+ ${albumManageBtns}
+ <button type="button" class="btn btn-icon-sm in-more" data-enqueue-detail="1" aria-label="添加到队列" title="添加到队列"><svg class="ic"><use href="#pi-queue"/></svg><span class="btn-label">加入队列</span></button>
+ ${ui.userProfile?.shareRole !== false ? `<button type="button" class="btn btn-icon-sm in-more" data-share-detail="${esc(album.name || "共享专辑")}" aria-label="分享" title="分享"><svg class="ic"><use href="#pi-share"/></svg><span class="btn-label">分享</span></button>` : ''}
+</div>
+</header>
+ <section class="track-table">${rows || stateCard("这张专辑没有歌曲", "它的文件可能已移动。一次新的曲库扫描再次找到了它们。", { icon: 'pi-disc' })}</section>
+</div>
+</section>`;
         if (!preloaded && typeof animateStage === 'function') animateStage();
         if (album.octoFillInPending && fillInTries < ALBUM_FILL_IN_TRIES) {
           followAlbumFillIn(albumId, nonce, fillInTries + 1, songs.length);
@@ -6716,9 +6716,9 @@
       let filterText = '';
       let initialScanStatus = null;
       const sorts = [
-        { key: 'az', label: 'A to Z' },
-        { key: 'za', label: 'Z to A' },
-        { key: 'albums', label: 'Most albums' },
+        { key: 'az', label: "从头到尾" },
+        { key: 'za', label: "Z 到 A" },
+        { key: 'albums', label: "最多专辑" },
         { key: 'starred', label: 'Favorites' },
       ];
       const artistsSig = list => (list || []).map(a => `${a.id}:${a.albumCount || 0}:${a.starred ? 1 : 0}`).join(',');
@@ -6741,7 +6741,7 @@
           if (!artists.length) {
             countEl.textContent = '';
           } else if (term || activeSort === 'starred') {
-            countEl.textContent = `${visible.length} of ${artists.length} ${artists.length === 1 ? 'artist' : 'artists'}`;
+            countEl.textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'} 的 ${visible.length}`;
           } else {
             countEl.textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'}`;
           }
@@ -6752,12 +6752,12 @@
             if (initialScanStatus?.scanning && typeof renderScanningLibraryCard === 'function') {
               gridHost.innerHTML = renderScanningLibraryCard(initialScanStatus);
             } else {
-              gridHost.innerHTML = stateCard('No artists yet', 'Artists appear once a library scan finds music. Start one from the admin dashboard.', { icon: 'pi-users', action: `<a class="btn" href="${esc(adminHref())}">Open admin</a>` });
+              gridHost.innerHTML = stateCard("还没有艺人", "一旦库扫描找到音乐，艺人就会出现。从管理仪表板启动一个。", { icon: 'pi-users', action: `<a class="btn" href="${esc(adminHref())}">打开管理</a>` });
             }
           } else if (!visible.length) {
             gridHost.innerHTML = activeSort === 'starred' && !term
-              ? stateCard('No favorite artists yet', 'Artists you heart in any Subsonic app show up here.', { icon: 'pi-heart' })
-              : stateCard('No matching artists', 'Try a different word, or clear the filter to see all artists.', { icon: 'pi-search' });
+              ? stateCard("还没有最喜欢的艺人", "你在任何 Subsonic 应用程序中喜欢的艺人都会显示在这里。", { icon: 'pi-heart' })
+              : stateCard("没有匹配的艺人", "尝试使用不同的词，或清除过滤器以查看所有艺人。", { icon: 'pi-search' });
           } else {
             gridHost.innerHTML = `<div class="artist-grid">${visible.map(a => artistCardHtml(a)).join('')}</div>`;
           }
@@ -6774,19 +6774,19 @@
         )).join('');
 
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Library</h1>
-            ${libraryTabs('artists')}
-            ${artists.length ? `<div class="page-controls">
-              <div class="pill-bar artists-sort-bar" id="artists-sort-bar" role="group" aria-label="Sort artists">${pills}</div>
-              <label class="sort-wrap artists-sort-select-wrap"><span class="sr-only">Sort artists</span><select class="sort-select" id="artists-sort-select">${options}</select></label>
-              <input type="search" id="artists-filter-input" class="inline-filter" placeholder="Filter artists…" aria-label="Filter artists" autocomplete="off" />
-              <span class="spacer"></span>
-              <span class="page-count" id="artists-count"></span>
-            </div>` : ''}
-          </header>
-          <div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
-          <div id="artists-grid-host"></div>`;
+ <header class="page-head">
+ <h1>曲库</h1>
+ ${libraryTabs('artists')}
+ ${artists.length ? `<div class="page-controls">
+ <div class="pill-bar artists-sort-bar" id="artists-sort-bar" role="group" aria-label="排序艺人">${pills}</div>
+ <label class="sort-wrap artists-sort-select-wrap"><span class="sr-only">排序艺人</span><select class="sort-select" id="artists-sort-select">${options}</select></label>
+<input type="search" id="artists-filter-input" class="inline-filter" placeholder="筛选艺人…" aria-label="筛选艺人" autocomplete="off" />
+<span class="spacer"></span>
+ <span class="page-count" id="artists-count"></span>
+</div>` : ''}
+</header>
+<div id="octo-upgrade-slot" data-upgrade-variant="compact" hidden></div>
+<div id="artists-grid-host"></div>`;
 
         renderArtists();
         if (!artists.length && initialScanStatus?.scanning) {
@@ -6860,7 +6860,7 @@
         return;
       }
 
-      setLoading('Loading artists…');
+      setLoading("正在加载艺人...");
       try {
         const fresh = await client.getArtists(reqOpts);
         if (nonce !== ui.viewNonce) return;
@@ -6890,47 +6890,47 @@
       const reqOpts = signal ? { signal } : {};
       ui.view = 'artist';
       if (updateHash) pushHash(`#/artist/${encodeURIComponent(artistId)}`);
-      setLoading('Loading artist…', 'detail');
+      setLoading("正在加载艺人...", 'detail');
       try {
         const artist = await client.getArtist(artistId, reqOpts);
         if (nonce !== ui.viewNonce) return;
-        if (!artist) { setError('Artist not found.'); return; }
+        if (!artist) { setError("未找到艺人。"); return; }
         const albums = artist.album || [];
         ui.detailArtist = artist;
         applyPageLight(doc, artist.coverArt ? client.coverArtUrl(artist.coverArt, 160) : '');
         const artistIsExternal = typeof isExternalLive === 'function' ? isExternalLive(artist) : false;
         const canManageArtist = Boolean(typeof capabilities !== 'undefined' && capabilities?.current?.()?.canManage && !artistIsExternal);
         const artistEditBtn = canManageArtist
-          ? `<button type="button" class="btn btn-ghost in-more" data-edit-artist-pic="${esc(artist.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>Edit picture</button>`
+          ? `<button type="button" class="btn btn-ghost in-more" data-edit-artist-pic="${esc(artist.id)}"><svg class="ic" aria-hidden="true"><use href="#pi-image"/></svg>编辑图片</button>`
           : '';
         const artistRadioBtns = albums.length
-          ? `<button type="button" class="btn in-more" data-artist-radio="${esc(albums[0].id)}" data-artist-id="${esc(artist.id)}" data-artist-name="${esc(artist.name)}"><svg class="ic"><use href="#pi-radio"/></svg>Start radio</button>${ui.supportsRadioDiscovery ? `<button type="button" class="btn in-more" data-artist-discovery-radio="${esc(albums[0].id)}" data-artist-id="${esc(artist.id)}" data-artist-name="${esc(artist.name)}"><svg class="ic"><use href="#pi-signal"/></svg>Discovery radio</button>` : ''}`
+          ? `<button type="button" class="btn in-more" data-artist-radio="${esc(albums[0].id)}" data-artist-id="${esc(artist.id)}" data-artist-name="${esc(artist.name)}"><svg class="ic"><use href="#pi-radio"/></svg>开始电台</button>${ui.supportsRadioDiscovery ? `<button type="button" class="btn in-more" data-artist-discovery-radio="${esc(albums[0].id)}" data-artist-id="${esc(artist.id)}" data-artist-name="${esc(artist.name)}"><svg class="ic"><use href="#pi-signal"/></svg>探索电台</button>` : ''}`
           : '';
         const artistPlayBtns = albums.length
-          ? `<button type="button" class="btn btn-primary phone-act" data-artist-play="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button><button type="button" class="btn phone-act" data-artist-play="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>`
+          ? `<button type="button" class="btn btn-primary phone-act" data-artist-play="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button><button type="button" class="btn phone-act" data-artist-play="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>`
           : '';
         const artistEditAction = (artistRadioBtns || artistEditBtn)
           ? `<div class="detail-actions">${artistPlayBtns}${artistIsExternal ? '' : detailHeartHtml('artist', artist)}${pageMoreHtml()}${artistRadioBtns}${artistEditBtn}</div>`
           : '';
-        const artistHeroBg = '<div class="detail-hero-bg" aria-hidden="true"></div>';
+        const artistHeroBg = "<div class=\"detail-hero-bg\" aria-hidden=\"true\"></div>";
         $('main-stage').innerHTML = `
-          <button type="button" class="back-btn" data-go-back="artists"><svg class="ic"><use href="#pi-back"/></svg>Back</button>
-          <section class="detail-hero">
-            ${artistHeroBg}
-            <div class="detail-art is-round">${artImgTag(artist.coverArt, 400, `<span class="detail-art-initials">${esc(initials(artist.name))}</span>`)}</div>
-            <div class="detail-info">
-              <div class="detail-eyebrow">Artist</div>
-              <h1>${esc(artist.name)}</h1>
-              <div class="detail-meta"><span class="meta-chip" id="artist-album-count">${artistAlbumCount(albums)}</span></div>
-              ${artistEditAction}
-            </div>
-          </section>
-          <section class="shelf">
-            <div class="shelf-head"><h2>Albums</h2></div>
-            ${albums.length
+ <button type="button" class="back-btn" data-go-back="artists"><svg class="ic"><use href="#pi-back"/></svg>返回</button>
+<section class="detail-hero">
+${artistHeroBg}
+ <div class="detail-art is-round">${artImgTag(artist.coverArt, 400, `<span class="detail-art-initials">${esc(initials(artist.name))}</span>`)}</div>
+<div class="detail-info">
+<div class="detail-eyebrow">艺人</div>
+ <h1>${esc(artist.name)}</h1>
+<div class="detail-meta"><span class="meta-chip" id="artist-album-count">${artistAlbumCount(albums)}</span></div>
+${artistEditAction}
+ </div>
+</section>
+<section class="shelf">
+ <div class="shelf-head"><h2>专辑</h2></div>
+${albums.length
               ? `<div class="album-grid" id="artist-album-grid">${albums.map(albumCardHtml).join('')}</div>`
-              : stateCard('No albums for this artist', 'Their songs may sit on compilations instead.', { icon: 'pi-disc' })}
-          </section>`;
+              : stateCard("没有该艺人的专辑", "他们的歌曲可能会收录在合辑中。", { icon: 'pi-disc' })}
+</section>`;
         if (typeof animateStage === 'function') animateStage();
         if (artist.octoAlbumsPending) followArtistAlbums(artistId, nonce, 1);
       } catch (err) {
@@ -6989,17 +6989,17 @@
         if (typeof renderSidebarPlaylists === 'function') renderSidebarPlaylists(list);
         else ui.playlists = list;
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Library</h1>
-            ${libraryTabs('playlists')}
-            <div class="page-controls">
-              <button type="button" class="btn btn-primary" id="btn-create-playlist"><svg class="ic"><use href="#pi-plus"/></svg>New playlist</button>
-              ${typeof manage !== 'undefined' && manage && capabilities?.current().octoMode ? '<a class="btn" href="#/smart/new"><svg class="ic"><use href="#pi-sliders"/></svg>New smart playlist</a>' : ''}
-              <span class="spacer"></span>
-              ${list.length ? `<span class="page-count">${list.length} ${list.length === 1 ? 'playlist' : 'playlists'}</span>` : ''}
-            </div>
-          </header>
-          ${list.length
+ <header class="page-head">
+ <h1>曲库</h1>
+ ${libraryTabs('playlists')}
+ <div class="page-controls">
+<button type="button" class="btn btn-primary" id="btn-create-playlist"><svg class="ic"><use href="#pi-plus"/></svg>新播放列表</button>
+${typeof manage !== 'undefined' && manage && capabilities?.current().octoMode ? "<a class=\"btn\" href=\"#/smart/new\"><svg class=\"ic\"><use href=\"#pi-sliders\"/></svg>全新智能播放列表</a>" : ''}
+ <span class="spacer"></span>
+${list.length ? `<span class="page-count">${list.length} ${list.length === 1 ? 'playlist' : 'playlists'}</span>` : ''}
+</div>
+</header>
+${list.length
             ? `<div class="album-grid">${list.map(pl => {
                 const n = Number(pl.songCount || 0);
                 const sub = [`${n} ${n === 1 ? 'song' : 'songs'}`, Number(pl.duration) > 0 ? fmtTotalDuration(pl.duration) : ''].filter(Boolean).join(' · ');
@@ -7010,7 +7010,7 @@
                   <div class="album-card-sub">${esc(sub)}</div>
                 </article>`;
               }).join('')}</div>`
-            : stateCard('No playlists yet', 'Make one here, or save your queue as a playlist from the queue panel. Every Subsonic app you use sees them too.', { icon: 'pi-playlist' })}`;
+            : stateCard("还没有播放列表", "在这里制作一个，或者从队列面板将你的队列保存为播放列表。你使用的每个Subsonic应用程序也可以看到它们。", { icon: 'pi-playlist' })}`;
         if (animate && typeof animateStage === 'function') animateStage();
       };
 
@@ -7032,7 +7032,7 @@
         return;
       }
 
-      setLoading('Loading playlists…');
+      setLoading("正在加载播放列表...");
       try {
         const list = await client.getPlaylists(reqOpts);
         if (cache && (typeof client.isSignedIn !== 'function' || client.isSignedIn())) {
@@ -7053,39 +7053,39 @@
       ui.view = 'playlist';
       ui.activePlaylistId = String(playlistId);
       if (updateHash) pushHash(`#/playlist/${encodeURIComponent(playlistId)}`);
-      setLoading('Loading playlist…', 'detail');
+      setLoading("正在加载播放列表...", 'detail');
       try {
         const pl = await client.getPlaylist(playlistId, reqOpts);
         if (nonce !== ui.viewNonce) return;
-        if (!pl) { setError('Playlist not found.'); return; }
+        if (!pl) { setError("未找到播放列表。"); return; }
         const songs = pl.entry || [];
         ui.detailSongs = songs;
         const rows = songs.map((s, idx) => trackRowHtml(s, idx, { showThumb: true, showNumber: true, useListIndex: true })).join('');
         applyPageLight(doc, pl.coverArt ? client.coverArtUrl(pl.coverArt, 160) : '');
-        const plHeroBg = '<div class="detail-hero-bg" aria-hidden="true"></div>';
+        const plHeroBg = "<div class=\"detail-hero-bg\" aria-hidden=\"true\"></div>";
         $('main-stage').innerHTML = `
-          <button type="button" class="back-btn" data-go-back="playlists"><svg class="ic"><use href="#pi-back"/></svg>Back</button>
-          <section class="detail-hero">
-            ${plHeroBg}
-            <div class="detail-art">${artImgTag(pl.coverArt, 400, PLAYLIST_ART_FALLBACK)}</div>
-            <div class="detail-info">
-              <div class="detail-eyebrow">Playlist${pl.owner ? ` · ${esc(pl.owner)}` : ''}</div>
-              <h1>${esc(pl.name)}</h1>
-              ${pl.comment ? `<p class="detail-note">${esc(pl.comment)}</p>` : ''}
-              <div class="detail-meta">
-                <span class="meta-chip">${songs.length} ${songs.length === 1 ? 'song' : 'songs'}</span>
-                ${Number(pl.duration) > 0 ? `<span class="meta-chip">${esc(fmtTotalDuration(pl.duration))}</span>` : ''}
-              </div>
-              <div class="detail-actions">
-                ${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button>
-                <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>` : ''}
-                ${pageMoreHtml()}
-                ${songs.length && ui.userProfile?.shareRole !== false ? `<button type="button" class="btn btn-icon-sm in-more" data-share-detail="${esc(pl.name)}" aria-label="Share" title="Share"><svg class="ic"><use href="#pi-share"/></svg><span class="btn-label">Share</span></button>` : ''}
-                <button type="button" class="btn btn-danger in-more" data-delete-playlist="${esc(pl.id)}" data-delete-playlist-name="${esc(pl.name)}">Delete</button>
-              </div>
-            </div>
-          </section>
-          <section class="track-table">${rows || stateCard('This playlist is empty', 'Use the plus button on any song to add it here.', { icon: 'pi-plus' })}</section>`;
+<button type="button" class="back-btn" data-go-back="playlists"><svg class="ic"><use href="#pi-back"/></svg>返回</button>
+<section class="detail-hero">
+ ${plHeroBg}
+<div class="detail-art">${artImgTag(pl.coverArt, 400, PLAYLIST_ART_FALLBACK)}</div>
+<div class="detail-info">
+ <div class="detail-eyebrow">播放列表${pl.owner ? ` · ${esc(pl.owner)}` : ''}</div>
+<h1>${esc(pl.name)}</h1>
+${pl.comment ? `<p class="detail-note">${esc(pl.comment)}</p>` : ''}
+ <div class="detail-meta">
+<span class="meta-chip">${songs.length}${songs.length === 1 ? 'song' : 'songs'}</span>
+${Number(pl.duration) > 0 ? `<span class="meta-chip">${esc(fmtTotalDuration(pl.duration))}</span>` : ''}
+ </div>
+<div class="detail-actions">
+${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
+<button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>` : ''}
+${pageMoreHtml()}
+ ${songs.length && ui.userProfile?.shareRole !== false ? `<button type="button" class="btn btn-icon-sm in-more" data-share-detail="${esc(pl.name)}" aria-label="分享" title="分享"><svg class="ic"><use href="#pi-share"/></svg><span class="btn-label">分享</span></button>` : ''}
+<button type="button" class="btn btn-danger in-more" data-delete-playlist="${esc(pl.id)}" data-delete-playlist-name="${esc(pl.name)}">删除</button>
+</div>
+</div>
+ </section>
+<section class="track-table">${rows || stateCard("该播放列表为空", "使用任何歌曲上的加号按钮将其添加到此处。", { icon: 'pi-plus' })}</section>`;
         setNavActive('playlist');
         doc.querySelectorAll('.sidebar-pl-btn').forEach(b => {
           const on = b.dataset.openPlaylist === String(playlistId);
@@ -7140,27 +7140,27 @@
         if (ui.favTab === 'songs') {
           content = songs.length
             ? `<section class="track-table is-favorites">${songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('')}</section>`
-            : stateCard('No favorite songs yet', "Tap the heart while a song plays, or pick Favorite in any song's menu, and it lands here.", { icon: 'pi-heart' });
+            : stateCard("还没有最喜欢的歌曲", "在播放歌曲时点击红心，或者在任何歌曲的菜单中选择“最喜欢的”，它就会出现在这里。", { icon: 'pi-heart' });
         } else if (ui.favTab === 'albums') {
           content = albums.length
             ? `<div class="album-grid">${albums.map(albumCardHtml).join('')}</div>`
-            : stateCard('No favorite albums yet', 'Albums you heart in any Subsonic app show up here.', { icon: 'pi-disc' });
+            : stateCard("还没有最喜欢的专辑", "你在任何 Subsonic 应用程序中喜欢的专辑都会显示在这里。", { icon: 'pi-disc' });
         } else {
           content = artists.length
             ? `<div class="artist-grid">${artists.map(a => artistCardHtml(a, { showAlbumCount: false })).join('')}</div>`
-            : stateCard('No favorite artists yet', 'Artists you heart in any Subsonic app show up here.', { icon: 'pi-users' });
+            : stateCard("还没有最喜欢的艺人", "你在任何 Subsonic 应用程序中喜欢的艺人都会显示在这里。", { icon: 'pi-users' });
         }
 
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Favorites</h1>
-            <div class="page-controls">
-              <div class="pill-bar" role="group" aria-label="Show favorite">${pills}</div>
-              <span class="spacer"></span>
-              ${ui.favTab === 'songs' && songs.length ? '<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play all</button>' : ''}
-            </div>
-          </header>
-          ${content}`;
+ <header class="page-head">
+ <h1>收藏</h1>
+ <div class="page-controls">
+ <div class="pill-bar" role="group" aria-label="仅显示收藏">${pills}</div>
+<span class="spacer"></span>
+${ui.favTab === 'songs' && songs.length ? "<button type=\"button\" class=\"btn btn-primary\" data-play-detail=\"0\"><svg class=\"ic\"><use href=\"#pi-play\"/></svg>全部播放</button>" : ''}
+</div>
+ </header>
+${content}`;
         if (animate && typeof animateStage === 'function') animateStage();
       };
 
@@ -7180,7 +7180,7 @@
         return;
       }
 
-      setLoading('Loading favorites…');
+      setLoading("正在加载收藏...");
       try {
         const fav = await client.getStarred2(reqOpts);
         if (cache && (typeof client.isSignedIn !== 'function' || client.isSignedIn())) {
@@ -7201,37 +7201,37 @@
       ui.view = 'genres';
       if (updateHash) pushHash('#/genres');
       setNavActive('genres');
-      setLoading('Loading genres…');
+      setLoading("正在加载流派...");
       try {
         const genres = await client.getGenres(reqOpts);
         if (nonce !== ui.viewNonce) return;
         const sortedGenres = (genres || []).slice().sort((a, b) => (Number(b.songCount) || 0) - (Number(a.songCount) || 0));
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Genres</h1>
-            ${libraryTabs('genres')}
-            ${sortedGenres.length ? `<div class="page-controls">
-              <input type="search" id="genres-filter-input" class="inline-filter" placeholder="Filter genres…" aria-label="Filter genres" autocomplete="off" />
+ <header class="page-head">
+ <h1>流派</h1>
+ ${libraryTabs('genres')}
+ ${sortedGenres.length ? `<div class="page-controls">
+              <input type="search" id="genres-filter-input" class="inline-filter" placeholder="筛选流派…" aria-label="筛选流派" autocomplete="off" />
               <span class="spacer"></span>
               <span class="page-count" id="genres-count">${sortedGenres.length.toLocaleString('en-US')} ${sortedGenres.length === 1 ? 'genre' : 'genres'}</span>
             </div>` : ''}
-          </header>
-          <section class="shelf" id="genres-grid-host"></section>`;
+ </header>
+<section class="shelf" id="genres-grid-host"></section>`;
         const renderGenres = term => {
           const q = String(term || '').trim().toLowerCase();
           const filtered = q ? sortedGenres.filter(g => String(g.value || '').toLowerCase().includes(q)) : sortedGenres;
           const countEl = $('genres-count');
           if (countEl) {
             countEl.textContent = q
-              ? `${filtered.length.toLocaleString('en-US')} of ${sortedGenres.length.toLocaleString('en-US')} genres`
+              ? `${sortedGenres.length.toLocaleString('en-US')} 类型的 ${filtered.length.toLocaleString('en-US')}`
               : `${sortedGenres.length.toLocaleString('en-US')} ${sortedGenres.length === 1 ? 'genre' : 'genres'}`;
           }
           const host = $('genres-grid-host');
           if (!host) return;
           if (!sortedGenres.length) {
-            host.innerHTML = stateCard('No genres yet', 'Genres come from your files\' tags and appear after a library scan.', { icon: 'pi-tag' });
+            host.innerHTML = stateCard("还没有类型", "流派来自文件的标签，并在库扫描后出现。", { icon: 'pi-tag' });
           } else if (!filtered.length) {
-            host.innerHTML = stateCard('No matching genres', 'Try a different filter term.', { icon: 'pi-search' });
+            host.innerHTML = stateCard("没有匹配的类型", "尝试不同的过滤条件。", { icon: 'pi-search' });
           } else {
             host.innerHTML = `<div class="genre-cloud">${filtered.map(g => {
               const n = Number(g.songCount || 0);
@@ -7262,7 +7262,7 @@
       ui.view = 'recent';
       if (updateHash) pushHash('#/recent');
       setNavActive('recent');
-      setLoading('Loading recently added…');
+      setLoading("正在加载最近添加的...");
       try {
         const cachedSongs = typeof viewCache !== 'undefined' && viewCache?.songs?.songs ? viewCache.songs.songs : null;
         const [newestAlbums, songPool] = await Promise.all([
@@ -7277,35 +7277,35 @@
         const recentSongs = sortClassicSongs(songPool || [], 'created', 'desc').slice(0, 50);
         ui.detailSongs = recentSongs;
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <div class="songs-page-top">
-              <div class="songs-page-heading">
-                <h1>Recently added</h1>
-                <p class="page-count songs-page-sub">${newestAlbums.length ? `${newestAlbums.length} recent ${newestAlbums.length === 1 ? 'album' : 'albums'}` : 'Latest additions to your library'}</p>
-              </div>
-              <div class="songs-page-actions">
-                ${recentSongs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button>
-                <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>` : ''}
-                <button type="button" class="btn btn-ghost" data-lib-view="songs">All songs</button>
-              </div>
-            </div>
-          </header>
-          <section class="shelf">
-            <div class="shelf-head">
-              <div class="shelf-head-left"><h2>Latest albums</h2></div>
-              ${newestAlbums.length ? '<button type="button" class="shelf-link" data-open-albums-sort="newest">All albums<svg class="ic" aria-hidden="true"><use href="#pi-chev-right"/></svg></button>' : ''}
-            </div>
-            ${newestAlbums.length
+ <header class="page-head">
+ <div class="songs-page-top">
+ <div class="songs-page-heading">
+ <h1>最近添加了</h1>
+<p class="page-count songs-page-sub">${newestAlbums.length ? `${newestAlbums.length} 最近 ${newestAlbums.length === 1 ? 'album' : 'albums'}` : "你的曲库的最新内容"}</p>
+</div>
+<div class="songs-page-actions">
+ ${recentSongs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
+<button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>` : ''}
+ <button type="button" class="btn btn-ghost" data-lib-view="songs">所有歌曲</button>
+</div>
+</div>
+ </header>
+ <section class="shelf">
+<div class="shelf-head">
+<div class="shelf-head-left"><h2>最新专辑</h2></div>
+${newestAlbums.length ? "<button type=\"button\" class=\"shelf-link\" data-open-albums-sort=\"newest\">所有专辑<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-chev-right\"/></svg></button>" : ''}
+</div>
+${newestAlbums.length
               ? `<div class="album-grid">${newestAlbums.map(albumCardHtml).join('')}</div>`
-              : stateCard('No albums yet', 'Newly scanned albums appear here.', { icon: 'pi-disc' })}
-          </section>
-          ${recentSongs.length ? `<section class="shelf">
-            <div class="shelf-head">
-              <div class="shelf-head-left"><h2>Latest songs</h2></div>
-              <button type="button" class="shelf-link" data-lib-view="songs">Open Songs<svg class="ic" aria-hidden="true"><use href="#pi-chev-right"/></svg></button>
-            </div>
-            <div class="track-table">${recentSongs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('')}</div>
-          </section>` : ''}`;
+              : stateCard("还没有专辑", "新扫描的专辑将显示在此处。", { icon: 'pi-disc' })}
+ </section>
+${recentSongs.length ? `<section class="shelf">
+ <div class="shelf-head">
+ <div class="shelf-head-left"><h2>最新歌曲</h2></div>
+<button type="button" class="shelf-link" data-lib-view="songs">打开歌曲<svg class="ic" aria-hidden="true"><use href="#pi-chev-right"/></svg></button>
+</div>
+<div class="track-table">${recentSongs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('')}</div>
+ </section>` : ''}`;
         if (typeof animateStage === 'function') animateStage();
       } catch (err) {
         if (err?.aborted || nonce !== ui.viewNonce) return;
@@ -7320,7 +7320,7 @@
       ui.view = 'explore';
       if (updateHash) pushHash('#/explore');
       setNavActive('explore');
-      setLoading('Loading live radio and genres…');
+      setLoading("正在加载直播电台和流派...");
       try {
         const [genres, stations] = await Promise.all([
           client.getGenres(reqOpts).catch(err => { if (err?.aborted) throw err; return []; }),
@@ -7335,20 +7335,20 @@
         });
         const sortedGenres = genres.slice().sort((a, b) => (Number(b.songCount) || 0) - (Number(a.songCount) || 0));
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Live radio</h1>
-          </header>
-          <section class="shelf">
-            <div class="shelf-head"><h2>Internet radio</h2>${ui.userProfile?.adminRole === true ? '<a class="shelf-link" href="#/radio-stations"><svg class="ic" aria-hidden="true"><use href="#pi-pencil"/></svg>Edit stations</a>' : ''}</div>
-            ${stations.length
+ <header class="page-head">
+ <h1>直播电台</h1>
+</header>
+<section class="shelf">
+ <div class="shelf-head"><h2>网络电台</h2>${ui.userProfile?.adminRole === true ? "<a class=\"shelf-link\" href=\"#/radio-stations\"><svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-pencil\"/></svg>编辑电台</a>" : ''}</div>
+${stations.length
               ? `<div class="radio-grid">${stations.map((st, idx) => radioCardHtml(String(st.id || `radio-${idx}`), st, live)).join('')}</div>`
               : (ui.userProfile?.adminRole === true
-                ? stateCard('No radio stations yet', 'Add a station and everyone on this server can tune in here.', { icon: 'pi-radio', action: '<a class="btn btn-primary" href="#/radio-stations">Add a station</a>' })
-                : stateCard('No radio stations yet', 'The person who runs this server can add stations for everyone.', { icon: 'pi-radio' }))}
-          </section>
-          <section class="shelf">
-            <div class="shelf-head"><h2>Genres</h2></div>
-            ${sortedGenres.length
+                ? stateCard("还没有电台", "添加一个电台，该服务器上的每个人都可以在这里收听。", { icon: 'pi-radio', action: "<a class=\"btn btn-primary\" href=\"#/radio-stations\">添加电台</a>" })
+                : stateCard("还没有电台", "运行该服务器的人可以为每个人添加电台。", { icon: 'pi-radio' }))}
+</section>
+ <section class="shelf">
+ <div class="shelf-head"><h2>流派</h2></div>
+${sortedGenres.length
               ? `<div class="genre-cloud">${sortedGenres.map(g => {
                   const n = Number(g.songCount || 0);
                   return `
@@ -7357,8 +7357,8 @@
                     <span class="genre-count">${esc(n)} ${n === 1 ? 'song' : 'songs'}</span>
                   </button>`;
                 }).join('')}</div>`
-              : stateCard('No genres yet', 'Genres come from your files\' tags and appear after a library scan.', { icon: 'pi-disc' })}
-          </section>`;
+              : stateCard("还没有类型", "流派来自文件的标签，并在库扫描后出现。", { icon: 'pi-disc' })}
+</section>`;
         if (typeof animateStage === 'function') animateStage();
       } catch (err) {
         if (err?.aborted || nonce !== ui.viewNonce) return;
@@ -7372,23 +7372,23 @@
       const reqOpts = signal ? { signal } : {};
       ui.view = 'genre';
       if (updateHash) pushHash(`#/genre/${encodeURIComponent(genre)}`);
-      setLoading(`Loading ${genre}…`);
+      setLoading(`正在加载 ${genre}...`);
       try {
         const songs = await client.getSongsByGenre(genre, 100, 0, reqOpts);
         if (nonce !== ui.viewNonce) return;
         ui.detailSongs = songs;
         $('main-stage').innerHTML = `
-          <button type="button" class="back-btn" data-go-back="explore"><svg class="ic"><use href="#pi-back"/></svg>Back</button>
-          <header class="page-head">
-            <h1>${esc(genre)}</h1>
-            <div class="page-controls">
-              ${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>Play</button>
-              <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>Shuffle</button>` : ''}
-              <span class="spacer"></span>
-              <span class="page-count">${songs.length}${songs.length >= 100 ? '+' : ''} ${songs.length === 1 ? 'song' : 'songs'}</span>
-            </div>
-          </header>
-          <section class="track-table">${songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('') || stateCard('No songs in this genre', 'Its songs may have been retagged since the last scan.', { icon: 'pi-disc' })}</section>`;
+ <button type="button" class="back-btn" data-go-back="explore"><svg class="ic"><use href="#pi-back"/></svg>返回</button>
+<header class="page-head">
+ <h1>${esc(genre)}</h1>
+<div class="page-controls">
+${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
+<button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>` : ''}
+ <span class="spacer"></span>
+<span class="page-count">${songs.length}${songs.length >= 100 ? '+' : ''}${songs.length === 1 ? 'song' : 'songs'}</span>
+</div>
+ </header>
+<section class="track-table">${songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('') || stateCard("没有该类型的歌曲", "自上次扫描以来，其歌曲可能已被重新标记。", { icon: 'pi-disc' })}</section>`;
         if (typeof animateStage === 'function') animateStage();
       } catch (err) {
         if (err?.aborted || nonce !== ui.viewNonce) return;
@@ -7404,21 +7404,21 @@
       ui.searchQuery = query;
       if (updateHash) pushHash(`#/search?q=${encodeURIComponent(query)}`);
       setNavActive('search');
-      setLoading(`Searching for "${query}"…`);
+      setLoading(`正在搜索“${query}”...`);
       try {
         const res = await client.search3(query, reqOpts);
         if (nonce !== ui.viewNonce) return;
         ui.detailSongs = res.songs;
         const empty = !res.artists.length && !res.albums.length && !res.songs.length;
         $('main-stage').innerHTML = `
-          <header class="page-head">
-            <h1>Search</h1>
-            <div class="page-controls"><span class="page-count">Results for “${esc(query)}”</span></div>
-          </header>
-          ${empty ? stateCard(`Nothing matches “${query}”`, 'Check the spelling, or try part of an artist, album or song name.', { icon: 'pi-search' }) : ''}
-          ${res.songs.length ? `<section class="shelf"><div class="shelf-head"><h2>Songs</h2></div><section class="track-table">${res.songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: false })).join('')}</section></section>` : ''}
-          ${res.albums.length ? `<section class="shelf"><div class="shelf-head"><h2>Albums</h2></div><div class="album-grid">${res.albums.map(albumCardHtml).join('')}</div></section>` : ''}
-          ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>Artists</h2></div><div class="artist-grid">${res.artists.map(a => artistCardHtml(a, { showAlbumCount: false })).join('')}</div></section>` : ''}`;
+ <header class="page-head">
+ <h1>搜索</h1>
+ <div class="page-controls"><span class="page-count">的结果“${esc(query)}”</span></div>
+</header>
+${empty ? stateCard(`没有匹配“${query}”`, "检查拼写，或尝试使用艺人、专辑或歌曲名称的一部分。", { icon: 'pi-search' }) : ''}
+${res.songs.length ? `<section class="shelf"><div class="shelf-head"><h2>歌曲</h2></div><section class="track-table">${res.songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: false })).join('')}</section></section>` : ''}
+ ${res.albums.length ? `<section class="shelf"><div class="shelf-head"><h2>专辑</h2></div><div class="album-grid">${res.albums.map(albumCardHtml).join('')}</div></section>` : ''}
+${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺人</h2></div><div class="artist-grid">${res.artists.map(a => artistCardHtml(a, { showAlbumCount: false })).join('')}</div></section>` : ''}`;
         if (typeof animateStage === 'function') animateStage();
       } catch (err) {
         if (err?.aborted || nonce !== ui.viewNonce) return;
@@ -7428,17 +7428,17 @@
 
     // ── Modals: Create Playlist, Add to Playlist, Delete Confirm, Share, Quality, Mobile More ─
     function openCreatePlaylistModal(initialSongIds = []) {
-      openModal('New playlist', `
-        <form id="modal-pl-form" style="display:flex;flex-direction:column;gap:14px">
-          <label class="field">
-            <span>Playlist name</span>
-            <input type="text" id="modal-pl-name" placeholder="e.g. Weekend Drive" required />
-          </label>
-          <div style="display:flex;justify-content:flex-end;gap:8px">
-            <button type="button" class="btn btn-ghost" data-close-modal="1">Cancel</button>
-            <button type="submit" class="btn btn-primary">Create</button>
-          </div>
-        </form>`, body => {
+      openModal("新播放列表", `
+ <form id="modal-pl-form" style="display:flex;flex-direction:column;gap:14px">
+ <label class="field">
+ <span>播放列表名称</span>
+ <input type="text" id="modal-pl-name" placeholder="例如 Weekend Drive" required />
+ </label>
+ <div style="display:flex;justify-content:flex-end;gap:8px">
+ <button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+<button type="submit" class="btn btn-primary">创建</button>
+ </div>
+</form>`, body => {
         const input = body.querySelector('#modal-pl-name');
         input?.focus();
         body.querySelector('#modal-pl-form')?.addEventListener('submit', async ev => {
@@ -7449,7 +7449,7 @@
             await client.createPlaylist(name, initialSongIds);
             viewCache.playlists = null;
             closeModal();
-            toast(`Created "${name}".`);
+            toast(`创建“${name}”。`);
             await refreshSidebarPlaylists();
             if (ui.view === 'playlists') showPlaylists({ updateHash: false });
           } catch (err) {
@@ -7460,20 +7460,20 @@
     }
 
     function openDeletePlaylistModal(playlistId, playlistName) {
-      openModal('Delete playlist?', `
-        <p style="margin:0;color:var(--ink-1);line-height:1.5">
-          Remove <strong>${esc(playlistName || 'this playlist')}</strong>? Your music files on disk will not be affected.
-        </p>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
-          <button type="button" class="btn btn-ghost" data-close-modal="1">Cancel</button>
-          <button type="button" class="btn btn-danger" id="confirm-del-pl">Delete playlist</button>
-        </div>`, body => {
+      openModal("删除播放列表？", `
+<p style="margin:0;color:var(--ink-1);line-height:1.5">
+删除<strong>${esc(playlistName || "这个播放列表")}</strong>？你磁盘上的音乐文件不会受到影响。
+ </p>
+ <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+ <button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+ <button type="button" class="btn btn-danger" id="confirm-del-pl">删除播放列表</button>
+</div>`, body => {
         body.querySelector('#confirm-del-pl')?.addEventListener('click', async () => {
           try {
             await client.deletePlaylist(playlistId);
             viewCache.playlists = null;
             closeModal();
-            toast('Playlist deleted.');
+            toast("播放列表已删除。");
             await refreshSidebarPlaylists();
             navigateRoute({ name: 'playlists' });
           } catch (err) {
@@ -7490,15 +7490,15 @@
         : resolveId(songId);
       const initialIds = Array.isArray(targetIds) ? targetIds : [targetIds];
       const opts = ui.playlists.filter(pl => pl.octoSmart !== true).map(pl => `
-        <button type="button" class="modal-option" data-pick-pl="${esc(pl.id)}">
-          <span>${esc(pl.name)}</span>
-          <span style="font-size:12px;color:var(--ink-2)">${esc(pl.songCount || 0)} tracks</span>
-        </button>`).join('');
-      openModal('Add to playlist', `
-        <div class="modal-list">
-          ${opts || '<p style="margin:0;color:var(--ink-2)">No playlists yet. Create one below.</p>'}
-        </div>
-        <button type="button" class="btn btn-primary" id="modal-new-pl-with-song">+ Create new playlist</button>`, body => {
+ <button type="button" class="modal-option" data-pick-pl="${esc(pl.id)}">
+ <span>${esc(pl.name)}</span>
+ <span style="font-size:12px;color:var(--ink-2)">${esc(pl.songCount || 0)}曲目</span>
+ </button>`).join('');
+      openModal("添加到播放列表", `
+ <div class="modal-list">
+ ${opts || "<p style=\"margin:0;color:var(--ink-2)\">还没有播放列表。在下面创建一个。</p>"}
+ </div>
+ <button type="button" class="btn btn-primary" id="modal-new-pl-with-song">+ 创建新播放列表</button>`, body => {
         body.onclick = async ev => {
           const btn = ev.target.closest('[data-pick-pl]');
           if (btn) {
@@ -7506,7 +7506,7 @@
               await client.updatePlaylist(btn.dataset.pickPl, { songIdToAdd: targetIds });
               viewCache.playlists = null;
               closeModal();
-              toast('Added to playlist.');
+              toast("添加到播放列表。");
               refreshSidebarPlaylists();
             } catch (err) {
               toast(err.message, 'error');
@@ -7522,46 +7522,46 @@
     async function openShareModal(songIds, defaultDesc) {
       if (!songIds.length) return;
       if (ui.userProfile?.shareRole === false) {
-        toast('Your account does not have permission to create shares.', 'error');
+        toast("你的账户没有创建共享的权限。", 'error');
         return;
       }
       const canDownload = ui.userProfile?.downloadRole !== false;
-      openModal('Share music', `
-        <form id="modal-share-form" style="display:flex;flex-direction:column;gap:14px">
-          <p style="margin:0;color:var(--ink-2)">Create a public listening link for ${songIds.length} ${songIds.length === 1 ? 'track' : 'tracks'} with no account required.</p>
-          <label class="field">
-            <span>Description</span>
-            <input type="text" id="share-desc-input" value="${esc(defaultDesc || '')}" placeholder="e.g. Weekend album recommendation" />
-          </label>
-          <div class="settings-card">
-            <div class="settings-row">
-              <div class="settings-label-wrap">
-                <div class="settings-label">Link expires</div>
-                <div class="settings-note">Automatically stop working after this window</div>
-              </div>
-              <select class="settings-select" id="share-expiry-select">
-                <option value="24h">24 hours</option>
-                <option value="7d" selected>7 days</option>
-                <option value="30d">30 days</option>
-                <option value="never">Never</option>
-              </select>
-            </div>
-            <div class="settings-row">
-              <div class="settings-label-wrap">
-                <div class="settings-label">Allow downloads</div>
-                <div class="settings-note">${canDownload ? 'Let recipients download original audio files' : 'Download role is disabled on your account'}</div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="share-download-toggle" ${canDownload ? '' : 'disabled'} />
-                <span class="switch-track"></span>
-              </label>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:flex-end;gap:8px">
-            <button type="button" class="btn btn-ghost" data-close-modal="1">Cancel</button>
-            <button type="submit" class="btn btn-primary" id="share-create-btn">Create share link</button>
-          </div>
-        </form>`, body => {
+      openModal("分享音乐", `
+ <form id="modal-share-form" style="display:flex;flex-direction:column;gap:14px">
+ <p style="margin:0;color:var(--ink-2)">为${songIds.length}${songIds.length === 1 ? 'track' : 'tracks'}创建公共收听链接，无需账户。</p>
+ <label class="field">
+<span>描述</span>
+<input type="text" id="share-desc-input" value="${esc(defaultDesc || '')}" placeholder="例如 Weekend album recommendation" />
+</label>
+ <div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">链接有效期</div>
+ <div class="settings-note">到期后自动停止工作</div>
+ </div>
+ <select class="settings-select" id="share-expiry-select">
+<option value="24h">24小时</option>
+<option value="7d" selected>7天</option>
+<option value="30d">30天</option>
+ <option value="never">从来没有</option>
+</select>
+</div>
+<div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">允许下载</div>
+<div class="settings-note">${canDownload ? "让收件人下载原始音频文件" : "你的账户已禁用下载角色"}</div>
+ </div>
+<label class="switch">
+<input type="checkbox" id="share-download-toggle" ${canDownload ? '' : 'disabled'} />
+<span class="switch-track"></span>
+ </label>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:8px">
+ <button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
+<button type="submit" class="btn btn-primary" id="share-create-btn">创建分享链接</button>
+</div>
+</form>`, body => {
         body.querySelector('#share-desc-input')?.focus();
         body.querySelector('#modal-share-form')?.addEventListener('submit', async ev => {
           ev.preventDefault();
@@ -7579,25 +7579,25 @@
             const share = await client.createShare(songIds, desc, expiresMs, downloadable);
             const sharePath = share?.url || (share?.id ? `/share/${share.id}` : '');
             const fullUrl = sharePath.startsWith('http') ? sharePath : `${window.location.origin}${sharePath}`;
-            openModal('Share link ready', `
-              <p style="margin:0;color:var(--ink-1)">Anyone with this link can listen in their browser with no account required.</p>
-              <div class="share-url-box">
-                <input type="text" id="share-url-input" readonly value="${esc(fullUrl)}" />
-                <button type="button" class="btn btn-primary btn-sm" id="share-copy-btn">Copy</button>
-              </div>`, readyBody => {
+            openModal("分享链接已准备好", `
+ <p style="margin:0;color:var(--ink-1)">任何知道此链接的人都可以在浏览器中收听，无需账户。</p>
+ <div class="share-url-box">
+ <input type="text" id="share-url-input" readonly value="${esc(fullUrl)}" />
+ <button type="button" class="btn btn-primary btn-sm" id="share-copy-btn">复制</button>
+</div>`, readyBody => {
               readyBody.querySelector('#share-copy-btn')?.addEventListener('click', async () => {
                 if (await root.OctoPlayerPages.copyText(fullUrl)) {
-                  toast('Link copied.', 'info', { showArt: false });
+                  toast("链接已复制。", 'info', { showArt: false });
                   return;
                 }
                 const box = readyBody.querySelector('#share-url-input');
                 box?.focus();
                 box?.select();
-                toast("Your browser didn't let Octo copy it. The link is selected, so copy it from there.", 'info', { showArt: false });
+                toast("你的浏览器不允许 Octo 复制它。该链接已被选中，因此从那里复制它。", 'info', { showArt: false });
               });
             });
           } catch (err) {
-            openModal('Could not create share', `<p style="margin:0;color:var(--bad-ink)">${esc(err.message)}</p>`);
+            openModal("无法创建共享", `<p style="margin:0;color:var(--bad-ink)">${esc(err.message)}</p>`);
           }
         });
       });
@@ -7620,7 +7620,7 @@
           replayGain: snap.replayGain || null,
           userPrefs: prefs?.getUser?.() || {},
           outputSampleRate: snap.outputSampleRate || 0,
-          outputLabel: snap.outputLabel || 'System Default',
+          outputLabel: snap.outputLabel || "系统默认值",
           albumGaplessBypassed: Boolean(snap.albumGaplessBypassed),
           landed: spLanded,
         });
@@ -7633,44 +7633,44 @@
 
       const statusHtml = sp && sp.status !== 'idle'
         ? `
-          <div class="signal-path-head">
-            <div class="signal-path-status">
-              <span class="sp-dot is-${esc(sp.status)}"></span>
-              <span>${esc(sp.statusLabel)} Signal Path</span>
-            </div>
-            <span class="meta-chip">${esc(snap.quality?.shortLabel || 'Original')}</span>
-          </div>
-          <div class="signal-nodes">
-            ${sp.nodes.map(n => `
+ <div class="signal-path-head">
+ <div class="signal-path-status">
+ <span class="sp-dot is-${esc(sp.status)}"></span>
+ <span>${esc(sp.statusLabel)} 信号路径</span>
+</div>
+<span class="meta-chip">${esc(snap.quality?.shortLabel || 'Original')}</span>
+</div>
+ <div class="signal-nodes">
+${sp.nodes.map(n => `
               <div class="signal-node">
                 <div class="signal-node-stage">${esc(n.stage)}</div>
                 <div class="signal-node-title">${esc(n.title)}</div>
                 <div class="signal-node-detail">${esc(n.detail)}</div>
               </div>`).join('')}
-          </div>`
+</div>`
         : `<div class="sp-idle-strip">
-            <span class="sp-dot is-idle" aria-hidden="true"></span>
-            <div class="sp-idle-copy">
-              <div class="sp-idle-title">Nothing playing yet</div>
-              <div class="sp-idle-sub">Start a track to inspect its live source, transport, DSP, and output pipeline.</div>
-            </div>
-          </div>`;
+ <span class="sp-dot is-idle" aria-hidden="true"></span>
+ <div class="sp-idle-copy">
+ <div class="sp-idle-title">尚未播放</div>
+ <div class="sp-idle-sub">用于检查实时音源、传输、DSP 和输出管道的曲目。</div>
+ </div>
+ </div>`;
 
       const capHtml = capKbps > 0
-        ? `<div class="sp-cap-note"><svg class="ic" aria-hidden="true"><use href="#pi-info"/></svg><span>Your account has a server bitrate cap of <strong>${esc(capKbps)} kbps</strong>.</span></div>`
+        ? `<div class="sp-cap-note"><svg class="ic" aria-hidden="true"><use href="#pi-info"/></svg><span>你的账户的服务器比特率上限为 <strong>${esc(capKbps)} 千比特/秒</strong>。</span></div>`
         : '';
 
       const qualityMeta = {
-        original: { sub: 'Direct stream · untouched studio file', badge: 'RAW', kbps: 0 },
-        'opus-192': { sub: 'Transparent audio · efficient bandwidth', badge: 'OPUS', kbps: 192 },
-        'mp3-320': { sub: 'High bitrate · widest compatibility', badge: '320k', kbps: 320 },
-        'mp3-128': { sub: 'Data saver · lighter mobile playback', badge: '128k', kbps: 128 },
+        original: { sub: "直接流·未触及的工作室文件", badge: 'RAW', kbps: 0 },
+        'opus-192': { sub: "透明音频·高效带宽", badge: 'OPUS', kbps: 192 },
+        'mp3-320': { sub: "高码率·最广泛的兼容性", badge: '320k', kbps: 320 },
+        'mp3-128': { sub: "流量更省·移动播放更轻", badge: '128k', kbps: 128 },
       };
       const presetRows = root.OctoSubsonic.QUALITY_PRESETS.map(q => {
         const active = q.key === currentQ;
         const meta = qualityMeta[q.key] || { sub: q.label || '', badge: q.maxBitRate ? `${q.maxBitRate}k` : 'AUTO', kbps: Number(q.maxBitRate) || 0 };
         const isCapped = capKbps > 0 && (meta.kbps === 0 || meta.kbps > capKbps);
-        const subText = isCapped ? `Capped to ${capKbps}k by server` : meta.sub;
+        const subText = isCapped ? `服务器上限为 ${capKbps}k` : meta.sub;
         return `
           <button type="button" class="sp-quality-opt${active ? ' is-active' : ''}" role="radio" aria-checked="${active}" tabindex="${active ? '0' : '-1'}" data-sp-quality="${esc(q.key)}">
             <span class="sp-quality-copy">
@@ -7704,49 +7704,49 @@
       const eqOn = Boolean(u.eqEnabled);
       const eqVal = eqOn ? (u.eqPreset || 'On') : 'Off';
       const qualityHint = spTrack
-        ? 'Changes apply right away and briefly reload the current track.'
-        : 'Applies to playback on this device.';
+        ? "更改立即应用并短暂重新加载当前曲目。"
+        : "适用于在此设备上播放。";
 
-      openModal('Audio Signal Path', `
-        ${statusHtml}
-        ${capHtml}
-        <div class="settings-group sp-section">
-          <div class="settings-group-title">Streaming Quality</div>
-          <p class="sp-group-hint">${esc(qualityHint)}</p>
-          <div class="sp-quality-list" role="radiogroup" aria-label="Streaming quality">${presetRows}</div>
-        </div>
-        <div class="settings-group sp-section">
-          <div class="settings-group-title">Quick Sound Controls</div>
-          <p class="sp-group-hint">Applied live without interrupting playback.</p>
-          <div class="signal-actions">
-            ${spAddHtml}
-            <div class="signal-actions-row">
-              <button type="button" class="sp-toggle-tile${rgOn ? ' is-on' : ''}" id="sp-toggle-rg" aria-pressed="${rgOn}">
-                <span class="sp-tile-copy">
-                  <span class="sp-tile-label">ReplayGain</span>
-                  <span class="sp-tile-state">${esc(rgVal)}</span>
-                </span>
-                <span class="sp-tile-switch" aria-hidden="true"></span>
-              </button>
-              <button type="button" class="sp-toggle-tile${eqOn ? ' is-on' : ''}" id="sp-toggle-eq" aria-pressed="${eqOn}">
-                <span class="sp-tile-copy">
-                  <span class="sp-tile-label">10-Band EQ</span>
-                  <span class="sp-tile-state">${esc(eqVal)}</span>
-                </span>
-                <span class="sp-tile-switch" aria-hidden="true"></span>
-              </button>
-            </div>
-            <button type="button" class="btn btn-ghost btn-sm signal-actions-cta" id="sp-open-settings">All Audio Settings</button>
-          </div>
-        </div>`, body => {
+      openModal("音频信号路径", `
+${statusHtml}
+${capHtml}
+<div class="settings-group sp-section">
+<div class="settings-group-title">流媒体质量</div>
+<p class="sp-group-hint">${esc(qualityHint)}</p>
+<div class="sp-quality-list" role="radiogroup" aria-label="流媒体音质">${presetRows}</div>
+ </div>
+ <div class="settings-group sp-section">
+ <div class="settings-group-title">快速声音控制</div>
+<p class="sp-group-hint">现场应用，无需中断播放。</p>
+<div class="signal-actions">
+${spAddHtml}
+<div class="signal-actions-row">
+ <button type="button" class="sp-toggle-tile${rgOn ? ' is-on' : ''}" id="sp-toggle-rg" aria-pressed="${rgOn}">
+<span class="sp-tile-copy">
+<span class="sp-tile-label">回放增益</span>
+ <span class="sp-tile-state">${esc(rgVal)}</span>
+</span>
+<span class="sp-tile-switch" aria-hidden="true"></span>
+ </button>
+<button type="button" class="sp-toggle-tile${eqOn ? ' is-on' : ''}" id="sp-toggle-eq" aria-pressed="${eqOn}">
+<span class="sp-tile-copy">
+<span class="sp-tile-label">10段EQ</span>
+ <span class="sp-tile-state">${esc(eqVal)}</span>
+</span>
+<span class="sp-tile-switch" aria-hidden="true"></span>
+ </button>
+ </div>
+ <button type="button" class="btn btn-ghost btn-sm signal-actions-cta" id="sp-open-settings">所有音频设置</button>
+</div>
+ </div>`, body => {
         if (restoreFocusSel) body.querySelector?.(restoreFocusSel)?.focus?.({ preventScroll: true });
         const selectQuality = qKey => {
           if (!qKey || qKey === currentQ) return;
           engine.setQuality(qKey);
           const nextQ = client.getQuality();
           const msg = capKbps > 0 && (!nextQ.maxBitRate || nextQ.maxBitRate > capKbps)
-            ? `Quality set to ${nextQ.shortLabel} (server capped at ${capKbps}k).`
-            : `Quality set to ${nextQ.shortLabel}.`;
+            ? `质量设置为 ${nextQ.shortLabel}（服务器上限为 ${capKbps}k）。`
+            : `质量设置为 ${nextQ.shortLabel}。`;
           toast(msg);
           if (typeof ui !== 'undefined' && ui) ui.spFocusSel = `[data-sp-quality="${qKey}"]`;
           openSignalPathModal();
@@ -7784,8 +7784,8 @@
             if (cur && cur !== 'off' && typeof ui !== 'undefined' && ui) ui.lastReplayGainMode = cur;
             const nextMode = cur === 'off' || !cur ? preferred : 'off';
             prefs.setUser({ replayGainMode: nextMode });
-            const modeLabel = nextMode === 'off' ? 'turned off' : `set to ${nextMode.charAt(0).toUpperCase()}${nextMode.slice(1)}`;
-            toast(`ReplayGain ${modeLabel}.`);
+            const modeLabel = nextMode === 'off' ? "关闭" : `设置为 ${nextMode.charAt(0).toUpperCase()}${nextMode.slice(1)}`;
+            toast(`重播增益${modeLabel}。`);
             if (typeof ui !== 'undefined' && ui) ui.spFocusSel = '#sp-toggle-rg';
             openSignalPathModal();
             return;
@@ -7793,7 +7793,7 @@
           if (ev.target.closest('#sp-toggle-eq') && prefs) {
             const nextEq = !prefs.getUser().eqEnabled;
             prefs.setUser({ eqEnabled: nextEq });
-            toast(`Equalizer ${nextEq ? 'enabled' : 'disabled'}.`);
+            toast(`均衡器${nextEq ? 'enabled' : 'disabled'}。`);
             if (typeof ui !== 'undefined' && ui) ui.spFocusSel = '#sp-toggle-eq';
             openSignalPathModal();
             return;
@@ -7806,36 +7806,36 @@
     }
 
     const KEYBOARD_SHORTCUTS = [
-      ['Space / K', 'Play or pause'],
-      ['Left / Right', 'Seek backward / forward 10s'],
-      ['Shift + Left / Right', 'Previous / next track'],
-      ['N / P', 'Next / previous track'],
-      ['S', 'Toggle shuffle'],
-      ['R', 'Cycle repeat mode'],
-      ['M', 'Mute or unmute'],
-      ['L', 'Love current track'],
-      ['Q', 'Open or close queue'],
-      ['F', 'Full-screen Now Playing'],
-      ['I', 'Inspect Signal Path'],
-      ['/', 'Focus search'],
-      ['Ctrl / Cmd + K', 'Quick search and command palette'],
-      [',', 'Open Settings'],
-      ['?', 'Show keyboard shortcuts'],
-      ['Alt + Up / Down', 'Reorder focused queue track'],
-      ['Ctrl / Cmd + Z', 'Undo queue change or reset'],
+      ["空间/K", "播放或暂停"],
+      ["左/右", "向后/向前搜索 10 秒"],
+      ["Shift + 左/右", "上一个/下一个曲目"],
+      ['N / P', "下一首/上一首曲目"],
+      ['S', "切换随机播放"],
+      ['R', "循环重复模式"],
+      ['M', "静音或取消静音"],
+      ['L', "喜欢现在的曲目"],
+      ['Q', "打开或关闭队列"],
+      ['F', "全屏正在播放"],
+      ['I', "检查信号路径"],
+      ['/', "焦点搜索"],
+      ["Ctrl / Cmd + K", "快速搜索和命令面板"],
+      [',', "打开设置"],
+      ['?', "显示键盘快捷键"],
+      ["Alt + 向上/向下", "重新排序重点队列曲目"],
+      ["Ctrl / Cmd + Z", "撤消队列更改或重置"],
     ];
 
     function openShortcutsModal() {
       const enabled = prefs?.getDevice?.().singleKeyShortcuts !== false;
-      openModal('Keyboard Shortcuts', `
-        <p style="margin:0;color:var(--ink-2)">Single-key shortcuts are currently <strong>${enabled ? 'enabled' : 'disabled'}</strong>. You can toggle them in Settings &rarr; Shortcuts &amp; Account.</p>
-        <div class="shortcut-grid">
-          ${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
+      openModal("键盘快捷键", `
+ <p style="margin:0;color:var(--ink-2)">单键快捷键当前<strong>${enabled ? '已开启' : '已关闭'}</strong>。你可以在 设置 &rarr; 快捷方式与账户 中切换。</p>
+ <div class="shortcut-grid">
+ ${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
             <div class="shortcut-row">
               <span>${esc(desc)}</span>
               <span class="kbd-chip">${esc(k)}</span>
             </div>`).join('')}
-        </div>`, null, { wide: true });
+ </div>`, null, { wide: true });
     }
 
     let trackMenuState = null;
@@ -7946,15 +7946,15 @@
       }
 
       if (!isRadio) {
-        if (rows.length > 0) rows.push('<div class="menu-sep" role="separator"></div>');
+        if (rows.length > 0) rows.push("<div class=\"menu-sep\" role=\"separator\"></div>");
         if (!fromImmersive && !inQueue) {
           addItem('playNext', W.menuPlayNext, 'pi-queue', () => {
             engine.playNext(song);
-            toast(`Playing "${song.title}" next${onDevice()}`, 'info', queueNote({ track: song }));
+            toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song }));
           });
           addItem('enqueue', W.menuAddQueue, 'pi-plus', () => {
             engine.enqueue([song]);
-            toast(`Added "${song.title}" to queue${onDevice()}`, 'info', queueNote({ track: song }));
+            toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
           });
         }
         addItem('playlist', W.menuAddPlaylist, 'pi-playlist-add', () => openAddToPlaylistModal(song.id));
@@ -7965,10 +7965,10 @@
           });
         }
         if (typeof startQuickRadio === 'function') {
-          rows.push('<div class="menu-sep" role="separator"></div>');
-          addItem('radio', W.menuStartRadio, 'pi-radio', () => startQuickRadio(song, `${song.title || 'Song'} radio`, false));
+          rows.push("<div class=\"menu-sep\" role=\"separator\"></div>");
+          addItem('radio', W.menuStartRadio, 'pi-radio', () => startQuickRadio(song, `${song.title || 'Song'} 电台`, false));
           if (ui.supportsRadioDiscovery) {
-            addItem('discoveryRadio', W.menuDiscoveryRadio, 'pi-signal', () => startQuickRadio(song, `${song.title || 'Song'} radio`, true));
+            addItem('discoveryRadio', W.menuDiscoveryRadio, 'pi-signal', () => startQuickRadio(song, `${song.title || 'Song'} 电台`, true));
           }
         }
         if (song.albumId) {
@@ -7999,23 +7999,23 @@
       if (typeof manage !== 'undefined' && manage?.closePop) manage.closePop();
       if (typeof ui.closeSongsFilterMenu === 'function') ui.closeSongsFilterMenu();
 
-      const headTitle = isRadio ? (song.name || 'Live Radio') : (song.title || 'Untitled');
+      const headTitle = isRadio ? (song.name || "直播电台") : (song.title || '未命名');
       const headSub = isRadio
-        ? 'Live Internet Radio'
+        ? "现场网络电台"
         : [song.artist, song.album].filter(Boolean).join(' · ');
       const coverId = isRadio ? '' : (song.coverArt || song.albumId || song.id);
       const artUrl = coverId && typeof client?.coverArtUrl === 'function' ? client.coverArtUrl(coverId, 96) : '';
       const headArt = `<span class="item-menu-art" aria-hidden="true">${artUrl ? `<img src="${esc(artUrl)}" alt="" />` : `<svg class="ic"><use href="#${isRadio ? 'pi-radio' : 'pi-note'}"/></svg>`}</span>`;
 
       menu.innerHTML = `
-        <div class="menu-head" aria-hidden="true">
-          ${headArt}
-          <span class="menu-head-text">
-            <span class="menu-head-name">${esc(headTitle)}</span>
-            ${headSub ? `<span class="menu-head-sub">${esc(headSub)}</span>` : ''}
-          </span>
-        </div>
-        ${rows.length ? `<div class="menu-sep" role="separator"></div><div class="track-menu-list">${rows.join('')}</div>` : ''}`;
+ <div class="menu-head" aria-hidden="true">
+ ${headArt}
+ <span class="menu-head-text">
+ <span class="menu-head-name">${esc(headTitle)}</span>
+${headSub ? `<span class="menu-head-sub">${esc(headSub)}</span>` : ''}
+</span>
+</div>
+${rows.length ? `<div class="menu-sep" role="separator"></div><div class="track-menu-list">${rows.join('')}</div>` : ''}`;
 
       if (trackMenuState?.triggerEl && trackMenuState.triggerEl !== trigger && typeof trackMenuState.triggerEl.setAttribute === 'function') {
         trackMenuState.triggerEl.setAttribute('aria-expanded', 'false');
@@ -8062,9 +8062,9 @@
         return true;
       };
       if (!(await set(!loved))) return;
-      toast(loved ? `Removed "${song.title}" from Favorites.` : `Added "${song.title}" to Favorites.`, 'info', {
+      toast(loved ? `从收藏中删除了“${song.title}”。` : `将“${song.title}”添加到收藏。`, 'info', {
         track: song,
-        actionLabel: 'Undo',
+        actionLabel: '撤消',
         onAction: () => set(loved),
       });
     }
@@ -8074,7 +8074,7 @@
       const stage = $('main-stage');
       const buttons = [...(trigger?.closest?.('.detail-actions')?.querySelectorAll('.in-more') || [])];
       if (!menu || !buttons.length) return;
-      const cover = stage.querySelector('.detail-art img')?.getAttribute('src') || '';
+      const cover = stage.querySelector(".detail-art img")?.getAttribute('src') || '';
       const name = stage.querySelector('.detail-info h1')?.textContent || '';
       const by = stage.querySelector('.detail-byline')?.textContent?.trim() || '';
       const actions = new Map();
@@ -8089,15 +8089,15 @@
         return `${danger && i ? '<div class="menu-sep" role="separator"></div>' : ''}<button type="button" class="menu-item${danger ? ' is-danger' : ''}" role="menuitem" data-track-menu-action="${i}"><svg class="ic" aria-hidden="true"><use href="${esc(icon)}"/></svg><span>${esc(btn.textContent.trim())}</span></button>`;
       });
       menu.innerHTML = `
-        <div class="menu-head" aria-hidden="true">
-          <span class="item-menu-art">${cover ? `<img src="${esc(cover)}" alt="" />` : '<svg class="ic"><use href="#pi-disc"/></svg>'}</span>
-          <span class="menu-head-text">
-            <span class="menu-head-name">${esc(name)}</span>
-            ${by ? `<span class="menu-head-sub">${esc(by)}</span>` : ''}
-          </span>
-        </div>
-        <div class="menu-sep" role="separator"></div>
-        <div class="track-menu-list">${rows.join('')}</div>`;
+<div class="menu-head" aria-hidden="true">
+<span class="item-menu-art">${cover ? `<img src="${esc(cover)}" alt="" />` : '<svg class="ic"><use href="#pi-disc"/></svg>'}</span>
+<span class="menu-head-text">
+ <span class="menu-head-name">${esc(name)}</span>
+${by ? `<span class="menu-head-sub">${esc(by)}</span>` : ''}
+</span>
+</div>
+ <div class="menu-sep" role="separator"></div>
+<div class="track-menu-list">${rows.join('')}</div>`;
       trackMenuState = { actions, returnFocusTo: trigger, triggerEl: trigger, song: null };
       trigger.setAttribute('aria-expanded', 'true');
       keepTrackMenu(menu, trigger);
@@ -8118,13 +8118,13 @@
         }
         if (nonce !== ui.viewNonce) return;
         if (!songs.length) {
-          toast('No songs found to play.', 'error');
+          toast("找不到可播放的歌曲。", 'error');
           return;
         }
         const order = shuffle ? root.OctoPlayerEngine.shuffledOrder(songs.length, -1).map(i => songs[i]) : songs;
         playTracksWithUndo(order.slice(0, SONGS_QUEUE_CAP), 0);
       } catch (err) {
-        toast(err.message || "Couldn't play this artist.", 'error');
+        toast(err.message || "无法演奏该艺人。", 'error');
       } finally {
         btn.removeAttribute('aria-busy');
       }
@@ -8262,22 +8262,22 @@
         isRadio: Boolean(isRadio),
       });
       const html = `
-        <div class="song-details-head">
-          <div class="song-details-art">${artUrl ? buildArtHtml(artUrl, DEFAULT_ART_FALLBACK, { lazy: false }) : '<svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>'}</div>
-          <div class="song-details-meta">
-            <div class="song-details-title">${esc(song.title || W.detailsUnknown)}</div>
-            <div class="song-details-sub">${esc([song.artist, song.album].filter(Boolean).join(' · '))}</div>
-          </div>
-        </div>
-        <div class="song-details-grid">
-          ${metaRows.map(([k, v]) => `
+ <div class="song-details-head">
+ <div class="song-details-art">${artUrl ? buildArtHtml(artUrl, DEFAULT_ART_FALLBACK, { lazy: false }) : '<svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>'}</div>
+<div class="song-details-meta">
+ <div class="song-details-title">${esc(song.title || W.detailsUnknown)}</div>
+<div class="song-details-sub">${esc([song.artist, song.album].filter(Boolean).join(' · '))}</div>
+</div>
+ </div>
+<div class="song-details-grid">
+${metaRows.map(([k, v]) => `
             <span class="song-details-key">${esc(k)}</span>
             <span class="song-details-val">${esc(v)}</span>`).join('')}
-        </div>
-        <div class="song-details-actions">
-          ${canFix ? `<button type="button" class="btn btn-primary" data-details-fix="1">${esc(W.detailsFixButton)}</button>` : ''}
-          <button type="button" class="btn btn-ghost" data-close-modal="1">${esc(W.detailsCloseButton)}</button>
-        </div>`;
+</div>
+ <div class="song-details-actions">
+${canFix ? `<button type="button" class="btn btn-primary" data-details-fix="1">${esc(W.detailsFixButton)}</button>` : ''}
+<button type="button" class="btn btn-ghost" data-close-modal="1">${esc(W.detailsCloseButton)}</button>
+</div>`;
       return openModal(W.detailsTitle, html, body => {
         body.onclick = ev => {
           if (ev.target.closest('[data-details-fix]')) {
@@ -8352,13 +8352,13 @@
         const artUrl = coverId && typeof client?.coverArtUrl === 'function' ? client.coverArtUrl(coverId, 96) : '';
         const sub = [fixState.song.artist, fixState.song.album].filter(Boolean).join(' · ');
         return `
-          <div class="fix-track-strip">
-            <div class="fix-track-art">${artUrl ? buildArtHtml(artUrl, DEFAULT_ART_FALLBACK, { lazy: false }) : '<svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>'}</div>
-            <div class="fix-track-meta">
-              <div class="fix-track-title">${esc(fixState.song.title || W.detailsUnknown)}</div>
-              ${sub ? `<div class="fix-track-sub">${esc(sub)}</div>` : ''}
-            </div>
-          </div>`;
+<div class="fix-track-strip">
+<div class="fix-track-art">${artUrl ? buildArtHtml(artUrl, DEFAULT_ART_FALLBACK, { lazy: false }) : '<svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>'}</div>
+<div class="fix-track-meta">
+ <div class="fix-track-title">${esc(fixState.song.title || W.detailsUnknown)}</div>
+${sub ? `<div class="fix-track-sub">${esc(sub)}</div>` : ''}
+</div>
+</div>`;
       };
 
       const renderMismatchChips = () => {
@@ -8369,15 +8369,15 @@
           ['differentSong', W.mismatchDifferent],
         ];
         return `
-          <div class="fix-subpanel" data-fix-mismatch-panel="1">
-            <div class="fix-subpanel-label">${esc(W.mismatchPrompt)}</div>
-            <div class="fix-chips">
-              ${chips.map(([key, label]) => {
+<div class="fix-subpanel" data-fix-mismatch-panel="1">
+<div class="fix-subpanel-label">${esc(W.mismatchPrompt)}</div>
+<div class="fix-chips">
+ ${chips.map(([key, label]) => {
                 const selected = fixState.selectedMismatch === key;
                 return `<button type="button" class="fix-chip${selected ? ' is-selected' : ''}" data-fix-mismatch="${esc(key)}" aria-pressed="${selected}">${selected ? '<svg class="ic" aria-hidden="true"><use href="#pi-check"/></svg>' : ''}<span>${esc(label)}</span></button>`;
               }).join('')}
-            </div>
-          </div>`;
+</div>
+</div>`;
       };
 
       const renderMetadataActions = (opts) => {
@@ -8455,12 +8455,12 @@
 
         if (fixState.mode === 'loading') {
           scrollHtml += `
-            <div class="fix-progress-card">
-              <div class="fix-progress-head">
-                <span class="fix-spinner" aria-hidden="true"></span>
-                <span>${esc(W.loadingOptions)}</span>
-              </div>
-            </div>`;
+ <div class="fix-progress-card">
+ <div class="fix-progress-head">
+ <span class="fix-spinner" aria-hidden="true"></span>
+ <span>${esc(W.loadingOptions)}</span>
+</div>
+</div>`;
         } else if (fixState.mode === 'offline') {
           scrollHtml += `<div class="fix-banner is-warn">${esc(W.offlineNotice)}</div>`;
           footerHtml = `<button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
@@ -8470,8 +8470,8 @@
         } else if (fixState.mode === 'loadError') {
           scrollHtml += `<div class="fix-banner is-error">${esc(fixState.errorBanner || W.loadOptionsError)}</div>`;
           footerHtml = `
-            <button type="button" class="btn btn-ghost" data-close-modal="1">${esc(W.cancelButton)}</button>
-            <button type="button" class="btn btn-primary" data-fix-retry-options="1">${esc(W.retryButton)}</button>`;
+<button type="button" class="btn btn-ghost" data-close-modal="1">${esc(W.cancelButton)}</button>
+<button type="button" class="btn btn-primary" data-fix-retry-options="1">${esc(W.retryButton)}</button>`;
         } else if (fixState.mode === 'choose') {
           if (opts?.putBack?.available) {
             const pbSummary = opts.putBack.summary
@@ -8499,17 +8499,17 @@
               || fixState.selectedIssue === 'wrongVersion'
               || fixState.selectedIssue === 'qualityGlitch';
             footerHtml = `
-              <button type="button" class="btn btn-ghost fix-footer-spacer" data-close-modal="1">${esc(W.cancelButton)}</button>
-              ${audioPicked && opts.canPickManually !== false ? `<button type="button" class="btn btn-ghost" data-fix-manual="1"${fixState.busyAction ? ' disabled' : ''}>${esc(W.pickManually)}</button>` : ''}
-              ${audioPicked ? `<button type="button" class="btn btn-primary" data-fix-submit="1"${fixState.busyAction ? ' disabled' : ''}>${esc(fixState.busyAction === 'replace' ? W.startingFix : W.findAndReplace)}</button>` : ''}`;
+ <button type="button" class="btn btn-ghost fix-footer-spacer" data-close-modal="1">${esc(W.cancelButton)}</button>
+${audioPicked && opts.canPickManually !== false ? `<button type="button" class="btn btn-ghost" data-fix-manual="1"${fixState.busyAction ? ' disabled' : ''}>${esc(W.pickManually)}</button>` : ''}
+${audioPicked ? `<button type="button" class="btn btn-primary" data-fix-submit="1"${fixState.busyAction ? ' disabled' : ''}>${esc(fixState.busyAction === 'replace' ? W.startingFix : W.findAndReplace)}</button>` : ''}`;
           } else if (opts?.canRequestFix && !opts?.canReplace) {
             scrollHtml += `<p class="fix-prompt">${esc(W.requestHeading)}</p>`;
             scrollHtml += `<p class="fix-muted">${esc(W.requestSub)}</p>`;
             scrollHtml += `<div class="fix-options">
-              ${renderIssueCard('instrumental', W.issueInstrumentalTitle, W.issueInstrumentalSub)}
-              ${renderIssueCard('wrongVersion', W.issueWrongVersionTitle, W.issueWrongVersionSub, renderMismatchChips())}
-              ${renderIssueCard('qualityGlitch', W.issueQualityTitle, W.issueQualitySub)}
-            </div>`;
+${renderIssueCard('instrumental', W.issueInstrumentalTitle, W.issueInstrumentalSub)}
+${renderIssueCard('wrongVersion', W.issueWrongVersionTitle, W.issueWrongVersionSub, renderMismatchChips())}
+${renderIssueCard('qualityGlitch', W.issueQualityTitle, W.issueQualitySub)}
+</div>`;
             scrollHtml += `
               <div class="fix-note-field">
                 <label for="fix-request-note">${esc(W.requestNoteLabel)}</label>
@@ -8550,38 +8550,38 @@
         } else if (fixState.mode === 'done') {
           const snap = fixState.status || {};
           scrollHtml += `
-            <div class="fix-outcome-card" data-fix-outcome="done">
-              <h4 class="fix-outcome-title">${esc(W.fixedHeadline)}</h4>
-              <p class="fix-muted">${esc(snap.detail || W.fixedDetail)}</p>
-            </div>`;
+<div class="fix-outcome-card" data-fix-outcome="done">
+<h4 class="fix-outcome-title">${esc(W.fixedHeadline)}</h4>
+<p class="fix-muted">${esc(snap.detail || W.fixedDetail)}</p>
+ </div>`;
           footerHtml = `
-            ${snap.putBackAvailable ? `<button type="button" class="btn btn-ghost fix-footer-spacer" data-fix-put-back="1"${fixState.busyAction ? ' disabled' : ''}>${esc(W.putBackAction)}</button>` : ''}
-            <button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
+${snap.putBackAvailable ? `<button type="button" class="btn btn-ghost fix-footer-spacer" data-fix-put-back="1"${fixState.busyAction ? ' disabled' : ''}>${esc(W.putBackAction)}</button>` : ''}
+<button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
         } else if (fixState.mode === 'requested') {
           const snap = fixState.status || {};
           scrollHtml += `
-            <div class="fix-outcome-card" data-fix-outcome="requested">
-              <h4 class="fix-outcome-title">${esc(W.requestSentHeadline)}</h4>
-              <p class="fix-muted">${esc(snap.detail || W.requestSentDetail)}</p>
-            </div>`;
+<div class="fix-outcome-card" data-fix-outcome="requested">
+<h4 class="fix-outcome-title">${esc(W.requestSentHeadline)}</h4>
+<p class="fix-muted">${esc(snap.detail || W.requestSentDetail)}</p>
+ </div>`;
           footerHtml = `<button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
         } else if (fixState.mode === 'notFound') {
           const snap = fixState.status || {};
           scrollHtml += `
-            <div class="fix-outcome-card" data-fix-outcome="notFound">
-              <h4 class="fix-outcome-title">${esc(W.notFoundHeadline)}</h4>
-              <p class="fix-muted">${esc(snap.detail || W.notFoundDetail)}</p>
-            </div>`;
+<div class="fix-outcome-card" data-fix-outcome="notFound">
+<h4 class="fix-outcome-title">${esc(W.notFoundHeadline)}</h4>
+<p class="fix-muted">${esc(snap.detail || W.notFoundDetail)}</p>
+ </div>`;
           footerHtml = `
-            <button type="button" class="btn btn-ghost fix-footer-spacer" data-close-modal="1">${esc(W.doneButton)}</button>
-            ${opts?.canPickManually !== false ? `<button type="button" class="btn btn-primary" data-fix-manual="1">${esc(W.pickManually)}</button>` : ''}`;
+<button type="button" class="btn btn-ghost fix-footer-spacer" data-close-modal="1">${esc(W.doneButton)}</button>
+${opts?.canPickManually !== false ? `<button type="button" class="btn btn-primary" data-fix-manual="1">${esc(W.pickManually)}</button>` : ''}`;
         } else if (fixState.mode === 'failed') {
           const snap = fixState.status || {};
           scrollHtml += `
-            <div class="fix-outcome-card" data-fix-outcome="failed">
-              <h4 class="fix-outcome-title">${esc(W.failedHeadline)}</h4>
-              <p class="fix-muted">${esc(snap.detail || W.failedDetail)}</p>
-            </div>`;
+<div class="fix-outcome-card" data-fix-outcome="failed">
+<h4 class="fix-outcome-title">${esc(W.failedHeadline)}</h4>
+<p class="fix-muted">${esc(snap.detail || W.failedDetail)}</p>
+ </div>`;
           footerHtml = `
             <button type="button" class="btn btn-ghost fix-footer-spacer" data-fix-back="choose">${esc(W.backButton)}</button>
             ${opts?.canPickManually !== false ? `<button type="button" class="btn btn-ghost" data-fix-manual="1">${esc(W.pickManually)}</button>` : ''}
@@ -8594,12 +8594,12 @@
           }
           if (fixState.streamLoading) {
             scrollHtml += `
-              <div class="fix-progress-card">
-                <div class="fix-progress-head">
-                  <span class="fix-spinner" aria-hidden="true"></span>
-                  <span>${esc(W.streamLoading)}</span>
-                </div>
-              </div>`;
+ <div class="fix-progress-card">
+ <div class="fix-progress-head">
+ <span class="fix-spinner" aria-hidden="true"></span>
+ <span>${esc(W.streamLoading)}</span>
+</div>
+</div>`;
           } else {
             const sv = fixState.streamVersions || {};
             const currentVid = String(sv.playing?.videoId || '').trim();
@@ -8612,7 +8612,7 @@
               scrollHtml += `<div class="fix-banner">${esc(W.streamEmpty)}</div>`;
             } else {
               scrollHtml += `<div class="fix-version-list" data-fix-stream-list="1">
-                ${versions.map(v => {
+${versions.map(v => {
                   const vid = String(v?.videoId || '').trim();
                   const active = Boolean(currentVid && vid === currentVid);
                   const meta = [v?.channel, v?.duration ? fmtTime(v.duration) : ''].filter(Boolean).join(' · ');
@@ -8626,7 +8626,7 @@
                       <span class="fix-option-check" aria-hidden="true"><svg class="ic"><use href="#pi-check"/></svg></span>
                     </button>`;
                 }).join('')}
-              </div>`;
+</div>`;
             }
           }
           footerHtml = `
@@ -8640,12 +8640,12 @@
           }
           if (fixState.lyricsLoading) {
             scrollHtml += `
-              <div class="fix-progress-card">
-                <div class="fix-progress-head">
-                  <span class="fix-spinner" aria-hidden="true"></span>
-                  <span>${esc(W.lyricsLoading)}</span>
-                </div>
-              </div>`;
+ <div class="fix-progress-card">
+ <div class="fix-progress-head">
+ <span class="fix-spinner" aria-hidden="true"></span>
+ <span>${esc(W.lyricsLoading)}</span>
+</div>
+</div>`;
           } else {
             const ld = fixState.lyricsData || {};
             const currentChoice = String(ld.choice || 'auto');
@@ -8709,18 +8709,18 @@
           const candidates = Array.isArray(found.candidate) ? found.candidate : [];
           if (fixState.manualLoading && !candidates.length) {
             scrollHtml += `
-              <div class="fix-progress-card">
-                <div class="fix-progress-head">
-                  <span class="fix-spinner" aria-hidden="true"></span>
-                  <span>${esc(W.manualSearching)}</span>
-                </div>
-              </div>`;
+ <div class="fix-progress-card">
+ <div class="fix-progress-head">
+ <span class="fix-spinner" aria-hidden="true"></span>
+ <span>${esc(W.manualSearching)}</span>
+</div>
+</div>`;
           } else if (!candidates.length) {
             scrollHtml += `<div class="fix-banner">${esc(W.manualEmpty)}</div>`;
           } else {
             scrollHtml += `<div class="fix-version-list" data-fix-manual-list="1">
-              ${candidates.map((c, idx) => {
-                const title = c.title || c.file || fixState.song.title || `Copy ${idx + 1}`;
+${candidates.map((c, idx) => {
+                const title = c.title || c.file || fixState.song.title || `复制${idx + 1}`;
                 const sub = [c.quality || c.format, c.length ? fmtTime(c.length) : '', c.source, c.peer].filter(Boolean).join(' · ');
                 return `
                   <button type="button" class="fix-version-row" data-fix-manual-pick="${idx}" data-fix-manual-copy="${esc(c.id || c.copy || '')}"${fixState.busyAction ? ' disabled' : ''}>
@@ -8731,11 +8731,11 @@
                     <span class="fix-version-tag">${esc(W.manualPickButton)}</span>
                   </button>`;
               }).join('')}
-            </div>`;
+</div>`;
           }
           footerHtml = `
-            <button type="button" class="btn btn-ghost fix-footer-spacer" data-fix-back="choose">${esc(W.backButton)}</button>
-            <button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
+<button type="button" class="btn btn-ghost fix-footer-spacer" data-fix-back="choose">${esc(W.backButton)}</button>
+<button type="button" class="btn btn-primary" data-close-modal="1">${esc(W.doneButton)}</button>`;
         }
 
         return `<div class="fix-scroll">${scrollHtml}</div><div class="fix-footer">${footerHtml}</div>`;
@@ -9542,13 +9542,13 @@
       if (updateHash) pushHash(`#/settings/${activeTab}`);
 
       const tabs = [
-        { key: 'playback', label: 'Playback & Audio', icon: 'pi-volume' },
-        { key: 'eq', label: 'Equalizer & Sound', icon: 'pi-sliders' },
+        { key: 'playback', label: "播放和音频", icon: 'pi-volume' },
+        { key: 'eq', label: "均衡器和声音", icon: 'pi-sliders' },
         { key: 'appearance', label: 'Appearance', icon: 'pi-moon' },
-        { key: 'lyrics', label: 'Lyrics & Stage', icon: 'pi-lyrics' },
-        { key: 'apps', label: 'Octo Apps', icon: 'pi-device' },
+        { key: 'lyrics', label: "歌词及舞台", icon: 'pi-lyrics' },
+        { key: 'apps', label: "Octo 应用程序", icon: 'pi-device' },
         { key: 'scrobbling', label: 'Scrobbling', icon: 'pi-send' },
-        { key: 'shortcuts', label: 'Shortcuts & Account', icon: 'pi-keyboard' },
+        { key: 'shortcuts', label: "快捷方式和账户", icon: 'pi-keyboard' },
       ];
 
       function renderTabContent(tabKey) {
@@ -9562,203 +9562,203 @@
         if (tabKey === 'playback') {
           const capKbps = Number(ui.userProfile?.maxBitRate || 0);
           return `
-            <div class="settings-group">
-              <div class="settings-group-title">Streaming &amp; Queue</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Streaming quality</div>
-                    <div class="settings-note">${capKbps > 0 ? `Server account cap: ${esc(capKbps)} kbps` : 'Original streams unmodified files when your browser supports them'}</div>
-                  </div>
-                  <select class="settings-select" data-set-quality="1">
-                    ${root.OctoSubsonic.QUALITY_PRESETS.map(q => `<option value="${esc(q.key)}"${q.key === curQ ? ' selected' : ''}>${esc(q.label)}</option>`).join('')}
-                  </select>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">When clicking a track</div>
-                    <div class="settings-note">Choose how clicking a row in an album or playlist updates your queue</div>
-                  </div>
-                  <select class="settings-select" data-user-select="defaultTrackClick">
-                    <option value="playQueue"${u.defaultTrackClick === 'playQueue' ? ' selected' : ''}>Play &amp; queue list</option>
-                    <option value="playKeep"${u.defaultTrackClick === 'playKeep' ? ' selected' : ''}>Play now, keep queue</option>
-                    <option value="playNext"${u.defaultTrackClick === 'playNext' ? ' selected' : ''}>Play next</option>
-                    <option value="enqueue"${u.defaultTrackClick === 'enqueue' ? ' selected' : ''}>Add to end</option>
-                  </select>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Endless Auto-Radio</div>
-                    <div class="settings-note">Automatically queue similar tracks when your queue ends</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="autoRadio"${u.autoRadio ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                ${(() => {
+<div class="settings-group">
+<div class="settings-group-title">流媒体&amp;队列</div>
+ <div class="settings-card">
+<div class="settings-row">
+<div class="settings-label-wrap">
+<div class="settings-label">流媒体质量</div>
+ <div class="settings-note">${capKbps > 0 ? `服务器账户上限：${esc(capKbps)} kbps` : "当你的浏览器支持时，原始流会传输未修改的文件"}</div>
+</div>
+<select class="settings-select" data-set-quality="1">
+${root.OctoSubsonic.QUALITY_PRESETS.map(q => `<option value="${esc(q.key)}"${q.key === curQ ? ' selected' : ''}>${esc(q.label)}</option>`).join('')}
+ </select>
+ </div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">当点击曲目</div>
+<div class="settings-note">选择单击专辑或播放列表中的行如何更新队列</div>
+</div>
+ <select class="settings-select" data-user-select="defaultTrackClick">
+<option value="playQueue"${u.defaultTrackClick === 'playQueue' ? ' selected' : ''}>播放&amp;队列列表</option>
+<option value="playKeep"${u.defaultTrackClick === 'playKeep' ? ' selected' : ''}>立即播放，保持队列</option>
+ <option value="playNext"${u.defaultTrackClick === 'playNext' ? ' selected' : ''}>播放下一个</option>
+<option value="enqueue"${u.defaultTrackClick === 'enqueue' ? ' selected' : ''}>添加到末尾</option>
+</select>
+ </div>
+<div class="settings-row">
+<div class="settings-label-wrap">
+<div class="settings-label">无尽自动电台</div>
+<div class="settings-note">当队列结束时自动对相似的曲目进行排队</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="autoRadio"${u.autoRadio ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+${(() => {
                   const mix = root.OctoRadioMix;
                   const pct = mix ? mix.clampDiscoveryPercent(u.radioDiscoveryPercent ?? 50) : 50;
                   const ratioText = mix ? mix.discoveryRatioCopy(pct) : '';
                   const modes = mix ? mix.RADIO_DISCOVERY_MODES : [];
                   const conflict = mix ? mix.settingsDiscoveryConflict(pct, snap.radioSession) : null;
                   return `
-                <div class="settings-row settings-row-stack">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Radio discovery</div>
-                    <div class="settings-note radio-ratio-copy" data-radio-ratio-copy="1">${esc(ratioText)}</div>
-                  </div>
-                  <div class="settings-slider-row">
-                    <input type="range" class="range-bar" min="0" max="100" step="5" value="${pct}" data-discovery-range="1" style="--range-pct:${pct}%" aria-label="Radio discovery percentage" />
-                    <span class="settings-slider-val" data-val-for="radioDiscoveryPercent">${pct}%</span>
-                  </div>
-                  <div class="radio-mode-pills" role="group" aria-label="Radio discovery presets">
-                    ${modes.map(m => `<button type="button" class="radio-mode-pill${m.percent === pct ? ' active' : ''}" data-radio-mode="${m.percent}" aria-pressed="${m.percent === pct}">${esc(m.label)} ${m.percent}%</button>`).join('')}
-                  </div>
-                  <div class="radio-conflict-banner" data-radio-conflict="1"${conflict ? '' : ' hidden'}>
-                    <span data-radio-conflict-msg="1">${esc(conflict ? conflict.message : '')}</span>
-                    <button type="button" class="btn btn-ghost btn-sm" data-apply-radio-default="1">Apply now</button>
-                  </div>
-                </div>`;
+ <div class="settings-row settings-row-stack">
+ <div class="settings-label-wrap">
+<div class="settings-label">电台发现</div>
+ <div class="settings-note radio-ratio-copy" data-radio-ratio-copy="1">${esc(ratioText)}</div>
+</div>
+<div class="settings-slider-row">
+<input type="range" class="range-bar" min="0" max="100" step="5" value="${pct}" data-discovery-range="1" style="--range-pct:${pct}%" aria-label="电台发现比例" />
+ <span class="settings-slider-val" data-val-for="radioDiscoveryPercent">${pct}%</span>
+</div>
+<div class="radio-mode-pills" role="group" aria-label="电台发现预设">
+${modes.map(m => `<button type="button" class="radio-mode-pill${m.percent === pct ? ' active' : ''}" data-radio-mode="${m.percent}" aria-pressed="${m.percent === pct}">${esc(m.label)} ${m.percent}%</button>`).join('')}
+ </div>
+ <div class="radio-conflict-banner" data-radio-conflict="1"${conflict ? '' : ' hidden'}>
+ <span data-radio-conflict-msg="1">${esc(conflict ? conflict.message : '')}</span>
+<button type="button" class="btn btn-ghost btn-sm" data-apply-radio-default="1">申请现在</button>
+</div>
+</div>`;
                 })()}
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Resume queue on reload</div>
-                    <div class="settings-note">Restore your last synced OpenSubsonic queue and position on startup</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="resumeOnReload"${u.resumeOnReload ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-              </div>
-            </div>
-            ${ui.supportsConnect ? connectUi.settingsHtml() : ''}
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">重新加载时恢复队列</div>
+<div class="settings-note">恢复上次同步启动时打开Subsonic队列和位置</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="resumeOnReload"${u.resumeOnReload ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+ </div>
+</div>
+${ui.supportsConnect ? connectUi.settingsHtml() : ''}
 
-            <div class="settings-group">
-              <div class="settings-group-title">Transitions &amp; Loudness</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Gapless playback</div>
-                    <div class="settings-note">Pre-buffer the next track on a second deck for seamless transitions</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="gapless"${u.gapless ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row settings-row-stack">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Equal-power crossfade</div>
-                    <div class="settings-note">Smoothly blend between tracks using a constant-power cosine/sine curve</div>
-                  </div>
-                  <div class="settings-slider-row">
-                    <input type="range" class="range-bar" min="0" max="12" step="1" value="${esc(u.crossfadeSec)}" data-user-range="crossfadeSec" style="--range-pct:${(u.crossfadeSec / 12) * 100}%" />
-                    <span class="settings-slider-val" data-val-for="crossfadeSec">${u.crossfadeSec > 0 ? `${u.crossfadeSec}s` : 'Off'}</span>
-                  </div>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Smart Album Gapless</div>
-                    <div class="settings-note">Automatically bypass crossfade between consecutive tracks of the same album</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="albumGapless"${u.albumGapless ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">ReplayGain loudness normalization</div>
-                    <div class="settings-note">Smart uses Album Gain for consecutive album tracks and Track Gain for playlists</div>
-                  </div>
-                  <select class="settings-select" data-user-select="replayGainMode">
-                    <option value="off"${u.replayGainMode === 'off' ? ' selected' : ''}>Off (Bit-Perfect)</option>
-                    <option value="smart"${u.replayGainMode === 'smart' ? ' selected' : ''}>Smart (Auto)</option>
-                    <option value="track"${u.replayGainMode === 'track' ? ' selected' : ''}>Track</option>
-                    <option value="album"${u.replayGainMode === 'album' ? ' selected' : ''}>Album</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+ <div class="settings-group">
+<div class="settings-group-title">过渡&amp;响度</div>
+<div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">无缝播放</div>
+<div class="settings-note">预缓冲第二个唱盘上的下一首曲目无缝过渡</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="gapless"${u.gapless ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+ <div class="settings-row settings-row-stack">
+ <div class="settings-label-wrap">
+ <div class="settings-label">等功率交叉淡入淡出</div>
+<div class="settings-note">使用恒功率余弦/正弦曲线</div>
+</div>
+<div class="settings-slider-row">
+ <input type="range" class="range-bar" min="0" max="12" step="1" value="${esc(u.crossfadeSec)}" data-user-range="crossfadeSec" style="--range-pct:${(u.crossfadeSec / 12) * 100}%" />
+<span class="settings-slider-val" data-val-for="crossfadeSec">${u.crossfadeSec > 0 ? `${u.crossfadeSec}s` : 'Off'}</span>
+</div>
+ </div>
+<div class="settings-row">
+<div class="settings-label-wrap">
+<div class="settings-label">智能专辑Gapless</div>
+<div class="settings-note">自动绕过同一专辑的连续曲目之间的淡入淡出</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="albumGapless"${u.albumGapless ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">ReplayGain 响度标准化</div>
+ <div class="settings-note">Smart 使用专辑增益连续专辑播放列表的曲目和曲目增益</div>
+</div>
+<select class="settings-select" data-user-select="replayGainMode">
+<option value="off"${u.replayGainMode === 'off' ? ' selected' : ''}>关闭(位完美)</option>
+<option value="smart"${u.replayGainMode === 'smart' ? ' selected' : ''}>智能(自动)</option>
+<option value="track"${u.replayGainMode === 'track' ? ' selected' : ''}>轨迹</option>
+ <option value="album"${u.replayGainMode === 'album' ? ' selected' : ''}>专辑</option>
+</select>
+</div>
+ </div>
+</div>
 
-            <div class="settings-group">
-              <div class="settings-group-title">Sleep Timer, Speed &amp; Scrobbling</div>
-              <div class="settings-card">
-                ${snap.remote ? `
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Sleep timer on ${esc(snap.deviceName || 'the other device')}</div>
-                    <div class="settings-note">${snap.sleepMode && snap.sleepMode !== 'off'
-                      ? `${esc(formatSleepBadge(snap))} left`
-                      : 'Set a sleep timer on the device that is playing.'}</div>
-                  </div>
-                  ${snap.sleepMode && snap.sleepMode !== 'off' ? '<button type="button" class="btn btn-sm" data-sleep-cancel-remote="1">Cancel</button>' : ''}
-                </div>
-                <div class="settings-note settings-note-row">Speed and sound settings below apply on this browser only.</div>` : `
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Sleep timer</div>
-                    <div class="settings-note">Gently fades audio out over 10 seconds before pausing</div>
-                  </div>
-                  <select class="settings-select" data-sleep-select="1">
-                    <option value="off"${snap.sleepMode === 'off' ? ' selected' : ''}>Off</option>
-                    <option value="15m"${snap.sleepMode === '15m' ? ' selected' : ''}>15 minutes</option>
-                    <option value="30m"${snap.sleepMode === '30m' ? ' selected' : ''}>30 minutes</option>
-                    <option value="45m"${snap.sleepMode === '45m' ? ' selected' : ''}>45 minutes</option>
-                    <option value="60m"${snap.sleepMode === '60m' ? ' selected' : ''}>60 minutes</option>
-                    <option value="endOfTrack"${snap.sleepMode === 'endOfTrack' ? ' selected' : ''}>End of track</option>
-                    <option value="endOfAlbum"${snap.sleepMode === 'endOfAlbum' ? ' selected' : ''}>End of album</option>
-                  </select>
-                </div>`}
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Playback speed</div>
-                    <div class="settings-note">Preserves musical pitch across all speeds</div>
-                  </div>
-                  <select class="settings-select" data-rate-select="1">
-                    ${[0.75, 1, 1.25, 1.5, 1.75, 2].map(r => `<option value="${r}"${Math.abs((u.playbackRate || 1) - r) < 0.01 ? ' selected' : ''}>${r}x</option>`).join('')}
-                  </select>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Scrobble plays</div>
-                    <div class="settings-note">Report Now Playing and completed listens (after 50% or 4 min) to your server</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="scrobbleEnabled"${u.scrobbleEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-              </div>
-            </div>
+<div class="settings-group">
+<div class="settings-group-title">睡眠定时器，速度&amp;记录播放</div>
+<div class="settings-card">
+${snap.remote ? `
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">睡眠定时器开启${esc(snap.deviceName || "另一个设备")}</div>
+ <div class="settings-note">${snap.sleepMode && snap.sleepMode !== 'off'
+                      ? `${esc(formatSleepBadge(snap))} 左`
+                      : "在正在播放的设备上设置睡眠计时器。"}</div>
+</div>
+${snap.sleepMode && snap.sleepMode !== 'off' ? "<button type=\"button\" class=\"btn btn-sm\" data-sleep-cancel-remote=\"1\">取消</button>" : ''}
+</div>
+ <div class="settings-note settings-note-row">以下速度和声音设置仅适用于此浏览器。</div>` : `
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">睡眠定时器</div>
+ <div class="settings-note">轻轻淡出音频超过 10 秒后暂停</div>
+ </div>
+ <select class="settings-select" data-sleep-select="1">
+ <option value="off"${snap.sleepMode === 'off' ? ' selected' : ''}>关闭</option>
+ <option value="15m"${snap.sleepMode === '15m' ? ' selected' : ''}>15分钟</option>
+<option value="30m"${snap.sleepMode === '30m' ? ' selected' : ''}>30分钟</option>
+<option value="45m"${snap.sleepMode === '45m' ? ' selected' : ''}>45分钟</option>
+ <option value="60m"${snap.sleepMode === '60m' ? ' selected' : ''}>60分钟</option>
+<option value="endOfTrack"${snap.sleepMode === 'endOfTrack' ? ' selected' : ''}>曲目结束</option>
+<option value="endOfAlbum"${snap.sleepMode === 'endOfAlbum' ? ' selected' : ''}>专辑结束</option>
+ </select>
+</div>`}
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">播放速度</div>
+<div class="settings-note">保留所有音调速度</div>
+</div>
+<select class="settings-select" data-rate-select="1">
+${[0.75, 1, 1.25, 1.5, 1.75, 2].map(r => `<option value="${r}"${Math.abs((u.playbackRate || 1) - r) < 0.01 ? ' selected' : ''}>${r}x</option>`).join('')}
+ </select>
+</div>
+<div class="settings-row">
+<div class="settings-label-wrap">
+ <div class="settings-label">记录播放</div>
+ <div class="settings-note">向服务器报告正在播放和完成的监听（50% 或 4 分钟后）</div>
+ </div>
+<label class="switch"><input type="checkbox" data-user-toggle="scrobbleEnabled"${u.scrobbleEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
+ </div>
+</div>
+</div>
 
-            <details class="settings-disclosure">
-              <summary>Advanced ReplayGain &amp; Output Device</summary>
-              <div class="settings-row settings-row-stack">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">ReplayGain preamp (tagged tracks)</div>
-                  <div class="settings-note">Extra gain offset applied to tracks with ReplayGain tags</div>
-                </div>
-                <div class="settings-slider-row">
-                  <input type="range" class="range-bar" min="-6" max="6" step="0.5" value="${esc(u.rgTaggedPreampDb)}" data-user-range="rgTaggedPreampDb" style="--range-pct:${((u.rgTaggedPreampDb + 6) / 12) * 100}%" />
-                  <span class="settings-slider-val" data-val-for="rgTaggedPreampDb">${u.rgTaggedPreampDb > 0 ? '+' : ''}${u.rgTaggedPreampDb} dB</span>
-                </div>
-              </div>
-              <div class="settings-row settings-row-stack">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">Fallback gain (untagged tracks)</div>
-                  <div class="settings-note">Keeps loud untagged files from jumping above ReplayGain tracks</div>
-                </div>
-                <div class="settings-slider-row">
-                  <input type="range" class="range-bar" min="-12" max="0" step="0.5" value="${esc(u.rgUntaggedPreampDb)}" data-user-range="rgUntaggedPreampDb" style="--range-pct:${((u.rgUntaggedPreampDb + 12) / 12) * 100}%" />
-                  <span class="settings-slider-val" data-val-for="rgUntaggedPreampDb">${u.rgUntaggedPreampDb} dB</span>
-                </div>
-              </div>
-              <div class="settings-row">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">Prevent peak clipping</div>
-                  <div class="settings-note">Cap positive ReplayGain boosts using each track's peak tag</div>
-                </div>
-                <label class="switch"><input type="checkbox" data-user-toggle="rgPreventClipping"${u.rgPreventClipping ? ' checked' : ''} /><span class="switch-track"></span></label>
-              </div>
-              ${canSink ? `
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Audio output device</div>
-                    <div class="settings-note">Route Afterglow playback to a specific speaker or DAC</div>
-                  </div>
-                  <select class="settings-select" id="settings-sink-select">
-                    <option value="default">System Default</option>
-                  </select>
-                </div>` : ''}
-            </details>`;
+ <details class="settings-disclosure">
+<summary>高级回放增益&amp;输出设备</summary>
+<div class="settings-row settings-row-stack">
+ <div class="settings-label-wrap">
+ <div class="settings-label">ReplayGain 前置放大器（带标记的曲目）</div>
+ <div class="settings-note">额外增益偏移应用于带 ReplayGain 标签的曲目</div>
+</div>
+<div class="settings-slider-row">
+<input type="range" class="range-bar" min="-6" max="6" step="0.5" value="${esc(u.rgTaggedPreampDb)}" data-user-range="rgTaggedPreampDb" style="--range-pct:${((u.rgTaggedPreampDb + 6) / 12) * 100}%" />
+ <span class="settings-slider-val" data-val-for="rgTaggedPreampDb">${u.rgTaggedPreampDb > 0 ? '+' : ''}${u.rgTaggedPreampDb}分贝</span>
+</div>
+</div>
+ <div class="settings-row settings-row-stack">
+<div class="settings-label-wrap">
+<div class="settings-label">回退增益（未标记的曲目）</div>
+<div class="settings-note">保持响亮：跳过未标记曲目的 ReplayGain</div>
+ </div>
+ <div class="settings-slider-row">
+ <input type="range" class="range-bar" min="-12" max="0" step="0.5" value="${esc(u.rgUntaggedPreampDb)}" data-user-range="rgUntaggedPreampDb" style="--range-pct:${((u.rgUntaggedPreampDb + 12) / 12) * 100}%" />
+<span class="settings-slider-val" data-val-for="rgUntaggedPreampDb">${u.rgUntaggedPreampDb}分贝</span>
+</div>
+ </div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">防高峰剪辑</div>
+<div class="settings-note">使用每个曲目的峰值标签</div>
+</div>
+Cap积极ReplayGain增强<label class="switch"><input type="checkbox" data-user-toggle="rgPreventClipping"${u.rgPreventClipping ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+ ${canSink ? `
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">音频输出设备</div>
+ <div class="settings-note">将 Afterglow 播放路由到特定扬声器或DAC</div>
+ </div>
+ <select class="settings-select" id="settings-sink-select">
+ <option value="default">系统默认</option>
+ </select>
+</div>` : ''}
+</details>`;
         }
 
         if (tabKey === 'eq') {
@@ -9767,290 +9767,290 @@
           const bal = Number(u.balance) || 0;
           const balLabel = Math.abs(bal) < 0.02 ? 'Center' : `${bal > 0 ? 'R' : 'L'} ${Math.round(Math.abs(bal) * 100)}%`;
           return `
-            <div class="settings-group">
-              <div class="settings-group-title">10-Band ISO Equalizer</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Enable Equalizer</div>
-                    <div class="settings-note">Applies automatic headroom compensation and a -0.5 dBFS peak limiter</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="eqEnabled"${u.eqEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="eq-presets">
-                  ${presetNames.map(name => `<button type="button" class="pill${u.eqPreset === name ? ' active' : ''}" data-eq-preset="${esc(name)}">${esc(name)}</button>`).join('')}
-                  <button type="button" class="btn btn-ghost btn-sm eq-reset-btn" data-eq-reset="1">Reset Flat</button>
-                </div>
-                <div class="eq-grid${u.eqEnabled ? '' : ' is-disabled'}" id="settings-eq-grid">
-                  ${bands.map((b, i) => {
+ <div class="settings-group">
+ <div class="settings-group-title">10 频段 ISO 均衡器</div>
+ <div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">启用均衡器</div>
+ <div class="settings-note">应用自动余量补偿和 -0.5 dBFS 峰值限制器</div>
+</div>
+<label class="switch"><input type="checkbox" data-user-toggle="eqEnabled"${u.eqEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
+ </div>
+<div class="eq-presets">
+${presetNames.map(name => `<button type="button" class="pill${u.eqPreset === name ? ' active' : ''}" data-eq-preset="${esc(name)}">${esc(name)}</button>`).join('')}
+<button type="button" class="btn btn-ghost btn-sm eq-reset-btn" data-eq-reset="1">重置平整</button>
+ </div>
+<div class="eq-grid${u.eqEnabled ? '' : ' is-disabled'}" id="settings-eq-grid">
+${bands.map((b, i) => {
                     const val = Number(u.eqBands?.[i]) || 0;
                     return `
                       <div class="eq-col">
                         <span class="eq-val" data-eq-val="${i}">${val > 0 ? `+${val}` : val}</span>
                         <div class="eq-slider-slot">
-                          <input type="range" class="eq-slider" min="-12" max="12" step="0.5" value="${val}" data-eq-band="${i}" aria-label="${esc(b.label)} Hz band" />
+                          <input type="range" class="eq-slider" min="-12" max="12" step="0.5" value="${val}" data-eq-band="${i}" aria-label="${esc(b.label)} 赫兹频段" />
                         </div>
                         <span class="eq-freq">${esc(b.label)}</span>
                       </div>`;
                   }).join('')}
-                </div>
-              </div>
-            </div>
+</div>
+ </div>
+</div>
 
-            <div class="settings-group">
-              <div class="settings-group-title">Channel Routing</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Mono downmix</div>
-                    <div class="settings-note">Combine left and right channels for single-earbud listening</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="mono"${u.mono ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row settings-row-stack">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                    <div class="settings-label">Stereo balance</div>
-                    <button type="button" class="shelf-link" data-reset-balance="1"${Math.abs(bal) < 0.02 ? ' disabled' : ''}>Reset</button>
-                  </div>
-                  <div class="settings-slider-row">
-                    <input type="range" class="range-bar" min="-1" max="1" step="0.05" value="${bal}" data-user-range="balance" style="--range-pct:${((bal + 1) / 2) * 100}%" />
-                    <span class="settings-slider-val" data-val-for="balance">${esc(balLabel)}</span>
-                  </div>
-                </div>
-              </div>
-            </div>`;
+<div class="settings-group">
+<div class="settings-group-title">频道路由</div>
+<div class="settings-card">
+<div class="settings-row">
+<div class="settings-label-wrap">
+<div class="settings-label">单声道缩混</div>
+<div class="settings-note">合并左右声道进行单耳聆听</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="mono"${u.mono ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+<div class="settings-row settings-row-stack">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div class="settings-label">立体声平衡</div>
+<button type="button" class="shelf-link" data-reset-balance="1"${Math.abs(bal) < 0.02 ? ' disabled' : ''}>重置</button>
+ </div>
+<div class="settings-slider-row">
+<input type="range" class="range-bar" min="-1" max="1" step="0.05" value="${bal}" data-user-range="balance" style="--range-pct:${((bal + 1) / 2) * 100}%" />
+ <span class="settings-slider-val" data-val-for="balance">${esc(balLabel)}</span>
+</div>
+</div>
+ </div>
+</div>`;
         }
 
         if (tabKey === 'appearance') {
           const themes = [
             { key: 'dark', label: 'Obsidian', sw: 'sw-dark' },
-            { key: 'oled', label: 'OLED Black', sw: 'sw-oled' },
+            { key: 'oled', label: "OLED 黑色", sw: 'sw-oled' },
             { key: 'daylight', label: 'Daylight', sw: 'sw-daylight' },
             { key: 'system', label: 'System', sw: 'sw-system' },
           ];
           return `
-            <div class="settings-group">
-              <div class="settings-group-title">Theme</div>
-              <div class="settings-card">
-                <div class="theme-grid">
-                  ${themes.map(t => `
+ <div class="settings-group">
+ <div class="settings-group-title">主题</div>
+<div class="settings-card">
+ <div class="theme-grid">
+${themes.map(t => `
                     <button type="button" class="theme-tile${d.theme === t.key ? ' active' : ''}" data-device-theme="${esc(t.key)}">
                       <span class="theme-swatch ${t.sw}" aria-hidden="true"></span>
                       <span>${esc(t.label)}</span>
                     </button>`).join('')}
-                </div>
-              </div>
-            </div>
+</div>
+</div>
+ </div>
 
-            <div class="settings-group">
-              <div class="settings-group-title">Surface &amp; Density</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Dynamic artwork glow</div>
-                    <div class="settings-note">Blend subtle ambient colors from the active album cover behind the stage</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-device-toggle="dynamicGlow"${d.dynamicGlow ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Layout density</div>
-                    <div class="settings-note">Compact fits more albums and tracks on screen at once</div>
-                  </div>
-                  <select class="settings-select" data-device-select="density">
-                    <option value="comfortable"${d.density === 'comfortable' ? ' selected' : ''}>Comfortable</option>
-                    <option value="compact"${d.density === 'compact' ? ' selected' : ''}>Compact</option>
-                  </select>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Show audio format badges</div>
-                    <div class="settings-note">Display codec, bit depth, and sample rate chips on album headers</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-device-toggle="showFormatBadges"${d.showFormatBadges ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Motion &amp; transitions</div>
-                    <div class="settings-note">Respect your OS preference or disable animations explicitly</div>
-                  </div>
-                  <select class="settings-select" data-device-select="motionMode">
-                    <option value="system"${d.motionMode === 'system' ? ' selected' : ''}>Follow OS</option>
-                    <option value="reduced"${d.motionMode === 'reduced' ? ' selected' : ''}>Reduced</option>
-                    <option value="full"${d.motionMode === 'full' ? ' selected' : ''}>Full</option>
-                  </select>
-                </div>
-              </div>
-            </div>`;
+<div class="settings-group">
+<div class="settings-group-title">表面&amp;密度</div>
+<div class="settings-card">
+<div class="settings-row">
+<div class="settings-label-wrap">
+<div class="settings-label">动态艺人品发光</div>
+<div class="settings-note">活跃专辑封面在混音舞台背景中呈现的柔和环境色</div>
+</div>
+ <label class="switch"><input type="checkbox" data-device-toggle="dynamicGlow"${d.dynamicGlow ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+<div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">布局密度</div>
+<div class="settings-note">紧凑型可同时在屏幕上显示更多专辑和曲目</div>
+ </div>
+<select class="settings-select" data-device-select="density">
+<option value="comfortable"${d.density === 'comfortable' ? ' selected' : ''}>舒适</option>
+ <option value="compact"${d.density === 'compact' ? ' selected' : ''}>紧凑型</option>
+</select>
+</div>
+<div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">显示音频格式徽章</div>
+<div class="settings-note">在专辑标题上显示编解码器、位深度和采样率芯片</div>
+ </div>
+<label class="switch"><input type="checkbox" data-device-toggle="showFormatBadges"${d.showFormatBadges ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">运动&amp;过渡</div>
+<div class="settings-note">尊重你的操作系统偏好或禁用明确动画</div>
+</div>
+<select class="settings-select" data-device-select="motionMode">
+<option value="system"${d.motionMode === 'system' ? ' selected' : ''}>操作系统</option>
+<option value="reduced"${d.motionMode === 'reduced' ? ' selected' : ''}>缩减</option>
+<option value="full"${d.motionMode === 'full' ? ' selected' : ''}>完整</option>
+ </select>
+</div>
+</div>
+</div>`;
         }
 
         if (tabKey === 'lyrics') {
           return `
-            <div class="settings-group">
-              <div class="settings-group-title">Full-Screen Stage &amp; Lyrics</div>
-              <div class="settings-card">
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Auto-scroll synced lyrics</div>
-                    <div class="settings-note">Keep the current lyric line centered as the track progresses</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="lyricsAutoScroll"${u.lyricsAutoScroll ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Click lyric line to seek</div>
-                    <div class="settings-note">Jump playback directly to any timestamped lyric line</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-user-toggle="lyricsClickToSeek"${u.lyricsClickToSeek ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Lyrics text size</div>
-                    <div class="settings-note">Adjust readability for desktop or couch viewing</div>
-                  </div>
-                  <select class="settings-select" data-device-select="lyricsSize">
-                    <option value="s"${d.lyricsSize === 's' ? ' selected' : ''}>Small</option>
-                    <option value="m"${d.lyricsSize === 'm' ? ' selected' : ''}>Medium</option>
-                    <option value="l"${d.lyricsSize === 'l' ? ' selected' : ''}>Large</option>
-                  </select>
-                </div>
-                <div class="settings-row">
-                  <div class="settings-label-wrap">
-                    <div class="settings-label">Signal Path indicator dot</div>
-                    <div class="settings-note">Show live Lossless, Enhanced, or Transcode status beside the quality pill</div>
-                  </div>
-                  <label class="switch"><input type="checkbox" data-device-toggle="showSignalPath"${d.showSignalPath ? ' checked' : ''} /><span class="switch-track"></span></label>
-                </div>
-              </div>
-            </div>`;
+ <div class="settings-group">
+ <div class="settings-group-title">全屏舞台&amp;歌词</div>
+<div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">自动滚动同步歌词</div>
+<div class="settings-note">保持当前歌词行居中为曲目进度</div>
+</div>
+<label class="switch"><input type="checkbox" data-user-toggle="lyricsAutoScroll"${u.lyricsAutoScroll ? ' checked' : ''} /><span class="switch-track"></span></label>
+ </div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">点击歌词行查找</div>
+ <div class="settings-note">直接跳转播放到任何带时间戳的歌词行</div>
+</div>
+ <label class="switch"><input type="checkbox" data-user-toggle="lyricsClickToSeek"${u.lyricsClickToSeek ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+<div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">歌词文本大小</div>
+<div class="settings-note">调整桌面或沙发查看的可读性</div>
+ </div>
+<select class="settings-select" data-device-select="lyricsSize">
+<option value="s"${d.lyricsSize === 's' ? ' selected' : ''}>小</option>
+ <option value="m"${d.lyricsSize === 'm' ? ' selected' : ''}>中号</option>
+<option value="l"${d.lyricsSize === 'l' ? ' selected' : ''}>大号</option>
+</select>
+ </div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">信号路径指示器点</div>
+<div class="settings-note">在音质徽标旁显示实时无损、增强或转码状态</div>
+</div>
+ <label class="switch"><input type="checkbox" data-device-toggle="showSignalPath"${d.showSignalPath ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+</div>
+ </div>`;
         }
 
         if (tabKey === 'apps') {
           return `
-            <div class="settings-group">
-              <div class="apps-showcase-hero">
-                <div class="apps-showcase-kicker">Native Octo Apps</div>
-                <h2 class="apps-showcase-title">Enhance your listening with the Octo apps</h2>
-                <p class="apps-showcase-sub">The web player is great for quick listening anywhere. When you want offline downloads, a dedicated Rust audio engine, gapless playback, global media keys, and synced queues, Octo's native apps take it further.</p>
-              </div>
-              <div class="apps-showcase-grid">
-                <article class="apps-showcase-card">
-                  <div class="apps-showcase-card-head">
-                    <div class="apps-showcase-name">Octo for iPhone</div>
-                    <span class="apps-showcase-badge">iOS 26+ · TestFlight</span>
-                  </div>
-                  <ul class="apps-feature-list">
-                    <li>Offline downloads</li>
-                    <li>AirPlay, Siri &amp; Shortcuts</li>
-                    <li>Lock screen &amp; widgets</li>
-                    <li>Automatic updates via TestFlight</li>
-                  </ul>
-                  <div class="apps-card-actions">
-                    <a class="btn btn-primary" href="${esc(OCTO_APP_URLS.iphone)}" target="_blank" rel="noopener noreferrer">Join the beta</a>
-                  </div>
-                </article>
-                <article class="apps-showcase-card">
-                  <div class="apps-showcase-card-head">
-                    <div class="apps-showcase-name">Octo for Desktop</div>
-                    <span class="apps-showcase-badge">Windows · macOS · Linux</span>
-                  </div>
-                  <ul class="apps-feature-list">
-                    <li>Custom Rust audio engine</li>
-                    <li>Ctrl+K command palette</li>
-                    <li>Mini player &amp; media keys</li>
-                    <li>Synced queues &amp; live lists</li>
-                  </ul>
-                  <div class="apps-card-actions">
-                    <a class="btn btn-primary" href="${esc(OCTO_APP_URLS.releases)}" target="_blank" rel="noopener noreferrer">Download Desktop App</a>
-                    <a class="btn btn-ghost" href="${esc(OCTO_APP_URLS.source)}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
-                  </div>
-                </article>
-                <article class="apps-showcase-card">
-                  <div class="apps-showcase-card-head">
-                    <div class="apps-showcase-name">Octo for Android</div>
-                    <span class="apps-showcase-badge">Android 10+ · F-Droid</span>
-                  </div>
-                  <ul class="apps-feature-list">
-                    <li>Offline downloads</li>
-                    <li>Wi-Fi &amp; mobile quality profiles</li>
-                    <li>Lock screen &amp; widgets</li>
-                    <li>Automatic updates via F-Droid</li>
-                  </ul>
-                  <div class="apps-card-actions">
-                    <a class="btn btn-primary" href="${esc(OCTO_APP_URLS.fdroid)}" target="_blank" rel="noopener noreferrer">Get on F-Droid</a>
-                    <a class="btn btn-ghost" href="${esc(OCTO_APP_URLS.releases)}" target="_blank" rel="noopener noreferrer">Direct APK</a>
-                  </div>
-                </article>
-              </div>
-            </div>`;
+ <div class="settings-group">
+ <div class="apps-showcase-hero">
+ <div class="apps-showcase-kicker">本机Octo应用程序</div>
+ <h2 class="apps-showcase-title">使用Octo应用程序增强你的收听</h2>
+<p class="apps-showcase-sub">网络播放器非常适合在任何地方快速收听。当你需要离线下载、专用 Rust 音频引擎、无缝播放、全局媒体键和同步队列时，Octo 的本机应用程序可以更进一步。</p>
+ </div>
+ <div class="apps-showcase-grid">
+<article class="apps-showcase-card">
+<div class="apps-showcase-card-head">
+<div class="apps-showcase-name">Octo iPhone</div>
+<span class="apps-showcase-badge">iOS26+·TestFlight</span>
+ </div>
+<ul class="apps-feature-list">
+<li>离线下载</li>
+<li>AirPlay、Siri&amp;快捷方式</li>
+<li>锁屏&amp;小部件</li>
+<li>自动更新TestFlight</li>
+</ul>
+<div class="apps-card-actions">
+<a class="btn btn-primary" href="${esc(OCTO_APP_URLS.iphone)}" target="_blank" rel="noopener noreferrer">加入贝塔</a>
+</div>
+</article>
+<article class="apps-showcase-card">
+ <div class="apps-showcase-card-head">
+<div class="apps-showcase-name">Octo桌面版</div>
+<span class="apps-showcase-badge">Windows·macOS· Linux</span>
+</div>
+<ul class="apps-feature-list">
+<li>自定义 Rust 音频引擎</li>
+<li>Ctrl+K命令面板</li>
+<li>迷你播放器&amp;媒体键</li>
+ <li>同步队列&amp;实时列表</li>
+</ul>
+<div class="apps-card-actions">
+<a class="btn btn-primary" href="${esc(OCTO_APP_URLS.releases)}" target="_blank" rel="noopener noreferrer">下载桌面应用</a>
+<a class="btn btn-ghost" href="${esc(OCTO_APP_URLS.source)}" target="_blank" rel="noopener noreferrer">来源GitHub</a>
+</div>
+ </article>
+<article class="apps-showcase-card">
+<div class="apps-showcase-card-head">
+<div class="apps-showcase-name">Octo Android</div>
+ <span class="apps-showcase-badge">Android 10+ · F-Droid</span>
+ </div>
+<ul class="apps-feature-list">
+<li>离线下载</li>
+<li>Wi-Fi &amp;移动质量配置文件</li>
+<li>锁定屏幕&amp;小部件</li>
+<li>通过自动更新F-Droid</li>
+</ul>
+<div class="apps-card-actions">
+<a class="btn btn-primary" href="${esc(OCTO_APP_URLS.fdroid)}" target="_blank" rel="noopener noreferrer">上车F-Droid</a>
+<a class="btn btn-ghost" href="${esc(OCTO_APP_URLS.releases)}" target="_blank" rel="noopener noreferrer">直达APK</a>
+</div>
+ </article>
+</div>
+</div>`;
         }
 
         const userName = client.getSession()?.username || 'Listener';
         const prof = ui.userProfile;
         const chips = [];
         if (prof) {
-          chips.push(`<span class="role-chip${prof.adminRole ? '' : ' muted'}">${prof.adminRole ? 'Admin' : 'Listener'}</span>`);
-          chips.push(`<span class="role-chip${prof.shareRole !== false ? '' : ' muted'}">${prof.shareRole !== false ? 'Can Share' : 'No Shares'}</span>`);
-          chips.push(`<span class="role-chip${prof.downloadRole !== false ? '' : ' muted'}">${prof.downloadRole !== false ? 'Can Download' : 'Stream Only'}</span>`);
+          chips.push(`<span class="role-chip${prof.adminRole ? '' : ' muted'}">${prof.adminRole ? '管理员' : '听众'}</span>`);
+          chips.push(`<span class="role-chip${prof.shareRole !== false ? '' : ' muted'}">${prof.shareRole !== false ? "可以分享" : "不可分享"}</span>`);
+          chips.push(`<span class="role-chip${prof.downloadRole !== false ? '' : ' muted'}">${prof.downloadRole !== false ? "可以下载" : "仅流媒体"}</span>`);
           if (Number(prof.maxBitRate) > 0) {
-            chips.push(`<span class="role-chip muted">Cap ${esc(prof.maxBitRate)} kbps</span>`);
+            chips.push(`<span class="role-chip muted">上限 ${esc(prof.maxBitRate)} 千比特/秒</span>`);
           }
         }
         return `
-          <div class="settings-group">
-            <div class="settings-group-title">Input &amp; Hardware Controls</div>
-            <div class="settings-card">
-              <div class="settings-row">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">Single-key keyboard shortcuts</div>
-                  <div class="settings-note">Disable if you use voice dictation or screen-reader navigation</div>
-                </div>
-                <label class="switch"><input type="checkbox" data-device-toggle="singleKeyShortcuts"${d.singleKeyShortcuts ? ' checked' : ''} /><span class="switch-track"></span></label>
-              </div>
-              <div class="settings-row">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">OS media keys &amp; lock-screen controls</div>
-                  <div class="settings-note">Publish track title, cover art, and transport actions to your device</div>
-                </div>
-                <label class="switch"><input type="checkbox" data-device-toggle="mediaSessionEnabled"${d.mediaSessionEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
-              </div>
-              <div class="settings-row">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">Keyboard cheat sheet</div>
-                  <div class="settings-note">View every playback, queue, and navigation shortcut</div>
-                </div>
-                <button type="button" class="btn btn-ghost btn-sm" id="settings-open-shortcuts">View shortcuts (?)</button>
-              </div>
-            </div>
-          </div>
+ <div class="settings-group">
+ <div class="settings-group-title">输入 &amp; 硬件控制</div>
+ <div class="settings-card">
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">单键键盘快捷键</div>
+<div class="settings-note">如果你使用语音听写或屏幕阅读器导航</div>
+ </div>
+ <label class="switch"><input type="checkbox" data-device-toggle="singleKeyShortcuts"${d.singleKeyShortcuts ? ' checked' : ''} /><span class="switch-track"></span></label>
+ </div>
+ <div class="settings-row">
+ <div class="settings-label-wrap">
+ <div class="settings-label">OS 媒体键 &amp; 锁屏控件</div>
+ <div class="settings-note">发布曲目标题、封面图并将操作传输到你的设备</div>
+</div>
+ <label class="switch"><input type="checkbox" data-device-toggle="mediaSessionEnabled"${d.mediaSessionEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
+</div>
+<div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">键盘备忘单</div>
+<div class="settings-note">查看每个播放、队列和导航快捷方式</div>
+ </div>
+<button type="button" class="btn btn-ghost btn-sm" id="settings-open-shortcuts">查看快捷方式(?)</button>
+</div>
+ </div>
+</div>
 
-          <div class="settings-group">
-            <div class="settings-group-title">Keyboard Shortcuts</div>
-            <div class="settings-card settings-shortcuts-card">
-              <div class="shortcut-grid">
-                ${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
+<div class="settings-group">
+<div class="settings-group-title">键盘快捷方式</div>
+<div class="settings-card settings-shortcuts-card">
+<div class="shortcut-grid">
+${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
                   <div class="shortcut-row">
                     <span>${esc(desc)}</span>
                     <span class="kbd-chip">${esc(k)}</span>
                   </div>`).join('')}
-              </div>
-            </div>
-          </div>
+ </div>
+</div>
+</div>
 
-          <div class="settings-group">
-            <div class="settings-group-title">Signed-in Account</div>
-            <div class="settings-card">
-              <div class="settings-row">
-                <div class="settings-label-wrap">
-                  <div class="settings-label">${esc(userName)}</div>
-                  <div class="settings-note">Listening preferences are stored per account; theme and output stay per device.</div>
-                  ${chips.length ? `<div class="role-chips">${chips.join('')}</div>` : ''}
-                </div>
-                <a class="btn btn-ghost btn-sm" href="#/account">Change password</a>
-                <button type="button" class="btn btn-ghost btn-sm" id="settings-reset-device">Reset device</button>
-              </div>
-            </div>
-          </div>`;
+ <div class="settings-group">
+ <div class="settings-group-title">登录帐号</div>
+ <div class="settings-card">
+<div class="settings-row">
+ <div class="settings-label-wrap">
+<div class="settings-label">${esc(userName)}</div>
+<div class="settings-note">每个账户存储收听首选项；主题和输出保持在每个设备上。</div>
+${chips.length ? `<div class="role-chips">${chips.join('')}</div>` : ''}
+</div>
+<a class="btn btn-ghost btn-sm" href="#/account">更改密码</a>
+<button type="button" class="btn btn-ghost btn-sm" id="settings-reset-device">重置设备</button>
+</div>
+ </div>
+</div>`;
       }
 
       async function hydrateOutputDevices(paneEl) {
@@ -10064,7 +10064,7 @@
           if (!outputs.length) return;
           sel.innerHTML = outputs.map((dev, idx) => {
             const id = dev.deviceId || 'default';
-            const label = dev.label || (id === 'default' ? 'System Default' : `Audio Output ${idx + 1}`);
+            const label = dev.label || (id === 'default' ? "系统默认值" : `音频输出 ${idx + 1}`);
             return `<option value="${esc(id)}"${id === curSink ? ' selected' : ''}>${esc(label)}</option>`;
           }).join('');
         } catch {}
@@ -10072,17 +10072,17 @@
 
       const stage = $('main-stage');
       stage.innerHTML = `
-        <header class="page-head settings-page-head">
-          <h1>Settings</h1>
-          <p class="settings-page-sub">Tune playback, sound, appearance, and connect Octo's native apps.</p>
-        </header>
-        <div class="settings-page-shell" id="settings-page-root">
-          <label class="settings-page-select"><span class="sr-only">Settings section</span><select class="sort-select" data-settings-select>${tabs.map(t => `<option value="${t.key}"${t.key === activeTab ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select></label>
-          <nav class="settings-page-nav glaze frosted" role="tablist" aria-label="Settings categories">
-            ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab ? ' active' : ''}" data-settings-tab="${t.key}" role="tab" aria-selected="${t.key === activeTab}"><svg class="ic" aria-hidden="true"><use href="#${t.icon}"/></svg><span>${esc(t.label)}</span></button>`).join('')}
-          </nav>
-          <div class="settings-page-content settings-pane" id="settings-pane">${renderTabContent(activeTab)}</div>
-        </div>`;
+ <header class="page-head settings-page-head">
+ <h1>设置</h1>
+ <p class="settings-page-sub">调整播放、声音、外观并连接Octo的原生应用程序.</p>
+</header>
+<div class="settings-page-shell" id="settings-page-root">
+<label class="settings-page-select"><span class="sr-only">设置节</span><select class="sort-select" data-settings-select>${tabs.map(t => `<option value="${t.key}"${t.key === activeTab ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select></label>
+<nav class="settings-page-nav glaze frosted" role="tablist" aria-label="设置分类">
+${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab ? ' active' : ''}" data-settings-tab="${t.key}" role="tab" aria-selected="${t.key === activeTab}"><svg class="ic" aria-hidden="true"><use href="#${t.icon}"/></svg><span>${esc(t.label)}</span></button>`).join('')}
+ </nav>
+<div class="settings-page-content settings-pane" id="settings-pane">${renderTabContent(activeTab)}</div>
+</div>`;
 
       if (isEntering) animateStage();
 
@@ -10146,8 +10146,8 @@
           const name = connectUi.deviceName(remote.targetId());
           Promise.resolve(engine.setSleepTimer('off')).then(result => {
             if (result?.ok) {
-              toast(`Sleep timer cancelled on ${name}.`);
-              cancelRemoteSleep.closest('.settings-row')?.querySelector('.settings-note')?.replaceChildren('Set a sleep timer on the device that is playing.');
+              toast(`睡眠定时器已于 ${name} 取消。`);
+              cancelRemoteSleep.closest('.settings-row')?.querySelector('.settings-note')?.replaceChildren("在正在播放的设备上设置睡眠计时器。");
               cancelRemoteSleep.remove();
             } else {
               cancelRemoteSleep.disabled = false;
@@ -10210,9 +10210,9 @@
         }
         if (ev.target.closest('#settings-reset-device')) {
           const prev = prefs.resetDevice();
-          recordUndo('device settings', () => prefs.restoreDevice(prev));
-          toast('Device settings reset to defaults.', 'info', {
-            actionLabel: 'Undo',
+          recordUndo("设备设置", () => prefs.restoreDevice(prev));
+          toast("设备设置重置为默认值。", 'info', {
+            actionLabel: '撤消',
             onAction: () => runUndo({ ignoreExpiry: true }),
           });
           pane.innerHTML = renderTabContent(activeTab);
@@ -10225,13 +10225,13 @@
           selectTab(el.value);
         } else if (el.matches('[data-set-quality]')) {
           engine.setQuality(el.value);
-          toast(`Quality set to ${client.getQuality().shortLabel}.`);
+          toast(`质量设置为 ${client.getQuality().shortLabel}。`);
         } else if (el.matches('[data-sleep-select]')) {
           if (controlling()) return;
           engine.setSleepTimer(el.value);
           const label = el.options[el.selectedIndex]?.text || el.value;
-          toast(el.value === 'off' ? 'Sleep timer cancelled.' : `Sleep timer set: ${label}.`);
-          announce(el.value === 'off' ? 'Sleep timer off' : `Sleep timer set to ${label}`);
+          toast(el.value === 'off' ? "睡眠定时器已取消。" : `睡眠定时器设置：${label}。`);
+          announce(el.value === 'off' ? "睡眠定时器关闭" : `睡眠定时器设置为 ${label}`);
         } else if (el.matches('[data-rate-select]')) {
           engine.setPlaybackRate(Number(el.value));
         } else if (el.matches('[data-user-toggle]')) {
@@ -10251,9 +10251,9 @@
         } else if (el.matches('[data-device-select]')) {
           prefs.setDevice({ [el.dataset.deviceSelect]: el.value });
         } else if (el.id === 'settings-sink-select') {
-          const label = el.options[el.selectedIndex]?.text || 'System Default';
+          const label = el.options[el.selectedIndex]?.text || "系统默认值";
           engine.setOutputDevice(el.value, label);
-          toast(`Audio output switched to ${label}.`);
+          toast(`音频输出切换至${label}。`);
         }
       });
 
@@ -10290,7 +10290,7 @@
               const resetBtn = rootEl.querySelector('[data-reset-balance]');
               if (resetBtn) resetBtn.disabled = Math.abs(val) < 0.02;
             }
-            else out.textContent = `${val > 0 ? '+' : ''}${val} dB`;
+            else out.textContent = `${val > 0 ? '+' : ''}${val} 分贝`;
           }
         } else if (el.matches('[data-eq-band]')) {
           const idx = Number(el.dataset.eqBand);
@@ -10336,16 +10336,16 @@
       const qCount = engine.getSnapshot().queue.length;
       const isAdmin = ui.userProfile?.adminRole !== false;
       openModal(user, `
-        <div class="modal-list">
-          <button type="button" class="modal-option" data-mob-action="artists"><span>Artists</span><span>Browse</span></button>
-          <button type="button" class="modal-option" data-mob-action="queue"><span>Up next queue</span><span>${qCount}</span></button>
-          <button type="button" class="modal-option" data-mob-action="signal"><span>Signal Path &amp; Quality</span><span>${esc(qLabel)}</span></button>
-          <button type="button" class="modal-option" data-mob-action="settings"><span>Settings &amp; Equalizer</span><span>Audio &amp; Theme</span></button>
-          <button type="button" class="modal-option" data-mob-action="apps"><span>Get Octo apps</span><span>Phone &amp; desktop</span></button>
-          <button type="button" class="modal-option" data-mob-action="shuffle"><span>Shuffle library</span><span>50 tracks</span></button>
-          ${isAdmin ? `<a class="modal-option" href="${esc(adminHref())}" style="text-decoration:none"><span>Admin Dashboard</span><span>Server</span></a>` : ''}
-          <button type="button" class="modal-option is-danger" data-mob-action="signout"><span>Sign out</span><span>Account</span></button>
-        </div>`, body => {
+ <div class="modal-list">
+ <button type="button" class="modal-option" data-mob-action="artists"><span>艺人</span><span>浏览</span></button>
+ <button type="button" class="modal-option" data-mob-action="queue"><span>上一个队列</span><span>${qCount}</span></button>
+<button type="button" class="modal-option" data-mob-action="signal"><span>信号路径&amp;质量</span><span>${esc(qLabel)}</span></button>
+<button type="button" class="modal-option" data-mob-action="settings"><span>设置&amp;均衡器</span><span>音频&amp;主题</span></button>
+<button type="button" class="modal-option" data-mob-action="apps"><span>获取Octo应用程序</span><span>手机&amp;桌面</span></button>
+<button type="button" class="modal-option" data-mob-action="shuffle"><span>随机播放库</span><span>50首曲目</span></button>
+ ${isAdmin ? `<a class="modal-option" href="${esc(adminHref())}" style="text-decoration:none"><span>管理仪表板</span><span>服务器</span></a>` : ''}
+ <button type="button" class="modal-option is-danger" data-mob-action="signout"><span>退出</span><span>帐号</span></button>
+</div>`, body => {
         body.onclick = ev => {
           const btn = ev.target.closest('[data-mob-action]');
           if (!btn) return;
@@ -10432,7 +10432,7 @@
           if (kind === 'album') viewCache.albums.delete('starred');
         }
         const noun = kind === 'album' ? 'album' : 'artist';
-        toast(wasStarred ? `Removed ${noun} from Favorites.` : `Added ${noun} to Favorites.`, 'info', { showArt: false });
+        toast(wasStarred ? `从收藏中删除了 ${noun}。` : `将 ${noun} 添加到收藏。`, 'info', { showArt: false });
         if (typeof onChanged === 'function') onChanged();
       } catch (err) {
         toast(err.message, 'error');
@@ -10478,8 +10478,8 @@
     async function triggerQuickShuffle() {
       try {
         const songs = await client.getRandomSongs(50);
-        if (!songs.length) { toast('No songs in your library yet.'); return; }
-        const msg = `Shuffling ${songs.length} tracks.`;
+        if (!songs.length) { toast("你的曲库中还没有歌曲。"); return; }
+        const msg = `随机播放 ${songs.length} 曲目。`;
         const toasted = playTracksWithUndo(songs, 0, { toastMessage: msg });
         if (!toasted) toast(msg, 'info', { track: songs[0] });
       } catch (err) {
@@ -10747,7 +10747,7 @@
       toast,
       esc,
       clampPopover: clampPopoverToViewport,
-      backLayers: ui.backLayers && window.matchMedia?.('(max-width: 768px), (pointer: coarse)').matches ? ui.backLayers : null,
+      backLayers: ui.backLayers && window.matchMedia?.("（最大宽度：768px），（指针：粗）").matches ? ui.backLayers : null,
     });
     connectUi.bind();
 
@@ -11145,13 +11145,13 @@
       let headTitle = '';
       let headSub = '';
       if (isMulti) {
-        headArt = '<span class="item-menu-art is-badge" aria-hidden="true"><svg class="ic"><use href="#pi-check"/></svg></span>';
-        headTitle = `${count.toLocaleString('en-US')} ${noun} selected`;
-        headSub = 'Bulk actions';
+        headArt = "<span class=\"item-menu-art is-badge\" aria-hidden=\"true\"><svg class=\"ic\"><use href=\"#pi-check\"/></svg></span>";
+        headTitle = `已选择 ${count.toLocaleString('en-US')} ${noun}`;
+        headSub = "批量操作";
       } else {
         headTitle = kind === 'song'
-          ? (item.title || 'Untitled')
-          : (item.name || item.title || item.album || (kind === 'artist' ? 'Unknown artist' : 'Untitled Album'));
+          ? (item.title || '未命名')
+          : (item.name || item.title || item.album || (kind === 'artist' ? "未知艺人" : "无题专辑"));
         if (kind === 'song') {
           headSub = [item.artist, item.album].filter(Boolean).join(' · ');
         } else if (kind === 'album') {
@@ -11168,13 +11168,13 @@
       }
 
       if (!isMulti || kind === 'song' || kind === 'album' || kind === 'artist') {
-        addItem('play', 'Play now', 'pi-play', () => {
+        addItem('play', "立即播放", 'pi-play', () => {
           if (typeof opts.onPlay === 'function') opts.onPlay();
           else if (kind === 'song') playTracksWithUndo(items, 0);
           else playManagedItems(kind, items);
         });
         if (isExternal) {
-          addItem('add-library', 'Add to library', 'pi-plus', () => {
+          addItem('add-library', "添加到库", 'pi-plus', () => {
             if (kind === 'song') requestAddSong(item.id, item.title || '');
             else if (kind === 'album') requestAddAlbum(item.id, item.name || item.title || '', item.artist || '');
           });
@@ -11184,7 +11184,7 @@
             : Boolean(item?.starred);
           addItem(
             'favorite',
-            allStarred ? 'Remove from favorites' : 'Favorite',
+            allStarred ? "从收藏中删除" : 'Favorite',
             allStarred ? 'pi-heart-fill' : 'pi-heart',
             () => {
               if (typeof opts.onToggleFavorite === 'function') opts.onToggleFavorite();
@@ -11196,60 +11196,60 @@
         if (!isMulti && typeof startQuickRadio === 'function') {
           const runEntityRadio = async isDiscovery => {
             if (kind === 'song') {
-              startQuickRadio(item, `${item.title || 'Song'} radio`, isDiscovery);
+              startQuickRadio(item, `${item.title || 'Song'} 电台`, isDiscovery);
             } else if (kind === 'album' && item?.id) {
               try {
                 const alb = await client.getAlbum(item.id);
                 const seed = (alb?.song || [])[0];
-                if (seed) startQuickRadio(seed, `${item.name || item.title || 'Album'} radio`, isDiscovery);
-                else toast('No songs found to start radio.', 'error');
+                if (seed) startQuickRadio(seed, `${item.name || item.title || 'Album'} 电台`, isDiscovery);
+                else toast("找不到可启动电台的歌曲。", 'error');
               } catch (err) {
-                toast(err.message || 'Could not start album radio.', 'error');
+                toast(err.message || "无法启动专辑电台。", 'error');
               }
             } else if (kind === 'artist' && item?.id) {
               try {
                 const art = await client.getArtist(item.id);
                 const firstAlbumId = (art?.album || [])[0]?.id || '';
                 if (!firstAlbumId) {
-                  toast('No songs found to start radio.', 'error');
+                  toast("找不到可启动电台的歌曲。", 'error');
                   return;
                 }
                 const alb = await client.getAlbum(firstAlbumId);
                 const seed = (alb?.song || [])[0];
-                if (seed) startQuickRadio(seed, `${item.name || 'Artist'} radio`, isDiscovery, String(item.id));
-                else toast('No songs found to start radio.', 'error');
+                if (seed) startQuickRadio(seed, `${item.name || 'Artist'} 电台`, isDiscovery, String(item.id));
+                else toast("找不到可启动电台的歌曲。", 'error');
               } catch (err) {
-                toast(err.message || 'Could not start artist radio.', 'error');
+                toast(err.message || "无法启动艺人电台。", 'error');
               }
             }
           };
-          addItem('start-radio', 'Start radio', 'pi-radio', () => { runEntityRadio(false); });
+          addItem('start-radio', "启动电台", 'pi-radio', () => { runEntityRadio(false); });
           if (ui?.supportsRadioDiscovery) {
-            addItem('discovery-radio', 'Discovery radio', 'pi-signal', () => { runEntityRadio(true); });
+            addItem('discovery-radio', "探索电台", 'pi-signal', () => { runEntityRadio(true); });
           }
         }
-        addItem('play-next', 'Play next', 'pi-queue', () => {
+        addItem('play-next', "播放下一个", 'pi-queue', () => {
           if (typeof opts.onPlayNext === 'function') opts.onPlayNext();
           else playNextItems(kind, items);
         });
-        addItem('queue', 'Add to queue', 'pi-playlist-add', () => {
+        addItem('queue', "添加到队列", 'pi-playlist-add', () => {
           if (typeof opts.onAddToQueue === 'function') opts.onAddToQueue();
           else enqueueItems(kind, items);
         });
         if (kind === 'song' || kind === 'album') {
-          addItem('playlist', 'Add to playlist', 'pi-plus', () => {
+          addItem('playlist', "添加到播放列表", 'pi-plus', () => {
             if (typeof opts.onAddToPlaylist === 'function') opts.onAddToPlaylist();
             else addItemsToPlaylist(kind, items);
           });
         }
         if (!isMulti && kind === 'song' && item?.albumId) {
-          addItem('go-album', 'Go to album', 'pi-disc', () => navigateRoute({ name: 'album', id: String(item.albumId) }));
+          addItem('go-album', "前往专辑", 'pi-disc', () => navigateRoute({ name: 'album', id: String(item.albumId) }));
         }
         if (!isMulti && (kind === 'song' || kind === 'album') && item?.artistId) {
-          addItem('go-artist', 'Go to artist', 'pi-users', () => navigateRoute({ name: 'artist', id: String(item.artistId) }));
+          addItem('go-artist', "前往艺人", 'pi-users', () => navigateRoute({ name: 'artist', id: String(item.artistId) }));
         }
         if (!isMulti && kind === 'song') {
-          const words = typeof SONG_FIX_WORDS !== 'undefined' ? SONG_FIX_WORDS : { menuFix: 'Fix this song', menuDetails: 'Song details' };
+          const words = typeof SONG_FIX_WORDS !== 'undefined' ? SONG_FIX_WORDS : { menuFix: "修复这首歌", menuDetails: "歌曲详情" };
           if (typeof openSongDetailsModal === 'function') {
             addItem('song-details', words.menuDetails, 'pi-info', () => openSongDetailsModal(item, { trigger: opts.triggerEl || null }));
           }
@@ -11273,38 +11273,38 @@
           manageItems.push([id, label, icon, handler, itemOpts]);
         };
         if (kind === 'song') {
-          addManageItem('edit-tags', 'Edit tags & info', 'pi-pencil', () => runInspect('tags'));
-          addManageItem('fix-cover', 'Fix cover art', 'pi-image', () => runInspect('cover'));
-          addManageItem('lookup', 'Look up metadata', 'pi-search', () => runInspect('lookup'));
+          addManageItem('edit-tags', "编辑标签和信息", 'pi-pencil', () => runInspect('tags'));
+          addManageItem('fix-cover', "修复封面图", 'pi-image', () => runInspect('cover'));
+          addManageItem('lookup', "查找元数据", 'pi-search', () => runInspect('lookup'));
           if (opts.selection?.mode !== 'all' && count <= maxEntries) {
-            addManageItem('split', 'Split artist', 'pi-merge', () => runSplit());
+            addManageItem('split', "分裂艺人", 'pi-merge', () => runSplit());
           }
           if (opts.canSelectMultiple && !isMulti && typeof opts.onSelectRow === 'function') {
-            addManageItem('select-multi', 'Select multiple', 'pi-check', () => opts.onSelectRow());
+            addManageItem('select-multi', "选择多个", 'pi-check', () => opts.onSelectRow());
           }
-          addManageItem('trash', 'Move to Trash', 'pi-trash', () => runRemove(), { danger: true });
+          addManageItem('trash', "移至垃圾箱", 'pi-trash', () => runRemove(), { danger: true });
         } else if (kind === 'album') {
-          addManageItem('edit-tags', 'Edit album tags', 'pi-pencil', () => runInspect('tags'));
-          addManageItem('fix-cover', 'Fix album cover', 'pi-image', () => runInspect('cover'));
-          addManageItem('lookup', 'Look up album', 'pi-search', () => runInspect('lookup'));
+          addManageItem('edit-tags', "编辑专辑标签", 'pi-pencil', () => runInspect('tags'));
+          addManageItem('fix-cover', "修复专辑封面", 'pi-image', () => runInspect('cover'));
+          addManageItem('lookup', "查找专辑", 'pi-search', () => runInspect('lookup'));
           if (opts.canSelectMultiple && !isMulti && typeof opts.onSelectRow === 'function') {
-            addManageItem('select-multi', 'Select multiple', 'pi-check', () => opts.onSelectRow());
+            addManageItem('select-multi', "选择多个", 'pi-check', () => opts.onSelectRow());
           }
-          addManageItem('trash', 'Move album to Trash', 'pi-trash', () => runRemove(), { danger: true });
+          addManageItem('trash', "将专辑移至废纸篓", 'pi-trash', () => runRemove(), { danger: true });
         } else if (kind === 'artist') {
           if (!isMulti) {
-            addManageItem('edit-pic', 'Change artist picture', 'pi-image', () => runInspect('picture'));
+            addManageItem('edit-pic', "更改艺人图片", 'pi-image', () => runInspect('picture'));
           }
           if (opts.canSelectMultiple && !isMulti && typeof opts.onSelectRow === 'function') {
-            addManageItem('select-multi', 'Select multiple', 'pi-check', () => opts.onSelectRow());
+            addManageItem('select-multi', "选择多个", 'pi-check', () => opts.onSelectRow());
           }
         }
         if (manageItems.length > 0) {
-          rows.push('<div class="menu-sep" role="separator"></div><div class="menu-section-label">Octo library</div>');
+          rows.push("<div class=\"menu-sep\" role=\"separator\"></div><div class=\"menu-section-label\">Octo库</div>");
           for (let idx = 0; idx < manageItems.length; idx += 1) {
             const [id, label, icon, handler, itemOpts] = manageItems[idx];
             if (itemOpts?.danger && idx > 0) {
-              rows.push('<div class="menu-sep" role="separator"></div>');
+              rows.push("<div class=\"menu-sep\" role=\"separator\"></div>");
             }
             addItem(id, label, icon, handler, itemOpts);
           }
@@ -11312,15 +11312,15 @@
       }
 
       menu.innerHTML = `
-        <div class="menu-head" aria-hidden="true">
-          ${headArt}
-          <span class="menu-head-text">
-            <span class="menu-head-name">${esc(headTitle)}</span>
-            ${headSub ? `<span class="menu-head-sub">${esc(headSub)}</span>` : ''}
-          </span>
-        </div>
-        <div class="menu-sep" role="separator"></div>
-        <div class="item-menu-list">${rows.join('')}</div>`;
+ <div class="menu-head" aria-hidden="true">
+ ${headArt}
+ <span class="menu-head-text">
+ <span class="menu-head-name">${esc(headTitle)}</span>
+${headSub ? `<span class="menu-head-sub">${esc(headSub)}</span>` : ''}
+</span>
+</div>
+ <div class="menu-sep" role="separator"></div>
+<div class="item-menu-list">${rows.join('')}</div>`;
       itemMenuState = { actions, triggerEl: opts.triggerEl || null };
       keepMenuPlace(menu, opts.triggerEl, {
         moved: again => {
@@ -11413,7 +11413,7 @@
       return engine.startSongRadio({
         seed,
         similarSeedId,
-        sourceName: sourceName || `${seed.title || 'Song'} radio`,
+        sourceName: sourceName || `${seed.title || 'Song'} 电台`,
         overridePercent: override,
         progressive: Boolean(ui.supportsRadioFollowUp),
       }).then(res => {
@@ -11457,24 +11457,24 @@
     function buildRadioMixPopoverShell(pop, mix, rs, pct, differs) {
       pop.dataset.sessionId = String(rs.id);
       pop.innerHTML = `
-        <div class="radio-mix-head">
-          <div>
-            <div class="radio-mix-title" data-rmp-title="1">${esc(rs.sourceName || 'Radio mix')}</div>
-            <div class="radio-mix-sub">This radio: <strong data-rmp-val="1">${pct}%</strong></div>
-          </div>
-          <button type="button" class="icon-btn-sm" data-rmp-close="1" aria-label="Close">
-            <svg class="ic"><use href="#pi-close"/></svg>
-          </button>
-        </div>
-        <div class="settings-slider-row">
-          <input type="range" class="range-bar" min="0" max="100" step="5" value="${pct}" data-rmp-slider="1" style="--range-pct:${pct}%" aria-label="This radio discovery percentage" />
-        </div>
-        <div class="radio-mode-pills" role="group" aria-label="Radio discovery presets">
-          ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pill${m.percent === pct ? ' active' : ''}" data-rmp-mode="${m.percent}" aria-pressed="${m.percent === pct}">${esc(m.label)} ${m.percent}%</button>`).join('')}
-        </div>
-        <div class="radio-ratio-copy" data-rmp-ratio="1">${esc(mix.discoveryRatioCopy(pct))}</div>
-        <div class="radio-shortfall-notice" role="status" data-rmp-notice="1"${rs.notice ? '' : ' hidden'}>${rs.notice ? esc(rs.notice) : ''}</div>
-        <button type="button" class="btn btn-sm radio-save-default-btn" data-rmp-save-default="1"${differs ? '' : ' hidden'}>Save as default (${pct}%)</button>`;
+<div class="radio-mix-head">
+<div>
+<div class="radio-mix-title" data-rmp-title="1">${esc(rs.sourceName || "电台混音")}</div>
+<div class="radio-mix-sub">这个电台：<strong data-rmp-val="1">${pct}%</strong></div>
+</div>
+<button type="button" class="icon-btn-sm" data-rmp-close="1" aria-label="关闭">
+ <svg class="ic"><use href="#pi-close"/></svg>
+</button>
+</div>
+<div class="settings-slider-row">
+ <input type="range" class="range-bar" min="0" max="100" step="5" value="${pct}" data-rmp-slider="1" style="--range-pct:${pct}%" aria-label="此电台发现比例" />
+</div>
+<div class="radio-mode-pills" role="group" aria-label="电台发现预设">
+${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pill${m.percent === pct ? ' active' : ''}" data-rmp-mode="${m.percent}" aria-pressed="${m.percent === pct}">${esc(m.label)} ${m.percent}%</button>`).join('')}
+ </div>
+ <div class="radio-ratio-copy" data-rmp-ratio="1">${esc(mix.discoveryRatioCopy(pct))}</div>
+ <div class="radio-shortfall-notice" role="status" data-rmp-notice="1"${rs.notice ? '' : ' hidden'}>${rs.notice ? esc(rs.notice) : ''}</div>
+<button type="button" class="btn btn-sm radio-save-default-btn" data-rmp-save-default="1"${differs ? '' : ' hidden'}>另存为默认(${pct}%)</button>`;
     }
 
     function renderRadioMixPopoverContent(snap) {
@@ -11498,7 +11498,7 @@
       }
 
       const titleEl = pop.querySelector('[data-rmp-title]');
-      if (titleEl) titleEl.textContent = rs.sourceName || 'Radio mix';
+      if (titleEl) titleEl.textContent = rs.sourceName || "电台混音";
 
       if (!rmpDragging && !rmpKeyStepping) {
         const slider = pop.querySelector('[data-rmp-slider]');
@@ -11533,7 +11533,7 @@
         const nextSaveHidden = !differs;
         if (saveBtn.hidden !== nextSaveHidden) layoutChanged = true;
         saveBtn.hidden = nextSaveHidden;
-        saveBtn.textContent = `Save as default (${pct}%)`;
+        saveBtn.textContent = `保存为默认值 (${pct}%)`;
       }
       if (layoutChanged && !pop.hidden) {
         clampPopoverToViewport(pop, getRadioMixTrigger(), 320);
@@ -11585,23 +11585,23 @@
         trackMenuTriggerEl = trigger;
         trackMenuSongIdx = songIdx;
         menu.innerHTML = `
-          <button type="button" class="menu-item" role="menuitem" data-tm-action="radio">
-            <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg><span>Start radio</span>
-          </button>
-          ${ui.supportsRadioDiscovery ? `
-          <button type="button" class="menu-item" role="menuitem" data-tm-action="discoveryRadio">
-            <svg class="ic" aria-hidden="true"><use href="#pi-signal"/></svg><span>Discovery radio</span>
-          </button>` : ''}
-          <div class="menu-sep" role="separator"></div>
-          <button type="button" class="menu-item" role="menuitem" data-tm-action="playNext">
-            <svg class="ic" aria-hidden="true"><use href="#pi-queue"/></svg><span>Play next</span>
-          </button>
-          <button type="button" class="menu-item" role="menuitem" data-tm-action="enqueue">
-            <svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg><span>Add to queue</span>
-          </button>
-          <button type="button" class="menu-item" role="menuitem" data-tm-action="playlist">
-            <svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg><span>Add to playlist</span>
-          </button>`;
+ <button type="button" class="menu-item" role="menuitem" data-tm-action="radio">
+ <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg><span>启动电台</span>
+</button>
+ ${ui.supportsRadioDiscovery ? `
+ <button type="button" class="menu-item" role="menuitem" data-tm-action="discoveryRadio">
+<svg class="ic" aria-hidden="true"><use href="#pi-signal"/></svg><span>探索电台</span>
+</button>` : ''}
+<div class="menu-sep" role="separator"></div>
+<button type="button" class="menu-item" role="menuitem" data-tm-action="playNext">
+<svg class="ic" aria-hidden="true"><use href="#pi-queue"/></svg><span>播放下一个</span>
+ </button>
+ <button type="button" class="menu-item" role="menuitem" data-tm-action="enqueue">
+<svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg><span>添加到队列</span>
+ </button>
+ <button type="button" class="menu-item" role="menuitem" data-tm-action="playlist">
+<svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg><span>添加到播放列表</span>
+</button>`;
         menu.hidden = false;
         if (ui.backLayers) openBackLayer('track-action-menu');
         clampPopoverToViewport(menu, trigger, 232);
@@ -11650,7 +11650,7 @@
       if (ev.target.closest('[data-rmp-save-default]')) {
         const saved = engine.saveRadioSessionAsDefault();
         if (saved !== null) {
-          toast(`Saved ${saved}% as default radio discovery.`);
+          toast(`已将 ${saved}% 保存为默认电台发现。`);
           $('radio-mix-popover')?.querySelector('[data-rmp-slider]')?.focus();
         }
       }
@@ -11722,13 +11722,13 @@
       setTrackMenuOpen(false);
       if (!song) return;
       if (action === 'radio' || action === 'discoveryRadio') {
-        startQuickRadio(song, `${song.title} radio`, action === 'discoveryRadio');
+        startQuickRadio(song, `${song.title} 电台`, action === 'discoveryRadio');
       } else if (action === 'playNext') {
         engine.playNext(song);
-        toast(`Playing "${song.title}" next${onDevice()}`, 'info', queueNote({ track: song }));
+        toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song }));
       } else if (action === 'enqueue') {
         engine.enqueue([song]);
-        toast(`Added "${song.title}" to queue${onDevice()}`, 'info', queueNote({ track: song }));
+        toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
       } else if (action === 'playlist') {
         openAddToPlaylistModal(song.id);
       }
@@ -11752,7 +11752,7 @@
       const btn = $('btn-sidebar-rail');
       if (btn) {
         btn.setAttribute('aria-pressed', String(rail));
-        const label = rail ? 'Expand sidebar' : 'Collapse sidebar';
+        const label = rail ? "展开 sidebar" : "折叠 sidebar";
         btn.setAttribute('aria-label', label);
         btn.title = label;
       }
@@ -11900,11 +11900,11 @@
       if (!items.length) {
         cmdPalette.activeIdx = -1;
         if (cmdPalette.searching) {
-          list.innerHTML = '<div class="cmd-palette-empty" role="status" aria-live="polite">Searching library...</div>';
+          list.innerHTML = "<div class=\"cmd-palette-empty\" role=\"status\" aria-live=\"polite\">正在搜索库...</div>";
         } else if (cmdPalette.searchError) {
           list.innerHTML = `<div class="cmd-palette-empty is-error" role="alert">${esc(cmdPalette.searchError)}</div>`;
         } else {
-          list.innerHTML = `<div class="cmd-palette-empty">No matches for "${esc(cmdPalette.query)}".</div>`;
+          list.innerHTML = `<div class="cmd-palette-empty">“${esc(cmdPalette.query)}”没有匹配项。</div>`;
         }
         $('cmd-palette-input')?.removeAttribute('aria-activedescendant');
         return;
@@ -12015,7 +12015,7 @@
           if (prefs?.setDevice) prefs.setDevice({ theme: item.value });
           else applyAppearancePrefs({ theme: item.value });
           const label = item.value === 'oled' ? 'OLED' : (item.value === 'daylight' ? 'Daylight' : 'Dark');
-          toast(`Switched theme to ${label}.`);
+          toast(`将主题切换为 ${label}。`);
         } else if (item.action === 'admin') {
           window.location.href = adminHref();
         }
@@ -12089,7 +12089,7 @@
           if (seq !== cmdPalette.reqSeq || !isCommandPaletteOpen()) return;
           cmdPalette.searching = false;
           const msg = String(err?.message || '').trim();
-          cmdPalette.searchError = msg ? `Could not search library: ${msg}` : 'Could not search library right now.';
+          cmdPalette.searchError = msg ? `无法搜索库：${msg}` : "现在无法搜索库。";
           renderCommandPalette();
         }
       }, 160);
@@ -12191,7 +12191,7 @@
     });
 
     const SIDEBAR_ROUTES = new Set(['home', 'songs', 'albums', 'artists', 'genres', 'playlists', 'favorites', 'recent', 'explore', 'attention', 'trash', 'wanted']);
-    doc.querySelectorAll('.nav-item, .mobile-tab').forEach(btn => {
+    doc.querySelectorAll(".nav-item、.mobile-tab").forEach(btn => {
       btn.addEventListener('click', () => {
         const v = btn.dataset.view;
         if (SIDEBAR_ROUTES.has(v)) navigateRoute({ name: v });
@@ -12425,14 +12425,14 @@
       if (ev.target.closest('[data-enqueue-detail]') && ui.detailSongs.length) {
         const slice = ui.detailSongs.length > SONGS_QUEUE_CAP ? ui.detailSongs.slice(0, SONGS_QUEUE_CAP) : ui.detailSongs;
         engine.enqueue(slice);
-        toast(`Added ${slice.length} tracks to queue${onDevice()}`, 'info', queueNote());
+        toast(`将 ${slice.length} 曲目添加到队列 ${onDevice()}`, 'info', queueNote());
         return;
       }
       const albumRadioBtn = ev.target.closest('[data-album-radio], [data-album-discovery-radio]');
       if (albumRadioBtn && ui.detailSongs.length) {
         const isDiscovery = albumRadioBtn.hasAttribute('data-album-discovery-radio');
         const label = albumRadioBtn.dataset.albumDiscoveryRadio || albumRadioBtn.dataset.albumRadio || 'Album';
-        startQuickRadio(ui.detailSongs[0], `${label} radio`, isDiscovery);
+        startQuickRadio(ui.detailSongs[0], `${label} 电台`, isDiscovery);
         return;
       }
       const artistRadioBtn = ev.target.closest('[data-artist-radio], [data-artist-discovery-radio]');
@@ -12446,12 +12446,12 @@
             const alb = await client.getAlbum(firstAlbumId);
             const seed = (alb?.song || [])[0];
             if (seed) {
-              startQuickRadio(seed, `${artistName} radio`, isDiscovery, artistId);
+              startQuickRadio(seed, `${artistName} 电台`, isDiscovery, artistId);
             } else {
-              toast('No songs found to start radio.', 'error');
+              toast("找不到可启动电台的歌曲。", 'error');
             }
           } catch (err) {
-            toast(err.message || 'Could not start artist radio.', 'error');
+            toast(err.message || "无法启动艺人电台。", 'error');
           }
         }
         return;
@@ -12529,7 +12529,7 @@
       if (nextBtn) {
         ev.stopPropagation();
         const song = ui.detailSongs[Number(nextBtn.dataset.playNext)];
-        if (song) { engine.playNext(song); toast(`Playing "${song.title}" next${onDevice()}`, 'info', queueNote({ track: song })); }
+        if (song) { engine.playNext(song); toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song })); }
         return;
       }
       const trackMenuBtn = ev.target.closest('[data-track-menu]');
@@ -12565,10 +12565,10 @@
         const clickMode = prefs?.getUser?.().defaultTrackClick || 'playQueue';
         if (clickMode === 'playNext' && song) {
           engine.playNext(song);
-          toast(`Playing "${song.title}" next${onDevice()}`, 'info', queueNote({ track: song }));
+          toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song }));
         } else if (clickMode === 'enqueue' && song) {
           engine.enqueue([song]);
-          toast(`Added "${song.title}" to queue${onDevice()}`, 'info', queueNote({ track: song }));
+          toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
         } else if (clickMode === 'playKeep' && song) {
           const snap = engine.getSnapshot();
           if (!snap.queue.length) engine.playTracks([song], 0);
@@ -12613,7 +12613,7 @@
           || (albumId ? {
             id: albumId,
             name: albumCard.querySelector('.album-card-title, .feature-title')?.textContent?.trim() || 'Album',
-            artist: albumCard.querySelector('.album-card-sub, .feature-sub')?.textContent?.trim() || '',
+            artist: albumCard.querySelector(".album-card-sub、.feature-sub")?.textContent?.trim() || '',
           } : null);
         if (album) openItemContextMenu({ kind: 'album', item: album, anchor, triggerEl: albumCard });
         return;
@@ -12636,7 +12636,7 @@
     $('main-stage')?.addEventListener('keydown', ev => {
       if (ev.key !== 'Enter' && ev.key !== ' ') return;
       if (ev.target.closest('button, a, input, select')) return;
-      const target = ev.target.closest('.album-card, .artist-card, .feature-tile, .track-row');
+      const target = ev.target.closest(".album-card、.artist-card、.feature-tile、.track-row");
       if (target) {
         ev.preventDefault();
         target.click();
@@ -12680,7 +12680,7 @@
       else toggleStarSong(t.id, Boolean(t.starred));
     });
     function syncDurationToggleTitles() {
-      const label = ui.showRemaining ? 'Show song length' : 'Show time left';
+      const label = ui.showRemaining ? "显示歌曲长度" : "显示剩余时间";
       if ($('dock-duration')) $('dock-duration').title = label;
       if ($('imm-duration')) $('imm-duration').title = label;
     }
@@ -12742,12 +12742,12 @@
     $('queue-clear-btn')?.addEventListener('click', clearQueueWithUndo);
     $('queue-save-btn')?.addEventListener('click', () => {
       const ids = engine.getSnapshot().queue.map(t => t.id).filter(Boolean);
-      if (!ids.length) { toast('Queue is empty.'); return; }
+      if (!ids.length) { toast("队列是空的。"); return; }
       openCreatePlaylistModal(ids);
     });
     $('queue-autoradio-toggle')?.addEventListener('change', ev => {
       prefs?.setUser?.({ autoRadio: ev.target.checked });
-      toast(`Endless Auto-Radio ${ev.target.checked ? 'enabled' : 'paused'}.`);
+      toast(`自动电台已${ev.target.checked ? '开启' : '暂停'}。`);
     });
     doc.querySelectorAll('.queue-tab').forEach(tabBtn => {
       tabBtn.addEventListener('click', () => {
@@ -13188,12 +13188,12 @@
       } catch (err) {
         if (isSubsonicAuthError(err)) {
           client.signOut();
-          showAuthScreen('Your previous session expired. Sign in again to continue.');
+          showAuthScreen("你的上一个会话已过期。重新登录以继续。");
           return;
         }
         showShell();
         setError(
-          err?.message || 'Could not reach your Octo server. Your sign-in is still saved.',
+          err?.message || "无法到达你的 Octo 服务器。你的登录信息仍会保存。",
           () => bootSession(),
         );
       }

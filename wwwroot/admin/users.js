@@ -7,7 +7,7 @@
   const API = '/api/admin/accounts';
   const LIBRARIES_API = '/api/admin/libraries';
   const MIN_PASSWORD_LEN = 8;
-  const NO_ANSWER = 'Octo did not answer. Try again in a moment.';
+  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
 
   const DEFAULT_ROLES = {
     downloadRole: true,
@@ -72,18 +72,18 @@
   function validatePasswordPair(pass, confirm) {
     const p = String(pass ?? '');
     const c = String(confirm ?? '');
-    if (!p) return { ok: false, state: 'idle', message: `Use at least ${MIN_PASSWORD_LEN} characters.` };
+    if (!p) return { ok: false, state: 'idle', message: `至少使用 ${MIN_PASSWORD_LEN} 个字符。` };
     if (p.length < MIN_PASSWORD_LEN) {
       const left = MIN_PASSWORD_LEN - p.length;
       return {
         ok: false,
         state: 'warn',
-        message: `${left} more ${left === 1 ? 'character' : 'characters'} needed (minimum ${MIN_PASSWORD_LEN}).`,
+        message: `需要 ${left} 更多 ${left === 1 ? 'character' : 'characters'}（最少 ${MIN_PASSWORD_LEN}）。`,
       };
     }
-    if (!c) return { ok: false, state: 'idle', message: 'Confirm the password to continue.' };
-    if (p !== c) return { ok: false, state: 'warn', message: 'Passwords do not match.' };
-    return { ok: true, state: 'ok', message: 'Password looks good.' };
+    if (!c) return { ok: false, state: 'idle', message: "确认密码以继续。" };
+    if (p !== c) return { ok: false, state: 'warn', message: "密码不匹配。" };
+    return { ok: true, state: 'ok', message: "密码看起来不错。" };
   }
 
   function renderModeBanner(payload) {
@@ -93,19 +93,19 @@
     if (mode === 'octo' && users.length === 0) {
       return {
         warn: true,
-        html: '<div class="users-mode-banner-text">'
-          + '<svg class="icon" aria-hidden="true"><use href="#i-warning-circle-fill"/></svg>'
-          + '<span><strong>No owner account yet.</strong> Create your first Octo administrator account so apps and this dashboard can sign in.</span>'
+        html: "<div class=\"users-mode-banner-text\">"
+          + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-warning-circle-fill\"/></svg>"
+          + "<span><strong>尚无所有者账户。</strong> 创建你的第一个 Octo 管理员账户，以便应用程序和此仪表板可以登录。</span>"
           + '</div>'
-          + '<button type="button" class="btn btn-primary btn-sm" data-users-action="open-create">Create owner account</button>',
+          + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建所有者账户</button>",
       };
     }
     if (mode === 'navidrome') {
       return {
         warn: false,
-        html: '<div class="users-mode-banner-text">'
-          + '<svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg>'
-          + '<span>Octo is currently running in <strong>Navidrome mode</strong>. Accounts created here are saved in Octo\'s encrypted store and are ready whenever you switch to Octo mode.</span>'
+        html: "<div class=\"users-mode-banner-text\">"
+          + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-info-fill\"/></svg>"
+          + "<span>Octo 当前正在 <strong>Navidrome 模式 </strong> 下运行。此处创建的账户保存在 Octo 的加密存储中，并且每当你切换到 Octo 模式时即可使用。</span>"
           + '</div>',
       };
     }
@@ -117,11 +117,11 @@
     const total = list.length;
     const admins = countActiveAdmins(list);
     const keys = list.reduce((sum, u) => sum + (Number(u.apiKeyCount) || 0), 0);
-    return '<div class="users-stat"><span class="users-stat-label">Total accounts</span>'
+    return "<div class=\"users-stat\"><span class=\"users-stat-label\">账户总数</span>"
       + `<span class="users-stat-value">${esc(total)}</span></div>`
-      + '<div class="users-stat"><span class="users-stat-label">Active admins</span>'
+      + "<div class=\"users-stat\"><span class=\"users-stat-label\">活跃管理员</span>"
       + `<span class="users-stat-value">${esc(admins)}</span></div>`
-      + '<div class="users-stat"><span class="users-stat-label">Active API keys</span>'
+      + "<div class=\"users-stat\"><span class=\"users-stat-label\">有效 API 密钥</span>"
       + `<span class="users-stat-value">${esc(keys)}</span></div>`;
   }
 
@@ -132,70 +132,70 @@
   function libraryWords(user, libs) {
     const all = libraryList(libs);
     if (all.length < 2) return '';
-    if (user?.isAdmin) return 'Every library';
+    if (user?.isAdmin) return "每个曲库";
     const ids = Array.isArray(user?.libraryIds) ? user.libraryIds.map(Number) : [];
     const names = all.filter(lib => ids.includes(Number(lib.id))).map(lib => lib.name);
-    if (!names.length) return 'No libraries';
-    if (names.length === all.length) return 'Every library';
-    return names.length === 1 ? `Library: ${names[0]}` : `Libraries: ${names.join(', ')}`;
+    if (!names.length) return "没有曲库";
+    if (names.length === all.length) return "每个曲库";
+    return names.length === 1 ? `库：${names[0]}` : `曲库：${names.join(', ')}`;
   }
 
   function renderLibraryPicker(opts) {
     const all = libraryList(opts?.libs);
     if (all.length < 2) return '';
-    const head = '<div class="users-libs-head"><span class="users-switch-title">Libraries</span>';
+    const head = "<div class=\"users-libs-head\"><span class=\"users-switch-title\">库</span>";
     if (opts.isAdmin) {
-      return `${head}<span class="users-switch-desc">Admins can play every library.</span></div>`;
+      return `${head}<span class="users-switch-desc">管理员可以播放每个库。</span></div>`;
     }
     if (opts.family) {
       const names = all.filter(lib => (opts.chosen || []).map(Number).includes(Number(lib.id))).map(lib => lib.name);
-      return `${head}<span class="users-switch-desc">${esc(opts.username || 'This person')} is in your Family, so their libraries are set on the Family page.</span></div>`
-        + `<div class="users-libs-now">${esc(names.join(', ') || 'No libraries')}</div>`;
+      return `${head}<span class="users-switch-desc">${esc(opts.username || "这个人")} 在你的家庭中，因此他们的曲库在家庭页面上设置。</span></div>`
+        + `<div class="users-libs-now">${esc(names.join(', ') || "没有曲库")}</div>`;
     }
     const chosen = (opts.chosen || []).map(Number);
     const boxes = all.map(lib => {
-      const kind = lib.kind === 'main' ? 'Music folder' : lib.kind === 'member' ? (lib.owner ? `Family: ${lib.owner}` : 'Family') : '';
-      return '<label class="users-lib-check">'
+      const kind = lib.kind === 'main' ? "音乐文件夹" : lib.kind === 'member' ? (lib.owner ? `家庭：${lib.owner}` : 'Family') : '';
+      return "<label class=\"users-lib-check\">"
         + `<input type="checkbox" data-lib-pick="${esc(lib.id)}"${chosen.includes(Number(lib.id)) ? ' checked' : ''} />`
         + `<span class="users-lib-name">${esc(lib.name)}</span>`
         + (kind ? `<span class="users-lib-kind">${esc(kind)}</span>` : '')
         + '</label>';
     }).join('');
-    return `${head}<span class="users-switch-desc">What this person sees in their apps. Pick at least one.</span></div>`
+    return `${head}<span class="users-switch-desc">此人在他们的应用中看到的内容。至少选择一个。</span></div>`
       + `<div class="users-libs-grid">${boxes}</div>`;
   }
 
   function renderUsersList(users, libs, familyUserIds = []) {
     const list = Array.isArray(users) ? users : [];
     if (!list.length) {
-      return '<div class="users-empty">'
-        + '<div class="users-empty-title">No Octo accounts yet</div>'
-        + '<div>Add an account to sign in from Subsonic apps, generate OpenSubsonic API keys, or manage this server in Octo mode.</div>'
-        + '<button type="button" class="btn btn-primary btn-sm" data-users-action="open-create">Create first user</button>'
+      return "<div class=\"users-empty\">"
+        + "<div class=\"users-empty-title\">还没有Octo账户</div>"
+        + "<div>添加账户以从 Subsonic 应用程序登录、生成 OpenSubsonic API 密钥或以 Octo 模式管理此服务器。</div>"
+        + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建第一个用户</button>"
         + '</div>';
     }
     const rows = list.map(user => {
       const display = (user.displayName || '').trim() || user.username;
       const lastAdmin = isLastActiveAdmin(user, list);
-      const familyPill = familyUserIds.includes(user.id) ? '<span class="users-pill">Family</span>' : '';
+      const familyPill = familyUserIds.includes(user.id) ? "<span class=\"users-pill\">家庭</span>" : '';
       const rolePill = user.isAdmin
-        ? `<span class="users-pill admin">Admin</span>${familyPill}`
-        : familyPill || '<span class="users-pill">Listener</span>';
+        ? `<span class="users-pill admin">管理员</span>${familyPill}`
+        : familyPill || "<span class=\"users-pill\">监听器</span>";
       const disabledPill = user.disabled
-        ? '<span class="users-pill disabled">Disabled</span>'
+        ? "<span class=\"users-pill disabled\">已禁用</span>"
         : '';
       const emailPart = user.email ? `<span>${esc(user.email)}</span>` : '';
-      const keyPart = plural(Number(user.apiKeyCount) || 0, 'API key');
-      const loginPart = user.lastLoginUtc ? `Last sign-in ${formatUtc(user.lastLoginUtc)}` : 'Never signed in';
+      const keyPart = plural(Number(user.apiKeyCount) || 0, "API密钥");
+      const loginPart = user.lastLoginUtc ? `上次登录 ${formatUtc(user.lastLoginUtc)}` : "从未登录过";
       const libWords = libraryWords(user, libs);
       const libPart = libWords ? `<span class="users-libs-meta">${esc(libWords)}</span>` : '';
-      const deleteTitle = lastAdmin ? ' title="Cannot delete the last active administrator"' : '';
+      const deleteTitle = lastAdmin ? " title=\"无法删除最后一个活动管理员\"" : '';
 
       return `<li class="users-row${user.disabled ? ' is-disabled' : ''}" data-user-id="${esc(user.id)}">`
-        + '<div class="users-identity">'
+        + "<div class=\"users-identity\">"
         + `<span class="users-avatar${user.isAdmin ? ' is-admin' : ''}" aria-hidden="true">${esc(initials(user))}</span>`
-        + '<div class="users-who">'
-        + '<div class="users-name-line">'
+        + "<div class=\"users-who\">"
+        + "<div class=\"users-name-line\">"
         + `<span class="users-display-name">${esc(display)}</span>`
         + `<span class="users-handle">@${esc(user.username)}</span>`
         + rolePill
@@ -204,11 +204,11 @@
         + `<div class="users-meta-line">${emailPart}${libPart}<span>${esc(keyPart)}</span><span>${esc(loginPart)}</span></div>`
         + '</div>'
         + '</div>'
-        + '<div class="users-row-actions">'
-        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="edit" data-user-id="${esc(user.id)}">Edit</button>`
-        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="keys" data-user-id="${esc(user.id)}">API keys</button>`
-        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="password" data-user-id="${esc(user.id)}">Password</button>`
-        + `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-users-action="delete" data-user-id="${esc(user.id)}"${lastAdmin ? ' disabled' : ''}${deleteTitle}>Delete</button>`
+        + "<div class=\"users-row-actions\">"
+        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="edit" data-user-id="${esc(user.id)}">编辑</button>`
+        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="keys" data-user-id="${esc(user.id)}">API 密钥</button>`
+        + `<button type="button" class="btn btn-ghost btn-sm" data-users-action="password" data-user-id="${esc(user.id)}">密码</button>`
+        + `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-users-action="delete" data-user-id="${esc(user.id)}"${lastAdmin ? ' disabled' : ''}${deleteTitle}>删除</button>`
         + '</div>'
         + '</li>';
     }).join('');
@@ -218,21 +218,21 @@
   function renderApiKeysList(keys) {
     const list = Array.isArray(keys) ? keys : [];
     if (!list.length) {
-      return '<div class="users-key-empty">No API keys created for this user yet.</div>';
+      return "<div class=\"users-key-empty\">尚未为此用户创建 API 密钥。</div>";
     }
     const items = list.map(k => {
       const revoked = Boolean(k.revokedUtc);
       const meta = revoked
-        ? `${k.keyPrefix}… · Revoked ${formatUtc(k.revokedUtc)}`
-        : `${k.keyPrefix}… · Created ${formatUtc(k.createdUtc)}${k.lastUsedUtc ? ` · Last used ${formatUtc(k.lastUsedUtc)}` : ' · Never used'}`;
+        ? `${k.keyPrefix}…·撤销${formatUtc(k.revokedUtc)}`
+        : `${k.keyPrefix}…·已创建${formatUtc(k.createdUtc)}${k.lastUsedUtc ? ` · 最后使用${formatUtc(k.lastUsedUtc)}` : " · 从未使用过"}`;
       return `<li class="users-key-row${revoked ? ' revoked' : ''}">`
-        + '<div class="users-key-main">'
-        + `<span class="users-key-label">${esc(k.label || 'API key')}</span>`
+        + "<div class=\"users-key-main\">"
+        + `<span class="users-key-label">${esc(k.label || "API密钥")}</span>`
         + `<span class="users-key-meta">${esc(meta)}</span>`
         + '</div>'
         + (revoked
-          ? '<span class="users-pill disabled">Revoked</span>'
-          : `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-key-revoke="${esc(k.id)}">Revoke</button>`)
+          ? "<span class=\"users-pill disabled\">已撤销</span>"
+          : `<button type="button" class="btn btn-ghost btn-danger btn-sm" data-key-revoke="${esc(k.id)}">撤销</button>`)
         + '</li>';
     }).join('');
     return `<ul class="users-key-list">${items}</ul>`;
@@ -417,9 +417,9 @@
     function openCreateModal() {
       editingUserId = null;
       const title = byId('ue-title');
-      if (title) title.textContent = 'Create user';
+      if (title) title.textContent = "创建用户";
       const saveBtn = byId('ue-submit');
-      if (saveBtn) saveBtn.textContent = 'Create user';
+      if (saveBtn) saveBtn.textContent = "创建用户";
       const userEl = byId('ue-username');
       if (userEl) { userEl.value = ''; userEl.disabled = false; }
       if (byId('ue-display-name')) byId('ue-display-name').value = '';
@@ -433,7 +433,7 @@
         adminEl.checked = (payload.users || []).length === 0;
         adminEl.disabled = false;
       }
-      if (byId('ue-admin-note')) byId('ue-admin-note').textContent = 'Can sign in to this dashboard, manage users, and run library actions.';
+      if (byId('ue-admin-note')) byId('ue-admin-note').textContent = "可以登录此仪表板、管理用户并运行库操作。";
       if (byId('ue-error')) byId('ue-error').textContent = '';
       fillRolesInForm(DEFAULT_ROLES);
       drawLibraryPicker(libs?.sharedIds || []);
@@ -447,9 +447,9 @@
       editingUserId = user.id;
       const lastAdmin = isLastActiveAdmin(user, payload.users);
       const title = byId('ue-title');
-      if (title) title.textContent = `Edit ${user.username}`;
+      if (title) title.textContent = `编辑${user.username}`;
       const saveBtn = byId('ue-submit');
-      if (saveBtn) saveBtn.textContent = 'Save changes';
+      if (saveBtn) saveBtn.textContent = "保存更改";
       const userEl = byId('ue-username');
       if (userEl) { userEl.value = user.username; userEl.disabled = true; }
       if (byId('ue-display-name')) byId('ue-display-name').value = user.displayName || '';
@@ -468,8 +468,8 @@
       }
       if (byId('ue-admin-note')) {
         byId('ue-admin-note').textContent = lastAdmin
-          ? 'This is the last active administrator and cannot be demoted or disabled.'
-          : 'Can sign in to this dashboard, manage users, and run library actions.';
+          ? "这是最后一位活跃管理员，无法降级或禁用。"
+          : "可以登录此仪表板、管理用户并运行库操作。";
       }
       if (byId('ue-error')) byId('ue-error').textContent = '';
       fillRolesInForm(user.roles);
@@ -485,7 +485,7 @@
       const sendsLibraries = pickerSends();
       const libraryIds = sendsLibraries ? pickerChosen() : null;
       if (sendsLibraries && !libraryIds.length) {
-        if (errEl) errEl.textContent = 'Pick at least one library this person can play.';
+        if (errEl) errEl.textContent = "至少选择一个此人可以播放的库。";
         return;
       }
       const withLibraries = body => (libraryIds ? { ...body, libraryIds } : body);
@@ -497,7 +497,7 @@
           const pass = byId('ue-pass')?.value || '';
           const confirm = byId('ue-pass-confirm')?.value || '';
           if (!username) {
-            if (errEl) errEl.textContent = 'Username is required.';
+            if (errEl) errEl.textContent = "需要用户名。";
             return;
           }
           const check = validatePasswordPair(pass, confirm);
@@ -523,7 +523,7 @@
             return;
           }
           closeModal('user-editor-modal');
-          deps.toast?.(`Created account ${data.user?.username || username}.`, 'ok');
+          deps.toast?.(`已创建账户 ${data.user?.username || username}。`, 'ok');
           await refresh();
         } else {
           const r = await deps.api(`${API}/${encodeURIComponent(editingUserId)}`, {
@@ -543,7 +543,7 @@
             return;
           }
           closeModal('user-editor-modal');
-          deps.toast?.(`Updated ${data.user?.username || 'account'}.`, 'ok');
+          deps.toast?.(`更新了${data.user?.username || 'account'}。`, 'ok');
           await refresh();
         }
       } catch {
@@ -557,7 +557,7 @@
       const user = findUser(userId);
       if (!user) return;
       passwordUserId = user.id;
-      if (byId('up-title')) byId('up-title').textContent = `Reset password for ${user.username}`;
+      if (byId('up-title')) byId('up-title').textContent = `重置 ${user.username} 的密码`;
       if (byId('up-pass')) byId('up-pass').value = '';
       if (byId('up-confirm')) byId('up-confirm').value = '';
       if (byId('up-error')) byId('up-error').textContent = '';
@@ -602,7 +602,7 @@
           return;
         }
         closeModal('user-password-modal');
-        deps.toast?.('Password updated and existing sessions signed out.', 'ok');
+        deps.toast?.("密码已更新，现有会话已注销。", 'ok');
       } catch {
         if (errEl) errEl.textContent = NO_ANSWER;
       } finally {
@@ -615,9 +615,9 @@
       if (!user || isLastActiveAdmin(user, payload.users)) return;
       if (typeof deps.confirm === 'function') {
         const ok = await deps.confirm(
-          `Delete ${user.username}?`,
-          'This removes the account and revokes all of its API keys and active sessions. This cannot be undone.',
-          'Delete account',
+          `删除${user.username}？`,
+          "这将删除该账户并撤销其所有 API 密钥和活动会话。此操作无法撤消。",
+          "删除账户",
           true
         );
         if (!ok) return;
@@ -629,7 +629,7 @@
           deps.toast?.(data.error || NO_ANSWER, 'error');
           return;
         }
-        deps.toast?.(`Deleted ${user.username}.`, 'ok');
+        deps.toast?.(`已删除${user.username}。`, 'ok');
         await refresh();
       } catch {
         deps.toast?.(NO_ANSWER, 'error');
@@ -641,12 +641,12 @@
       if (reveal) {
         if (revealedKey) {
           reveal.hidden = false;
-          reveal.innerHTML = '<div class="users-key-reveal-head">New API key created</div>'
-            + '<div class="users-key-reveal-box">'
+          reveal.innerHTML = "<div class=\"users-key-reveal-head\">已创建新 API 密钥</div>"
+            + "<div class=\"users-key-reveal-box\">"
             + `<code id="uk-raw-code">${esc(revealedKey.rawKey)}</code>`
-            + '<button type="button" class="btn btn-ghost btn-sm" data-key-copy="1">Copy</button>'
+            + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-key-copy=\"1\">复制</button>"
             + '</div>'
-            + '<div class="users-hint">Copy this key now. Octo only stores its hash and will never show it again.</div>';
+            + "<div class=\"users-hint\">立即复制此密钥。 Octo 只存储其哈希值，并且不会再显示它。</div>";
         } else {
           reveal.hidden = true;
           reveal.innerHTML = '';
@@ -672,7 +672,7 @@
       keysUserId = user.id;
       currentKeys = [];
       revealedKey = null;
-      if (byId('uk-title')) byId('uk-title').textContent = `API keys for ${user.username}`;
+      if (byId('uk-title')) byId('uk-title').textContent = `${user.username} 的 API 密钥`;
       if (byId('uk-label')) byId('uk-label').value = '';
       if (byId('uk-error')) byId('uk-error').textContent = '';
       drawKeysModal();
@@ -687,7 +687,7 @@
       if (errEl) errEl.textContent = '';
       const label = (byId('uk-label')?.value || '').trim();
       if (!label) {
-        if (errEl) errEl.textContent = 'Enter a short label for this key (for example, Symfonium on phone).';
+        if (errEl) errEl.textContent = "输入此键的短标签（例如，电话上的 Symfonium）。";
         return;
       }
       try {
@@ -721,7 +721,7 @@
           deps.toast?.(NO_ANSWER, 'error');
           return;
         }
-        deps.toast?.('API key revoked.', 'ok');
+        deps.toast?.("API 密钥已撤销。", 'ok');
         await loadApiKeys(keysUserId);
         await refresh();
       } catch {
@@ -736,7 +736,7 @@
       btn.addEventListener('click', () => {
         const showing = input.type === 'text';
         input.type = showing ? 'password' : 'text';
-        btn.textContent = showing ? 'Show' : 'Hide';
+        btn.textContent = showing ? '显示' : '隐藏';
         btn.setAttribute('aria-pressed', showing ? 'false' : 'true');
       });
     }
@@ -789,9 +789,9 @@
       if (copyBtn && revealedKey?.rawKey) {
         try {
           await deps.copyText?.(revealedKey.rawKey);
-          deps.toast?.('API key copied.', 'ok');
+          deps.toast?.("API 密钥已复制。", 'ok');
         } catch {
-          deps.toast?.('Could not copy to clipboard.', 'error');
+          deps.toast?.("无法复制到剪贴板。", 'error');
         }
         return;
       }

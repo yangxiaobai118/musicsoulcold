@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n-surface="player" data-i18n-lang="en">
+<html lang="zh" data-i18n-surface="player" data-i18n-lang="zh">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0c0d" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Octo" />
-  <title>Octo</title>
+  <meta name="apple-mobile-web-app-title" content="Soulcold" />
+  <title>Soulcold</title>
   <link rel="icon" type="image/png" href="/Assets/octo_logo.png" />
   <link rel="apple-touch-icon" href="/Assets/octo_logo.png" />
   <link rel="manifest" href="/player/manifest.webmanifest" />
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="/brand/signin-light.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-stage">Skip to content</a>
+  <a class="skip-link" href="#main-stage">跳至内容</a>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <!-- Atmosphere: the playing cover's light pooling in from the top, veiled into the page -->
   <div class="ambient" aria-hidden="true">
@@ -112,70 +112,70 @@
   <div class="auth-screen hz" id="auth-screen" hidden>
     <div class="hz-scene" aria-hidden="true"><div class="hz-sky"></div><div class="hz-bloom"></div><div class="hz-planet"></div><div class="hz-rim"></div><div class="hz-sweep"></div><div class="hz-mark"></div></div>
     <main class="hz-stack">
-      <h1 class="hz-title" id="auth-title" tabindex="-1">Welcome to Octo</h1>
-      <p class="hz-sub" id="auth-where">Sign in to your music</p>
-      <a class="hz-go hz-solo" id="auth-setup" href="/admin" hidden>Create the first admin</a>
+      <h1 class="hz-title" id="auth-title" tabindex="-1">欢迎来到Octo</h1>
+      <p class="hz-sub" id="auth-where">登录你的音乐</p>
+      <a class="hz-go hz-solo" id="auth-setup" href="/admin" hidden>创建第一个管理员</a>
       <form class="hz-form" id="auth-form" novalidate>
         <div class="hz-fields hz-group" id="auth-pass-fields">
           <div class="hz-row" data-glyph="user">
-            <label for="auth-user">Username</label>
+            <label for="auth-user">用户名</label>
             <input type="text" id="auth-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=" " />
           </div>
           <div class="hz-row" data-glyph="lock">
-            <label for="auth-pass">Password</label>
+            <label for="auth-pass">密码</label>
             <input type="password" id="auth-pass" name="password" autocomplete="current-password" placeholder=" " />
-            <button type="button" class="hz-eye" data-hz-eye="password" aria-label="Show password" aria-pressed="false" aria-controls="auth-pass"></button>
+            <button type="button" class="hz-eye" data-hz-eye="password" aria-label="显示密码" aria-pressed="false" aria-controls="auth-pass"></button>
           </div>
         </div>
         <div class="hz-fields hz-group" id="auth-key-fields" hidden>
-          <p class="hz-row hz-note" data-glyph="info">An OpenSubsonic API key signs you in on its own, with no username.</p>
+          <p class="hz-row hz-note" data-glyph="info">OpenSubsonic API 密钥可自行登录，无需用户名。</p>
           <div class="hz-row" data-glyph="key">
-            <label for="auth-apikey">API key</label>
+            <label for="auth-apikey">API密钥</label>
             <input type="password" id="auth-apikey" autocomplete="off" placeholder=" " />
-            <button type="button" class="hz-eye" data-hz-eye="API key" aria-label="Show API key" aria-pressed="false" aria-controls="auth-apikey"></button>
+            <button type="button" class="hz-eye" data-hz-eye="API key" aria-label="显示 API 密钥" aria-pressed="false" aria-controls="auth-apikey"></button>
           </div>
         </div>
         <p class="hz-error" id="auth-error" role="alert" hidden></p>
-        <button type="submit" class="hz-go" id="auth-submit">Sign in</button>
-        <button type="button" class="hz-quiet" id="auth-mode-key">Use an API key instead</button>
-        <button type="button" class="hz-quiet" id="auth-mode-pass" hidden>Use your password instead</button>
+        <button type="submit" class="hz-go" id="auth-submit">登录</button>
+        <button type="button" class="hz-quiet" id="auth-mode-key">请改用 API 密钥</button>
+        <button type="button" class="hz-quiet" id="auth-mode-pass" hidden>请使用你的密码</button>
       </form>
-      <p class="hz-help" id="auth-help"><span id="auth-help-words">No account yet? Ask whoever runs this server.</span> <a id="auth-dashboard" href="/admin" hidden>Open the dashboard</a></p>
+      <p class="hz-help" id="auth-help"><span id="auth-help-words">还没有账户？询问运行该服务器的人。</span> <a id="auth-dashboard" href="/admin" hidden>打开仪表板</a></p>
     </main>
   </div>
 
   <!-- ══ MAIN APP SHELL ═════════════════════════════════════════════════ -->
   <div class="shell" id="app-shell" hidden>
-    <aside class="sidebar" id="app-sidebar" aria-label="Library navigation">
+    <aside class="sidebar" id="app-sidebar" aria-label="曲库导航">
       <div class="sidebar-top">
-        <button type="button" class="sidebar-brand" id="sidebar-brand-home" title="Octo Home">
+        <button type="button" class="sidebar-brand" id="sidebar-brand-home" title="Octo 首页">
           <img src="/Assets/octo_logo.png" alt="" class="sidebar-logo" onerror="this.hidden=true" />
-          <span class="sidebar-brand-name">Octo</span>
+          <span class="sidebar-brand-name">Soulcold</span>
         </button>
-        <button type="button" class="icon-btn-sm sidebar-rail-btn" id="btn-sidebar-rail" aria-label="Collapse sidebar" title="Collapse sidebar" aria-pressed="false">
+        <button type="button" class="icon-btn-sm sidebar-rail-btn" id="btn-sidebar-rail" aria-label="折叠 sidebar" title="折叠 sidebar" aria-pressed="false">
           <svg class="ic" aria-hidden="true"><use href="#pi-sidebar"/></svg>
         </button>
       </div>
 
       <div class="sidebar-top-meta">
         <div class="sidebar-foot">
-          <button type="button" class="sidebar-account" id="sidebar-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="Account">
+          <button type="button" class="sidebar-account" id="sidebar-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账户">
             <span class="sidebar-account-id">
               <span class="sidebar-avatar" id="sidebar-avatar" aria-hidden="true">O</span>
               <span class="sidebar-account-meta">
-                <span class="sidebar-account-name" id="sidebar-user">Listener</span>
-                <span class="sidebar-account-role" id="sidebar-role">Listener</span>
+                <span class="sidebar-account-name" id="sidebar-user">聆听者</span>
+                <span class="sidebar-account-role" id="sidebar-role">聆听者</span>
               </span>
             </span>
           </button>
         </div>
-        <a class="sidebar-dashboard-card" id="btn-topbar-admin" href="/admin" aria-label="Return to server dashboard" title="Return to server dashboard" hidden>
+        <a class="sidebar-dashboard-card" id="btn-topbar-admin" href="/admin" aria-label="返回服务器仪表板" title="返回服务器仪表板" hidden>
           <span class="sidebar-dashboard-emblem" aria-hidden="true">
             <svg class="ic"><use href="#pi-sliders"/></svg>
           </span>
           <span class="sidebar-dashboard-meta">
-            <span class="sidebar-dashboard-title">Server dashboard</span>
-            <span class="sidebar-dashboard-sub">Return to server</span>
+            <span class="sidebar-dashboard-title">服务器仪表板</span>
+            <span class="sidebar-dashboard-sub">返回服务器</span>
           </span>
           <span class="sidebar-dashboard-arrow" aria-hidden="true">
             <svg class="ic"><use href="#pi-back"/></svg>
@@ -185,7 +185,7 @@
 
       <div class="sidebar-search">
         <div class="search-wrap glaze frosted" id="sidebar-search-wrap">
-          <button type="button" class="search-rail-trigger" id="btn-sidebar-search-rail" aria-label="Search library" title="Search (Ctrl+K)">
+          <button type="button" class="search-rail-trigger" id="btn-sidebar-search-rail" aria-label="搜索库" title="搜索（Ctrl+K）">
             <svg class="ic" aria-hidden="true"><use href="#pi-search"/></svg>
           </button>
           <svg class="ic search-ic" aria-hidden="true"><use href="#pi-search"/></svg>
@@ -193,64 +193,64 @@
             type="search"
             id="global-search"
             class="search-input"
-            placeholder="Search library"
+            placeholder="搜索库"
             autocomplete="off"
-            aria-label="Search library"
+            aria-label="搜索库"
           />
-          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+          <button type="button" class="search-clear" id="search-clear" aria-label="清除搜索" hidden>
             <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
           </button>
-          <button type="button" class="search-key" id="btn-cmd-palette-hint" aria-label="Open command palette (Ctrl+K)" title="Command palette (Ctrl+K)">Ctrl K</button>
+          <button type="button" class="search-key" id="btn-cmd-palette-hint" aria-label="打开命令面板（Ctrl+K）" title="命令面板（Ctrl+K）">Ctrl+K</button>
         </div>
       </div>
 
       <nav class="nav-list" data-orient="vertical">
         <span class="nav-pill-thumb" id="nav-pill-thumb" aria-hidden="true"></span>
-        <button type="button" class="nav-item active" data-view="home" title="Home">
+        <button type="button" class="nav-item active" data-view="home" title="首页">
           <svg class="ic" aria-hidden="true"><use href="#pi-home"/></svg>
-          <span class="nav-label">Home</span>
+          <span class="nav-label">首页</span>
         </button>
 
         <div class="nav-group" data-nav-group="library">
           <div class="nav-group-row">
             <button type="button" class="nav-group-head" data-toggle-group="library" aria-expanded="true">
-              <span>Library</span>
+              <span>曲库</span>
               <svg class="ic nav-group-chev" aria-hidden="true"><use href="#pi-chev-right"/></svg>
             </button>
           </div>
           <div class="nav-group-body">
-            <button type="button" class="nav-item" data-view="songs" title="Songs">
+            <button type="button" class="nav-item" data-view="songs" title="歌曲">
               <svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>
-              <span class="nav-label">Songs</span>
+              <span class="nav-label">歌曲</span>
             </button>
-            <button type="button" class="nav-item" data-view="albums" title="Albums">
+            <button type="button" class="nav-item" data-view="albums" title="专辑">
               <svg class="ic" aria-hidden="true"><use href="#pi-disc"/></svg>
-              <span class="nav-label">Albums</span>
+              <span class="nav-label">专辑</span>
             </button>
-            <button type="button" class="nav-item" data-view="artists" title="Artists">
+            <button type="button" class="nav-item" data-view="artists" title="艺人">
               <svg class="ic" aria-hidden="true"><use href="#pi-users"/></svg>
-              <span class="nav-label">Artists</span>
+              <span class="nav-label">艺人</span>
             </button>
-            <button type="button" class="nav-item" data-view="genres" title="Genres">
+            <button type="button" class="nav-item" data-view="genres" title="流派">
               <svg class="ic" aria-hidden="true"><use href="#pi-tag"/></svg>
-              <span class="nav-label">Genres</span>
+              <span class="nav-label">流派</span>
             </button>
-            <button type="button" class="nav-item" data-view="playlists" title="Playlists">
+            <button type="button" class="nav-item" data-view="playlists" title="播放列表">
               <svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg>
-              <span class="nav-label">Playlists</span>
+              <span class="nav-label">播放列表</span>
             </button>
-            <button type="button" class="nav-item" id="sidebar-nav-attention" data-view="attention" data-lib-view="attention" title="Needs attention" hidden>
+            <button type="button" class="nav-item" id="sidebar-nav-attention" data-view="attention" data-lib-view="attention" title="需要注意" hidden>
               <svg class="ic" aria-hidden="true"><use href="#pi-bell"/></svg>
-              <span class="nav-label">Needs attention</span>
+              <span class="nav-label">需要注意</span>
               <span class="nav-badge lib-tab-count" id="sidebar-attention-badge"></span>
             </button>
-            <button type="button" class="nav-item" id="sidebar-nav-trash" data-view="trash" data-lib-view="trash" title="Trash" hidden>
+            <button type="button" class="nav-item" id="sidebar-nav-trash" data-view="trash" data-lib-view="trash" title="垃圾" hidden>
               <svg class="ic" aria-hidden="true"><use href="#pi-trash"/></svg>
-              <span class="nav-label">Trash</span>
+              <span class="nav-label">垃圾</span>
             </button>
-            <button type="button" class="nav-item" id="sidebar-nav-wanted" data-view="wanted" title="Wanted" hidden>
+            <button type="button" class="nav-item" id="sidebar-nav-wanted" data-view="wanted" title="想听" hidden>
               <svg class="ic" aria-hidden="true"><use href="#pi-signal"/></svg>
-              <span class="nav-label">Wanted</span>
+              <span class="nav-label">想听</span>
             </button>
           </div>
         </div>
@@ -258,22 +258,22 @@
         <div class="nav-group" data-nav-group="yours">
           <div class="nav-group-row">
             <button type="button" class="nav-group-head" data-toggle-group="yours" aria-expanded="true">
-              <span>Your music</span>
+              <span>你的音乐</span>
               <svg class="ic nav-group-chev" aria-hidden="true"><use href="#pi-chev-right"/></svg>
             </button>
           </div>
           <div class="nav-group-body">
-            <button type="button" class="nav-item" data-view="favorites" title="Favorites">
+            <button type="button" class="nav-item" data-view="favorites" title="收藏">
               <svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>
-              <span class="nav-label">Favorites</span>
+              <span class="nav-label">收藏</span>
             </button>
-            <button type="button" class="nav-item" data-view="recent" title="Recently added">
+            <button type="button" class="nav-item" data-view="recent" title="最近添加">
               <svg class="ic" aria-hidden="true"><use href="#pi-clock"/></svg>
-              <span class="nav-label">Recently added</span>
+              <span class="nav-label">最近添加</span>
             </button>
-            <button type="button" class="nav-item" data-view="explore" title="Live radio">
+            <button type="button" class="nav-item" data-view="explore" title="直播电台">
               <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg>
-              <span class="nav-label">Live radio</span>
+              <span class="nav-label">直播电台</span>
             </button>
           </div>
         </div>
@@ -281,10 +281,10 @@
         <div class="nav-group sidebar-playlists" data-nav-group="playlists">
           <div class="nav-group-row">
             <button type="button" class="nav-group-head" data-toggle-group="playlists" aria-expanded="true">
-              <span>Playlists</span>
+              <span>播放列表</span>
               <svg class="ic nav-group-chev" aria-hidden="true"><use href="#pi-chev-right"/></svg>
             </button>
-            <button type="button" class="icon-btn-sm sidebar-group-action" id="sidebar-new-playlist" aria-label="New playlist" title="New playlist">
+            <button type="button" class="icon-btn-sm sidebar-group-action" id="sidebar-new-playlist" aria-label="新播放列表" title="新播放列表">
               <svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>
             </button>
           </div>
@@ -296,9 +296,9 @@
 
       <div class="sidebar-footer">
         <div class="sidebar-sep" aria-hidden="true"></div>
-        <button type="button" class="sidebar-foot-item" id="btn-topbar-settings" data-view="settings" aria-label="Settings" title="Settings (,)">
+        <button type="button" class="sidebar-foot-item" id="btn-topbar-settings" data-view="settings" aria-label="设置" title="设置 (,)">
           <svg class="ic" aria-hidden="true"><use href="#pi-gear"/></svg>
-          <span class="nav-label">Settings</span>
+          <span class="nav-label">设置</span>
         </button>
       </div>
     </aside>
@@ -306,10 +306,10 @@
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-nav hide-mobile">
-          <button type="button" class="icon-btn-sm" id="btn-nav-back" aria-label="Back" title="Back" disabled>
+          <button type="button" class="icon-btn-sm" id="btn-nav-back" aria-label="返回" title="返回" disabled>
             <svg class="ic" aria-hidden="true"><use href="#pi-chev-left"/></svg>
           </button>
-          <button type="button" class="icon-btn-sm" id="btn-nav-forward" aria-label="Forward" title="Forward" disabled>
+          <button type="button" class="icon-btn-sm" id="btn-nav-forward" aria-label="前进" title="前进" disabled>
             <svg class="ic" aria-hidden="true"><use href="#pi-chev-right"/></svg>
           </button>
         </div>
@@ -320,28 +320,28 @@
             type="search"
             id="mobile-search"
             class="search-input"
-            placeholder="Search library"
+            placeholder="搜索库"
             autocomplete="off"
-            aria-label="Search library"
+            aria-label="搜索库"
           />
-          <button type="button" class="search-clear" id="mobile-search-clear" aria-label="Clear search" hidden>
+          <button type="button" class="search-clear" id="mobile-search-clear" aria-label="清除搜索" hidden>
             <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
           </button>
         </div>
 
         <div class="topbar-right">
           <div class="topbar-actions">
-            <button type="button" class="btn btn-sm topbar-shuffle-btn" id="btn-quick-shuffle" aria-label="Shuffle library" title="Shuffle random tracks from your library">
+            <button type="button" class="btn btn-sm topbar-shuffle-btn" id="btn-quick-shuffle" aria-label="随机播放库" title="从你的曲库中随机播放曲目">
               <svg class="ic" aria-hidden="true"><use href="#pi-shuffle"/></svg>
-              <span class="topbar-shuffle-label">Shuffle</span>
+              <span class="topbar-shuffle-label">随机播放</span>
             </button>
-            <button type="button" class="icon-btn connect-btn connect-topbar-btn" id="topbar-devices" aria-label="Devices" title="Devices" hidden>
+            <button type="button" class="icon-btn connect-btn connect-topbar-btn" id="topbar-devices" aria-label="设备" title="设备" hidden>
               <svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>
             </button>
-            <button type="button" class="icon-btn mobile-more-btn" id="btn-mobile-more" aria-label="Library menu and settings" title="Menu">
+            <button type="button" class="icon-btn mobile-more-btn" id="btn-mobile-more" aria-label="库菜单和设置" title="菜单">
               <svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg>
             </button>
-            <button type="button" class="sidebar-account glaze frosted mobile-account-btn" id="btn-mobile-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="Account">
+            <button type="button" class="sidebar-account glaze frosted mobile-account-btn" id="btn-mobile-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账户">
               <span class="sidebar-avatar" id="mobile-avatar" aria-hidden="true">O</span>
             </button>
           </div>
@@ -352,54 +352,54 @@
   </div>
 
   <!-- Account menu: a top-level floating sheet so no sidebar stacking context can clip it -->
-  <div class="menu" id="account-menu" role="menu" aria-label="Account" hidden>
+  <div class="menu" id="account-menu" role="menu" aria-label="账户" hidden>
     <div class="menu-head" aria-hidden="true">
       <span class="menu-avatar" id="account-menu-avatar">O</span>
       <span class="menu-head-text">
-        <span class="menu-head-name" id="account-menu-name">Listener</span>
-        <span class="menu-head-sub" id="account-menu-role">Listener</span>
+        <span class="menu-head-name" id="account-menu-name">聆听者</span>
+        <span class="menu-head-sub" id="account-menu-role">聆听者</span>
       </span>
     </div>
     <div class="menu-sep" role="separator"></div>
     <div class="sidebar-foot-actions" id="sidebar-foot-actions">
-      <button type="button" class="menu-item foot-link" id="btn-open-settings" role="menuitem" title="Settings (,)">
+      <button type="button" class="menu-item foot-link" id="btn-open-settings" role="menuitem" title="设置 (,)">
         <svg class="ic" aria-hidden="true"><use href="#pi-gear"/></svg>
-        <span>Settings</span>
+        <span>设置</span>
         <kbd class="menu-kbd">,</kbd>
       </button>
       <a class="menu-item foot-link" id="btn-open-account" href="#/account" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-key"/></svg>
-        <span>Account and password</span>
+        <span>账户与密码</span>
       </a>
       <a class="menu-item foot-link" id="btn-open-shares" href="#/shares" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-share"/></svg>
-        <span>Your shares</span>
+        <span>你的分享</span>
       </a>
       <button type="button" class="menu-item foot-link" id="btn-open-apps" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>
-        <span>Get Octo apps</span>
+        <span>获取 Octo 应用程序</span>
       </button>
       <button type="button" class="menu-item" id="btn-open-shortcuts" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-keyboard"/></svg>
-        <span>Keyboard shortcuts</span>
+        <span>键盘快捷键</span>
         <kbd class="menu-kbd">?</kbd>
       </button>
       <a class="menu-item foot-link" id="sidebar-admin-link" href="/admin" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-sliders"/></svg>
-        <span>Server dashboard</span>
+        <span>服务器仪表板</span>
       </a>
     </div>
     <div class="menu-sep" role="separator"></div>
     <button type="button" class="menu-item is-danger sidebar-signout" id="btn-sign-out" role="menuitem">
       <svg class="ic" aria-hidden="true"><use href="#pi-signout"/></svg>
-      <span>Sign out</span>
+      <span>退出</span>
     </button>
   </div>
-  <div class="menu item-context-menu" id="item-context-menu" role="menu" aria-label="Item actions" hidden></div>
-  <div class="radio-mix-popover" id="radio-mix-popover" role="dialog" aria-label="Radio discovery mix" hidden></div>
-  <div class="menu" id="track-action-menu" role="menu" aria-label="Track actions" hidden></div>
-  <div class="menu track-menu" id="track-menu" role="menu" aria-label="Track options" hidden></div>
-  <div class="menu connect-popover" id="connect-popover" role="menu" aria-label="Devices" hidden></div>
+  <div class="menu item-context-menu" id="item-context-menu" role="menu" aria-label="项目动作" hidden></div>
+  <div class="radio-mix-popover" id="radio-mix-popover" role="dialog" aria-label="电台发现组合" hidden></div>
+  <div class="menu" id="track-action-menu" role="menu" aria-label="曲目操作" hidden></div>
+  <div class="menu track-menu" id="track-menu" role="menu" aria-label="曲目选项" hidden></div>
+  <div class="menu connect-popover" id="connect-popover" role="menu" aria-label="设备" hidden></div>
 
   <!-- The playing cover's light pooling under the dock, and the fade that keeps the canvas off it -->
   <div class="bottom-scrim" id="bottom-scrim" aria-hidden="true"></div>
@@ -408,12 +408,12 @@
   <div class="slab" id="player-slab">
   <div class="connect-strip glaze frosted" id="connect-banner" hidden>
     <div class="connect-strip-control" id="connect-banner-control" role="status" hidden>
-      <button type="button" class="connect-strip-open" id="connect-banner-open" aria-label="Devices">
+      <button type="button" class="connect-strip-open" id="connect-banner-open" aria-label="设备">
         <svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>
-        <span id="connect-banner-label">Controlling</span>
+        <span id="connect-banner-label">控制</span>
       </button>
-      <button type="button" class="connect-strip-action" id="connect-banner-here">Move playback here</button>
-      <button type="button" class="icon-btn-sm connect-strip-close" id="connect-banner-release" aria-label="Stop controlling" title="Stop controlling">
+      <button type="button" class="connect-strip-action" id="connect-banner-here">将播放移至此处</button>
+      <button type="button" class="icon-btn-sm connect-strip-close" id="connect-banner-release" aria-label="停止控制" title="停止控制">
         <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
       </button>
     </div>
@@ -425,43 +425,43 @@
         <span class="connect-offer-notice" id="connect-offer-notice" role="alert" hidden></span>
       </span>
       <span class="connect-offer-actions" id="connect-offer-actions" hidden></span>
-      <button type="button" class="icon-btn-sm connect-strip-close" id="connect-offer-close" data-offer-act="dismiss" aria-label="Not now" title="Not now">
+      <button type="button" class="icon-btn-sm connect-strip-close" id="connect-offer-close" data-offer-act="dismiss" aria-label="现在不行" title="现在不行">
         <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
       </button>
     </div>
   </div>
   <div class="connect-strip is-ask glaze frosted" id="connect-autoplay" role="alert" hidden>
-    <span class="connect-strip-text"><svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg><span id="connect-autoplay-label">Playback moved here.</span></span>
+    <span class="connect-strip-text"><svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg><span id="connect-autoplay-label">回放移至此处。</span></span>
     <button type="button" class="connect-strip-action is-primary" id="connect-autoplay-play">
-      <svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg><span>Play here</span>
+      <svg class="ic" aria-hidden="true"><use href="#pi-play"/></svg><span>用此设备播放</span>
     </button>
     <button type="button" class="connect-strip-action" id="connect-autoplay-pause" hidden></button>
-    <button type="button" class="icon-btn-sm connect-strip-close" id="connect-autoplay-dismiss" aria-label="Dismiss" title="Dismiss">
+    <button type="button" class="icon-btn-sm connect-strip-close" id="connect-autoplay-dismiss" aria-label="解雇" title="解雇">
       <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
     </button>
   </div>
-  <footer class="dock glaze frosted" id="player-dock" hidden aria-label="Audio player">
-    <div class="dock-art" id="dock-art" role="button" tabindex="0" aria-label="Open Now Playing" title="Now Playing (F)">
+  <footer class="dock glaze frosted" id="player-dock" hidden aria-label="音频播放器">
+    <div class="dock-art" id="dock-art" role="button" tabindex="0" aria-label="正在播放中打开" title="正在播放 (F)">
       <svg class="ic" aria-hidden="true"><use href="#pi-note"/></svg>
     </div>
     <div class="dock-body">
     <div class="dock-line">
     <div class="dock-track" id="dock-open-now">
       <div class="dock-meta">
-        <div class="dock-title" id="dock-title">Nothing playing</div>
-        <div class="dock-sub" id="dock-sub">Pick an album or press Shuffle library</div>
+        <div class="dock-title" id="dock-title">没有正在播放的内容</div>
+        <div class="dock-sub" id="dock-sub">选择一个专辑或按随机播放库</div>
       </div>
-      <button type="button" class="icon-btn dock-heart" id="dock-heart" aria-label="Love track" aria-pressed="false" hidden>
+      <button type="button" class="icon-btn dock-heart" id="dock-heart" aria-label="爱情轨迹" aria-pressed="false" hidden>
         <svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>
       </button>
     </div>
 
     <div class="dock-center">
       <div class="dock-controls">
-        <button type="button" class="icon-btn hide-mobile" id="dock-shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle">
+        <button type="button" class="icon-btn hide-mobile" id="dock-shuffle" aria-label="随机播放" aria-pressed="false" title="随机播放">
           <svg class="ic" aria-hidden="true"><use href="#pi-shuffle"/></svg>
         </button>
-        <button type="button" class="icon-btn" id="dock-prev" aria-label="Previous track" title="Previous">
+        <button type="button" class="icon-btn" id="dock-prev" aria-label="上一曲目" title="上一页">
           <svg class="ic" aria-hidden="true"><use href="#pi-prev"/></svg>
         </button>
         <span class="play-ring">
@@ -470,50 +470,50 @@
             <circle class="play-ring-fill" id="dock-ring-fill" cx="24" cy="24" r="22.5" pathLength="100" />
             <circle class="play-ring-busy" cx="24" cy="24" r="22.5" pathLength="100" />
           </svg>
-          <button type="button" class="play-pill" id="dock-play" data-icon="pi-play" data-playing="false" aria-label="Play" title="Play / Pause (Space)">
+          <button type="button" class="play-pill" id="dock-play" data-icon="pi-play" data-playing="false" aria-label="播放" title="播放/暂停（空格）">
             <span class="play-icon-stack" aria-hidden="true">
               <svg class="ic ic-play"><use href="#pi-play"/></svg>
               <svg class="ic ic-pause"><use href="#pi-pause"/></svg>
             </span>
           </button>
         </span>
-        <button type="button" class="icon-btn" id="dock-next" aria-label="Next track" title="Next">
+        <button type="button" class="icon-btn" id="dock-next" aria-label="下一曲目" title="下一步">
           <svg class="ic" aria-hidden="true"><use href="#pi-next"/></svg>
         </button>
-        <button type="button" class="icon-btn hide-mobile" id="dock-repeat" aria-label="Repeat" title="Repeat">
+        <button type="button" class="icon-btn hide-mobile" id="dock-repeat" aria-label="重复" title="重复">
           <svg class="ic" aria-hidden="true"><use href="#pi-repeat"/></svg>
           <span class="repeat-one-dot" id="dock-repeat-one" hidden>1</span>
         </button>      </div>
     </div>
 
     <div class="dock-right hide-mobile">
-      <button type="button" class="dock-status-pill" id="dock-sleep-pill" hidden title="Sleep timer active">
+      <button type="button" class="dock-status-pill" id="dock-sleep-pill" hidden title="睡眠定时器激活">
         <svg class="ic" aria-hidden="true"><use href="#pi-moon"/></svg>
         <span id="dock-sleep-text"></span>
       </button>
-      <button type="button" class="dock-status-pill" id="dock-speed-pill" hidden title="Playback speed">1.25x</button>
-      <button type="button" class="quality-pill" id="dock-quality" title="Signal path and streaming quality (I)">
+      <button type="button" class="dock-status-pill" id="dock-speed-pill" hidden title="播放速度">1.25x</button>
+      <button type="button" class="quality-pill" id="dock-quality" title="信号路径和流媒体质量（I）">
         <span class="sp-dot" id="dock-signal-dot" hidden aria-hidden="true"></span>
-        <span id="dock-quality-label">Original</span>
+        <span id="dock-quality-label">原创</span>
       </button>
-      <button type="button" class="icon-btn" id="dock-lyrics-btn" aria-label="Now Playing and Lyrics" title="Now Playing &amp; Lyrics (F)">
+      <button type="button" class="icon-btn" id="dock-lyrics-btn" aria-label="现在播放及歌词" title="正在播放 &amp; 歌词 (F)">
         <svg class="ic" aria-hidden="true"><use href="#pi-lyrics"/></svg>
       </button>
-      <button type="button" class="icon-btn queue-btn" id="dock-queue-btn" aria-label="Queue" title="Queue (Q)">
+      <button type="button" class="icon-btn queue-btn" id="dock-queue-btn" aria-label="队列" title="队列（Q）">
         <svg class="ic" aria-hidden="true"><use href="#pi-queue"/></svg>
         <span class="queue-badge" id="dock-queue-count" hidden>0</span>
       </button>
-      <button type="button" class="icon-btn connect-btn" id="dock-devices-btn" aria-label="Devices" title="Devices" hidden>
+      <button type="button" class="icon-btn connect-btn" id="dock-devices-btn" aria-label="设备" title="设备" hidden>
         <svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>
       </button>
       <div class="vol-wrap">
-        <button type="button" class="icon-btn" id="dock-mute" aria-label="Mute" title="Mute (M)">
+        <button type="button" class="icon-btn" id="dock-mute" aria-label="静音" title="静音（中）">
           <svg class="ic" aria-hidden="true"><use href="#pi-volume"/></svg>
         </button>
-        <input type="range" class="range-bar vol-bar" id="dock-volume" min="0" max="1" value="0.85" step="0.01" aria-label="Volume" />
+        <input type="range" class="range-bar vol-bar" id="dock-volume" min="0" max="1" value="0.85" step="0.01" aria-label="体积" />
         <span class="vol-readout" id="dock-vol-readout" aria-hidden="true" hidden></span>
       </div>
-      <button type="button" class="icon-btn" id="dock-expand" aria-label="Expand Now Playing" title="Full-screen Now Playing (F)">
+      <button type="button" class="icon-btn" id="dock-expand" aria-label="展开正在播放" title="全屏正在播放 (F)">
         <svg class="ic" aria-hidden="true"><use href="#pi-expand"/></svg>
       </button>
     </div>
@@ -521,10 +521,10 @@
     <div class="dock-progress hide-mobile">
       <span class="time-label" id="dock-elapsed">0:00</span>
       <div class="seek-wrap" id="dock-seek-wrap">
-        <input type="range" class="range-bar" id="dock-seek" min="0" max="100" value="0" step="0.1" aria-label="Playback position" />
+        <input type="range" class="range-bar" id="dock-seek" min="0" max="100" value="0" step="0.1" aria-label="播放位置" />
         <span class="seek-tip" id="dock-seek-tip" aria-hidden="true">0:00</span>
       </div>
-      <button type="button" class="time-label time-toggle" id="dock-duration" title="Show time left">0:00</button>
+      <button type="button" class="time-label time-toggle" id="dock-duration" title="显示剩余时间">0:00</button>
     </div>
     </div>
     <div class="dock-mobile-progress" aria-hidden="true">
@@ -533,22 +533,22 @@
   </footer>
 
   <!-- Phone tabs: the lower half of the slab -->
-  <nav class="mobile-tabs" id="mobile-tabs" hidden aria-label="Mobile navigation">
+  <nav class="mobile-tabs" id="mobile-tabs" hidden aria-label="手机导航">
     <button type="button" class="mobile-tab active" data-view="home">
       <svg class="ic" aria-hidden="true"><use href="#pi-home"/></svg>
-      <span>Home</span>
+      <span>首页</span>
     </button>
     <button type="button" class="mobile-tab" data-view="albums" data-group="library">
       <svg class="ic" aria-hidden="true"><use href="#pi-disc"/></svg>
-      <span>Library</span>
+      <span>曲库</span>
     </button>
     <button type="button" class="mobile-tab" data-view="favorites">
       <svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>
-      <span>Favorites</span>
+      <span>收藏</span>
     </button>
     <button type="button" class="mobile-tab" data-view="explore">
       <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg>
-      <span>Radio</span>
+      <span>电台</span>
     </button>
   </nav>
   </div>
@@ -563,34 +563,34 @@
             <svg class="ic"><use href="#pi-queue"/></svg>
           </div>
           <div>
-            <h2 id="queue-drawer-title">Up Next</h2>
-            <p class="drawer-sub" id="queue-drawer-sub">0 tracks in queue</p>
+            <h2 id="queue-drawer-title">下一个</h2>
+            <p class="drawer-sub" id="queue-drawer-sub">队列中有 0 首曲目</p>
           </div>
         </div>
         <div class="drawer-head-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="queue-save-btn" title="Save queue as playlist">Save</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="queue-clear-btn">Clear</button>
-          <button type="button" class="icon-btn" id="queue-close-btn" aria-label="Close queue">
+          <button type="button" class="btn btn-ghost btn-sm" id="queue-save-btn" title="将队列保存为播放列表">保存</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="queue-clear-btn">清除</button>
+          <button type="button" class="icon-btn" id="queue-close-btn" aria-label="关闭队列">
             <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
           </button>
         </div>
       </header>
-      <div class="queue-tabs" role="tablist" aria-label="Queue view">
+      <div class="queue-tabs" role="tablist" aria-label="队列视图">
         <span class="tab-pill-thumb" id="queue-tabs-thumb" aria-hidden="true"></span>
-        <button type="button" class="queue-tab active" data-queue-tab="upnext" role="tab" aria-selected="true">Up Next</button>
-        <button type="button" class="queue-tab" data-queue-tab="history" role="tab" aria-selected="false">History</button>
+        <button type="button" class="queue-tab active" data-queue-tab="upnext" role="tab" aria-selected="true">下一个</button>
+        <button type="button" class="queue-tab" data-queue-tab="history" role="tab" aria-selected="false">历史</button>
       </div>
       <div class="queue-radio-mix-bar" id="queue-radio-mix-bar" hidden>
-        <button type="button" class="radio-mix-pill" id="queue-radio-mix-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="radio-mix-popover" title="Tune radio discovery">
+        <button type="button" class="radio-mix-pill" id="queue-radio-mix-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="radio-mix-popover" title="调谐电台发现">
           <svg class="ic" aria-hidden="true"><use href="#pi-radio"/></svg>
-          <span id="queue-radio-mix-label">Radio mix · 50%</span>
+          <span id="queue-radio-mix-label">电台混音 · 50%</span>
         </button>
       </div>
       <div class="drawer-body" id="queue-drawer-list"></div>
       <footer class="queue-footer">
         <div class="queue-footer-copy">
-          <div class="queue-footer-title">Endless Auto-Radio</div>
-          <div class="queue-footer-sub">Keep playing similar tracks when your queue ends</div>
+          <div class="queue-footer-title">无尽的自动电台</div>
+          <div class="queue-footer-sub">当队列结束时继续播放类似的曲目</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="queue-autoradio-toggle" />
@@ -601,22 +601,22 @@
   </div>
 
   <!-- ══ FULL-SCREEN IMMERSIVE NOW PLAYING (--z-immersive) ══════════════ -->
-  <section class="immersive" id="immersive-view" hidden role="dialog" aria-modal="true" aria-label="Now Playing">
+  <section class="immersive" id="immersive-view" hidden role="dialog" aria-modal="true" aria-label="正在播放">
     <div class="imm-bg-art" id="imm-bg-art" aria-hidden="true"></div>
     <div class="imm-bg-glow" aria-hidden="true"></div>
     <header class="imm-top">
       <span class="imm-grabber" aria-hidden="true"></span>
-      <button type="button" class="icon-btn" id="imm-close" aria-label="Back" title="Back (Esc)">
+      <button type="button" class="icon-btn" id="imm-close" aria-label="返回" title="返回（Esc）">
         <svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg>
       </button>
-      <button type="button" class="imm-quality-badge glaze" id="imm-codec-badge" hidden title="Inspect audio signal path (I)"></button>
-      <button type="button" class="icon-btn connect-btn" id="imm-devices" aria-label="Devices" title="Devices" hidden>
+      <button type="button" class="imm-quality-badge glaze" id="imm-codec-badge" hidden title="检查音频信号路径 (I)"></button>
+      <button type="button" class="icon-btn connect-btn" id="imm-devices" aria-label="设备" title="设备" hidden>
         <svg class="ic" aria-hidden="true"><use href="#pi-device"/></svg>
       </button>
       <div class="imm-tabs glaze frosted" role="tablist">
         <span class="tab-pill-thumb" id="imm-tabs-thumb" aria-hidden="true"></span>
-        <button type="button" class="imm-tab active" data-imm-tab="lyrics" role="tab" aria-selected="true">Lyrics</button>
-        <button type="button" class="imm-tab" data-imm-tab="queue" role="tab" aria-selected="false">Up Next</button>
+        <button type="button" class="imm-tab active" data-imm-tab="lyrics" role="tab" aria-selected="true">歌词</button>
+        <button type="button" class="imm-tab" data-imm-tab="queue" role="tab" aria-selected="false">下一个</button>
       </div>
     </header>
 
@@ -627,57 +627,57 @@
         </div>
         <div class="imm-head">
           <div class="imm-info">
-            <h2 class="imm-title" id="imm-title">Nothing playing</h2>
+            <h2 class="imm-title" id="imm-title">没有正在播放的内容</h2>
             <p class="imm-artist" id="imm-artist"></p>
           </div>
-          <button type="button" class="icon-btn" id="imm-heart" aria-label="Love track" aria-pressed="false">
+          <button type="button" class="icon-btn" id="imm-heart" aria-label="爱情轨迹" aria-pressed="false">
             <svg class="ic" aria-hidden="true"><use href="#pi-heart"/></svg>
           </button>
         </div>
         <div class="imm-seek-wrap">
           <div class="seek-wrap" id="imm-seek-wrap">
-            <input type="range" class="range-bar" id="imm-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek track" />
+            <input type="range" class="range-bar" id="imm-seek" min="0" max="100" value="0" step="0.1" aria-label="寻轨" />
             <span class="seek-tip" id="imm-seek-tip" aria-hidden="true">0:00</span>
           </div>
           <div class="imm-times">
             <span id="imm-elapsed">0:00</span>
-            <button type="button" class="time-label time-toggle" id="imm-duration" title="Show time left">0:00</button>
+            <button type="button" class="time-label time-toggle" id="imm-duration" title="显示剩余时间">0:00</button>
           </div>
         </div>
         <div class="imm-transport">
-          <button type="button" class="icon-btn" id="imm-shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#pi-shuffle"/></svg></button>
-          <button type="button" class="icon-btn" id="imm-prev" aria-label="Previous"><svg class="ic"><use href="#pi-prev"/></svg></button>
-          <button type="button" class="play-pill play-pill-lg" id="imm-play" data-icon="pi-play" data-playing="false" aria-label="Play">
+          <button type="button" class="icon-btn" id="imm-shuffle" aria-label="随机播放" aria-pressed="false"><svg class="ic"><use href="#pi-shuffle"/></svg></button>
+          <button type="button" class="icon-btn" id="imm-prev" aria-label="上一页"><svg class="ic"><use href="#pi-prev"/></svg></button>
+          <button type="button" class="play-pill play-pill-lg" id="imm-play" data-icon="pi-play" data-playing="false" aria-label="播放">
             <span class="play-icon-stack" aria-hidden="true">
               <svg class="ic ic-play"><use href="#pi-play"/></svg>
               <svg class="ic ic-pause"><use href="#pi-pause"/></svg>
             </span>
           </button>
-          <button type="button" class="icon-btn" id="imm-next" aria-label="Next"><svg class="ic"><use href="#pi-next"/></svg></button>
-          <button type="button" class="icon-btn" id="imm-repeat" aria-label="Repeat">
+          <button type="button" class="icon-btn" id="imm-next" aria-label="下一步"><svg class="ic"><use href="#pi-next"/></svg></button>
+          <button type="button" class="icon-btn" id="imm-repeat" aria-label="重复">
             <svg class="ic"><use href="#pi-repeat"/></svg>
             <span class="repeat-one-dot" id="imm-repeat-one" hidden>1</span>
           </button>
         </div>
         <div class="imm-vol-wrap" id="imm-vol-wrap">
-          <button type="button" class="icon-btn imm-vol-btn" id="imm-vol-down" aria-label="Quieter" title="Quieter">
+          <button type="button" class="icon-btn imm-vol-btn" id="imm-vol-down" aria-label="更安静" title="更安静">
             <svg class="ic" aria-hidden="true"><use href="#pi-volume-low"/></svg>
           </button>
-          <input type="range" class="range-bar imm-vol-bar" id="imm-volume" min="0" max="1" value="0.85" step="0.01" aria-label="Volume" />
-          <button type="button" class="icon-btn imm-vol-btn" id="imm-vol-up" aria-label="Louder" title="Louder">
+          <input type="range" class="range-bar imm-vol-bar" id="imm-volume" min="0" max="1" value="0.85" step="0.01" aria-label="体积" />
+          <button type="button" class="icon-btn imm-vol-btn" id="imm-vol-up" aria-label="大声一点" title="大声一点">
             <svg class="ic" aria-hidden="true"><use href="#pi-volume"/></svg>
           </button>
         </div>
         <div class="imm-actions-bar glaze frosted">
-          <div class="star-rating" id="imm-rating" role="group" aria-label="Track rating"></div>
-          <button type="button" class="icon-btn" id="imm-share" aria-label="Share track" title="Share link">
+          <div class="star-rating" id="imm-rating" role="group" aria-label="赛道评级"></div>
+          <button type="button" class="icon-btn" id="imm-share" aria-label="分享曲目" title="分享链接">
             <svg class="ic" aria-hidden="true"><use href="#pi-share"/></svg>
           </button>
-          <button type="button" class="icon-btn" id="imm-add-pl" aria-label="Add to playlist" title="Add to playlist">
+          <button type="button" class="icon-btn" id="imm-add-pl" aria-label="添加到播放列表" title="添加到播放列表">
             <svg class="ic" aria-hidden="true"><use href="#pi-playlist-add"/></svg>
           </button>
-          <button type="button" class="quality-pill" id="imm-quality" title="Streaming quality">Original</button>
-          <button type="button" class="icon-btn" id="imm-more" aria-haspopup="menu" aria-expanded="false" aria-controls="track-menu" aria-label="More actions" title="More actions">
+          <button type="button" class="quality-pill" id="imm-quality" title="流媒体质量">原创</button>
+          <button type="button" class="icon-btn" id="imm-more" aria-haspopup="menu" aria-expanded="false" aria-controls="track-menu" aria-label="更多行动" title="更多行动">
             <svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg>
           </button>
         </div>
@@ -694,8 +694,8 @@
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <header class="modal-head">
-        <h3 id="modal-title">Dialog</h3>
-        <button type="button" class="icon-btn" id="modal-close" aria-label="Close">
+        <h3 id="modal-title">对话</h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="关闭">
           <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
         </button>
       </header>
@@ -703,7 +703,7 @@
     </div>
   </div>
 
-  <div class="cmd-palette-backdrop" id="command-palette" role="dialog" aria-modal="true" aria-label="Quick search and commands" hidden>
+  <div class="cmd-palette-backdrop" id="command-palette" role="dialog" aria-modal="true" aria-label="快速搜索和命令" hidden>
     <div class="cmd-palette-card">
       <div class="cmd-palette-input-row">
         <svg class="ic cmd-palette-search-ic" aria-hidden="true"><use href="#pi-search"/></svg>
@@ -711,22 +711,22 @@
           type="search"
           id="cmd-palette-input"
           class="cmd-palette-input"
-          placeholder="Search songs, albums, artists, playlists, or commands..."
+          placeholder="搜索歌曲、专辑、艺人、播放列表或命令..."
           autocomplete="off"
           spellcheck="false"
           role="combobox"
           aria-expanded="true"
           aria-controls="cmd-palette-list"
           aria-autocomplete="list"
-          aria-label="Search library and commands"
+          aria-label="搜索库和命令"
         />
         <kbd class="cmd-palette-esc" aria-hidden="true">Esc</kbd>
       </div>
-      <div class="cmd-palette-list" id="cmd-palette-list" role="listbox" aria-label="Command palette results"></div>
+      <div class="cmd-palette-list" id="cmd-palette-list" role="listbox" aria-label="命令调色板结果"></div>
       <footer class="cmd-palette-foot" aria-hidden="true">
-        <span><kbd>Up</kbd><kbd>Down</kbd> Navigate</span>
-        <span><kbd>Enter</kbd> Open or play</span>
-        <span><kbd>Esc</kbd> Close</span>
+        <span><kbd>Up</kbd><kbd>Down</kbd> 导航</span>
+        <span><kbd>Enter</kbd> 打开或播放</span>
+        <span><kbd>Esc</kbd> 关闭</span>
       </footer>
     </div>
   </div>

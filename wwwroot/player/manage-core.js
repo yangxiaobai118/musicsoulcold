@@ -29,21 +29,21 @@
   const RULES_MAX_DEPTH = 4;
 
   const WORDS = {
-    filterUnreadable: "This filter couldn't be read",
-    navidromeLine: "Library tools open here once Octo runs its own library. Until then they're in the dashboard.",
-    capsTitle: "Couldn't reach Octo",
-    capsBody: "The library couldn't load just now.",
-    toolsMissing: "Library tools didn't load. Reload the page to try again.",
-    heic: "Octo can't read HEIC pictures. Choose a JPEG, PNG or WebP.",
-    tooLarge: 'That picture is too large. Use one under 25 MB.',
-    tooManyPixels: 'That picture is too big to use. Choose one under 64 megapixels.',
-    candidateGone: 'That cover is no longer available. Search for covers again.',
-    yearOnly: "This file's tag stores the year only.",
-    tooBig: 'That selection is too large to send. Select fewer at once.',
-    unreachable: "Couldn't reach Octo. Check your connection and try again.",
-    slow: 'Octo took too long to answer. Try again.',
-    serverHiccup: "Octo couldn't do that just now. Try again.",
-    unknownRule: "This rule uses something this player can't edit yet. It's kept as it is.",
+    filterUnreadable: "无法读取此过滤器",
+    navidromeLine: "一旦 Octo 运行自己的库，库工具就会在此处打开。在那之前它们都在仪表板中。",
+    capsTitle: "无法到达 Octo",
+    capsBody: "曲库现在无法加载。",
+    toolsMissing: "库工具未加载。重新加载页面以重试。",
+    heic: "Octo无法读取HEIC图片。选择 JPEG、PNG 或 WebP。",
+    tooLarge: "那张图太大了。使用 25 MB 以下的一个。",
+    tooManyPixels: "那张图太大了，用不了。选择 64 兆像素以下的一个。",
+    candidateGone: "该封面不再可用。再次搜索封面。",
+    yearOnly: "该文件的标签仅存储年份。",
+    tooBig: "该选择太大而无法发送。一次选择较少的。",
+    unreachable: "无法到达 Octo。检查你的连接并重试。",
+    slow: "Octo 花了太长时间才回答。再试一次。",
+    serverHiccup: "Octo 刚才还做不到。再试一次。",
+    unknownRule: "此规则使用了该播放器尚无法编辑的内容。它保持原样。",
   };
 
   function fmtCount(n) {
@@ -56,7 +56,7 @@
   }
 
   function listenerLine(name) {
-    return `Signed in as ${name || 'you'}, a listener. Library tools need an admin.`;
+    return `以听众 ${name || '你'} 身份登录。曲库工具需要管理员权限。`;
   }
 
   // ── Capabilities ──────────────────────────────────────────────────
@@ -253,7 +253,7 @@
 
   function base64UrlToBytes(text) {
     const s = String(text || '');
-    if (!/^[A-Za-z0-9_-]*$/.test(s) || s.length % 4 === 1) throw new Error('not base64url');
+    if (!/^[A-Za-z0-9_-]*$/.test(s) || s.length % 4 === 1) throw new Error("不是base64url");
     const out = [];
     let buffer = 0;
     let bits = 0;
@@ -277,7 +277,7 @@
     try {
       const json = new TextDecoder('utf-8', { fatal: true }).decode(base64UrlToBytes(text));
       const value = JSON.parse(json);
-      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('not an object');
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error("不是对象");
       return { ok: true, value };
     } catch {
       return { ok: false, message: WORDS.filterUnreadable };
@@ -292,7 +292,7 @@
       { key: 'title', label: 'Title', sort: 'title', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
       { key: 'artist', label: 'Artist', sort: 'artist', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
       { key: 'album', label: 'Album', sort: 'album', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
-      { key: 'albumartist', label: 'Album artist', sort: 'albumartist', width: 'minmax(130px, 1.5fr)', min: 100, max: 960 },
+      { key: 'albumartist', label: "专辑艺人", sort: 'albumartist', width: 'minmax(130px, 1.5fr)', min: 100, max: 960 },
       { key: 'genre', label: 'Genre', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
       { key: 'year', label: 'Year', sort: 'year', width: '64px', min: 56, max: 160, num: true },
       { key: 'track', label: 'Track', width: '60px', min: 56, max: 140, num: true },
@@ -305,7 +305,7 @@
     ],
     album: [
       { key: 'title', label: 'Album', sort: 'album', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
-      { key: 'artist', label: 'Album artist', sort: 'albumartist', width: 'minmax(160px, 2fr)', min: 110, max: 960 },
+      { key: 'artist', label: "专辑艺人", sort: 'albumartist', width: 'minmax(160px, 2fr)', min: 110, max: 960 },
       { key: 'year', label: 'Year', sort: 'year', width: '64px', min: 56, max: 160, num: true },
       { key: 'genre', label: 'Genre', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
       { key: 'songs', label: 'Songs', width: '68px', min: 56, max: 160, num: true },
@@ -511,45 +511,45 @@
 
   const SORTS = {
     song: [
-      { value: '-added', label: 'Recently added' },
+      { value: '-added', label: "最近添加" },
       { value: 'title', label: 'Title' },
       { value: 'artist,album,disc,track', label: 'Artist' },
       { value: 'album,disc,track', label: 'Album' },
-      { value: '-year,album', label: 'Newest release' },
-      { value: '-playcount', label: 'Most played' },
-      { value: '-lastplayed', label: 'Recently played' },
-      { value: '-rating,title', label: 'Highest rated' },
+      { value: '-year,album', label: "最新发布" },
+      { value: '-playcount', label: "播放最多的" },
+      { value: '-lastplayed', label: "最近播放过" },
+      { value: '-rating,title', label: "最高评价" },
       { value: 'duration', label: 'Shortest' },
     ],
     // In an album list `year` is the album's latest year, `added` the album's own added time,
     // `duration` its length and `playcount` its plays; every key here has an index on the server
     album: [
-      { value: '-added', label: 'Recently added' },
+      { value: '-added', label: "最近添加" },
       { value: 'album', label: 'Name' },
       { value: 'albumartist,album', label: 'Artist' },
-      { value: '-year,album', label: 'Newest release' },
+      { value: '-year,album', label: "最新发布" },
       { value: '-duration,album', label: 'Longest' },
-      { value: '-playcount,album', label: 'Most played' },
-      { value: '-albumrating,album', label: 'Highest rated' },
+      { value: '-playcount,album', label: "播放最多的" },
+      { value: '-albumrating,album', label: "最高评价" },
       { value: '-albumloved,album', label: 'Loved' },
     ],
     artist: [
       { value: 'artist', label: 'Name' },
-      { value: '-added', label: 'Recently added' },
-      { value: '-artistrating,artist', label: 'Highest rated' },
+      { value: '-added', label: "最近添加" },
+      { value: '-artistrating,artist', label: "最高评价" },
     ],
   };
 
   const CHIPS = [
     { id: 'loved', label: 'Loved', kinds: KINDS, rule: k => ({ field: { song: 'loved', album: 'albumloved', artist: 'artistloved' }[k], op: 'is', value: true }) },
     { id: 'rated', label: 'Rated', kinds: KINDS, rule: k => ({ field: { song: 'rating', album: 'albumrating', artist: 'artistrating' }[k], op: 'gt', value: 0 }) },
-    { id: 'unplayed', label: 'Never played', kinds: ['song'], rule: () => ({ field: 'playcount', op: 'is', value: 0 }) },
-    { id: 'recent', label: 'Added in the last 30 days', kinds: KINDS, rule: k => ({ field: k === 'album' ? 'albumadded' : 'added', op: 'inthelast', value: 30 }) },
-    { id: 'nocover', label: 'No cover', kinds: ['song', 'album'], rule: () => ({ field: 'hascover', op: 'is', value: false }) },
-    { id: 'nogenre', label: 'No genre', kinds: ['song', 'album'], rule: () => ({ field: 'genre', op: 'ismissing' }) },
-    { id: 'noyear', label: 'No year', kinds: ['song', 'album'], rule: () => ({ field: 'year', op: 'ismissing' }) },
-    { id: 'missing', label: 'Missing files', kinds: ['song'], admin: true, rule: () => ({ field: 'missing', op: 'is', value: true }) },
-    { id: 'readerror', label: "Can't be read", kinds: ['song'], admin: true, rule: () => ({ field: 'readerror', op: 'is', value: true }) },
+    { id: 'unplayed', label: "没播放过", kinds: ['song'], rule: () => ({ field: 'playcount', op: 'is', value: 0 }) },
+    { id: 'recent', label: "过去 30 天内添加", kinds: KINDS, rule: k => ({ field: k === 'album' ? 'albumadded' : 'added', op: 'inthelast', value: 30 }) },
+    { id: 'nocover', label: "无盖", kinds: ['song', 'album'], rule: () => ({ field: 'hascover', op: 'is', value: false }) },
+    { id: 'nogenre', label: "无流派", kinds: ['song', 'album'], rule: () => ({ field: 'genre', op: 'ismissing' }) },
+    { id: 'noyear', label: "无年份", kinds: ['song', 'album'], rule: () => ({ field: 'year', op: 'ismissing' }) },
+    { id: 'missing', label: "丢失文件", kinds: ['song'], admin: true, rule: () => ({ field: 'missing', op: 'is', value: true }) },
+    { id: 'readerror', label: "无法读取", kinds: ['song'], admin: true, rule: () => ({ field: 'readerror', op: 'is', value: true }) },
   ];
 
   function chipsFor(kind, isAdmin) {
@@ -845,15 +845,15 @@
   function memberCopiesLine(n) {
     if (!n) return '';
     return n === 1
-      ? "1 member's copy had changed, so it was left as it is."
-      : `${fmtCount(n)} members' copies had changed, so they were left as they are.`;
+      ? "1 名成员的副本已更改，因此保留原样。"
+      : `${fmtCount(n)}成员的副本已更改，因此保留原样。`;
   }
 
   function changedSinceLine(n) {
     if (!n) return '';
     return n === 1
-      ? '1 song had changed since, so it was left as it is.'
-      : `${fmtCount(n)} songs had changed since, so they were left as they are.`;
+      ? "此后有 1 首歌发生了变化，因此保持原样。"
+      : `${fmtCount(n)} 歌曲自那以后发生了变化，所以它们保持原样。`;
   }
 
   // What the bar, the progress toast and the end toast say for a run, and which buttons they
@@ -864,51 +864,51 @@
     if (s.phase === 'queued') {
       if (s.stopping) return { text: 'Stopping...', actions, busy: true };
       actions.push({ id: 'stop', label: 'Stop' });
-      return { text: 'Waiting for another change to finish...', actions, busy: true };
+      return { text: "等待另一次更改完成...", actions, busy: true };
     }
     if (s.phase === 'running') {
       if (s.stopping) return { text: 'Stopping...', actions, busy: true };
       actions.push({ id: 'stop', label: 'Stop' });
-      if (s.waiting) return { text: `Changed ${fmtCount(s.done)} of ${total} ${s.noun} so far. ${s.waiting}`, actions, busy: true };
-      return { text: `Changing ${fmtCount(s.done)} of ${total} ${s.noun}...`, actions, busy: true };
+      if (s.waiting) return { text: `到目前为止已更改 ${total} ${s.noun} 的 ${fmtCount(s.done)}。 ${s.waiting}`, actions, busy: true };
+      return { text: `更改 ${total} ${s.noun} 的 ${fmtCount(s.done)}...`, actions, busy: true };
     }
-    if (s.phase === 'undoing') return { text: s.waiting ? `Putting it back. ${s.waiting}` : 'Putting it back...', actions, busy: true };
+    if (s.phase === 'undoing') return { text: s.waiting ? `把它放回去。 ${s.waiting}` : "把它放回去...", actions, busy: true };
     if (s.phase === 'putBack') {
       const extra = changedSinceLine(s.changedSinceCount);
       if (s.changedSinceCount > 0) actions.push({ id: 'details', label: 'Details' });
-      return { text: extra ? `Put back. ${extra}` : 'Put back', actions, busy: false };
+      return { text: extra ? `放回去。 ${extra}` : "放回去", actions, busy: false };
     }
     if (s.phase === 'failed') return { text: s.message, actions, busy: false, error: true };
     if (s.phase === 'cancelled') {
-      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `Put back (${fmtCount(s.changed)})` });
-      if (s.cancelledCount > 0) actions.push({ id: 'resume', label: `Resume (${fmtCount(s.cancelledCount)})` });
-      return { text: `Stopped. ${fmtCount(s.changed)} of ${total} changed.`, actions, busy: false };
+      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `放回(${fmtCount(s.changed)})` });
+      if (s.cancelledCount > 0) actions.push({ id: 'resume', label: `继续 (${fmtCount(s.cancelledCount)})` });
+      return { text: `停了。 ${total} 的 ${fmtCount(s.changed)} 已更改。`, actions, busy: false };
     }
     if (s.phase === 'interrupted') {
       const left = Math.max(0, s.total - s.done);
-      if (left > 0) actions.push({ id: 'finish', label: 'Finish it' });
-      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `Put back (${fmtCount(s.changed)})` });
-      return { text: `This change stopped when Octo restarted. ${fmtCount(s.changed)} of ${total} changed.`, actions, busy: false };
+      if (left > 0) actions.push({ id: 'finish', label: "完成它" });
+      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `放回(${fmtCount(s.changed)})` });
+      return { text: `当 Octo 重新启动时，此更改停止。 ${total} 的 ${fmtCount(s.changed)} 已更改。`, actions, busy: false };
     }
     if (s.phase === 'partial') {
-      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `Put back (${fmtCount(s.changed)})` });
-      return { text: `Kept ${fmtCount(s.changed)} of ${total} changes.`, actions, busy: false };
+      if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `放回(${fmtCount(s.changed)})` });
+      return { text: `保留 ${fmtCount(s.changed)} 的 ${total} 更改。`, actions, busy: false };
     }
     // done
     let text;
     if (s.failedCount > 0 && s.failedCount >= s.total && s.total > 0) {
       const first = s.failed[0]?.message ? ` ${s.failed[0].message}` : '';
-      text = `Couldn't change ${plural(s.total, s.noun.replace(/s$/, ''), s.noun)}.${first}`;
+      text = `无法更改 ${plural(s.total, s.noun.replace(/s$/, ''), s.noun)}。${first}`;
     } else if (s.failedCount > 0) {
-      text = `Changed ${fmtCount(s.changed)} of ${total} ${s.noun}. ${fmtCount(s.failedCount)} couldn't be changed.`;
+      text = `更改了 ${total} ${s.noun} 的 ${fmtCount(s.changed)}。 ${fmtCount(s.failedCount)} 无法更改。`;
     } else if (s.changed === 0) {
-      text = 'Nothing needed changing.';
+      text = "没有什么需要改变的。";
     } else {
-      text = `Changed ${plural(s.changed, s.noun.replace(/s$/, ''), s.noun)}.`;
+      text = `已更改${plural(s.changed, s.noun.replace(/s$/, ''), s.noun)}。`;
     }
     const copies = memberCopiesLine(s.skippedCount);
     if (copies) text = `${text} ${copies}`;
-    if (s.undoable && s.changed > 0) actions.push({ id: 'undo', label: 'Undo' });
+    if (s.undoable && s.changed > 0) actions.push({ id: 'undo', label: '撤消' });
     if (s.failedCount > 0 || s.skippedCount > 0) actions.push({ id: 'details', label: 'Details' });
     return { text, actions, busy: false, error: s.failedCount > 0 && s.changed === 0 };
   }
@@ -1225,7 +1225,7 @@
     const total = Math.max(num(matched), n);
     if (n < cap) return '';
     if (!atLeast && total <= n) return '';
-    return `Playing the first ${fmtCount(n)} of ${atLeast ? `${fmtCount(total)}+` : fmtCount(total)} songs.`;
+    return `正在播放 ${atLeast ? `${fmtCount(total)}+` : fmtCount(total)} 首歌曲 ${fmtCount(n)}。`;
   }
 
   // ── Picture size from its first bytes ─────────────────────────────
@@ -1305,47 +1305,47 @@
     const n = num(count);
     if (!n) return '';
     return n === 1
-      ? `1 song in other people's libraries still credits ${name}, so ${name} stays for them.`
-      : `${fmtCount(n)} songs in other people's libraries still credit ${name}, so ${name} stays for them.`;
+      ? `其他人的库中的 1 首歌曲仍归属于 ${name}，因此 ${name} 为他们保留。`
+      : `其他人的库中的 ${fmtCount(n)} 歌曲仍然归功于 ${name}，因此 ${name} 保留给他们。`;
   }
 
   // ── Rules ─────────────────────────────────────────────────────────
   const FIELDS = [
     { field: 'title', label: 'Title', type: 'text' },
     { field: 'artist', label: 'Artist', type: 'text' },
-    { field: 'albumartist', label: 'Album artist', type: 'text' },
+    { field: 'albumartist', label: "专辑艺人", type: 'text' },
     { field: 'album', label: 'Album', type: 'text' },
     { field: 'genre', label: 'Genre', type: 'text' },
     { field: 'year', label: 'Year', type: 'number' },
-    { field: 'date', label: 'Release date', type: 'date' },
+    { field: 'date', label: "发售日期", type: 'date' },
     { field: 'loved', label: 'Loved', type: 'bool' },
     { field: 'rating', label: 'Rating', type: 'number' },
     { field: 'playcount', label: 'Plays', type: 'number' },
-    { field: 'lastplayed', label: 'Last played', type: 'date' },
+    { field: 'lastplayed', label: "最后播放过", type: 'date' },
     { field: 'added', label: 'Added', type: 'date' },
-    { field: 'albumadded', label: 'Album added', type: 'date' },
-    { field: 'duration', label: 'Length in seconds', type: 'number' },
+    { field: 'albumadded', label: "专辑已添加", type: 'date' },
+    { field: 'duration', label: "长度（以秒为单位）", type: 'number' },
     { field: 'bitrate', label: 'Bitrate', type: 'number' },
-    { field: 'samplerate', label: 'Sample rate', type: 'number' },
-    { field: 'bitdepth', label: 'Bit depth', type: 'number' },
+    { field: 'samplerate', label: "采样率", type: 'number' },
+    { field: 'bitdepth', label: "位深度", type: 'number' },
     { field: 'channels', label: 'Channels', type: 'number' },
-    { field: 'suffix', label: 'File type', type: 'text' },
+    { field: 'suffix', label: "文件类型", type: 'text' },
     { field: 'compilation', label: 'Compilation', type: 'bool' },
-    { field: 'hascover', label: 'Has a cover', type: 'bool' },
-    { field: 'haslyrics', label: 'Has lyrics', type: 'bool' },
-    { field: 'mbid', label: 'MusicBrainz id', type: 'text' },
+    { field: 'hascover', label: "有封面", type: 'bool' },
+    { field: 'haslyrics', label: "有歌词", type: 'bool' },
+    { field: 'mbid', label: "MusicBrainz 编号", type: 'text' },
     { field: 'bpm', label: 'BPM', type: 'number' },
     { field: 'comment', label: 'Comment', type: 'text' },
-    { field: 'track', label: 'Track number', type: 'number' },
-    { field: 'disc', label: 'Disc number', type: 'number' },
+    { field: 'track', label: "曲目编号", type: 'number' },
+    { field: 'disc', label: "盘数", type: 'number' },
     { field: 'explicitstatus', label: 'Explicit', type: 'text' },
-    { field: 'albumloved', label: 'Album loved', type: 'bool' },
-    { field: 'albumrating', label: 'Album rating', type: 'number' },
-    { field: 'artistloved', label: 'Artist loved', type: 'bool' },
-    { field: 'artistrating', label: 'Artist rating', type: 'number' },
+    { field: 'albumloved', label: "专辑很喜欢", type: 'bool' },
+    { field: 'albumrating', label: "专辑评级", type: 'number' },
+    { field: 'artistloved', label: "艺人喜爱", type: 'bool' },
+    { field: 'artistrating', label: "艺人评级", type: 'number' },
     { field: 'playlist', label: 'Playlist', type: 'playlist' },
-    { field: 'tag:', label: 'Custom tag', type: 'text', custom: true },
-    { field: 'path', label: 'File path', type: 'text', admin: true },
+    { field: 'tag:', label: "自定义标签", type: 'text', custom: true },
+    { field: 'path', label: "文件路径", type: 'text', admin: true },
   ];
 
   const OPS = {
@@ -1358,24 +1358,24 @@
 
   const OP_LABELS = {
     is: 'is',
-    isnot: 'is not',
+    isnot: "不是",
     contains: 'contains',
-    notcontains: "doesn't contain",
-    startswith: 'starts with',
-    endswith: 'ends with',
-    gt: 'is more than',
-    gte: 'is at least',
-    lt: 'is less than',
-    lte: 'is at most',
-    between: 'is between',
-    before: 'is before',
-    after: 'is after',
-    inthelast: 'in the last (days)',
-    notinthelast: 'not in the last (days)',
-    ispresent: 'has a value',
-    ismissing: 'has no value',
-    inplaylist: 'is in',
-    notinplaylist: 'is not in',
+    notcontains: "不包含",
+    startswith: "开始于",
+    endswith: "结束于",
+    gt: "超过",
+    gte: "至少是",
+    lt: "小于",
+    lte: "至多是",
+    between: "介于",
+    before: "是在之前",
+    after: "是在之后",
+    inthelast: "在过去（几天）",
+    notinthelast: "不是最近（几天）",
+    ispresent: "有一个价值",
+    ismissing: "没有价值",
+    inplaylist: "是在",
+    notinplaylist: "不在",
   };
 
   const NO_VALUE_OPS = new Set(['ispresent', 'ismissing']);
@@ -1450,12 +1450,12 @@
   }
 
   function validateRules(rules) {
-    if (hasEmptyTag(rules)) return 'Give each custom tag rule a tag name.';
+    if (hasEmptyTag(rules)) return "为每个自定义标记规则指定一个标记名称。";
     const s = treeStats(rules);
-    if (s.depth > RULES_MAX_DEPTH) return 'Groups can go 4 levels deep at most.';
-    if (s.count > RULES_MAX_COUNT) return 'A smart playlist can hold up to 200 rules.';
+    if (s.depth > RULES_MAX_DEPTH) return "小组最多可以深入 4 层。";
+    if (s.count > RULES_MAX_COUNT) return "智能播放列表最多可容纳 200 条规则。";
     if (new TextEncoder().encode(JSON.stringify(rules)).length > RULES_MAX_BYTES) {
-      return 'These rules are too long. Remove some and try again.';
+      return "这些规则太长了。删除一些并重试。";
     }
     return '';
   }
@@ -1463,7 +1463,7 @@
   function smartLimitLine(total, plays = total) {
     const n = num(total);
     const p = plays === null || plays === undefined ? n : num(plays, n);
-    return p < n ? `It plays the first ${fmtCount(p)}.` : '';
+    return p < n ? `它播放第一个 ${fmtCount(p)}。` : '';
   }
 
   function setSmartLimit(rules, on, unit, amount) {

@@ -15,6 +15,7 @@ import { stringLiterals, visibleText } from './source_text.mjs';
 
 const LATIN_WORD = /[A-Za-z]{2,}/;
 const CYRILLIC = /[Ѐ-ӿ]/;
+const CJK = /[一-鿿]/;
 const CODE_WORDS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS', 'use strict', 'Escape', 'Enter', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'UTC', '2-digit', '_blank']);
 const CODE_MARK = /[-_.:#/[\]=()0-9]/;
 const MARKUP = /<\/?[a-z][a-z0-9-]*(?:[\s/>{]|$)/;
@@ -65,6 +66,7 @@ export function catalogKeys(...catalogs) {
 
 function allowed(text, keys, allow) {
   const trimmed = text.trim();
+  if (CJK.test(trimmed)) return true;
   if (!LATIN_WORD.test(trimmed) || keys.has(trimmed) || allow.includes(trimmed) || isCode(trimmed)) return true;
   const markup = MARKUP.test(trimmed) ? trimmed : ATTRIBUTES.test(trimmed) ? `<x ${trimmed}>` : null;
   return markup !== null && visibleText(markup).every(item => allowed(item.text, keys, allow));

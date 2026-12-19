@@ -1,5 +1,6 @@
 [
   "Octo",
+  "Soulcold",
   "Apple Music",
   "TuneMyMusic",
   "Spotify",
@@ -54,5 +55,13 @@
   "zip",
   "dmg",
   "ipa",
-  "F‑Droid"
+  "F‑Droid",
+  "Lidarr",
+  "Plex",
+  "Plexamp",
+  "Jellyfin",
+  "slskd",
+  "Spotiflac",
+  "ISRC",
+  "ReplayGain"
 ]

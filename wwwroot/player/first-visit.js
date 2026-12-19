@@ -14,12 +14,12 @@
   const ANSWER_LIMIT_MS = 5000;
   const HOLD_MS = 600;
   const UNKNOWN = Object.freeze({ state: 'unknown', mode: '', dashboard: 'unknown' });
-  const SOMEONE_ELSES = 'Does someone else run this server? Ask them to finish setting it up.';
+  const SOMEONE_ELSES = "还有其他人运行这个服务器吗？要求他们完成设置。";
 
   function signInPlace(hostname) {
     const name = String(hostname || '');
     const readable = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(name);
-    return readable ? `Sign in to the music at ${name}` : 'Sign in to your music';
+    return readable ? `登录音乐 ${name}` : "登录你的音乐";
   }
 
   function stateOf(session) {
@@ -55,13 +55,13 @@
 
   function signInHelp({ mode, dashboard }) {
     if (dashboard === 'open') {
-      if (mode === 'octo') return 'Need to set up an account or scan your library?';
-      if (mode === 'navidrome') return 'Use your Navidrome username and password. Running this server?';
-      return 'Running this server?';
+      if (mode === 'octo') return "需要设置账户或扫描你的曲库？";
+      if (mode === 'navidrome') return "使用你的 Navidrome 用户名和密码。运行这个服务器？";
+      return "运行这个服务器？";
     }
-    const askThem = 'No account yet? Ask whoever runs this server.';
+    const askThem = "还没有账户？询问运行该服务器的人。";
     return dashboard === 'away'
-      ? `${askThem} Its dashboard doesn’t open from this address.`
+      ? `${askThem} 无法从此地址打开其仪表板。`
       : askThem;
   }
 
@@ -69,11 +69,11 @@
     const open = facts.dashboard === 'open';
     if (facts.state === 'no-accounts') {
       return {
-        title: 'Welcome to Octo',
+        title: "欢迎来到Octo",
         where: open
-          ? 'This server has no accounts yet. Create the first admin, then come back here to listen.'
-          : 'This server has no accounts yet. Whoever runs it creates the first admin in its dashboard.',
-        setup: open ? 'Create the first admin' : '',
+          ? "该服务器还没有账户。创建第一个管理员，然后返回此处收听。"
+          : "该服务器还没有账户。无论谁运行它，都会在其仪表板中创建第一个管理员。",
+        setup: open ? "创建第一个管理员" : '',
         help: open ? SOMEONE_ELSES : '',
         form: false,
         dashboardLink: false,
@@ -81,18 +81,18 @@
     }
     if (facts.state === 'no-navidrome') {
       return {
-        title: 'Welcome to Octo',
+        title: "欢迎来到Octo",
         where: open
-          ? 'Octo isn’t connected to Navidrome yet, so there’s no music to sign in to.'
-          : 'Octo isn’t connected to Navidrome yet. Whoever runs this server connects it in the dashboard.',
-        setup: open ? 'Finish setting up' : '',
+          ? "Octo 尚未连接到 Navidrome，因此没有可登录的音乐。"
+          : "Octo 尚未连接到 Navidrome。运行该服务器的人可以在仪表板中连接它。",
+        setup: open ? "完成设置" : '',
         help: open ? SOMEONE_ELSES : '',
         form: false,
         dashboardLink: false,
       };
     }
     return {
-      title: returning ? 'Welcome back' : 'Welcome to Octo',
+      title: returning ? "欢迎回来" : "欢迎来到Octo",
       where: signInPlace(hostname),
       setup: '',
       help: signInHelp(facts),

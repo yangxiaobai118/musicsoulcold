@@ -8,7 +8,7 @@
   const BUSY_MS = 2000;
   const TONES = ['ok', 'warn', 'bad', 'off', 'pending'];
   const KINDS = { primary: 'btn-primary', quiet: 'btn-ghost', danger: 'btn-ghost btn-danger' };
-  const NO_ANSWER = 'Octo did not answer. Try again in a moment.';
+  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
 
   function esc(value) {
     return String(value ?? '')
@@ -27,7 +27,7 @@
     const percent = known ? Math.min(100, Math.round((progress.done / progress.total) * 100)) : null;
     const bar = known
       ? `<div class="own-library-bar"><span style="width:${percent}%"></span></div>`
-      : '<div class="own-library-bar is-open"><span></span></div>';
+      : "<div class=\"own-library-bar is-open\"><span></span></div>";
     const value = known ? ` aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"` : '';
     return `<div class="own-library-progress" role="progressbar"${value} aria-label="${esc(progress.words)}">`
       + `${bar}<div class="own-library-progress-words">${esc(progress.words)}</div></div>`;
@@ -35,7 +35,7 @@
 
   function factsHtml(facts) {
     if (!facts?.length) return '';
-    return '<dl class="own-library-facts">'
+    return "<dl class=\"own-library-facts\">"
       + facts.map(f => `<div class="own-library-fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')
       + '</dl>';
   }
@@ -44,7 +44,7 @@
     if (!waiting || !(waiting.total > 0)) return '';
     const rows = (waiting.targets || []).map(target => {
       const status = [
-        target.count > 0 ? `${target.count} waiting` : '',
+        target.count > 0 ? `${target.count}等待` : '',
         target.closedFor || '',
       ].filter(Boolean).join(' · ');
       return `<li><span class="own-library-waiting-summary-k">${esc(target.label)}</span>`
@@ -54,19 +54,19 @@
     if ((waiting.origins || []).length) {
       const breakdown = waiting.origins.map(o => `${o.count} ${o.label}`).join(', ');
       rows.push(
-        `<li><span class="own-library-waiting-summary-k">Queued work</span>`
+        `<li><span class="own-library-waiting-summary-k">排队工作</span>`
         + `<span class="own-library-waiting-summary-v">${esc(breakdown)}</span></li>`
       );
     }
     return `<ul class="own-library-waiting-summary-list">${rows.join('')}</ul>`
-      + '<p class="own-library-waiting-note">Octo retries automatically as soon as each folder answers.</p>';
+      + "<p class=\"own-library-waiting-note\">Octo 每个文件夹应答后立即自动重试。</p>";
   }
 
   function waitingHtml(waiting, waitingOpen = false) {
     if (!waiting || (!waiting.targets?.length && !waiting.origins?.length)) return '';
     const targets = (waiting.targets || []).map(target => {
       const count = target.count > 0
-        ? `<span class="own-library-waiting-count">${esc(target.count)} waiting</span>`
+        ? `<span class="own-library-waiting-count">${esc(target.count)}等待</span>`
         : '';
       const clock = target.closedFor
         ? `<span class="own-library-waiting-clock">${esc(target.closedFor)}</span>`
@@ -75,7 +75,7 @@
         ? `<div class="own-library-waiting-line">${esc(target.line)}</div>`
         : '';
       return `<li class="own-library-waiting-target ${tone(target.state)}" data-target="${esc(target.id)}">`
-        + '<div class="own-library-waiting-target-top">'
+        + "<div class=\"own-library-waiting-target-top\">"
         + `<span class="own-library-waiting-name">${esc(target.label)}</span>`
         + `<span class="own-library-waiting-meta">${count}${clock}</span>`
         + '</div>'
@@ -83,17 +83,17 @@
         + '</li>';
     }).join('');
     const origins = (waiting.origins || []).length
-      ? '<div class="own-library-waiting-origins">'
+      ? "<div class=\"own-library-waiting-origins\">"
         + waiting.origins.map(o => `<span class="own-library-chip" data-origin="${esc(o.id)}"><span class="own-library-chip-n">${esc(o.count)}</span> ${esc(o.label)}</span>`).join('')
         + '</div>'
       : '';
     const toggle = waiting.total > 0
-      ? ` <button type="button" class="link-button own-library-show" data-waiting-toggle="1" aria-expanded="${waitingOpen ? 'true' : 'false'}">${waitingOpen ? 'Hide waiting items' : 'Show waiting items'}</button>`
+      ? ` <button type="button" class="link-button own-library-show" data-waiting-toggle="1" aria-expanded="${waitingOpen ? 'true' : 'false'}">${waitingOpen ? "隐藏等待项目" : "显示等待项目"}</button>`
       : '';
     const details = waiting.total > 0
       ? `<div class="own-library-waiting-details"${waitingOpen ? '' : ' hidden'}>${waitingDetailsHtml(waiting)}</div>`
       : '';
-    return '<section class="own-library-waiting" aria-label="Waiting work">'
+    return "<section class=\"own-library-waiting\" aria-label=\"等待处理\">"
       + `<div class="own-library-waiting-head"><span class="own-library-waiting-title">${esc(waiting.summary)}</span>${toggle}</div>`
       + (targets ? `<ul class="own-library-waiting-targets">${targets}</ul>` : '')
       + origins
@@ -103,11 +103,11 @@
 
   function linesHtml(lines, openReport = null) {
     if (!lines?.length) return '';
-    return '<ul class="own-library-lines">'
+    return "<ul class=\"own-library-lines\">"
       + lines.map(line => {
         const expanded = openReport && openReport.kind === line.report ? 'true' : 'false';
         const link = line.report
-          ? ` <button type="button" class="link-button own-library-show" data-report="${esc(line.report)}" aria-expanded="${expanded}">Show files</button>`
+          ? ` <button type="button" class="link-button own-library-show" data-report="${esc(line.report)}" aria-expanded="${expanded}">显示文件</button>`
           : '';
         return `<li class="own-library-line ${tone(line.tone)}">${esc(line.text)}${link}</li>`;
       }).join('')
@@ -117,7 +117,7 @@
   function actionsHtml(actions, lastActionError = null) {
     const buttons = (actions || []).map((a, i) => `<button type="button" class="btn btn-sm ${KINDS[a.kind] || KINDS.quiet}" data-action-index="${i}">${esc(a.label)}</button>`).join('');
     const err = lastActionError?.message
-      ? `<span class="inline-note error own-library-action-error" role="alert"><span>${esc(lastActionError.message)}</span> <button type="button" class="link-button own-library-dismiss-error" data-dismiss-error="1" aria-label="Dismiss error">Dismiss</button></span>`
+      ? `<span class="inline-note error own-library-action-error" role="alert"><span>${esc(lastActionError.message)}</span> <button type="button" class="link-button own-library-dismiss-error" data-dismiss-error="1" aria-label="忽略错误">解雇</button></span>`
       : '';
     if (!buttons && !err) return '';
     return `<div class="own-library-actions">${buttons}${err}</div>`;
@@ -125,15 +125,15 @@
 
   function defaultFoot(status) {
     if (status.enabled) {
-      return status.root ? `Your music folder, ${status.root}` : 'Your music folder';
+      return status.root ? `你的音乐文件夹，${status.root}` : "你的音乐文件夹";
     }
     const targets = status.card?.waiting?.targets || [];
     const hasMusic = targets.some(target => target.id === 'music');
     const hasPool = targets.some(target => target.id === 'pool');
-    if (hasMusic && hasPool) return 'Music and members folders';
-    if (hasMusic) return 'Music folder';
-    if (hasPool) return 'Members folder';
-    return 'Config folder';
+    if (hasMusic && hasPool) return "音乐和会员文件夹";
+    if (hasMusic) return "音乐文件夹";
+    if (hasPool) return "会员文件夹";
+    return "配置文件夹";
   }
 
   function needsAttention(status) {
@@ -148,19 +148,19 @@
     const card = status?.card;
     if (!card || (!status.enabled && !card.showWhenOff)) return '';
     const t = tone(card.tone);
-    const title = status.enabled ? "Octo's own library" : 'Waiting work';
+    const title = status.enabled ? "Octo自己的曲库" : "等待工作";
     const foot = card.foot || defaultFoot(status);
     const openReport = viewState.openReport || null;
     const waitingOpen = Boolean(viewState.waitingOpen);
     const lastActionError = viewState.lastActionError || null;
     const reportAttrs = openReport ? ` data-kind="${esc(openReport.kind)}"` : ' hidden';
     return `<article class="status-card own-library-card ${t}" data-svc="own-library" aria-live="polite">`
-      + '<div class="status-card-head">'
-      + '<span class="status-card-mark"><svg class="icon" aria-hidden="true"><use href="#i-hard-drives"/></svg></span>'
+      + "<div class=\"status-card-head\">"
+      + "<span class=\"status-card-mark\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-hard-drives\"/></svg></span>"
       + `<span class="status-card-title">${esc(title)}</span>`
       + `<span class="status-dot ${t}"></span>`
       + '</div>'
-      + '<div class="own-library-main">'
+      + "<div class=\"own-library-main\">"
       + `<div class="own-library-headline">${esc(card.headline)}</div>`
       + (card.detail ? `<div class="own-library-detail">${esc(card.detail)}</div>` : '')
       + progressHtml(card.progress)
@@ -178,18 +178,18 @@
   // held songs with their sample file paths.
   function reportHtml(kind, reports) {
     const body = reports?.[0]?.body;
-    if (!body) return '<p class="own-library-report-empty">Nothing to show yet.</p>';
+    if (!body) return "<p class=\"own-library-report-empty\">尚未显示任何内容。</p>";
     if (kind === 'held') {
       const files = Array.isArray(body.files) ? body.files : [];
       if (files.length > 0) {
-        const more = body.held > files.length ? `<p class="own-library-report-more">And ${esc(body.held - files.length)} more.</p>` : '';
+        const more = body.held > files.length ? `<p class="own-library-report-more">还有${esc(body.held - files.length)}更多。</p>` : '';
         const items = files.map(f => `<li><span class="own-library-path">${esc(f)}</span></li>`);
         return `<ul class="own-library-report-list">${items.join('')}</ul>${more}`;
       }
-      return `<p class="own-library-report-empty">${esc(body.held)} ${body.held === 1 ? 'song looks' : 'songs look'} gone; the next folder check decides.</p>`;
+      return `<p class="own-library-report-empty">${esc(body.held)}${body.held === 1 ? "歌曲看起来" : "歌曲看起来"}消失了；下一个文件夹检查决定。</p>`;
     }
     const files = Array.isArray(body.files) ? body.files : [];
-    const more = body.count > files.length ? `<p class="own-library-report-more">And ${esc(body.count - files.length)} more.</p>` : '';
+    const more = body.count > files.length ? `<p class="own-library-report-more">还有${esc(body.count - files.length)}更多。</p>` : '';
     const items = files.map(f => (typeof f === 'string'
       ? `<li><span class="own-library-path">${esc(f)}</span></li>`
       : `<li><span class="own-library-path">${esc(f.path)}</span><span class="own-library-why">${esc(f.error)}</span></li>`));

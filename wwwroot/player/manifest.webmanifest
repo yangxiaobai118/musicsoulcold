@@ -1,7 +1,7 @@
 {
-  "name": "Octo Afterglow",
-  "short_name": "Octo",
-  "description": "Personal music library player served directly by Octo.",
+  "name": "Soulcold Afterglow",
+  "short_name": "Soulcold",
+  "description": "由 Soulcold 直接提供的个人音乐曲库播放器。",
   "start_url": "/player/",
   "scope": "/player",
   "display": "standalone",

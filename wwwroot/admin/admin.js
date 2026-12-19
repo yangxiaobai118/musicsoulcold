@@ -4,7 +4,7 @@
 // What a person reads when a call to Octo fails. A failed call becomes words a person can act on,
 // never engine text: the server's own sentence when it is fit to read, otherwise one fixed
 // sentence from the call site that says what failed and what to try.
-const NO_ANSWER = "Octo didn't answer. If it's restarting, wait a moment and try again.";
+const NO_ANSWER = "Octo没有回答。如果正在重新启动，请稍等片刻，然后重试。";
 
 // Text only an engine says: an HTTP status, a stack trace, a library or file-system message, a
 // bare number, or a JSON or markup body.
@@ -97,16 +97,16 @@ let lastSession = null;
 function recoveryWords(session) {
   const hint = session?.recoveryHint || {};
   const code = text => `<code>${escapeHtml(text)}</code>`;
-  const file = hint.file ? code(hint.file) : 'Octo\'s config folder';
+  const file = hint.file ? code(hint.file) : "Octo的配置文件夹";
   if (session?.navidromeSet === false) {
     const where = hint.logCommand
-      ? `It's at the end of Octo's log (${code(hint.logCommand)}) and in the file ${file}.`
-      : `It's at the end of Octo's log and in the file ${file}.`;
-    return `Octo hasn't found your Navidrome server yet, so sign in this first time with the one-time code. ${where}`;
+      ? `它位于 Octo 日志 (${code(hint.logCommand)}) 的末尾和文件 ${file} 中。`
+      : `它位于 Octo 日志的末尾和文件 ${file} 中。`;
+    return `Octo 尚未找到你的 Navidrome 服务器，因此第一次使用一次性代码登录。 ${where}`;
   }
   return hint.catCommand
-    ? `Your recovery code is in the file ${file}. To show it: ${code(hint.catCommand)}. Each code works once.`
-    : `Your recovery code is in the file ${file}. Each code works once.`;
+    ? `你的恢复代码位于文件 ${file} 中。显示它：${code(hint.catCommand)}。每个代码只能运行一次。`
+    : `你的恢复代码位于文件 ${file} 中。每个代码只能运行一次。`;
 }
 
 // The session for the sign-in screen: the one the page already read, else read it now (a call
@@ -130,12 +130,12 @@ function syncServerModeCopy(mode) {
   const modalTitle = document.getElementById('signin-title');
   const modalDesc = document.getElementById('signin-desc');
   if (modalTitle) {
-    modalTitle.textContent = currentServerMode === 'octo' ? 'Sign in to Octo' : 'Sign in with Navidrome';
+    modalTitle.textContent = currentServerMode === 'octo' ? "登录 Octo" : "使用 Navidrome 登录";
   }
   if (modalDesc) {
     modalDesc.innerHTML = currentServerMode === 'octo'
-      ? 'Confirm your Octo <strong>admin</strong> account to continue.'
-      : 'This needs a Navidrome <strong>admin</strong> account, not the recovery code. Octo checks it with your Navidrome server and never stores it.';
+      ? "确认你的 Octo <strong>管理员</strong> 账户以继续。"
+      : "这需要 Navidrome <strong>管理员</strong> 账户，而不是恢复代码。 Octo 使用你的 Navidrome 服务器检查它，并且从不存储它。";
   }
 }
 
@@ -184,27 +184,27 @@ function signInGate(opts = {}) {
       document.getElementById('gate-recovery-text').hidden = bootstrapMode || !useCode;
       if (toggle) toggle.hidden = bootstrapMode || navidromeUnset;
       if (title) {
-        title.textContent = bootstrapMode || navidromeUnset ? 'Welcome to Octo' : useCode ? 'Recovery code' : 'Welcome back';
+        title.textContent = bootstrapMode || navidromeUnset ? "欢迎来到Octo" : useCode ? "恢复码" : "欢迎回来";
       }
       if (where) {
         where.hidden = !bootstrapMode && useCode;
         where.textContent = bootstrapMode
-          ? 'Create the first admin, the account that runs this server.'
-          : `Sign in to the dashboard at ${location.host}`;
+          ? "创建第一个管理员，即运行该服务器的账户。"
+          : `通过 ${location.host} 登录仪表板`;
       }
-      if (submit) submit.textContent = bootstrapMode ? 'Create the admin' : 'Sign in';
+      if (submit) submit.textContent = bootstrapMode ? "创建管理员" : "登录";
       if (desc) {
         desc.hidden = !bootstrapMode && useCode;
         desc.innerHTML = bootstrapMode
-          ? 'Passwords are stored sealed in your config folder.'
+          ? "密码密封存储在你的配置文件夹中。"
           : isOcto
-            ? 'Use an Octo <strong>admin</strong> account.'
-            : 'Sign in with your Navidrome admin account (the first account you made in Navidrome). Octo checks it with Navidrome and never keeps the password.';
+            ? "使用 Octo <strong> 管理员 </strong> 账户。"
+            : "使用你的 Navidrome 管理员账户（你在 Navidrome 中创建的第一个账户）登录。 Octo 用 Navidrome 进行检查，并且从不保留密码。";
       }
       if (toggle) {
         toggle.textContent = useCode
-          ? (isOcto ? 'Sign in with Octo instead' : 'Sign in with Navidrome instead')
-          : 'Use the recovery code';
+          ? (isOcto ? "使用 Octo 登录" : "使用 Navidrome 登录")
+          : "使用恢复代码";
       }
       (bootstrapMode ? bootUser : useCode ? code : user)?.focus();
     };
@@ -226,26 +226,26 @@ function signInGate(opts = {}) {
         const u = (bootUser?.value || '').trim();
         const p = bootPass?.value || '';
         const c = bootConfirm?.value || '';
-        if (!u) { say('Choose a username.', bootUser); return; }
-        if (p.length < 8) { say('The password needs at least 8 characters.', bootPass); return; }
+        if (!u) { say("选择一个用户名。", bootUser); return; }
+        if (p.length < 8) { say("密码至少需要 8 个字符。", bootPass); return; }
         if (p !== c) {
           bootConfirm.value = '';
-          say('Not the same. Type it again.', bootConfirm);
+          say("不一样。再次键入。", bootConfirm);
           return;
         }
         path = '/api/admin/accounts/bootstrap';
         payload = { username: u, displayName: (bootName?.value || '').trim() || null, password: p };
       } else if (useCode) {
         payload = { code: code.value.trim() };
-        if (!payload.code) { say('Type the recovery code.', code); return; }
+        if (!payload.code) { say("输入恢复代码。", code); return; }
         path = '/api/admin/auth/recovery';
       } else {
         payload = { username: user.value.trim(), password: pass.value };
-        if (!payload.username) { say('Type your username.', user); return; }
-        if (!payload.password) { say('Type your password.', pass); return; }
+        if (!payload.username) { say("输入你的用户名。", user); return; }
+        if (!payload.password) { say("输入你的密码。", pass); return; }
         path = '/api/admin/browse/auth';
       }
-      checking(bootstrapMode ? 'Setting up' : 'Checking');
+      checking(bootstrapMode ? "设置" : 'Checking');
       const r = await fetch(path, {
         method: 'POST',
         credentials: 'same-origin',
@@ -255,19 +255,19 @@ function signInGate(opts = {}) {
       const data = r ? await r.json().catch(() => ({})) : {};
       if (!r?.ok) {
         checking('');
-        const words = r ? serverWords(data, "Couldn't sign in. Try again in a moment.") : NO_ANSWER;
+        const words = r ? serverWords(data, "无法登录。请稍后再试。") : NO_ANSWER;
         const refused = r?.status === 401 && !bootstrapMode;
         const badPassword = refused && !useCode && /username or password/i.test(words);
         const wrong = badPassword ? pass : refused && useCode ? code : null;
         if (wrong) wrong.value = '';
-        say(badPassword ? 'Wrong username or password.' : words, wrong);
+        say(badPassword ? "用户名或密码错误。" : words, wrong);
         return;
       }
       // A browser that refuses the cookie would loop back to this screen on every call; say why instead.
       const kept = await fetch('/api/admin/browse/session', { credentials: 'same-origin' }).then(x => x.json()).catch(() => ({}));
       checking('');
       if (!kept.signedIn) {
-        say('Signed in, but this browser did not keep the sign-in. Allow cookies for this address, and open Octo by the same address each time.');
+        say("已登录，但该浏览器没有保留登录信息。允许该地址的cookie，并每次通过相同的地址打开Octo。");
         return;
       }
       pass.value = '';
@@ -432,7 +432,7 @@ mobileNavClose?.addEventListener('click', () => setMobileDrawer(false));
 mobileDrawerBackdrop?.addEventListener('click', () => setMobileDrawer(false));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) {
-    if (document.querySelector('#admin-cmd-palette:not([hidden]), #admin-work-popover:not([hidden]), .modal-backdrop:not([hidden])')) return;
+    if (document.querySelector("#admin-cmd-palette:not([hidden]), #admin-work-popover:not([hidden]), .modal-backdrop:not([hidden])")) return;
     setMobileDrawer(false);
     mobileNavToggle?.focus();
   }
@@ -470,7 +470,7 @@ function activateTab(name, { focus = false } = {}) {
     }
   });
   if (typeof syncSidebarIndicator === 'function') syncSidebarIndicator(false);
-  if (!activeLabel && name === 'libscan') activeLabel = 'Your library';
+  if (!activeLabel && name === 'libscan') activeLabel = "你的曲库";
   if (typeof mobileTopbarTitle !== 'undefined' && mobileTopbarTitle && activeLabel) {
     mobileTopbarTitle.textContent = activeLabel;
   }
@@ -873,7 +873,7 @@ function activityOpenAddress(page) {
 function activityIcon(item) {
   if (item.kind === 'scan') {
     if (item.id === 'octo-scan' || String(startupMode || '').toLowerCase() === 'octo') {
-      return '<img src="/Assets/octo_logo.png" alt="" class="icon brand octo-mode-icon" />';
+      return "<img src=\"/Assets/octo_logo.png\" alt=\"\" class=\"icon brand octo-mode-icon\" />";
     }
     return icon('b-navidrome');
   }
@@ -881,7 +881,7 @@ function activityIcon(item) {
   const pane = resolveTab(item.page)?.pane;
   const row = pane ? `.sidebar-nav-item[data-tab="${pane}"]` : null;
   if (row && document.querySelector(`${row} .octo-mode-icon`)) {
-    return '<img src="/Assets/octo_logo.png" alt="" class="icon brand octo-mode-icon" />';
+    return "<img src=\"/Assets/octo_logo.png\" alt=\"\" class=\"icon brand octo-mode-icon\" />";
   }
   const use = row ? document.querySelector(`${row} use`) : null;
   return icon(use?.getAttribute('href')?.replace('#', '') || 'i-pulse');
@@ -898,16 +898,16 @@ function activityLeft(item, fraction) {
   const elapsed = (Date.now() - Date.parse(item.startedUtc)) / 1000;
   if (!(elapsed > 15)) return '';
   const left = elapsed * (1 - fraction) / fraction;
-  if (left < 45) return 'under a minute left';
-  if (left < 3600) return `about ${Math.round(left / 60)} min left`;
-  return `about ${Math.round(left / 3600)} h left`;
+  if (left < 45) return "还剩不到一分钟";
+  if (left < 3600) return `还剩大约 ${Math.round(left / 60)} 分钟`;
+  return `还剩大约 ${Math.round(left / 3600)} 小时`;
 }
 
 function activityLine(item) {
   const fraction = activityFraction(item);
   const parts = [];
   if (item.state === 'running' && item.total > 0 && typeof item.done === 'number')
-    parts.push(`${item.done.toLocaleString()} of ${item.total.toLocaleString()}${item.unit ? ' ' + item.unit : ''}`);
+    parts.push(`${item.total.toLocaleString()}${item.unit ? ' ' + item.unit : ''} 的 ${item.done.toLocaleString()}`);
   else if (item.state === 'running' && typeof item.done === 'number' && item.unit)
     parts.push(`${item.done.toLocaleString()} ${item.unit}`);
   if (item.detail) parts.push(item.detail);
@@ -929,16 +929,16 @@ function activityCardHtml(item) {
     : activityIcon(item);
   const bar = !running ? ''
     : fraction === null
-      ? '<div class="act-bar indeterminate" aria-hidden="true"><span></span></div>'
+      ? "<div class=\"act-bar indeterminate\" aria-hidden=\"true\"><span></span></div>"
       : `<div class="act-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(fraction * 100)}"><span style="width:${(fraction * 100).toFixed(1)}%"></span></div>`;
   const pct = running && fraction !== null ? `<span class="act-pct">${Math.round(fraction * 100)}%</span>` : '';
   const opensPlayer = !!window.OctoServerMode?.activityPlayerRoute?.(startupMode, resolveTab(item.page)?.pane);
-  return `<button type="button" class="act-body" data-act-open="${escapeHtml(activityOpenAddress(item.page))}" aria-label="${escapeHtml(item.title)}. ${opensPlayer ? 'Open it in the web player.' : 'Open its page.'}">
+  return `<button type="button" class="act-body" data-act-open="${escapeHtml(activityOpenAddress(item.page))}" aria-label="${escapeHtml(item.title)}. ${opensPlayer ? "在网络播放器中打开它。" : "打开它的页面。"}">
       <span class="act-mark">${mark}</span>
       <span class="act-text"><span class="act-title">${escapeHtml(item.title)}</span><span class="act-line">${escapeHtml(activityLine(item))}</span></span>
       ${pct}
     </button>
-    <button type="button" class="act-close" data-act-close aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button type="button" class="act-close" data-act-close aria-label="忽略"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     ${bar}`;
 }
 
@@ -1207,7 +1207,7 @@ async function refreshStatus() {
   clearStatusScanTimer();
   statusRefreshInFlight = true;
   const mine = ++statusReadSeq;
-  const fallback = "Couldn't read Octo's status. Try Refresh.";
+  const fallback = "无法读取 Octo 的状态。尝试刷新。";
   let data = null;
   let words = null;
   try {
@@ -1273,7 +1273,7 @@ function updateStatusBadge(data, ownStatus) {
     (Number(data.setup?.summary?.missing) || 0) + requiredWarn,
   );
   setStatusBadge(badCount > 0 ? String(badCount) : '',
-    `${badCount} service${badCount === 1 ? '' : 's'} need${badCount === 1 ? 's' : ''} attention`);
+    `${badCount}服务${badCount === 1 ? '' : 's'}需要${badCount === 1 ? 's' : ''}关注`);
 }
 
 // Every card says the same thing when Octo cannot be read: the words, no button.
@@ -1292,9 +1292,9 @@ function drawStatusFailure(words) {
     if (state) state.textContent = stateWord('bad', null, false);
     if (action) action.hidden = true;
   });
-  setStatusBadge('!', 'Octo did not answer the status check');
+  setStatusBadge('!', "Octo 未回答状态检查");
   const summary = document.getElementById('setup-summary');
-  if (summary) summary.innerHTML = '<span class="setup-summary-text">Couldn’t check setup just now.</span>';
+  if (summary) summary.innerHTML = "<span class=\"setup-summary-text\">刚才无法检查设置。</span>";
 }
 
 // Draws one status answer everywhere it shows.
@@ -1341,10 +1341,10 @@ function setStatusBadge(text, label) {
 
 // The words hidden beside a state's mark, so the state is not told by color alone.
 function stateWord(state, fix, pendingRestart = false, required = false) {
-  if (state === 'ok') return 'Done';
-  if (state === 'warn') return pendingRestart ? 'Restart needed' : required ? 'Needs attention' : 'Recommended';
-  if (state === 'bad') return 'Needs attention';
-  if (state === 'off') return fix?.label === 'Set up' ? 'Not set up' : 'Off';
+  if (state === 'ok') return '完成';
+  if (state === 'warn') return pendingRestart ? "需要重启" : required ? "需要注意" : 'Recommended';
+  if (state === 'bad') return "需要注意";
+  if (state === 'off') return fix?.label === "设置" ? "未设置" : 'Off';
   return 'Checking';
 }
 
@@ -1376,7 +1376,7 @@ function setStatusCard(svc, probe) {
   if (!button) return;
   const title = card.querySelector('.status-card-title')?.textContent || '';
   const pass = probe.action === 'pass';
-  const fix = pass ? { tab: 'spotiflac', label: "Pass Mornye's check" } : probe.fix;
+  const fix = pass ? { tab: 'spotiflac', label: "通过Mornye的检查" } : probe.fix;
   const show = !!(fix?.tab && fix.label);
   button.hidden = !show;
   if (!show) return;
@@ -1390,8 +1390,8 @@ function setStatusCard(svc, probe) {
 // one (the published images do), else AcoustID off until one is added, with the disclosure that
 // holds the field open. Unknown (an older server) leaves the page's own words.
 const ACOUSTID_KEY_HELP = {
-  builtIn: 'Left blank, Octo uses its own application key; yours takes its place. Type off to turn AcoustID off; the length check and its memory of rejected files still work.',
-  none: 'This server was built without Octo\'s own application key, so AcoustID is off until you add one here. Type off to keep it off; the length check and its memory of rejected files still work.',
+  builtIn: "留空，Octo 使用自己的应用程序密钥；你的取代了它的位置。输入 off 可关闭 AcoustID；长度检查及其对被拒绝文件的记忆仍然有效。",
+  none: "该服务器是在没有 Octo 自己的应用程序密钥的情况下构建的，因此 AcoustID 处于关闭状态，直到你在此处添加一个。输入 off 将其关闭；长度检查及其对被拒绝文件的记忆仍然有效。",
 };
 function renderAcoustIdKeyHelp(builtIn) {
   const help = document.getElementById('acoustid-key-help');
@@ -1428,8 +1428,8 @@ function renderDownloadChecks(lines) {
   const markup = shown.map(line => `<div class="set-row${line.warning ? ' is-warning' : ''}" data-check="${escapeHtml(line.id || '')}">
       <div class="set-info"><div class="set-info-t">${icon(line.warning ? 'i-warning-circle' : 'i-info')}<span>${escapeHtml(line.text)}</span></div>${line.note ? `<div class="set-info-d">${escapeHtml(line.note)}</div>` : ''}</div>
       ${line.turnOn ? `<label class="switch"><input type="checkbox" data-turn-on="${escapeHtml(line.turnOn)}" aria-label="${escapeHtml(line.text)}" /><span class="sw-track"></span><span class="sw-thumb"></span></label>` : ''}
-      ${line.connect ? '<button type="button" class="btn btn-primary btn-sm" data-acoustid="connect">Connect AcoustID</button>' : ''}
-      ${line.url && !line.connect ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(line.url)}" target="_blank" rel="noopener">Open AcoustID</a>` : ''}
+      ${line.connect ? "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-acoustid=\"connect\">连接 AcoustID</button>" : ''}
+      ${line.url && !line.connect ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(line.url)}" target="_blank" rel="noopener">打开 AcoustID</a>` : ''}
     </div>`).join('');
   // Only when something changed, so a refresh does not undo a switch being turned, and never
   // during a press: a button replaced between the press and the release loses its click.
@@ -1474,7 +1474,7 @@ function pressGuard(holder, redraw) {
   return true;
 }
 
-const TURN_ON_CHECK_FAILED = 'Try again in a moment.';
+const TURN_ON_CHECK_FAILED = "稍后再试一次。";
 
 // The switch on a line: saves its setting on, then reads the status again, which drops the line.
 async function turnOnDownloadCheck(input) {
@@ -1496,7 +1496,7 @@ async function turnOnDownloadCheck(input) {
     input.checked = false;
     input.disabled = false;
     const words = failureWords(error, TURN_ON_CHECK_FAILED);
-    note(input.closest('.set-row') || input, words && `Not saved: ${words}`, 'error');
+    note(input.closest('.set-row') || input, words && `未保存：${words}`, 'error');
     return;
   }
   if (currentSettings) currentSettings[section] = { ...(currentSettings[section] || {}), [key]: true };
@@ -1532,8 +1532,8 @@ function syncOwnLibrarySettings() {
   if (watchRow) watchRow.classList.toggle('is-disabled', !octoServes);
   if (watchDesc) {
     watchDesc.textContent = octoServes
-      ? 'Notices added, moved, and removed files automatically.'
-      : "Available once Octo serves your library directly. Right now Octo follows Navidrome's scans and the folder check schedule above.";
+      ? "自动通知添加、移动和删除的文件。"
+      : "Octo 直接为你的曲库提供服务后即可使用。现在Octo遵循Navidrome的扫描和上面的文件夹检查计划。";
   }
   if (zeroNote && quickEl) {
     const minutes = Number(quickEl.value);
@@ -1590,18 +1590,18 @@ document.addEventListener('visibilitychange', () => {
 // Connect opens a tab inside the click (a tab opened later is blocked) and points it at AcoustID's
 // page once Octo has the code; while the link waits the row is read every 3 s, and once connected
 // the tab is closed. Every button sits inside the settings form, so each is type="button".
-const ACOUSTID_SAVE_FAILED = 'Octo could not save this connection, so it ends when Octo restarts. Check that Octo can write to its config folder.';
-const ACOUSTID_NO_ANSWER = "AcoustID didn't answer. Try again in a moment.";
+const ACOUSTID_SAVE_FAILED = "Octo 无法保存此连接，因此当 Octo 重新启动时它会结束。检查 Octo 是否可以写入其配置文件夹。";
+const ACOUSTID_NO_ANSWER = "AcoustID 没有回答。稍后再试一次。";
 // The note under a Soulseek source line while its switch waits for a restart. Equal to the
 // server's SOULSEEK_TURNED_ON and SOULSEEK_TURNED_OFF.
 const SOULSEEK_RESTART_WORDS = {
-  on: 'Turned on. Restart Octo to apply.',
-  off: 'Turned off. Restart Octo to apply.',
+  on: "已开启。重启 Octo 以应用。",
+  off: "已关闭。重启 Octo 以应用。",
 };
 
 // The sentence under the Last.fm page header; it is the same text as `LASTFM_KEY_WORDS` in the
 // server's system.rs.
-const LASTFM_KEY_WORDS = 'A working key adds Last.fm to radio, artist mixes and search, and lets Octo scrobble. Since December 1, 2026 a key needs Last.fm Pro.';
+const LASTFM_KEY_WORDS = "配置密钥后，Last.fm 会用于电台、艺人混音和搜索，并让 Octo 记录播放。自 2026 年 12 月 1 日起，该密钥需要 Last.fm Pro。";
 
 function fillLastFmKeyWords() {
   const span = document.getElementById('lastfm-key-words');
@@ -1610,8 +1610,8 @@ function fillLastFmKeyWords() {
 fillLastFmKeyWords();
 
 const ACOUSTID_CONNECT_WORDS = {
-  before: "Octo checks each download's sound on its own. Connect a free AcoustID account before January 1, 2027 to keep naming the exact recording.",
-  after: "Octo checks each download's sound on its own. Connect a free AcoustID account to name the exact recording.",
+  before: "Octo 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。",
+  after: "Octo 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。",
 };
 // Every state carries a dot (so its words never move sideways between states): ok with a key in
 // use, warn for something to do soon, bad for a refusal, pending while AcoustID's word is awaited,
@@ -1619,44 +1619,44 @@ const ACOUSTID_CONNECT_WORDS = {
 function acoustIdRowParts(view) {
   const connect = label => ({ action: 'connect', label, kind: 'primary' });
   const quiet = (action, label) => ({ action, label, kind: 'ghost' });
-  const again = [connect('Connect again'), quiet('clear', 'Clear')];
+  const again = [connect("再次连接"), quiet('clear', '清除')];
   switch (view.state) {
     case 'idle':
-      return { dot: 'off', text: view.deadlinePassed ? ACOUSTID_CONNECT_WORDS.after : ACOUSTID_CONNECT_WORDS.before, actions: [connect('Connect AcoustID')] };
+      return { dot: 'off', text: view.deadlinePassed ? ACOUSTID_CONNECT_WORDS.after : ACOUSTID_CONNECT_WORDS.before, actions: [connect("连接 AcoustID")] };
     case 'pending':
       return {
         dot: 'pending',
-        text: 'Open AcoustID and approve Octo, or go to acoustid.org/link on any device and enter',
+        text: "打开 AcoustID 并批准 Octo，或在任何设备上访问 acoustid.org/link 并输入",
         code: view.code,
         until: view.expiresUtc,
-        actions: [{ action: 'open', label: 'Open AcoustID', kind: 'primary', href: view.url }, quiet('copy', 'Copy code'), quiet('cancel', 'Cancel')],
+        actions: [{ action: 'open', label: "打开 AcoustID", kind: 'primary', href: view.url }, quiet('copy', "复制代码"), quiet('cancel', '取消')],
       };
     case 'checking':
       // The code stays, a step quieter, so the row does not collapse while the person comes back.
-      return { dot: 'pending', text: 'Waiting for AcoustID to confirm.', code: view.code, used: true, actions: [quiet('cancel', 'Cancel')] };
+      return { dot: 'pending', text: "等待 AcoustID 确认。", code: view.code, used: true, actions: [quiet('cancel', '取消')] };
     case 'connected':
-      return { dot: view.saved === false ? 'warn' : 'ok', text: 'Connected to your AcoustID account', actions: [quiet('disconnect', 'Disconnect')] };
+      return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账户", actions: [quiet('disconnect', 'Disconnect')] };
     case 'notTaking':
-      return { dot: 'warn', text: 'Connected, but AcoustID is not taking this connection yet. Octo tries again in a few minutes.', actions: [quiet('disconnect', 'Disconnect')] };
+      return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Octo 几分钟后重试。", actions: [quiet('disconnect', 'Disconnect')] };
     case 'pasted':
-      return { dot: 'ok', text: 'Using the user key you pasted.', actions: [] };
+      return { dot: 'ok', text: "使用你粘贴的用户密钥。", actions: [] };
     case 'pastedRefused':
-      return { dot: 'bad', text: 'AcoustID does not accept the user key you pasted.', actions: [connect('Connect AcoustID')] };
+      return { dot: 'bad', text: "AcoustID 不接受你粘贴的用户密钥。", actions: [connect("连接 AcoustID")] };
     case 'declined':
-      return { dot: 'off', text: 'You declined on acoustid.org.', actions: again };
+      return { dot: 'off', text: "你在 acoustid.org 上拒绝了。", actions: again };
     case 'expired':
-      return { dot: 'off', text: view.wasApproved ? 'AcoustID ended the connection after a year without use.' : 'The code ran out before it was used.', actions: again };
+      return { dot: 'off', text: view.wasApproved ? "AcoustID 在一年未使用后终止了连接。" : "代码在使用之前就已经用完了。", actions: again };
     case 'revoked':
     case 'unknown':
-      return { dot: 'bad', text: 'AcoustID no longer accepts this connection.', actions: again };
+      return { dot: 'bad', text: "AcoustID 不再接受此连接。", actions: again };
     case 'otherApp':
-      return { dot: 'warn', text: 'This connection was made through a different application key than Octo uses now.', actions: [connect('Connect again')] };
+      return { dot: 'warn', text: "此连接是通过与 Octo 现在使用的应用程序密钥不同的应用程序密钥建立的。", actions: [connect("再次连接")] };
     case 'off':
-      return { dot: 'off', text: 'AcoustID is off because its application key says off. Clear it under Use your own AcoustID application to turn AcoustID on.', actions: [] };
+      return { dot: 'off', text: "AcoustID 已关闭，因为其应用程序密钥显示为关闭。在使用你自己的 AcoustID 应用程序打开 AcoustID 下清除它。", actions: [] };
     case 'noAppKey':
-      return { dot: 'bad', text: 'This server was built without an AcoustID application for Octo. Add one under Use your own AcoustID application, then connect your account.', actions: [] };
+      return { dot: 'bad', text: "该服务器是在没有 Octo 的 AcoustID 应用程序的情况下构建的。在“使用你自己的 AcoustID 应用程序”下添加一项，然后连接你的账户。", actions: [] };
     case 'appKeyRefused':
-      return { dot: 'bad', text: 'AcoustID refused every application key Octo has.', actions: [] };
+      return { dot: 'bad', text: "AcoustID 拒绝了 Octo 拥有的每个应用程序密钥。", actions: [] };
     default:
       return null;
   }
@@ -1674,7 +1674,7 @@ function acoustIdMarkup(view) {
     : `<button type="button" class="btn btn-${part.kind}" data-acoustid="${part.action}">${escapeHtml(part.label)}</button>`;
   return `<div class="acoustid-state" data-state="${escapeHtml(view.state)}">
       <p class="acoustid-words">${parts.dot ? `<span class="status-dot ${parts.dot}" aria-hidden="true"></span>` : ''}<span>${escapeHtml(parts.text)}</span></p>
-      ${parts.code ? `<p class="acoustid-code${parts.used ? ' is-used' : ''}">${escapeHtml(parts.code)}</p>${until ? `<p class="acoustid-until">The code works until ${escapeHtml(until)}.</p>` : ''}` : ''}
+      ${parts.code ? `<p class="acoustid-code${parts.used ? ' is-used' : ''}">${escapeHtml(parts.code)}</p>${until ? `<p class="acoustid-until">代码一直有效到${escapeHtml(until)}。</p>` : ''}` : ''}
       ${view.saved === false ? `<p class="field-error field-warn">${escapeHtml(ACOUSTID_SAVE_FAILED)}</p>` : ''}
     </div>
     ${parts.actions.length ? `<div class="acoustid-actions">${parts.actions.map(button).join('')}</div>` : ''}`;
@@ -1702,7 +1702,7 @@ function renderAcoustIdLink(view) {
   acoustIdView = view;
   if (ACOUSTID_WAITING.has(before) && view.state === 'connected') {
     acoustIdCloseTab();
-    toast('Connected to your AcoustID account.', 'ok');
+    toast("已连接到你的 AcoustID 账户。", 'ok');
     refreshStatus();
   } else if (ACOUSTID_WAITING.has(before) && ACOUSTID_ENDED.has(view.state)) {
     acoustIdCloseTab();
@@ -1767,20 +1767,20 @@ async function acoustIdAction(action, button) {
   if (action === 'copy') {
     const code = acoustIdView?.code;
     if (!code) return;
-    try { await navigator.clipboard.writeText(code); toast('Code copied.', 'ok'); }
-    catch { await askDialog({ title: 'Copy this code', message: 'Enter it at acoustid.org/link.', confirm: 'Done', cancel: null, input: { value: code, readOnly: true } }); }
+    try { await navigator.clipboard.writeText(code); toast("代码已复制。", 'ok'); }
+    catch { await askDialog({ title: "复制此代码", message: "在 acoustid.org/link 上输入它。", confirm: '完成', cancel: null, input: { value: code, readOnly: true } }); }
     return;
   }
   const device = acoustIdView?.device;
   if (action === 'disconnect'
-      && !(await askConfirm('Disconnect AcoustID?', 'From January 1, 2027 Octo cannot name the exact recording of each download without it.', 'Disconnect', true))) return;
+      && !(await askConfirm("断开 AcoustID 的连接？", "从 2027 年 1 月 1 日起，如果没有它，Octo 就无法确定每次下载对应的确切录音版本。", 'Disconnect', true))) return;
   // The tab has to open inside the click or the browser blocks it; AcoustID's page goes into it
   // once Octo has the code.
   let tab = null;
   if (action === 'connect') {
     tab = window.open('', 'acoustid-link');
     try {
-      tab?.document.write('<title>AcoustID</title><p style="font:15px system-ui;padding:32px;color:#555">Opening AcoustID…</p>');
+      tab?.document.write("<title>声学ID</title><p style=\"font:15px system-ui;padding:32px;color:#555\">打开 AcoustID…</p>");
     } catch { /* already showing AcoustID */ }
   }
   if (button) button.disabled = true;
@@ -1798,12 +1798,12 @@ async function acoustIdAction(action, button) {
         acoustIdTab = tab;
       } else {
         try { tab?.close(); } catch { /* ignore */ }
-        if (view.state === 'pending' && !tab) toast('Your browser kept the AcoustID tab from opening. Use Open AcoustID.', 'error');
+        if (view.state === 'pending' && !tab) toast("你的浏览器导致 AcoustID 选项卡无法打开。使用开放 AcoustID。", 'error');
       }
     } else if (action === 'cancel') {
       acoustIdCloseTab();
     } else if (action === 'disconnect' && view.state === 'idle') {
-      toast(device ? `Disconnected. Also remove "${device}" at acoustid.org/my-keys.` : 'Disconnected. Also remove Octo at acoustid.org/my-keys.', 'ok');
+      toast(device ? `已断开连接。同时删除 acoustid.org/my-keys 上的“${device}”。` : "已断开连接。同时删除 acoustid.org/my-keys 上的 Octo。", 'ok');
     }
     renderAcoustIdLink(view);
     await refreshStatus();
@@ -1837,10 +1837,10 @@ function renderLidarrFollows(follows) {
   const markup = shown.map(follow => {
     const album = [follow.artist, follow.album].filter(Boolean).join(' · ');
     return `<div class="status-card-follow" data-follow="${escapeHtml(follow.follow)}">
-      <div class="status-card-follow-text">${icon('i-warning-circle')}<span>${escapeHtml(follow.text)}${album ? `: ${escapeHtml(album)}` : ''}</span></div>
-      <button type="button" class="btn btn-ghost btn-sm" data-put-back="${escapeHtml(follow.follow)}">Put Lidarr back</button>
-      <span class="status-card-follow-status" role="status"></span>
-    </div>`;
+ <div class="status-card-follow-text">${icon('i-warning-circle')}<span>${escapeHtml(follow.text)}${album ? `: ${escapeHtml(album)}` : ''}</span></div>
+<button type="button" class="btn btn-ghost btn-sm" data-put-back="${escapeHtml(follow.follow)}">放置Lidarr返回</button>
+<span class="status-card-follow-status" role="status"></span>
+</div>`;
   }).join('');
   if (holder.dataset.rendered !== markup) {
     holder.innerHTML = markup;
@@ -1852,7 +1852,7 @@ function renderLidarrFollows(follows) {
   if (shown.length && dot?.classList.contains('ok')) dot.className = 'status-dot warn';
 }
 
-const PUT_BACK_FAILED = "Couldn't put Lidarr back for this follow. Try again in a moment.";
+const PUT_BACK_FAILED = "无法恢复 Lidarr 对这次下载的跟踪。请稍后再试。";
 
 // Put Lidarr back for one follow, as a Navidrome admin's own sign-in (asked for when missing),
 // then the status read again: a follow put back leaves the card. A refusal says why under the
@@ -1901,7 +1901,7 @@ function setSettingsAvailable(ok, words = '') {
 }
 document.getElementById('settings-retry')?.addEventListener('click', () => loadSettings());
 
-const SETTINGS_UNREADABLE = "Octo couldn't read its settings. Reload the page to try again.";
+const SETTINGS_UNREADABLE = "Octo 无法读取其设置。重新加载页面以重试。";
 
 async function loadSettings() {
   let r;
@@ -2030,17 +2030,17 @@ function bindSecretPlaceholders() {
 
 // ── Outside music
 const OUTSIDE_MUSIC_LINES = {
-  Off: 'Only your library shows. Songs found online stay out of search, radio, stations and charts, and nothing found online is saved.',
-  StreamOnly: 'Songs found online show and play, and nothing found online is saved. A heart on one keeps a link that plays from where it was found.',
-  StreamAndSave: 'Songs found online show and play, and hearts and your download settings save them into your library.',
+  Off: "仅你的曲库显示。在线找到的歌曲不会出现在搜索、电台、电台和榜单中，并且在线找到的任何内容都不会被保存。",
+  StreamOnly: "显示和播放在线找到的歌曲，并且不会保存在线找到的任何内容。红心会保留一个链接，从发现它的地方播放。",
+  StreamAndSave: "在线显示和播放找到的歌曲，红心和你的下载设置会把它们保存到你的曲库中。",
 };
 const OUTSIDE_MUSIC_DOWNLOADS = {
-  Off: "Outside music is off, so songs found online don't show or play on this server, and nothing on this page saves a song into your library until it is Stream and save.",
-  StreamOnly: 'Outside music is Stream only, so songs found online play but are never saved: a heart keeps a link instead of a download, and nothing on this page saves a song into your library until it is Stream and save.',
-  StreamAndSave: 'Outside music is Stream and save, so hearts and the settings on this page save songs found online into your library.',
+  Off: "外部音乐已关闭，因此在线找到的歌曲不会在这台服务器上显示或播放，这个页面上的设置也不会保存歌曲，直到你开启“串流并保存”。",
+  StreamOnly: "外部音乐设为“仅串流”时，在线找到的歌曲可以播放，但不会被保存：红心只会保留一个链接，不会下载；在你把它改为“串流并保存”之前，这个页面上的设置都不会保存歌曲。",
+  StreamAndSave: "外部音乐设为“串流并保存”时，红心和这个页面上的设置会把在线找到的歌曲保存到你的曲库中。",
 };
-const OUTSIDE_MUSIC_SAYS = { Off: 'Outside music is off', StreamOnly: 'Outside music is Stream only' };
-const OUTSIDE_MUSIC_FIX = { tab: 'search/outside-music', label: 'Change it under Search' };
+const OUTSIDE_MUSIC_SAYS = { Off: "外部音乐已关闭", StreamOnly: "外部音乐仅串流" };
+const OUTSIDE_MUSIC_FIX = { tab: 'search/outside-music', label: "在“搜索”下更改它" };
 
 function outsideMusicSaved() {
   const mode = currentSettings?.Subsonic?.OutsideMusic;
@@ -2084,8 +2084,8 @@ async function loadOutsideMusicSource() {
   open.type = 'button';
   open.className = 'link-button';
   open.dataset.openTab = 'raw/values';
-  open.textContent = 'Open Settings file';
-  line.replaceChildren(`This choice is saved on this page, so it is used instead of the one set ${configEnvWords(currentSettings?._meta).where}. `, open);
+  open.textContent = "打开设置文件";
+  line.replaceChildren(`该选择保存在该页面上，因此可以使用它来代替一组${configEnvWords(currentSettings?._meta).where}。`, open);
 }
 
 document.getElementById('f-outside-music')?.addEventListener('change', syncOutsideMusicLine);
@@ -2101,7 +2101,7 @@ function settingLabel(configKey) {
   const title = field?.closest('.set-row')?.querySelector('.set-info-t');
   if (!title) return configKey;
   const copy = title.cloneNode(true);
-  copy.querySelectorAll('.restart-badge, .set-opt').forEach(el => el.remove());
+  copy.querySelectorAll(".restart-badge、.set-opt").forEach(el => el.remove());
   return copy.textContent.trim() || configKey;
 }
 
@@ -2115,8 +2115,8 @@ function renderRestartPending() {
   // own words stand only while the settings name no mode.
   const saved = typeof currentSettings?.Server?.Mode === 'string' ? currentSettings.Server.Mode.toLowerCase() : '';
   const waitWords = {
-    octo: "Restart to finish moving to Octo's own library.",
-    navidrome: 'Restart to finish moving back to Navidrome.',
+    octo: "重新启动以完成移动到Octo自己的库。",
+    navidrome: "重新启动以完成移回 Navidrome。",
   };
   let modeWords = typeof lastStatus?.pendingMode === 'string' ? lastStatus.pendingMode : '';
   if (running && saved) modeWords = saved === running ? '' : (waitWords[saved] ?? '');
@@ -2130,10 +2130,10 @@ function renderRestartPending() {
   const labels = [...new Set(pending.map(settingLabel))];
   const lead = modeWords ? `<strong>${esc(modeWords)}</strong>` : '';
   const rest = labels.length
-    ? `<strong>${modeWords ? 'Also waiting on a restart:' : 'Restart Octo to apply:'}</strong> ${esc(labels.join(', '))}.`
+    ? `<strong>${modeWords ? "还等待重新启动：" : "重启Octo即可应用："}</strong>${esc(labels.join(', '))}。`
     : '';
   banner.innerHTML = `<span>${[lead, rest].filter(Boolean).join(' ')}</span>
-    <button type="button" class="btn btn-ghost" id="restart-pending-now">Restart now</button>`;
+<button type="button" class="btn btn-ghost" id="restart-pending-now">立即重新启动</button>`;
   document.getElementById('restart-pending-now')
     ?.addEventListener('click', () => document.getElementById('restart-btn')?.click());
 }
@@ -2415,7 +2415,7 @@ function updateDirty(form) {
   const actions = form.querySelector('.form-actions');
   actions?.classList.toggle('unsaved', unsaved);
   const status = actions?.querySelector('.unsaved-status');
-  const unsavedWords = unsaved ? 'Unsaved changes' : '';
+  const unsavedWords = unsaved ? "未保存的更改" : '';
   // Only when it changes: rewriting it swaps the text node, which the form's MutationObserver
   // would take as an edit and check again, every frame, and a live region would re-announce.
   if (status && status.textContent !== unsavedWords) status.textContent = unsavedWords;
@@ -2432,7 +2432,7 @@ function updateNavDirty() {
     if (unsaved && !hint) {
       hint = document.createElement('span');
       hint.className = 'visually-hidden unsaved-hint';
-      hint.textContent = ' (unsaved changes)';
+      hint.textContent = " （未保存的更改）";
       item.appendChild(hint);
     } else if (!unsaved && hint) {
       hint.remove();
@@ -2463,19 +2463,19 @@ function ensureSaveBar(form) {
   const actions = document.createElement('div');
   actions.className = 'form-actions';
   actions.innerHTML = `
-    <button type="submit" class="btn btn-primary" ${currentSettings ? '' : 'disabled'} title="Save (Ctrl+S)">Save</button>
-    <button type="button" class="btn btn-ghost form-undo">${icon('i-arrow-counter-clockwise')}<span>Undo changes</span></button>
-    ${form.id === 'lidarr-connection-form' ? `<button type="button" class="btn btn-ghost" id="lidarr-test-connection">${icon('i-plugs-connected')}<span>Test connection</span></button>` : ''}
-    ${form.id === 'spotiflac-connection-form' ? `<button type="button" class="btn btn-ghost" id="spotiflac-test-connection">${icon('i-plugs-connected')}<span>Test connection</span></button>` : ''}
-    ${form.id === 'soulseek-connection-form' ? `<button type="button" class="btn btn-ghost" id="soulseek-test-connection">${icon('i-plugs-connected')}<span>Test connection</span></button>` : ''}
-    ${form.id === 'notify-transports-form' ? `<button type="button" class="btn btn-ghost" id="notify-send-test">${icon('i-paper-plane-tilt')}<span>Send test</span></button>` : ''}
-    ${form.id === 'subsonic-connection-form' ? `<button type="button" class="btn btn-ghost" id="navidrome-test-connection">${icon('i-plugs-connected')}<span>Test connection</span></button>` : ''}
-    <span class="unsaved-status" aria-live="polite"></span>
-    <span class="saved-status" role="status"></span>
-    <span class="restart-hint">
-      ${icon('i-arrow-clockwise')}
-      Restart required for one or more changes
-    </span>
+ <button type="submit" class="btn btn-primary" ${currentSettings ? '' : 'disabled'} title="保存 (Ctrl+S)">保存</button>
+ <button type="button" class="btn btn-ghost form-undo">${icon('i-arrow-counter-clockwise')}<span>撤消更改</span></button>
+ ${form.id === 'lidarr-connection-form' ? `<button type="button" class="btn btn-ghost" id="lidarr-test-connection">${icon('i-plugs-connected')}<span>测试连接</span></button>` : ''}
+${form.id === 'spotiflac-connection-form' ? `<button type="button" class="btn btn-ghost" id="spotiflac-test-connection">${icon('i-plugs-connected')}<span>测试连接</span></button>` : ''}
+${form.id === 'soulseek-connection-form' ? `<button type="button" class="btn btn-ghost" id="soulseek-test-connection">${icon('i-plugs-connected')}<span>测试连接</span></button>` : ''}
+${form.id === 'notify-transports-form' ? `<button type="button" class="btn btn-ghost" id="notify-send-test">${icon('i-paper-plane-tilt')}<span>发送测试</span></button>` : ''}
+ ${form.id === 'subsonic-connection-form' ? `<button type="button" class="btn btn-ghost" id="navidrome-test-connection">${icon('i-plugs-connected')}<span>测试连接</span></button>` : ''}
+<span class="unsaved-status" aria-live="polite"></span>
+<span class="saved-status" role="status"></span>
+<span class="restart-hint">
+ ${icon('i-arrow-clockwise')}
+ 一项或多项更改需要重新启动
+ </span>
   `;
   form.appendChild(actions);
   actions.querySelector('.form-undo').addEventListener('click', () => {
@@ -2544,7 +2544,7 @@ function collectPatch(form) {
         value = JSON.parse(el.value || el.dataset.jsonEmpty || '[]');
         if (el.dataset.jsonEmpty === '{}'
             && (value === null || typeof value !== 'object' || Array.isArray(value))) {
-          throw new Error('expected an object');
+          throw new Error("应为对象");
         }
       } catch {
         invalid = el;
@@ -2579,7 +2579,7 @@ async function saveFormRun(form) {
   if (form.id === 'library-actions-form') {
     const dry = form.querySelector('[name="LibraryActions.DryRun"]');
     if (currentSettings?.LibraryActions?.DryRun && dry && !dry.checked
-        && !(await askConfirm('Turn off rehearsal?', "From the next check, a song added to an action playlist, or rated if ratings are on, moves a real file to Octo's trash.", 'Turn off rehearsal', true))) return false;
+        && !(await askConfirm("停止排练？", "从下一次检查开始，添加到动作播放列表中的歌曲，或者如果评级打开则进行评级的歌曲，会将真实文件移动到 Octo 的垃圾箱。", "关闭排练", true))) return false;
   }
   if (form.id === 'radio-discovery-form' && !syncRadioDiscoveryInput()) return false;
   if (form.id === 'genre-form' && !syncGenreMappingsInput()) return false;
@@ -2592,7 +2592,7 @@ async function saveFormRun(form) {
   const { patch, needsRestart, invalid } = sent.patch;
   if (invalid) {
     const holder = invalid.dataset.errorFor ? document.getElementById(invalid.dataset.errorFor) : null;
-    const message = "This isn't valid JSON, so nothing was saved.";
+    const message = "这不是有效的 JSON，因此未保存任何内容。";
     if (holder) {
       holder.textContent = message;
       holder.hidden = false;
@@ -2616,7 +2616,7 @@ async function saveFormRun(form) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(patch),
     });
-    if (!response.ok) throw await failure(response, 'Not saved. Check the values and try again.');
+    if (!response.ok) throw await failure(response, "没有保存。检查这些值并重试。");
 
     // The JSON configuration provider reloads asynchronously after the atomic
     // write. Give it one watcher tick before testing a newly saved connection, and before
@@ -2624,7 +2624,7 @@ async function saveFormRun(form) {
     if (form.id === 'lidarr-connection-form' || needsRestart) await wait(600);
     try {
       const settingsResponse = await api('/api/admin/settings', { cache: 'no-store' });
-      if (!settingsResponse.ok) throw await failure(settingsResponse, 'Saved. Reload the page to see the current values.');
+      if (!settingsResponse.ok) throw await failure(settingsResponse, "已保存。重新加载页面以查看当前值。");
       currentSettings = await settingsResponse.json();
     } catch {
       // Saved, but the page could not re-read the result; say which, rather than "Save failed".
@@ -2691,12 +2691,12 @@ async function saveFormRun(form) {
     form.dataset.saved = fingerprintOf(sent.entries);
     updateDirty(form);
     const at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    saveStatus(form, !reread ? 'Saved. Reload the page to see the current values.'
-      : needsRestart ? `Saved at ${at}. Restart Octo to apply it.`
-      : `Saved at ${at}`);
+    saveStatus(form, !reread ? "已保存。重新加载页面以查看当前值。"
+      : needsRestart ? `保存在${at}。重新启动 Octo 以应用它。`
+      : `保存在 ${at}`);
     return true;
   } catch (err) {
-    saveStatus(form, failureWords(err, 'Not saved. Check the values and try again.'), 'error');
+    saveStatus(form, failureWords(err, "没有保存。检查这些值并重试。"), 'error');
     return false;
   } finally {
     submit.disabled = false;
@@ -2749,7 +2749,7 @@ function savedMark(row, {error} = {}) {
   if (error) {
     if (mark) { clearTimeout(mark._hide); mark.classList.remove('is-shown'); }
     old?.remove();
-    const words = failureWords(error, 'Not saved. Try again in a moment.');
+    const words = failureWords(error, "没有保存。稍后再试一次。");
     if (!words) return;
     const line = document.createElement('div');
     line.className = 'set-save-error';
@@ -2769,7 +2769,7 @@ function savedMark(row, {error} = {}) {
   }
   clearTimeout(mark._hide);
   mark.textContent = '';
-  mark.innerHTML = `${icon('i-check-circle-fill')}<span>Saved</span>`;
+  mark.innerHTML = `${icon('i-check-circle-fill')}<span>已保存</span>`;
   mark.classList.add('is-shown');
   mark._hide = setTimeout(() => mark.classList.remove('is-shown'), 2150);
 }
@@ -2806,10 +2806,10 @@ document.querySelectorAll('form[data-section]').forEach(form => {
 // Heart acquisition is a short priority chain, not a workflow graph. Keep all
 // sources visible so disabling one never destroys the user's chosen order.
 const heartSourceMeta = {
-  Soulseek: { title: 'Soulseek', detail: 'FLAC from Soulseek', mark: 'b-slskd' },
-  Mornye: { title: 'Mornye', detail: 'FLAC through your Mornye server', mark: 'i-plugs-connected' },
-  YouTube: { title: 'YouTube', detail: 'Lossy, in the YouTube format below', mark: 'b-youtube' },
-  Lidarr: { title: 'Lidarr', detail: 'Whole albums, through your Lidarr. A song heart brings its album.', mark: 'b-lidarr' },
+  Soulseek: { title: 'Soulseek', detail: "FLAC 来自 Soulseek", mark: 'b-slskd' },
+  Mornye: { title: 'Mornye', detail: "FLAC 通过你的 Mornye 服务器", mark: 'i-plugs-connected' },
+  YouTube: { title: 'YouTube', detail: "有损，采用下面的 YouTube 格式", mark: 'b-youtube' },
+  Lidarr: { title: 'Lidarr', detail: "通过你的 Lidarr 获取整张专辑。给一首歌加红心，就会把它的专辑带进来。", mark: 'b-lidarr' },
 };
 let heartSourceSteps = [];
 let draggedHeartSourceRow = null;
@@ -2846,42 +2846,42 @@ function renderHeartSourceOrder(steps = heartSourceSteps) {
   heartSourceSteps = normalizeHeartSourceSteps(steps);
   list.innerHTML = heartSourceSteps.map((step, index) => {
     const meta = step.unknown
-      ? { title: esc(step.Source), detail: 'Not known to this page. Reload to change it.', mark: '' }
+      ? { title: esc(step.Source), detail: "本页不知道。重新加载即可更改它。", mark: '' }
       : heartSourceMeta[step.Source];
     return `
-      <div class="source-priority-row${step.SongEnabled || step.AlbumEnabled ? '' : ' is-disabled'}"
+<div class="source-priority-row${step.SongEnabled || step.AlbumEnabled ? '' : ' is-disabled'}"
            data-source="${esc(step.Source)}" data-index="${index}"${step.unknown ? ' data-unknown' : ''}>
-        <button type="button" class="source-drag" draggable="true"
-                aria-label="Drag ${meta.title} to reorder. Use arrow keys to move it."
-                title="Drag to reorder; arrow keys also work">
-          ${icon('i-dots-six-vertical')}
-        </button>
-        <span class="source-step" aria-hidden="true">${index + 1}</span>
-        <span class="source-copy">
-          <span class="source-title">${meta.mark ? icon(meta.mark) : ''}${meta.title}</span>
-          <span class="source-detail">${step.Source === 'YouTube' ? youTubeSourceDetail() : meta.detail}</span>
-        </span>
-        <span class="source-heart-controls" role="group" aria-label="${meta.title} heart types">
-          <span class="source-heart-choice">
-            <span class="source-heart-label">Song hearts</span>
-            <label class="switch source-kind-switch">
-              <input type="checkbox" data-heart-kind="SongEnabled" aria-label="Use ${meta.title} for song hearts" ${step.SongEnabled ? 'checked' : ''} />
-              <span class="sw-track"></span><span class="sw-thumb"></span>
-            </label>
-          </span>
-          <span class="source-heart-choice">
-            <span class="source-heart-label">Album hearts</span>
-            <label class="switch source-kind-switch">
-              <input type="checkbox" data-heart-kind="AlbumEnabled" aria-label="Use ${meta.title} for album hearts" ${step.AlbumEnabled ? 'checked' : ''} />
-              <span class="sw-track"></span><span class="sw-thumb"></span>
-            </label>
-          </span>
-        </span>
-      </div>`;
+<button type="button" class="source-drag" draggable="true"
+                aria-label="拖动 ${meta.title} 重新排序。使用箭头键移动它。"
+                title="拖动可排序；方向键也可移动">
+${icon('i-dots-six-vertical')}
+</button>
+ <span class="source-step" aria-hidden="true">${index + 1}</span>
+<span class="source-copy">
+<span class="source-title">${meta.mark ? icon(meta.mark) : ''}${meta.title}</span>
+ <span class="source-detail">${step.Source === 'YouTube' ? youTubeSourceDetail() : meta.detail}</span>
+</span>
+<span class="source-heart-controls" role="group" aria-label="${meta.title} 红心类型">
+<span class="source-heart-choice">
+ <span class="source-heart-label">歌曲红心</span>
+<label class="switch source-kind-switch">
+<input type="checkbox" data-heart-kind="SongEnabled" aria-label="使用 ${meta.title} 为歌曲红心" ${step.SongEnabled ? 'checked' : ''} />
+ <span class="sw-track"></span><span class="sw-thumb"></span>
+</label>
+</span>
+ <span class="source-heart-choice">
+<span class="source-heart-label">专辑红心</span>
+<label class="switch source-kind-switch">
+<input type="checkbox" data-heart-kind="AlbumEnabled" aria-label="使用 ${meta.title} 为专辑红心" ${step.AlbumEnabled ? 'checked' : ''} />
+ <span class="sw-track"></span><span class="sw-thumb"></span>
+</label>
+</span>
+ </span>
+</div>`;
   }).join('');
   syncHeartSourceInput();
   list.querySelectorAll('.source-priority-row[data-unknown] [data-heart-kind]')
-    .forEach(input => holdControl(input, true, 'Not known to this page. Reload to change it.'));
+    .forEach(input => holdControl(input, true, "本页不知道。重新加载即可更改它。"));
   syncHeartSourcePaused();
   syncDependents();
 }
@@ -2890,16 +2890,16 @@ function renderHeartSourceOrder(steps = heartSourceSteps) {
 // YouTube source's line in Source order.
 const youTubeFormats = {
   Opus: {
-    source: 'Opus, kept as YouTube sends it',
-    help: 'YouTube’s best audio, kept exactly as YouTube sends it.',
+    source: "作品，保存为 YouTube 发送的内容",
+    help: "YouTube 的最佳音频，与 YouTube 发送的内容完全相同。",
   },
   M4a: {
-    source: 'M4A, kept as YouTube sends it',
-    help: 'YouTube’s AAC audio, kept exactly as YouTube sends it.',
+    source: "M4A，保留为 YouTube 发送",
+    help: "YouTube 的 AAC 音频，与 YouTube 发送的内容完全相同。",
   },
   Mp3: {
-    source: 'MP3, encoded again from YouTube',
-    help: 'Encoded again from YouTube’s audio, so a little worse.',
+    source: "MP3，从 YouTube 再次编码",
+    help: "再次从YouTube的音频编码，所以有点糟糕。",
   },
 };
 
@@ -2952,27 +2952,27 @@ function clampDiscoveryPercent(raw) {
 
 function discoveryRatioCopy(percent) {
   const p = clampDiscoveryPercent(percent);
-  if (p === 0) return 'Only familiar songs';
-  if (p <= 7) return 'About 1 of every 20 songs will be new to the listener';
-  if (p <= 12) return 'About 1 of every 10 songs will be new to the listener';
-  if (p <= 17) return 'About 1 of every 7 songs will be new to the listener';
-  if (p <= 22) return 'About 1 of every 5 songs will be new to the listener';
-  if (p <= 27) return 'About 1 of every 4 songs will be new to the listener';
-  if (p <= 32) return 'About 3 of every 10 songs will be new to the listener';
-  if (p <= 37) return 'About 1 of every 3 songs will be new to the listener';
-  if (p <= 42) return 'About 2 of every 5 songs will be new to the listener';
-  if (p <= 47) return 'Just under half of the songs will be new to the listener';
-  if (p <= 52) return 'About 1 of every 2 songs will be new to the listener';
-  if (p <= 57) return 'Just over half of the songs will be new to the listener';
-  if (p <= 62) return 'About 3 of every 5 songs will be new to the listener';
-  if (p <= 68) return 'About 2 of every 3 songs will be new to the listener';
-  if (p <= 72) return 'About 7 of every 10 songs will be new to the listener';
-  if (p <= 77) return 'About 3 of every 4 songs will be new to the listener';
-  if (p <= 82) return 'About 4 of every 5 songs will be new to the listener';
-  if (p <= 87) return 'About 5 of every 6 songs will be new to the listener';
-  if (p <= 92) return 'About 9 of every 10 songs will be new to the listener';
-  if (p <= 99) return 'Almost all songs will be new to the listener';
-  return 'Only songs new to the listener';
+  if (p === 0) return "只有熟悉的歌曲";
+  if (p <= 7) return "大约每 20 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 12) return "大约每 10 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 17) return "大约每 7 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 22) return "大约每 5 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 27) return "大约每 4 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 32) return "每 10 首歌曲中约有 3 首对听众来说是新的";
+  if (p <= 37) return "大约每 3 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 42) return "每 5 首歌曲中约有 2 首对听众来说是新的";
+  if (p <= 47) return "不到一半的歌曲对听众来说是新的";
+  if (p <= 52) return "大约每 2 首歌曲中就有 1 首对听众来说是新的";
+  if (p <= 57) return "超过一半的歌曲对听众来说是新的";
+  if (p <= 62) return "每 5 首歌曲中约有 3 首对听众来说是新的";
+  if (p <= 68) return "每 3 首歌曲中约有 2 首对听众来说是新的";
+  if (p <= 72) return "每 10 首歌曲中约有 7 首对听众来说是新的";
+  if (p <= 77) return "每 4 首歌曲中约有 3 首对听众来说是新的";
+  if (p <= 82) return "每 5 首歌曲中约有 4 首对听众来说是新的";
+  if (p <= 87) return "每 6 首歌曲中约有 5 首对听众来说是新的";
+  if (p <= 92) return "每 10 首歌曲中约有 9 首对听众来说是新的";
+  if (p <= 99) return "几乎所有歌曲对于听众来说都是新的";
+  return "只播放对听众来说新的歌曲";
 }
 
 function snapDiscoveryStep(value) {
@@ -3071,7 +3071,7 @@ function syncHeartSourceInput() {
       && !heartSourceSteps.some(step => step.SongEnabled || step.AlbumEnabled);
     help.hidden = !noneEnabled;
     help.textContent = noneEnabled
-      ? 'Every source is off, so a heart downloads nothing.'
+      ? "所有来源都已关闭，因此红心无法下载任何内容。"
       : '';
   }
   syncAlbumHeartsWarning();
@@ -3206,7 +3206,7 @@ function ord(n) {
 
 function phrase(kind, place) {
   if (!place) return null;
-  return place.of === 1 ? `the only one for ${kind}` : `${ord(place.position)} of ${place.of} for ${kind}`;
+  return place.of === 1 ? `${kind} 的唯一一个` : `${place.of} 的 ${ord(place.position)} 为 ${kind}`;
 }
 
 function heartUseNote(entry, settings) {
@@ -3215,16 +3215,16 @@ function heartUseNote(entry, settings) {
   }
   if (!entry.stepOn?.song && !entry.stepOn?.album) return null;
   if (entry.why === 'serviceOff') {
-    return 'Its row is on in Streams & hearts, but Soulseek is switched off on this page, so hearts skip it.';
+    return "它的行在 Streams & Hearts 中处于打开状态，但 Soulseek 在此页面上处于关闭状态，因此 Hearts 会跳过它。";
   }
   if (entry.why === 'mornyeOff') {
     const mornye = settings?.Spotiflac;
     return mornye?.Enabled === true && String(mornye?.Url ?? '').trim() === ''
-      ? 'Its row is on in Streams & hearts, but Mornye has no address yet, so hearts skip it.'
-      : 'Its row is on in Streams & hearts, but Mornye is off, so hearts skip it.';
+      ? "它的行在 Streams & Hearts 中打开，但是 Mornye 还没有地址，所以 Hearts 跳过它。"
+      : "它的行在 Streams & Hearts 中处于打开状态，但 Mornye 处于关闭状态，因此 Hearts 会跳过它。";
   }
   if (entry.why === 'notSetUp') {
-    return "Its row is on in Streams & hearts, but it isn't set up yet, so hearts skip it.";
+    return "它的行在 Streams & Hearts 中已启用，但尚未设置，因此 Hearts 会跳过它。";
   }
   return null;
 }
@@ -3235,13 +3235,13 @@ function heartUseLine(entry, settings) {
   const { song, album } = entry;
   let text;
   if (!song && !album) {
-    text = "Hearts don't use this.";
+    text = "红心不使用这个。";
   } else if (song && album && song.position === album.position && song.of === album.of) {
-    text = song.of === 1 ? 'Hearts use only this.' : `Hearts use this: ${ord(song.position)} of ${song.of}.`;
+    text = song.of === 1 ? "心只用这个。" : `红心使用这个：${ord(song.position)} of ${song.of}。`;
   } else {
-    const parts = [phrase('song hearts', song), phrase('album hearts', album)].filter(Boolean);
-    const missing = !song ? ', not for song hearts' : !album ? ', not for album hearts' : '';
-    text = `Hearts use this: ${parts.join(', ')}${missing}.`;
+    const parts = [phrase("歌曲红心", song), phrase("专辑红心", album)].filter(Boolean);
+    const missing = !song ? "，不适合歌曲红心" : !album ? "，不适用于专辑红心" : '';
+    text = `红心使用这个：${parts.join(', ')}${missing}。`;
   }
   return { text, note: heartUseNote(entry, settings) };
 }
@@ -3259,7 +3259,7 @@ function renderSourceUse(status = lastStatus) {
     holder.dataset.drawn = drawn;
     holder.hidden = !line;
     holder.innerHTML = line
-      ? `<p class="source-use-line">${esc(line.text)} <button type="button" class="link-button" data-open-tab="downloads/download-sources">Change in Streams &amp; hearts</button></p>`
+      ? `<p class="source-use-line">${esc(line.text)} <button type="button" class="link-button" data-open-tab="downloads/download-sources">播放源与红心</button></p>`
         + (line.note ? `<p class="source-use-note">${esc(line.note)}</p>` : '')
       : '';
   });
@@ -3291,7 +3291,7 @@ function syncHeartSourcePaused(status = lastStatus) {
   const lidarr = document.querySelector('.source-priority-row[data-source="Lidarr"] .source-detail');
   if (lidarr) {
     lidarr.textContent = keeps
-      ? 'Gets every hearted album first and keeps it, whatever the order here. Set on the Lidarr page.'
+      ? "首先获取每张心仪的专辑并保留它，无论这里的顺序如何。在Lidarr页面设置。"
       : heartSourceMeta.Lidarr.detail;
   }
   const lidarrAlbum = document.querySelector(
@@ -3301,7 +3301,7 @@ function syncHeartSourcePaused(status = lastStatus) {
     holdControl(
       lidarrAlbum,
       keeps,
-      'Controlled by Leave hearted albums to Lidarr on the Lidarr page.',
+      "由 Lidarr 页面上的“Leave heart albums to Lidarr”控制。",
     );
   }
   const help = document.getElementById('heart-source-order-help');
@@ -3310,7 +3310,7 @@ function syncHeartSourcePaused(status = lastStatus) {
       && !heartSourceSteps.some(step => step.SongEnabled || step.AlbumEnabled);
     help.hidden = !noneEnabled;
     help.textContent = noneEnabled
-      ? 'Every source is off, so a heart downloads nothing.'
+      ? "所有来源都已关闭，因此红心无法下载任何内容。"
       : '';
   }
   if (typeof syncAlbumHeartsWarning === 'function') syncAlbumHeartsWarning();
@@ -3320,8 +3320,8 @@ function syncHeartSourcePaused(status = lastStatus) {
   row.classList.toggle('is-paused', look !== 'ready');
   const detail = row.querySelector('.source-detail');
   if (detail) {
-    detail.textContent = look === 'noAddress' ? "Set Mornye's address first"
-      : look === 'off' ? 'Use Mornye is off on its page'
+    detail.textContent = look === 'noAddress' ? "首先设置Mornye的地址"
+      : look === 'off' ? "使用 Mornye 在其页面上已关闭"
       : heartSourceMeta.Mornye.detail;
   }
 }
@@ -3343,27 +3343,27 @@ function renderRejectedPeerCount() {
   const button = document.getElementById('rejected-peers-clear');
   if (!button) return;
   const count = currentSettings?._meta?.RejectedPeerCount ?? 0;
-  button.textContent = count > 0 ? `Forget ${count} rejected peer${count === 1 ? '' : 's'}` : 'Nothing rejected yet';
+  button.textContent = count > 0 ? `忘记${count}拒绝的对等节点${count === 1 ? '' : 's'}` : "尚未拒绝任何内容";
   button.disabled = count === 0;
 }
 
-const REJECTED_PEERS_FAILED = "Couldn't forget the rejected peers. Try again in a moment.";
+const REJECTED_PEERS_FAILED = "无法忘记那些被拒绝的对等节点。稍后再试一次。";
 
 document.getElementById('rejected-peers-clear')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   const count = currentSettings?._meta?.RejectedPeerCount ?? 0;
   if (!count) return;
-  if (!(await askConfirm(`Forget ${count} rejected peer${count === 1 ? '' : 's'}?`, 'Those files become downloadable again.', 'Forget'))) return;
+  if (!(await askConfirm(`忘记${count}拒绝的对等节点${count === 1 ? '' : 's'}？`, "这些文件再次可以下载。", '忘记'))) return;
   try {
     const response = await api('/api/admin/soulseek/rejected-peers/clear', { method: 'POST' });
     if (!response.ok) throw await failure(response, REJECTED_PEERS_FAILED);
     const body = await response.json();
     // Only the count changed. Reloading every form here threw away unsaved edits elsewhere.
     const settingsResponse = await api('/api/admin/settings', { cache: 'no-store' });
-    if (!settingsResponse.ok) throw await failure(settingsResponse, 'Forgot rejected peers, but could not refresh the count. Reload to see it.');
+    if (!settingsResponse.ok) throw await failure(settingsResponse, "忘记了被拒绝的同行，但无法刷新计数。重新加载即可看到。");
     currentSettings = await settingsResponse.json();
     renderRejectedPeerCount();
-    note(button, `Forgot ${body.cleared} rejected peer${body.cleared === 1 ? '' : 's'}.`);
+    note(button, `忘记${body.cleared}拒绝了对等节点${body.cleared === 1 ? '' : 's'}。`);
   } catch (error) {
     note(button, failureWords(error, REJECTED_PEERS_FAILED), 'error');
   }
@@ -3377,15 +3377,15 @@ document.getElementById('rejected-peers-clear')?.addEventListener('click', async
 let keepReadyUser = '';
 let keepReadyView = null;
 
-const KEEP_READY_KINDS = { import: 'Imported', mix: 'Mix', chart: 'Chart', family: 'Family playlist' };
+const KEEP_READY_KINDS = { import: 'Imported', mix: 'Mix', chart: 'Chart', family: "家庭播放列表" };
 
 function keepReadyMeta(list) {
   const parts = [KEEP_READY_KINDS[list.kind] || 'Playlist'];
   if (!list.outside) {
-    parts.push('every song is in the library');
+    parts.push("每首歌都在曲库里");
   } else {
-    parts.push(`${list.previewsReady} of ${list.outside} ready`);
-    if (list.flacReady) parts.push(`${list.flacReady} as FLAC`);
+    parts.push(`${list.outside} 的 ${list.previewsReady} 准备就绪`);
+    if (list.flacReady) parts.push(`${list.flacReady} 为 FLAC`);
   }
   return parts.join(' · ');
 }
@@ -3399,13 +3399,13 @@ function keepReadyRow(list) {
   row.innerHTML = `<span class="kr-check">${icon('i-check')}</span>`
     + `<span class="kr-text"><span class="kr-name">${esc(list.name)}</span>`
     + `<span class="kr-meta">${esc(keepReadyMeta(list))}</span></span>`
-    + (list.byMostPlayed ? '<span class="kr-tag">Played most</span>' : '');
+    + (list.byMostPlayed ? "<span class=\"kr-tag\">播放最多的</span>" : '');
   row.addEventListener('click', () => keepReadyChange({ toggle: list.id }, row));
   return row;
 }
 
-const KEEP_READY_READ_WORDS = "Couldn't load the playlists. Try again in a moment.";
-const KEEP_READY_SAVE_WORDS = 'Not saved. Try again in a moment.';
+const KEEP_READY_READ_WORDS = "无法加载播放列表。稍后再试一次。";
+const KEEP_READY_SAVE_WORDS = "没有保存。稍后再试一次。";
 
 function keepReadySay(text) {
   const line = document.getElementById('keep-ready-note');
@@ -3467,12 +3467,12 @@ function renderKeepReady(view) {
   if (focused) [...lists.children].find(row => row.dataset.id === focused)?.focus();
 
   let text = '';
-  if (!user) text = 'Playlists show up here once someone has played something.';
-  else if (!view.enabled) text = 'Turn on Download songs ahead to keep playlists ready.';
-  else if (!view.lists.length) text = 'None of these playlists can hold songs that are not in the library yet. Imported playlists streamed without downloading, mixes and charts show up here.';
-  else if (view.mostPlayed && !view.listeningOn) text = 'Finding the playlists played most needs Listening on, so plays are recorded.';
-  else if (view.keptCap && view.keptBytes >= view.keptCap) text = `The space is full at ${gigabytes(view.keptBytes)}. Raise Space to use to keep more ready.`;
-  else if (view.keptBytes) text = `${gigabytes(view.keptBytes)} kept ready.`;
+  if (!user) text = "一旦有人播放过某些内容，播放列表就会显示在此处。";
+  else if (!view.enabled) text = "打开提前下载歌曲以保持播放列表准备就绪。";
+  else if (!view.lists.length) text = "这些播放列表都不能包含库中尚未存在的歌曲。导入的播放列表无需下载即可流式传输，混音和榜单显示在此处。";
+  else if (view.mostPlayed && !view.listeningOn) text = "查找最需要收听的播放列表，以便录制播放内容。";
+  else if (view.keptCap && view.keptBytes >= view.keptCap) text = `${gigabytes(view.keptBytes)} 处的空间已满。提高空间以保持更多准备。`;
+  else if (view.keptBytes) text = `${gigabytes(view.keptBytes)} 准备就绪。`;
   keepReadySay(text);
 }
 
@@ -3536,14 +3536,14 @@ document.getElementById('f-keep-ready-most')?.addEventListener('change', event =
 
 function gigabytes(bytes) {
   const gb = (bytes || 0) / 1073741824;
-  if (gb === 0) return '0 GB';
+  if (gb === 0) return "0GB";
   if (gb < 1) return `${Math.max(1, Math.round(gb * 1024))} MB`;
   return gb >= 10 ? `${Math.round(gb)} GB` : `${gb.toFixed(1)} GB`;
 }
 
 function songWords(song) {
   if (song?.artist && song?.title) return `${song.artist} - ${song.title}`;
-  return song?.title || 'A song';
+  return song?.title || "一首歌";
 }
 
 // The line under Songs at once: how many songs download ahead at the same time right now, from
@@ -3555,15 +3555,15 @@ function prefetchRoomLine(answer) {
     const atOnce = answer.atOnce;
     if (!Number.isFinite(atOnce)) return null;
     return room < atOnce
-      ? `${room} at once now: one fewer than Downloads at once on the Soulseek page.`
-      : `${room} at once now.`;
+      ? `现在立即${room}：比Soulseek页面上的一次下载数少一个。`
+      : `现在就${room}。`;
   }
   if (room === 0) {
     const parallel = answer.parallelDownloads;
     if (!Number.isFinite(parallel)) return null;
     return parallel <= 1
-      ? 'Nothing downloads ahead while Downloads at once on the Soulseek page is 1.'
-      : 'Nothing downloads ahead yet: Octo downloads one song at a time until Soulseek has finished a download into its own folder.';
+      ? "当 Soulseek 页面上的一次下载次数为 1 时，不会提前下载任何内容。"
+      : "尚未下载任何内容：Octo 一次下载一首歌曲，直到 Soulseek 完成下载到其自己的文件夹中。";
   }
   return null;
 }
@@ -3577,7 +3577,7 @@ function renderPrefetchRoom(answer) {
     holder.textContent = '';
     return;
   }
-  const link = 'Downloads at once';
+  const link = "一次下载";
   const at = line.indexOf(link);
   holder.innerHTML = at < 0
     ? esc(line)
@@ -3599,19 +3599,19 @@ async function loadPrefetch() {
     return;
   }
   const parts = [
-    `${status.ready} song${status.ready === 1 ? '' : 's'} ready`,
-    `${gigabytes(status.usedBytes)} of ${gigabytes(status.capBytes)}`,
+    `${status.ready}歌曲${status.ready === 1 ? '' : 's'}准备好了`,
+    `${gigabytes(status.capBytes)} 的 ${gigabytes(status.usedBytes)}`,
   ];
-  if (status.freeBytes != null) parts.push(`${gigabytes(status.freeBytes)} free`);
+  if (status.freeBytes != null) parts.push(`${gigabytes(status.freeBytes)} 免费`);
   line.textContent = parts.join(' · ');
   if (clear) clear.disabled = !status.ready;
   renderPrefetchRoom(status);
 
   const lines = [];
-  if (status.enabled && status.paused) lines.push(`Paused: ${status.paused}.`);
-  if (status.running?.length) lines.push(`Downloading now: ${status.running.map(songWords).join(', ')}.`);
-  if (status.next?.length) lines.push(`Next: ${status.next.map(songWords).join(', ')}.`);
-  if (status.errors?.length) lines.push(`Could not download: ${status.errors.join('; ')}.`);
+  if (status.enabled && status.paused) lines.push(`暂停：${status.paused}。`);
+  if (status.running?.length) lines.push(`立即下载：${status.running.map(songWords).join(', ')}。`);
+  if (status.next?.length) lines.push(`下一页：${status.next.map(songWords).join(', ')}。`);
+  if (status.errors?.length) lines.push(`无法下载：${status.errors.join('; ')}。`);
   if (activity) {
     activity.replaceChildren(...lines.map(text => {
       const p = document.createElement('p');
@@ -3622,17 +3622,17 @@ async function loadPrefetch() {
   }
 }
 
-const PREFETCH_CLEAR_FAILED = "Couldn't clear the downloaded-ahead songs. Try again in a moment.";
+const PREFETCH_CLEAR_FAILED = "无法清除预先下载的歌曲。稍后再试一次。";
 
 document.getElementById('prefetch-clear')?.addEventListener('click', async event => {
   const button = event.currentTarget;
-  if (!(await askConfirm('Clear downloaded-ahead songs?', 'They are deleted from the folder, and download again the next time they come up. A song playing right now stays.', 'Clear', true))) return;
+  if (!(await askConfirm("清除预先下载的歌曲吗？", "它们将从文件夹中删除，并在下次出现时重新下载。现在正在播放的歌曲会保留下来。", '清除', true))) return;
   try {
     const response = await api('/api/admin/prefetch/clear', { method: 'POST' });
     if (!response.ok) throw await failure(response, PREFETCH_CLEAR_FAILED);
     const body = await response.json();
     await loadPrefetch();
-    note(button, `Deleted ${body.cleared} song${body.cleared === 1 ? '' : 's'}.`);
+    note(button, `已删除${body.cleared}歌曲${body.cleared === 1 ? '' : 's'}。`);
   } catch (error) {
     note(button, failureWords(error, PREFETCH_CLEAR_FAILED), 'error');
   }
@@ -3668,27 +3668,27 @@ function renderGenreMappings(rules = genreRules) {
   if (!list) return;
   genreRules = (Array.isArray(rules) ? rules : []).map(normalizeGenreRule);
   list.innerHTML = genreRules.map((rule, index) => `
-      <div class="source-priority-row genre-mapping-row${rule.Enabled ? '' : ' is-disabled'}" data-index="${index}">
-        <button type="button" class="source-drag" draggable="true"
-                aria-label="Drag rule ${index + 1} to reorder. Use arrow keys to move it."
-                title="Drag to reorder; arrow keys also work">
-          ${icon('i-dots-six-vertical')}
-        </button>
-        <span class="source-step" aria-hidden="true">${index + 1}</span>
-        <input class="set-input" data-genre-field="Pattern" value="${escapeGenreAttr(rule.Pattern)}"
-               placeholder="pattern" aria-label="Rule ${index + 1} pattern" />
-        <input class="set-input" data-genre-field="Genre" value="${escapeGenreAttr(rule.Genre)}"
-               placeholder="genre (empty drops it)" aria-label="Rule ${index + 1} genre" />
-        <select class="set-input" data-genre-field="Match" aria-label="Rule ${index + 1} match mode">
-          <option value="Contains"${rule.Match === 'Contains' ? ' selected' : ''}>contains</option>
-          <option value="Exact"${rule.Match === 'Exact' ? ' selected' : ''}>exact</option>
-        </select>
-        <label class="switch source-kind-switch">
-          <input type="checkbox" data-genre-field="Enabled" aria-label="Enable rule ${index + 1}" ${rule.Enabled ? 'checked' : ''} />
-          <span class="sw-track"></span><span class="sw-thumb"></span>
-        </label>
-        <button class="btn btn-ghost btn-icon" type="button" data-genre-remove data-held-too aria-label="Remove rule ${index + 1}" title="Remove this rule">${icon('i-trash')}</button>
-      </div>`).join('');
+<div class="source-priority-row genre-mapping-row${rule.Enabled ? '' : ' is-disabled'}" data-index="${index}">
+<button type="button" class="source-drag" draggable="true"
+                aria-label="拖动规则 ${index + 1} 重新排序。使用箭头键移动它。"
+                title="拖动可排序；方向键也可移动">
+${icon('i-dots-six-vertical')}
+</button>
+ <span class="source-step" aria-hidden="true">${index + 1}</span>
+<input class="set-input" data-genre-field="Pattern" value="${escapeGenreAttr(rule.Pattern)}"
+               placeholder="模式" aria-label="规则 ${index + 1} 图案" />
+<input class="set-input" data-genre-field="Genre" value="${escapeGenreAttr(rule.Genre)}"
+               placeholder="流派（留空则移除）" aria-label="规则 ${index + 1} 流派" />
+<select class="set-input" data-genre-field="Match" aria-label="规则 ${index + 1} 匹配模式">
+ <option value="Contains"${rule.Match === 'Contains' ? ' selected' : ''}>包含</option>
+<option value="Exact"${rule.Match === 'Exact' ? ' selected' : ''}>精确</option>
+</select>
+ <label class="switch source-kind-switch">
+<input type="checkbox" data-genre-field="Enabled" aria-label="启用规则 ${index + 1}" ${rule.Enabled ? 'checked' : ''} />
+<span class="sw-track"></span><span class="sw-thumb"></span>
+ </label>
+<button class="btn btn-ghost btn-icon" type="button" data-genre-remove data-held-too aria-label="删除规则 ${index + 1}" title="移除此规则">${icon('i-trash')}</button>
+</div>`).join('');
   syncGenreMappingsInput(false);
   syncDependents();
 }
@@ -3714,14 +3714,14 @@ function syncGenreMappingsInput(showErrors = true) {
   const seen = new Set();
   for (const rule of genreRules) {
     const pattern = (rule.Pattern || '').trim().toLowerCase();
-    if (!pattern) { message = 'Every rule needs a pattern.'; break; }
-    if (pattern.length > 60) { message = `"${pattern}" is longer than 60 characters.`; break; }
+    if (!pattern) { message = "每条规则都需要一个模式。"; break; }
+    if (pattern.length > 60) { message = `“${pattern}”长度超过 60 个字符。`; break; }
     // A later duplicate could never fire, so it is a mistake rather than a preference.
-    if (seen.has(pattern)) { message = `"${pattern}" appears twice; only the first would ever match.`; break; }
+    if (seen.has(pattern)) { message = `“${pattern}”出现两次；只有第一个会匹配。`; break; }
     seen.add(pattern);
-    if ((rule.Genre || '').trim().length > 60) { message = `The genre for "${pattern}" is longer than 60 characters.`; break; }
+    if ((rule.Genre || '').trim().length > 60) { message = `“${pattern}”的类型超过 60 个字符。`; break; }
   }
-  if (genreRules.length > 200) message = 'At most 200 rules.';
+  if (genreRules.length > 200) message = "最多 200 条规则。";
 
   if (error) {
     error.textContent = message;
@@ -3824,15 +3824,15 @@ genreMappingList?.addEventListener('dragend', event => {
 document.getElementById('genre-preset-broad')?.addEventListener('click', async () => {
   readGenreMappingRows();
   const existing = genreRules.filter(rule => rule.Pattern || rule.Genre).length;
-  if (existing > 0 && !(await askConfirm(`Replace your ${existing} rule${existing === 1 ? '' : 's'}?`, 'They are swapped for the broad preset. Nothing is saved until you press Save.', 'Replace rules'))) return;
+  if (existing > 0 && !(await askConfirm(`替换你的${existing}规则${existing === 1 ? '' : 's'}？`, "它们被替换为广泛的预设。在你按下“保存”之前，不会保存任何内容。", "替换规则"))) return;
   try {
     const response = await api('/api/admin/genre/presets');
-    if (!response.ok) throw await failure(response, 'Octo could not load the preset. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法加载预设。再试一次。");
     const body = await response.json();
     renderGenreMappings(body.broad);
-    note(document.querySelector('#genre-form .genre-preset-actions'), `Loaded ${body.broad.length} rules. Save to apply.`, 'info');
+    note(document.querySelector('#genre-form .genre-preset-actions'), `已加载 ${body.broad.length} 规则。保存即可申请。`, 'info');
   } catch (error) {
-    note(document.querySelector('#genre-form .genre-preset-actions'), failureWords(error, 'Octo could not load the preset. Try again.'), 'error');
+    note(document.querySelector('#genre-form .genre-preset-actions'), failureWords(error, "Octo 无法加载预设。再试一次。"), 'error');
   }
 });
 document.getElementById('genre-add-custom')?.addEventListener('click', () => {
@@ -3887,7 +3887,7 @@ let genreBackfillPoll = null;
 let lastBackfillRun = null;
 let backfillScopeInitialised = false;
 
-const backfillScopeLabels = { OctoDownloads: 'downloads Octo made', WholeLibrary: 'the whole library' };
+const backfillScopeLabels = { OctoDownloads: "已下载 Octo", WholeLibrary: "整个曲库" };
 
 async function genreBackfillFetch(url, options = {}, retry = true) {
   const response = await api(url, options);
@@ -3916,8 +3916,8 @@ function renderGenreBackfill(run) {
   if (hint) {
     hint.hidden = !(scopeChanged || rulesChanged);
     hint.textContent = rulesChanged
-      ? 'Your genre rules changed after this preview. Preview again before applying.'
-      : 'You changed which files. Preview again before applying.';
+      ? "在此预览之后，你的流派规则发生了变化。申请前再次预览。"
+      : "你更改了哪些文件。申请前再次预览。";
   }
 
   document.getElementById('genre-backfill-cancel').hidden = !running;
@@ -3934,25 +3934,25 @@ function renderGenreBackfill(run) {
 
   const label = {
     Running: run.dryRun ? 'Previewing' : 'Applying',
-    Completed: run.dryRun ? 'Preview finished' : 'Finished',
+    Completed: run.dryRun ? "预览完成" : 'Finished',
     Cancelled: 'Canceled',
     Interrupted: 'Interrupted',
     Failed: 'Stopped',
   }[run.status] ?? run.status;
 
   const counts = [
-    `${run.processed} of ${run.total} files`,
-    `${run.changed} would change`,
-    run.cleared ? `${run.cleared} cleared` : null,
-    run.skipped ? `${run.skipped} skipped` : null,
-    run.failed ? `${run.failed} failed` : null,
+    `${run.total} 个文件中的 ${run.processed}`,
+    `${run.changed} 会改变`,
+    run.cleared ? `${run.cleared} 已清除` : null,
+    run.skipped ? `${run.skipped} 已跳过` : null,
+    run.failed ? `${run.failed} 失败` : null,
   ].filter(Boolean).join(' · ');
 
   status.innerHTML = `
-    <div class="set-info">
-      <div class="set-info-t">${esc(label)}${run.dryRun ? '' : ' (writing)'}</div>
-      <div class="set-info-d">${esc(counts)}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
-    </div>`;
+ <div class="set-info">
+ <div class="set-info-t">${esc(label)}${run.dryRun ? '' : " （写作）"}</div>
+ <div class="set-info-d">${esc(counts)}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
+</div>`;
 
   if (!run.preview?.length) {
     results.innerHTML = run.errors?.length
@@ -3965,19 +3965,19 @@ function renderGenreBackfill(run) {
   const rows = run.preview.slice(0, 200).map(change => `
     <div class="config-row genre-change-row">
       <span class="key">${esc(change.path)}</span>
-      <span class="value">${esc((change.before || []).join(', ')) || '<em>none</em>'}</span>
+      <span class="value">${esc((change.before || []).join(', ')) || "<em>无</em>"}</span>
       <span class="value${change.action === 'Clear' ? ' empty' : ''}">${change.action === 'Clear' ? 'cleared' : esc((change.after || []).join(', '))}</span>
       <span class="value">${esc(change.rule || '')}</span>
     </div>`).join('');
 
   results.innerHTML = `
-    <div class="config-table">
-      <div class="config-row config-row-head genre-change-row">
-        <span>File</span><span>Before</span><span>After</span><span>Rule</span>
-      </div>
-      ${rows}
-    </div>
-    ${run.preview.length > 200 ? `<p class="set-info-d">Showing the first 200 of ${run.preview.length} changes.</p>` : ''}`;
+<div class="config-table">
+<div class="config-row config-row-head genre-change-row">
+ <span>文件</span><span>之前</span><span>之后</span><span>规则</span>
+</div>
+ ${rows}
+</div>
+${run.preview.length > 200 ? `<p class="set-info-d">显示${run.preview.length}更改的前 200 个。</p>` : ''}`;
 }
 
 async function loadGenreBackfill(retry = false) {
@@ -4006,7 +4006,7 @@ async function loadGenreBackfill(retry = false) {
   // The status line is not a live region (it rewrites every two seconds while running), so the
   // end of a run is announced once, here.
   if (previous?.status === 'Running' && run.status !== 'Running') {
-    backfillNote(`${run.dryRun ? 'Preview' : 'Genre run'} ${run.status === 'Completed' ? 'finished' : run.status.toLowerCase()}: ${run.changed} file(s)${run.dryRun ? ' would change' : ' changed'}.`,
+    backfillNote(`${run.dryRun ? 'Preview' : "类型运行"} ${run.status === 'Completed' ? 'finished' : run.status.toLowerCase()}: ${run.changed} file(s)${run.dryRun ? " 会改变" : ' changed'}.`,
       run.status === 'Failed' ? 'error' : 'ok');
   }
 
@@ -4033,10 +4033,12 @@ async function startGenreBackfill(dryRun, scopeOverride = null) {
     const current = await loadGenreBackfill();
     const expected = current?.musicPath ?? '';
     confirmPath = await askDialog({
-      title: 'Write genres to your whole library?',
-      message: `This rewrites tags on every audio file under:\n${expected}\nincluding music Octo never downloaded. Type that path exactly to continue.`,
-      confirm: 'Write genres', danger: true,
-      input: { label: 'Music folder', placeholder: expected, mustEqual: expected },
+      title: "将流派写入你的整个库？",
+      message: `这会重写以下每个音频文件上的标签：
+${expected}
+，包括从未下载的音乐Octo。准确输入该路径以继续。`,
+      confirm: "写流派", danger: true,
+      input: { label: "音乐文件夹", placeholder: expected, mustEqual: expected },
     });
     if (confirmPath === null) return;
   }
@@ -4048,10 +4050,10 @@ async function startGenreBackfill(dryRun, scopeOverride = null) {
   });
 
   if (!response.ok) {
-    backfillNote(failureWords(await failure(response, 'Octo could not start it. Try again.'), 'Octo could not start it. Try again.'), 'error');
+    backfillNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
     return;
   }
-  backfillNote(dryRun ? 'Previewing. Nothing is being written.' : 'Applying changes.', 'info');
+  backfillNote(dryRun ? "预览。什么也没写。" : "应用更改。", 'info');
   await loadGenreBackfill();
 }
 
@@ -4063,33 +4065,33 @@ document.getElementById('genre-backfill-apply')?.addEventListener('click', async
   const run = await loadGenreBackfill();
   if (!run || run.settingsChanged) return;
   const scopeLabel = backfillScopeLabels[run.scope] ?? run.scope;
-  if (!(await askConfirm(`Write new genres to ${run.changed} file${run.changed === 1 ? '' : 's'}?`, `In ${scopeLabel}. Only the genre is recorded for undo; anything else the tag library cannot round-trip is lost.`, 'Write genres', true))) return;
+  if (!(await askConfirm(`将新流派写入 ${run.changed} 文件${run.changed === 1 ? '' : 's'}？`, `在${scopeLabel}中。仅记录流派以进行撤消；标签库无法往返的任何其他内容都会丢失。`, "写流派", true))) return;
   // The previewed scope, not whatever the dropdown says by now.
   await startGenreBackfill(false, run.scope);
 });
 document.getElementById('genre-backfill-cancel')?.addEventListener('click', async () => {
   const response = await genreBackfillFetch('/api/admin/genre/backfill/cancel', { method: 'POST' });
   if (!response.ok) {
-    backfillNote(failureWords(await failure(response, 'Octo could not stop it. Try again.'), 'Octo could not stop it. Try again.'), 'error');
+    backfillNote(failureWords(await failure(response, "Octo无法阻止它。再试一次。"), "Octo无法阻止它。再试一次。"), 'error');
     return;
   }
-  backfillNote('Cancelling after the current file.', 'info');
+  backfillNote("在当前文件之后取消。", 'info');
   await loadGenreBackfill();
 });
 document.getElementById('genre-backfill-resume')?.addEventListener('click', async () => {
   const run = lastBackfillRun;
   // Resuming a preview writes nothing; resuming an apply writes tags, so it asks again.
   if (run && !run.dryRun
-      && !(await askConfirm('Resume writing genres?', `From file ${run.processed + 1} of ${run.total}.`, 'Resume'))) return;
+      && !(await askConfirm("恢复写作类型？", `来自 ${run.total} 的文件 ${run.processed + 1}。`, '继续'))) return;
   const response = await genreBackfillFetch('/api/admin/genre/backfill/resume', { method: 'POST' });
-  if (!response.ok) { backfillNote(failureWords(await failure(response, "Couldn't do that. Try again in a moment."), "Couldn't do that. Try again in a moment."), 'error'); return; }
+  if (!response.ok) { backfillNote(failureWords(await failure(response, "不能那样做。稍后再试一次。"), "不能那样做。稍后再试一次。"), 'error'); return; }
   await loadGenreBackfill();
 });
 document.getElementById('genre-backfill-undo')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Put back the genres?', 'Every file changed since the last undo gets its genre back. Only the genre is restored, and files moved since then stay changed.', 'Put back genres'))) return;
+  if (!(await askConfirm("放回流派吗？", "自上次撤消以来更改的每个文件都会恢复其类型。仅恢复流派，并且此后移动的文件保持不变。", "放回流派"))) return;
   const response = await genreBackfillFetch('/api/admin/genre/backfill/undo', { method: 'POST' });
-  if (!response.ok) { backfillNote(failureWords(await failure(response, "Couldn't do that. Try again in a moment."), "Couldn't do that. Try again in a moment."), 'error'); return; }
-  backfillNote('Restoring genres.', 'info');
+  if (!response.ok) { backfillNote(failureWords(await failure(response, "不能那样做。稍后再试一次。"), "不能那样做。稍后再试一次。"), 'error'); return; }
+  backfillNote("恢复流派。", 'info');
   await loadGenreBackfill();
 });
 
@@ -4121,9 +4123,9 @@ const layoutFields = {
 
 // Each template field's name on the card, and what Octo files by while a saved one is broken.
 const layoutFieldWords = {
-  FolderTemplate: { name: 'Albums', fallback: 'new songs are filed as Organized' },
-  FolderTemplateSingles: { name: 'Singles', fallback: 'singles are filed like songs on an album' },
-  FolderTemplateCompilations: { name: 'Compilations', fallback: 'songs on a compilation are filed like songs on an album' },
+  FolderTemplate: { name: 'Albums', fallback: "新歌曲被归档为有组织的" },
+  FolderTemplateSingles: { name: 'Singles', fallback: "单曲像专辑中的歌曲一样归档" },
+  FolderTemplateCompilations: { name: 'Compilations', fallback: "合辑中的歌曲像专辑中的歌曲一样归档" },
 };
 
 function renderLayoutRows() {
@@ -4155,8 +4157,8 @@ function showLayoutExamples(examples, failure, problems = []) {
   // Every example waiting on a fix is said once, not once per song.
   if (!failure && examples.length > 0 && waiting.length === examples.length) {
     const names = [...new Set(waiting.map(example => layoutFieldWords[example.field]?.name ?? 'layout'))];
-    const which = names.length === 1 ? `the ${names[0]} layout is` : `the ${names.join(' and ')} layouts are`;
-    holder.innerHTML = `<div class="layout-example-wait layout-example-all">Shown once ${esc(which)} fixed.</div>`;
+    const which = names.length === 1 ? `${names[0]} 布局是` : `${names.join(' and ')} 布局是`;
+    holder.innerHTML = `<div class="layout-example-wait layout-example-all">显示一次 ${esc(which)} 已修复。</div>`;
     return;
   }
   holder.innerHTML = failure
@@ -4164,7 +4166,7 @@ function showLayoutExamples(examples, failure, problems = []) {
     : examples.map(example => {
       const blocked = example.field && broken.has(example.field);
       const path = blocked
-        ? `<span class="layout-example-wait">Shown once the ${esc(layoutFieldWords[example.field]?.name ?? 'layout')} layout is fixed.</span>`
+        ? `<span class="layout-example-wait">${esc(layoutFieldWords[example.field]?.name ?? 'layout')} 布局固定后显示。</span>`
         : `<code class="layout-example-p">${esc(example.path).replaceAll('/', '/<wbr>')}</code>`;
       return `
       <div class="layout-example">
@@ -4182,7 +4184,7 @@ function showLayoutFallback(problems) {
   const lines = problems
     .map(p => layoutFieldWords[p.field])
     .filter(Boolean)
-    .map(words => `The saved <strong>${esc(words.name)}</strong> layout has a problem, so ${esc(words.fallback)} until it is fixed.`);
+    .map(words => `保存的<strong>${esc(words.name)}</strong>布局有问题，所以${esc(words.fallback)}直到它被修复。`);
   holder.hidden = lines.length === 0;
   holder.innerHTML = lines.join(' ');
 }
@@ -4218,7 +4220,7 @@ function renderTrustedProxies() {
   if (problem) {
     problem.hidden = rejected.length === 0;
     problem.textContent = rejected.length
-      ? `Octo cannot read ${rejected.map(part => `"${part}"`).join(', ')}, so it ignores ${rejected.length === 1 ? 'it' : 'them'}. Write an address or a network such as 172.18.0.0/16.`
+      ? `Octo 无法读取 ${rejected.map(part => `"${part}"`).join(', ')}，因此它会忽略 ${rejected.length === 1 ? 'it' : 'them'}。写入地址或网络，例如 172.18.0.0/16。`
       : '';
   }
   const fix = document.getElementById('trusted-proxies-fix');
@@ -4270,7 +4272,7 @@ async function loadLayoutPreview(saved = false) {
     if (!response.ok) throw await failure(response, '');
     answer = await response.json();
   } catch {
-    if (seq === layoutSeq) showLayoutExamples([], 'The example could not be shown right now. Saving still works.');
+    if (seq === layoutSeq) showLayoutExamples([], "现在无法显示该示例。保存仍然有效。");
     return;
   }
   const problems = answer.problems ?? [];
@@ -4338,41 +4340,41 @@ const TIDY_PAGE = 100;
 const tidyTicked = new Set();
 
 const tidyKindLabels = {
-  Split: 'Folder split',
+  Split: "文件夹分割",
   Respell: 'Spelling',
   Rename: 'Rename',
   Guest: 'Guests',
-  Layout: 'Into the layout',
-  Skip: 'Left alone',
+  Layout: "进入布局",
+  Skip: "独自留下",
 };
 
 // What the card says for each task.
 const TIDY_WORDS = {
   Artists: {
-    desc: 'New downloads are filed under their first artist, with one spelling per artist and guests listed in their own tag. This brings music already in your library in line. Nothing is written until you have seen a preview.',
-    scope: 'Every file is read either way, because the spelling most of your library uses is the one that wins. Only downloads Octo made are changed, or the whole library, your own rips and purchases included.',
-    notice: '<strong>Back up your music folder first.</strong> Apply moves whole album folders and needs Navidrome 0.55 or newer to keep stars, plays and playlists. A rename marked with a warning loses stars and ratings on the old artist name, so it only runs when you tick it. Undo moves everything back.',
-    preview: 'Lists every change, and every folder it leaves alone with the reason. Writes nothing.',
-    previewMore: 'Folders whose songs say nothing are looked up on MusicBrainz, about one a second, so a large library may need a second preview to finish asking.',
-    applyTitle: 'Tidy these artists?',
-    applyMessage: 'Re-tags files first, waits for Navidrome to scan them, then moves whole album folders. This can take a while.',
+    desc: "新的下载记录在他们的第一位艺人下，每个艺人和嘉宾都有一个拼写，列在他们自己的标签中。这将使你库中已有的音乐保持一致。在你看到预览之前，什么都不会写。",
+    scope: "每个文件都可以以任何一种方式读取，因为大多数库使用的拼写是获胜的方式。仅更改Octo所做的下载，或整个库，包括你自己的片段和购买。",
+    notice: "<strong>首先备份你的音乐文件夹。</strong>应用会移动整个专辑文件夹，需要 Navidrome 0.55或更高版本才能保留星级、播放记录和播放列表。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。",
+    preview: "列出每项更改以及它保留的每个文件夹及其原因。什么也没写。",
+    previewMore: "歌曲没有内容的文件夹会在 MusicBrainz 上查找，大约每秒一次，因此大型库可能需要第二次预览才能完成查询。",
+    applyTitle: "整理这些艺人吗？",
+    applyMessage: "首先重新标记文件，等待 Navidrome 扫描它们，然后移动整个专辑文件夹。这可能需要一段时间。",
     applyConfirm: 'Tidy',
-    applying: 'Tidying. Tags first, then a Navidrome scan, then the folders.',
-    undoMessage: 'Moves its album folders back and restores the artist tags. A folder whose old place is taken, or a song changed since, stays as it is.',
-    wholeLibrary: 'This re-tags and moves files anywhere under:',
+    applying: "整理。首先是标签，然后是 Navidrome 扫描，然后是文件夹。",
+    undoMessage: "将其专辑文件夹移回并恢复艺人标签。旧位置被占用的文件夹或此后更改的歌曲将保持原样。",
+    wholeLibrary: "这会重新标记文件并将文件移动到以下任意位置：",
   },
   FileLayout: {
-    desc: "New downloads follow the File layout. This moves and renames songs already in your library into it, family members' folders included. Songs Lidarr keeps stay as Lidarr names them. Nothing is moved until you have seen a preview.",
-    scope: 'Only downloads Octo made are moved, or the whole library, your own rips and purchases included.',
-    notice: '<strong>Back up your music folder first.</strong> Apply renames folders, then moves songs one folder at a time, each only while Navidrome is not scanning and the song is as its last scan saw it, so each song keeps its stars, plays and playlist entries. That needs Navidrome 0.55 or newer. An album only moves whole, and lyrics move with their song. Undo puts the songs and folders back.',
-    preview: 'Reads every file and lists which folders and songs would move into the File layout, and what is left alone, with the reason. Writes nothing.',
+    desc: "新下载遵循文件布局。这会将你库中已有的歌曲移动并重命名，包括家庭成员的文件夹。歌曲 Lidarr 会按照 Lidarr 的命名保留下来。在你看到预览之前，不会移动任何内容。",
+    scope: "仅移动 Octo 所做的下载，或整个库，包括你自己的片段和购买。",
+    notice: "<strong>首先备份你的音乐文件夹。</strong>应用重命名文件夹，然后每次移动歌曲一次一个文件夹，每次仅在 Navidrome 未扫描且歌曲与上次扫描时看到的一样，因此每首歌曲都会保留其星级、播放记录和播放列表条目。这需要 Navidrome 0.55 或更高版本。一张专辑只会整体移动，歌词也会随着歌曲一起移动。撤消会将歌曲和文件夹恢复原状。",
+    preview: "读取每个文件并列出哪些文件夹和歌曲将移至文件布局中，以及保留哪些文件夹和歌曲以及原因。什么也没写。",
     previewMore: '',
-    applyTitle: 'Move these songs into the File layout?',
-    applyMessage: 'Renames folders, then moves songs one folder at a time, waiting whenever Navidrome scans. This can take a while.',
+    applyTitle: "将这些歌曲移动到文件布局中吗？",
+    applyMessage: "重命名文件夹，然后一次移动一个文件夹中的歌曲，每当 Navidrome 扫描时等待。这可能需要一段时间。",
     applyConfirm: 'Move',
-    applying: 'Moving songs into the File layout, one folder at a time.',
-    undoMessage: 'Moves its songs and folders back where they were. A song whose old place is taken, or that changed since, stays as it is.',
-    wholeLibrary: 'This moves and renames files anywhere under:',
+    applying: "将歌曲移至文件布局中，一次一个文件夹。",
+    undoMessage: "将其歌曲和文件夹移回原来的位置。一首歌曲如果原来的位置被取代，或者之后发生了变化，就会保持原样。",
+    wholeLibrary: "这会移动并重命名以下位置的文件：",
   },
 };
 
@@ -4447,21 +4449,21 @@ function tidyCounts(run) {
   let counts;
   if (run.mode === 'Preview') {
     counts = layout
-      ? [n(run.files, 'file read', 'files read'), n(run.plannedMoves, 'folder to move', 'folders to move'), n(run.plannedFileMoves, 'song to move', 'songs to move')]
-      : [n(run.files, 'file read', 'files read'), `${run.plannedRetags} to re-tag`, n(run.plannedMoves, 'album folder to move', 'album folders to move')];
-    if (run.rows?.Skip) counts.push(`${run.rows.Skip} left alone`);
+      ? [n(run.files, "文件读取", "文件读取"), n(run.plannedMoves, "要移动的文件夹", "要移动的文件夹"), n(run.plannedFileMoves, "歌曲移动", "移动的歌曲")]
+      : [n(run.files, "文件读取", "文件读取"), `${run.plannedRetags} 重新标记`, n(run.plannedMoves, "要移动的专辑文件夹", "要移动的专辑文件夹")];
+    if (run.rows?.Skip) counts.push(`${run.rows.Skip} 独自一人`);
   } else {
     if (run.mode === 'Undo') {
       counts = layout
-        ? [n(run.moved, 'folder moved back', 'folders moved back'), n(run.movedFiles, 'song moved back', 'songs moved back')]
-        : [n(run.moved, 'folder moved back', 'folders moved back'), n(run.retagged, 'tag restored', 'tags restored')];
+        ? [n(run.moved, "文件夹移回", "文件夹移回"), n(run.movedFiles, "歌曲移回", "歌曲移回")]
+        : [n(run.moved, "文件夹移回", "文件夹移回"), n(run.retagged, "标签已恢复", "标签已恢复")];
     } else {
       counts = layout
-        ? [n(run.moved, 'folder moved', 'folders moved'), n(run.movedFiles, 'song moved', 'songs moved')]
-        : [`${run.retagged} re-tagged`, n(run.moved, 'album folder moved', 'album folders moved')];
+        ? [n(run.moved, "文件夹已移动", "文件夹已移动"), n(run.movedFiles, "歌曲感动", "歌曲感动")]
+        : [`${run.retagged} re-tagged`, n(run.moved, "专辑文件夹已移动", "专辑文件夹已移动")];
     }
-    if (run.held) counts.push(`${run.held} held back`);
-    if (run.failed) counts.push(`${run.failed} failed`);
+    if (run.held) counts.push(`${run.held} 被阻止`);
+    if (run.failed) counts.push(`${run.failed} 失败`);
   }
   return counts.join(' · ');
 }
@@ -4503,14 +4505,14 @@ function renderLibraryTidy(run) {
     .filter(([kind]) => kind !== 'Skip').reduce((sum, [, count]) => sum + count, 0);
   const applyNote = document.getElementById('library-tidy-apply-note');
   applyNote.textContent = running
-    ? 'Cancel stops it after the current file.'
+    ? "取消在当前文件之后停止它。"
     : layoutRefused
     ? run.layoutRefusal
     : previewed && !run.applyAllowed && run.applyBlockedReason
       ? run.applyBlockedReason
       : run.otherJob
-        ? `${run.otherJob} is changing the music folder right now. Apply is available once it is done.`
-        : 'Once a preview has finished, for the same files it previewed.';
+        ? `${run.otherJob} 正在更改音乐文件夹。完成后即可申请。`
+        : "预览完成后，对于预览过的相同文件。";
 
   document.getElementById('library-tidy-cancel').hidden = !running;
   document.getElementById('library-tidy-apply').hidden = !previewed || changes === 0 || scopeChanged
@@ -4526,29 +4528,29 @@ function renderLibraryTidy(run) {
     return;
   }
   const label = running
-    ? (run.phase || (run.mode === 'Undo' ? 'Undoing' : run.mode === 'Apply' ? 'Applying' : 'Previewing'))
+    ? (run.phase || (run.mode === 'Undo' ? '正在撤消' : run.mode === 'Apply' ? '正在应用' : '正在预览'))
     : {
-        Completed: run.mode === 'Undo' ? 'Undo finished' : run.mode === 'Apply' ? 'Finished' : 'Preview finished',
+        Completed: run.mode === 'Undo' ? "撤消完成" : run.mode === 'Apply' ? '已完成' : "预览完成",
         Cancelled: 'Canceled',
         Interrupted: 'Interrupted',
         Failed: 'Stopped',
       }[run.status] ?? run.status;
   const counts = tidyCounts(run);
   const unasked = run.lookupsNotAsked
-    ? `<div class="set-info-d">MusicBrainz was not asked about ${run.lookupsNotAsked === 1 ? '1 name' : `${run.lookupsNotAsked} names`} yet. Preview again to ask about the next batch.</div>`
+    ? `<div class="set-info-d">MusicBrainz 尚未询问 ${run.lookupsNotAsked === 1 ? "1 个名字" : `${run.lookupsNotAsked} 个名字`}。再次预览询问下一批。</div>`
     : '';
   const held = run.heldRows?.length ? `
-    <div class="tidy-held-t">Held back</div>
-    ${tidyTable(run.heldRows, false)}` : '';
+ <div class="tidy-held-t">被阻止</div>
+ ${tidyTable(run.heldRows, false)}` : '';
   const errors = run.errors?.length
     ? `<div class="field-error" role="alert">${esc(run.errors[run.errors.length - 1])}</div>` : '';
   status.innerHTML = `
-    <div class="set-info">
-      <div class="set-info-t">${esc(label)}</div>
-      <div class="set-info-d">${esc(counts)}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
-      ${unasked}
-    </div>
-    ${held}${errors}`;
+ <div class="set-info">
+ <div class="set-info-t">${esc(label)}</div>
+ <div class="set-info-d">${esc(counts)}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
+${unasked}
+</div>
+${held}${errors}`;
 }
 
 // A Layout row is one folder's songs: Leave out takes that whole folder, where an artist row's
@@ -4560,7 +4562,7 @@ function tidyLeaveOut(row) {
 // A row of the family pool's songs keeps `pool:` in its path for Leave out; it reads as
 // members' songs.
 function tidyShownPath(path) {
-  return path.startsWith('pool:') ? `Members' songs, ${path.slice('pool:'.length)}` : path;
+  return path.startsWith('pool:') ? `成员歌曲${path.slice('pool:'.length)}` : path;
 }
 
 // A path breaks after its slashes before it breaks inside a name.
@@ -4569,7 +4571,7 @@ function tidyPath(text) { return esc(text).replaceAll('/', '/<wbr>'); }
 // The What column: the kind, then the path the row is about.
 function tidyWhat(row) {
   const kind = esc(tidyKindLabels[row.kind] ?? row.kind);
-  if (row.kind === 'Layout') return row.path.startsWith('pool:') ? `${kind}, members' songs` : kind;
+  if (row.kind === 'Layout') return row.path.startsWith('pool:') ? `${kind}、成员歌曲` : kind;
   return row.path ? `${kind}: ${tidyPath(tidyShownPath(row.path))}` : kind;
 }
 
@@ -4581,19 +4583,19 @@ function tidyTable(rows, withTicks) {
       <span class="key">${withTicks && row.optIn
         ? `<label><input type="checkbox" data-tidy-tick="${esc(row.id)}"${tidyTicked.has(row.id) ? ' checked' : ''}> ${tidyWhat(row)}</label>`
         : tidyWhat(row)}</span>
-      <span class="value" data-label="Before">${tidyPath(row.before || (row.kind === 'Layout' ? 'The music folder' : ''))}</span>
-      <span class="value" data-label="After">${tidyPath(row.after || (row.kind === 'Layout' ? 'The music folder' : ''))}</span>
+      <span class="value" data-label="Before">${tidyPath(row.before || (row.kind === 'Layout' ? "音乐文件夹" : ''))}</span>
+      <span class="value" data-label="After">${tidyPath(row.after || (row.kind === 'Layout' ? "音乐文件夹" : ''))}</span>
       <span class="value why">${tidyPath(row.evidence || '')}</span>
       <span class="tidy-act">${withTicks && row.path
-        ? `<button class="btn btn-ghost btn-sm" type="button" data-tidy-exclude="${esc(tidyLeaveOut(row))}">Leave out</button>` : ''}</span>
+        ? `<button class="btn btn-ghost btn-sm" type="button" data-tidy-exclude="${esc(tidyLeaveOut(row))}">省略</button>` : ''}</span>
     </div>`).join('');
   return `
-    <div class="${table}">
-      <div class="${classes} config-row-head">
-        <span>What</span><span>Before</span><span>After</span><span>Why</span><span></span>
-      </div>
-      ${body}
-    </div>`;
+<div class="${table}">
+<div class="${classes} config-row-head">
+ <span>什么</span><span>之前</span><span>之后</span><span>为什么</span><span></span>
+ </div>
+${body}
+</div>`;
 }
 
 async function loadTidyRows() {
@@ -4608,11 +4610,11 @@ async function loadTidyRows() {
   const response = await libraryTidyFetch(`/api/admin/tidy/rows?kind=${encodeURIComponent(kind)}&offset=${tidyOffset}&limit=${TIDY_PAGE}`, {}, false);
   if (!response.ok) return;
   const page = await response.json();
-  results.innerHTML = page.rows.length ? tidyTable(page.rows, true) : '<p class="set-info-d">Nothing here.</p>';
+  results.innerHTML = page.rows.length ? tidyTable(page.rows, true) : "<p class=\"set-info-d\">这里什么都没有。</p>";
   pager.hidden = page.total <= TIDY_PAGE;
   const last = Math.min(page.offset + page.rows.length, page.total);
   document.getElementById('library-tidy-page-label').textContent =
-    page.total ? `${page.offset + 1} to ${last} of ${page.total}` : '';
+    page.total ? `${page.total} 的 ${page.offset + 1} 至 ${last}` : '';
   document.getElementById('library-tidy-prev').disabled = page.offset === 0;
   document.getElementById('library-tidy-next').disabled = last >= page.total;
 }
@@ -4637,7 +4639,7 @@ async function loadTidy(retry = false) {
   tidyScopeInitialised = true;
   renderLibraryTidy(run);
   if (previous?.status === 'Running' && run.status !== 'Running') {
-    const what = run.mode === 'Undo' ? 'Undo' : run.mode === 'Apply' ? 'Tidy' : 'Preview';
+    const what = run.mode === 'Undo' ? '撤消' : run.mode === 'Apply' ? '整理' : '预览';
     tidyNote(`${what} ${run.status === 'Completed' ? 'finished' : run.status.toLowerCase()}.`,
       run.status === 'Failed' ? 'error' : 'ok');
   }
@@ -4663,7 +4665,7 @@ async function postTidy(url, body) {
     body: JSON.stringify(body ?? {}),
   });
   if (!response.ok) {
-    tidyNote(failureWords(await failure(response, 'Octo could not start it. Try again.'), 'Octo could not start it. Try again.'), 'error');
+    tidyNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
     return false;
   }
   await loadTidy();
@@ -4673,10 +4675,12 @@ async function postTidy(url, body) {
 async function confirmTidyPath(run, action) {
   if (run.scope !== 'WholeLibrary') return '';
   return askDialog({
-    title: `${action} in your whole library?`,
-    message: `${tidyWords(run.task).wholeLibrary}\n${run.musicPath}\nincluding music Octo never downloaded. Type that path exactly to continue.`,
+    title: `${action} 在你的整个曲库？`,
+    message: `${tidyWords(run.task).wholeLibrary}
+${run.musicPath}
+包括从未下载过的音乐Octo。准确输入该路径以继续。`,
     confirm: action, danger: true,
-    input: { label: 'Music folder', placeholder: run.musicPath, mustEqual: run.musicPath },
+    input: { label: "音乐文件夹", placeholder: run.musicPath, mustEqual: run.musicPath },
   });
 }
 
@@ -4684,7 +4688,7 @@ document.getElementById('library-tidy-preview')?.addEventListener('click', async
   const scope = document.getElementById('library-tidy-scope')?.value ?? 'OctoDownloads';
   tidyTicked.clear();
   if (await postTidy('/api/admin/tidy/preview', { scope, task: tidyTask(), excluded: tidyExcluded() })) {
-    tidyNote('Previewing. Nothing is being written.', 'info');
+    tidyNote("预览。什么也没写。", 'info');
   }
 });
 document.getElementById('library-tidy-scope')?.addEventListener('change', () => {
@@ -4718,7 +4722,7 @@ document.getElementById('library-tidy-results')?.addEventListener('click', event
   const box = document.getElementById('library-tidy-excluded');
   const lines = tidyExcluded();
   if (!lines.includes(folder)) box.value = [...lines, folder].join('\n');
-  tidyNote(`"${folder}" is left out. Preview again to see the plan without it.`, 'info');
+  tidyNote(`“${folder}”被省略。再次预览以查看没有它的计划。`, 'info');
 });
 document.getElementById('library-tidy-apply')?.addEventListener('click', async () => {
   const run = await loadTidy();
@@ -4726,7 +4730,7 @@ document.getElementById('library-tidy-apply')?.addEventListener('click', async (
   const words = tidyWords(run.task);
   const ticked = [...tidyTicked];
   const renames = ticked.length
-    ? ` ${ticked.length === 1 ? '1 rename you ticked will' : `${ticked.length} renames you ticked will`} lose the stars and ratings on the old artist for every user.`
+    ? ` ${ticked.length === 1 ? "1 项你勾选的重命名将" : `${ticked.length} 项你勾选的重命名将`} 失去每个用户对老艺人的星级和评分。`
     : '';
   if (!(await askConfirm(words.applyTitle, `${words.applyMessage}${renames}`,
     words.applyConfirm, ticked.length > 0))) return;
@@ -4739,24 +4743,24 @@ document.getElementById('library-tidy-apply')?.addEventListener('click', async (
 document.getElementById('library-tidy-resume')?.addEventListener('click', async () => {
   const run = lastTidyRun;
   if (!run) return;
-  const confirm = await confirmTidyPath(run, 'Resume');
+  const confirm = await confirmTidyPath(run, '继续');
   if (confirm === null) return;
   await postTidy('/api/admin/tidy/resume', { confirm });
 });
 document.getElementById('library-tidy-cancel')?.addEventListener('click', async () => {
   const response = await libraryTidyFetch('/api/admin/tidy/cancel', { method: 'POST' });
   if (!response.ok) {
-    tidyNote(failureWords(await failure(response, 'Octo could not stop it. Try again.'), 'Octo could not stop it. Try again.'), 'error');
+    tidyNote(failureWords(await failure(response, "Octo无法阻止它。再试一次。"), "Octo无法阻止它。再试一次。"), 'error');
     return;
   }
-  tidyNote('Cancelling after the current file.', 'info');
+  tidyNote("在当前文件之后取消。", 'info');
   await loadTidy();
 });
 document.getElementById('library-tidy-undo')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Undo the last tidy?', tidyWords(lastTidyRun?.undoTask).undoMessage, 'Undo the tidy'))) return;
+  if (!(await askConfirm("撤消最后的整理？", tidyWords(lastTidyRun?.undoTask).undoMessage, "撤消整齐"))) return;
   // The run this page showed, so an apply from another page since puts nothing back.
   if (await postTidy('/api/admin/tidy/undo', { run: lastTidyRun?.undoRun ?? null })) {
-    tidyNote('Undoing the tidy.', 'info');
+    tidyNote("取消整洁。", 'info');
   }
 });
 
@@ -4768,7 +4772,7 @@ let explicitPoll = null;
 let lastExplicitRun = null;
 let explicitShow = '';
 
-const explicitWords = { explicit: 'Explicit', clean: 'Clean edit', notExplicit: 'Not explicit', unsure: 'Unsure' };
+const explicitWords = { explicit: 'Explicit', clean: "干净的编辑", notExplicit: "不明确", unsure: 'Unsure' };
 
 function explicitNote(message, kind = 'ok') {
   noteOrToast(document.querySelector('#explicit-backfill-actions .genre-preset-actions'), message, kind);
@@ -4782,7 +4786,7 @@ function renderExplicitBackfill(run) {
   const running = run.status === 'Running';
   document.getElementById('explicit-backfill-cancel').hidden = !running;
   document.getElementById('explicit-backfill-apply').hidden = running || !run.canApply;
-  document.getElementById('explicit-backfill-apply').textContent = run.toWrite ? `Mark ${run.toWrite.toLocaleString()} song${run.toWrite === 1 ? '' : 's'}` : 'Mark songs';
+  document.getElementById('explicit-backfill-apply').textContent = run.toWrite ? `标记${run.toWrite.toLocaleString()}歌曲${run.toWrite === 1 ? '' : 's'}` : "标记歌曲";
   document.getElementById('explicit-backfill-resume').hidden = running || !run.canResume;
   document.getElementById('explicit-backfill-undo').hidden = running || !run.canUndo;
   document.getElementById('explicit-backfill-preview').disabled = running;
@@ -4797,21 +4801,21 @@ function renderExplicitBackfill(run) {
   const writing = run.mode === 'Apply';
   const undoing = run.mode === 'Undo';
   const label = running
-    ? (writing ? 'Marking songs' : undoing ? 'Taking the marks out' : 'Looking songs up')
-    : ({ Completed: 'Done', Cancelled: 'Stopped', Interrupted: 'Interrupted', Failed: 'Stopped' }[run.status] ?? run.status);
+    ? (writing ? "标记歌曲" : undoing ? "把标记拿出来" : "查找歌曲")
+    : ({ Completed: '完成', Cancelled: '已停止', Interrupted: '已中断', Failed: '已停止' }[run.status] ?? run.status);
   const n = v => (v ?? 0).toLocaleString();
   const counts = writing || undoing
-    ? [`${n(run.stepDone)} of ${n(run.stepTotal)} songs`, `${n(run.written)} ${undoing ? 'put back' : 'marked'}`,
-       run.leftAlone ? `${n(run.leftAlone)} changed since, left alone` : null, run.failed ? `${n(run.failed)} failed` : null]
-    : [`${n(run.processed)} of ${n(run.total)} songs looked up`, `${n(run.explicit)} explicit`, `${n(run.clean)} clean`,
-       `${n(run.notExplicit)} not explicit`, `${n(run.unsure)} unsure`,
-       run.alreadyMarked ? `${n(run.alreadyMarked)} already marked` : null, run.failed ? `${n(run.failed)} unreadable` : null];
+    ? [`${n(run.stepDone)} 首歌曲，共 ${n(run.stepTotal)} 首`, `${n(run.written)} ${undoing ? "放回去" : 'marked'}`,
+       run.leftAlone ? `${n(run.leftAlone)} 自此改变，不理会` : null, run.failed ? `${n(run.failed)} 失败` : null]
+    : [`查找了 ${n(run.total)} 首歌曲的 ${n(run.processed)}`, `${n(run.explicit)} 明确`, `${n(run.clean)}干净`,
+       `${n(run.notExplicit)} 不明确`, `${n(run.unsure)} 不确定`,
+       run.alreadyMarked ? `${n(run.alreadyMarked)} 已标记` : null, run.failed ? `${n(run.failed)} 不可读` : null];
   status.innerHTML = `
-    <div class="set-info">
-      <div class="set-info-t">${esc(label)}</div>
-      <div class="set-info-d">${esc(counts.filter(Boolean).join(' · '))}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
-      ${running && run.lastSong ? `<div class="set-info-more">${esc(run.lastSong)}</div>` : ''}
-    </div>`;
+<div class="set-info">
+<div class="set-info-t">${esc(label)}</div>
+ <div class="set-info-d">${esc(counts.filter(Boolean).join(' · '))}${run.reason ? `. ${esc(run.reason)}` : ''}</div>
+${running && run.lastSong ? `<div class="set-info-more">${esc(run.lastSong)}</div>` : ''}
+</div>`;
 
   const kinds = ['explicit', 'clean', 'unsure', 'notExplicit'].filter(kind => (run[kind] ?? 0) > 0);
   filter.hidden = kinds.length === 0;
@@ -4825,16 +4829,16 @@ function renderExplicitBackfill(run) {
   const rows = run.rows.map(row => `
     <div class="config-row explicit-row">
       <span class="key">${esc(row.artist && row.title ? `${row.title} by ${row.artist}` : row.path)}</span>
-      <span class="value${row.outcome === 'explicit' || row.outcome === 'clean' ? ' found-explicit' : ''}">${esc(explicitWords[row.outcome] ?? row.outcome)}${row.written ? ', marked' : ''}</span>
+      <span class="value${row.outcome === 'explicit' || row.outcome === 'clean' ? ' found-explicit' : ''}">${esc(explicitWords[row.outcome] ?? row.outcome)}${row.written ? ", 标记" : ''}</span>
       <span class="value">${esc(row.how)}</span>
     </div>`).join('');
   const shown = explicitShow ? (run[explicitShow] ?? 0) : (run.explicit + run.clean + run.notExplicit + run.unsure);
   results.innerHTML = `
-    <div class="config-table">
-      <div class="config-row config-row-head explicit-row"><span>Song</span><span>Found</span><span>How</span></div>
-      ${rows}
-    </div>
-    ${shown > run.rows.length ? `<p class="set-info-d">Showing ${run.rows.length.toLocaleString()} of ${shown.toLocaleString()}.</p>` : ''}`;
+<div class="config-table">
+ <div class="config-row config-row-head explicit-row"><span>歌曲</span><span>找到</span><span>如何</span></div>
+${rows}
+ </div>
+${shown > run.rows.length ? `<p class="set-info-d">显示${shown.toLocaleString()}中的${run.rows.length.toLocaleString()}。</p>` : ''}`;
 }
 
 async function loadExplicitBackfill(retry = false) {
@@ -4863,7 +4867,7 @@ async function explicitPost(path, body = null) {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : null,
   });
-  if (!response.ok) explicitNote(failureWords(await failure(response, 'Octo could not do that. Try again.'), 'Octo could not do that. Try again.'), 'error');
+  if (!response.ok) explicitNote(failureWords(await failure(response, "Octo 无法做到这一点。再试一次。"), "Octo 无法做到这一点。再试一次。"), 'error');
   return response.ok;
 }
 
@@ -4883,7 +4887,7 @@ document.getElementById('explicit-backfill-filter')?.addEventListener('click', e
 });
 document.getElementById('explicit-backfill-preview')?.addEventListener('click', async () => {
   if (await explicitPost('preview')) {
-    explicitNote('Looking songs up. Nothing is being written.', 'info');
+    explicitNote("查找歌曲。什么也没写。", 'info');
     await loadExplicitBackfill();
   }
 });
@@ -4892,7 +4896,7 @@ document.getElementById('explicit-backfill-resume')?.addEventListener('click', a
 });
 document.getElementById('explicit-backfill-cancel')?.addEventListener('click', async () => {
   if (await explicitPost('cancel')) {
-    explicitNote('Stopping after the current song.', 'info');
+    explicitNote("在当前歌曲后停止。", 'info');
     await loadExplicitBackfill();
   }
 });
@@ -4901,17 +4905,19 @@ document.getElementById('explicit-backfill-apply')?.addEventListener('click', as
   if (!run?.canApply) return;
   const expected = run.musicPath ?? '';
   const confirm = await askDialog({
-    title: `Mark ${run.toWrite.toLocaleString()} song${run.toWrite === 1 ? '' : 's'} explicit or clean?`,
-    message: `This writes the mark into the files under:\n${expected}\nincluding music Octo never downloaded. Type that path exactly to continue.`,
-    confirm: 'Mark songs', danger: true,
-    input: { label: 'Music folder', placeholder: expected, mustEqual: expected },
+    title: `标记 ${run.toWrite.toLocaleString()} 歌曲${run.toWrite === 1 ? '' : 's'} 露骨还是干净？`,
+    message: `这会将标记写入以下文件中：
+${expected}
+包括从未下载的音乐Octo。准确输入该路径以继续。`,
+    confirm: "标记歌曲", danger: true,
+    input: { label: "音乐文件夹", placeholder: expected, mustEqual: expected },
   });
   if (confirm === null) return;
-  if (await explicitPost('apply', { confirm })) await explicitStarted('Marking songs.');
+  if (await explicitPost('apply', { confirm })) await explicitStarted("标记歌曲。");
 });
 document.getElementById('explicit-backfill-undo')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Take the marks back out?', 'Every song the last run marked loses its mark, except a file changed since.', 'Take them out'))) return;
-  if (await explicitPost('undo')) await explicitStarted('Taking the marks out.');
+  if (!(await askConfirm("把标记拿回来？", "最后一次运行标记的每首歌曲都会失去其标记，但此后更改的文件除外。", "把他们带出去"))) return;
+  if (await explicitPost('undo')) await explicitStarted("把标记拿出来。");
 });
 
 // ---- Cover art: the soft covers wall ------------------------------------------
@@ -4953,25 +4959,25 @@ function coverTile(run, row) {
   // A preview shows the cover it found over the one the album has; once replaced, the album's
   // own cover is the new one, so it is shown alone.
   const showFound = row.result === 'found';
-  const px = side => (side > 0 ? `${side} px` : 'No cover');
+  const px = side => (side > 0 ? `${side} 像素` : "无盖");
   let badge;
   if (row.result === 'soft') badge = `<span class="cover-badge">${esc(px(row.fromSide))}</span>`;
-  else if (row.result === 'found' && row.looksSame === false) badge = `<span class="cover-badge warn" title="This cover does not look like the one the album has now. It may be another edition, or another album with the same name.">Different art · ${esc(px(row.toSide))}</span>`;
+  else if (row.result === 'found' && row.looksSame === false) badge = `<span class="cover-badge warn" title="这张封面与专辑当前的封面不一致。它可能来自另一个版本，或另一张同名专辑。">不同的艺人·${esc(px(row.toSide))}</span>`;
   else if (row.result === 'found') badge = `<span class="cover-badge">${esc(px(row.fromSide))} → ${esc(px(row.toSide))}</span>`;
-  else if (row.result === 'upgraded') badge = `<span class="cover-badge done">${icon('i-check')} ${esc(px(row.toSide))}</span>`;
-  else badge = '<span class="cover-badge">Nothing larger</span>';
+  else if (row.result === 'upgraded') badge = `<span class="cover-badge done">${icon('i-check')}${esc(px(row.toSide))}</span>`;
+  else badge = "<span class=\"cover-badge\">没什么大的</span>";
   const art = showFound
     ? `<img loading="lazy" alt="" src="${found}" onerror="this.src='${now}';this.onerror=null"><img class="cover-was" loading="lazy" alt="" src="${now}" onerror="this.remove()">`
     : row.result === 'upgraded'
       ? `<img loading="lazy" alt="" src="${now}" onerror="this.src='${found}';this.onerror=null">`
       : `<img loading="lazy" alt="" src="${now}" onerror="this.remove()">`;
-  const name = `${row.album || '(no album)'} by ${row.artist}`;
+  const name = `${row.album || "（无专辑）"} 由 ${row.artist}`;
   const sub = [row.artist, row.result === 'found' || row.result === 'upgraded' ? row.source : null].filter(Boolean).join(' · ');
   return `<button type="button" class="cover-tile" role="${pickable ? 'checkbox' : 'listitem'}" data-cover-id="${esc(row.id)}"
       ${pickable ? `aria-checked="${picked}"` : ''} ${!pickable && (row.result === 'none') ? 'aria-disabled="true"' : ''}
       aria-label="${esc(name)}" title="${esc(row.folder)}">
     <span class="cover-art">${art}${pickable ? `<span class="cover-check">${icon('i-check')}</span>` : ''}${badge}</span>
-    <span class="cover-title">${esc(row.album || '(no album)')}</span>
+    <span class="cover-title">${esc(row.album || "（无专辑）")}</span>
     <span class="cover-artist">${esc(sub)}</span>
   </button>`;
 }
@@ -4996,26 +5002,26 @@ function renderCoverBar(run) {
   hint.textContent = '';
 
   if (running) {
-    hint.textContent = run.undo ? 'Putting the old covers back.'
-      : run.mode === 'Scan' ? 'Reading your songs. Nothing is looked up or changed.'
-      : run.mode === 'Preview' ? 'Looking up each picked album, about 3 seconds apiece. Nothing changes yet.'
-      : 'Replacing covers. Every old cover is kept, so you can undo.';
+    hint.textContent = run.undo ? "把旧封面装回去。"
+      : run.mode === 'Scan' ? "读取你的歌曲。没有任何内容被查找或更改。"
+      : run.mode === 'Preview' ? "查找每张精选专辑，每张大约 3 秒。一切还没有改变。"
+      : "更换封面。每个旧封面都被保留，因此你可以撤消。";
   } else if (run.undo) {
-    hint.textContent = run.status === 'Completed' ? 'Navidrome is picking the old covers back up.' : (run.reason || '');
+    hint.textContent = run.status === 'Completed' ? "Navidrome 正在把旧封面捡起来。" : (run.reason || '');
   } else if (run.mode === 'Scan' && pickableRows.length) {
-    countEl.textContent = `${count} selected`;
-    hint.textContent = 'Looks up a larger cover for each. Nothing changes yet.';
-    go.textContent = 'Find better covers';
+    countEl.textContent = `已选择 ${count}`;
+    hint.textContent = "为每个寻找更大的封面。一切还没有改变。";
+    go.textContent = "寻找更好的封面";
     go.hidden = false;
   } else if (run.mode === 'Preview' && pickableRows.length) {
-    countEl.textContent = `${count.toLocaleString()} selected`;
-    hint.textContent = 'Your old covers are kept, so you can undo.';
-    go.textContent = `Replace ${count} cover${count === 1 ? '' : 's'}`;
+    countEl.textContent = `已选择 ${count.toLocaleString()}`;
+    hint.textContent = "你的旧封面会保留下来，以便你可以撤消。";
+    go.textContent = `更换 ${count} 盖 ${count === 1 ? '' : 's'}`;
     go.hidden = false;
   } else if (run.mode === 'Apply' && run.status === 'Completed') {
-    hint.textContent = run.files ? 'Navidrome is picking them up.' : 'Nothing needed replacing.';
+    hint.textContent = run.files ? "Navidrome 正在接他们。" : "没有什么需要更换的。";
   } else if (run.status === 'Cancelled' || run.status === 'Interrupted') {
-    hint.textContent = run.mode === 'Scan' ? 'Stopped part way. Scan again to see every album.' : (run.reason || 'Stopped.');
+    hint.textContent = run.mode === 'Scan' ? "中途停了下来。再次扫描即可查看每个专辑。" : (run.reason || "已停止。");
   }
   coverEl('cover-bar').hidden = run.status === 'Idle'
     || (go.hidden && coverEl('cover-stop').hidden && coverEl('cover-resume').hidden && coverEl('cover-undo').hidden && !hint.textContent);
@@ -5049,14 +5055,14 @@ function renderCovers(run) {
   let sub = '';
   if (run.status === 'Idle') head = '';
   else if (run.undo) {
-    head = running ? 'Putting covers back' : run.status === 'Completed' ? 'Covers put back' : 'Undo stopped';
+    head = running ? "将封面放回去" : run.status === 'Completed' ? "封面放回原处" : "撤消已停止";
     sub = `${plural(run.files, 'song')}`;
   } else if (running && (run.starting || !run.total)) {
-    head = 'Getting started';
-    sub = 'Listing your songs';
+    head = "开始使用";
+    sub = "列出你的歌曲";
   } else if (running) {
-    head = { Scan: 'Scanning', Preview: 'Finding better covers', Apply: 'Replacing covers' }[run.mode] ?? 'Working';
-    const of = (n, total, word) => `${n.toLocaleString()} of ${total.toLocaleString()} ${word}${total === 1 ? '' : 's'}`;
+    head = { Scan: 'Scanning', Preview: "寻找更好的封面", Apply: "更换封面" }[run.mode] ?? 'Working';
+    const of = (n, total, word) => `${total.toLocaleString()} ${word}${total === 1 ? '' : 's'} 的 ${n.toLocaleString()}`;
     sub = byAlbum ? of(run.albumsDone, run.albumsTotal, 'album')
       : run.songsTotal ? of(run.songsRead, run.songsTotal, 'song')
       : of(run.processed, run.total, 'folder');
@@ -5068,20 +5074,20 @@ function renderCovers(run) {
       const moved = run.albumsDone - coverPace.done;
       if (moved >= 3) {
         const left = (Date.now() - coverPace.at) / moved * Math.max(0, run.albumsTotal - run.albumsDone) / 1000;
-        if (left >= 5) sub += left < 90 ? ` · about ${Math.round(left / 5) * 5} s left` : ` · about ${Math.round(left / 60)} min left`;
+        if (left >= 5) sub += left < 90 ? ` · 还剩 ${Math.round(left / 5) * 5} 秒` : ` · 大约还剩 ${Math.round(left / 60)} 分钟`;
       }
     }
   } else if (run.mode === 'Scan') {
-    head = run.soft ? `${plural(run.soft, 'album has a small cover', 'albums have small covers')}` : 'Every cover is sharp';
-    sub = `under ${run.smallerThan} px${run.kept ? ` · ${run.kept} already sharp` : ''}`;
+    head = run.soft ? `${plural(run.soft, "专辑有一个小封面", "专辑有小封面")}` : "每个封面都很锋利";
+    sub = `在 ${run.smallerThan} px${run.kept ? ` · ${run.kept} 已锋利` : ''} 下`;
   } else if (run.mode === 'Preview') {
-    head = run.upgraded ? `${plural(run.upgraded, 'larger cover')} found` : 'No larger covers found';
+    head = run.upgraded ? `找到${plural(run.upgraded, "更大的封面")}` : "没有找到更大的封面";
     const different = rows.filter(row => row.result === 'found' && row.looksSame === false).length;
-    sub = [run.kept ? `${run.kept} with nothing larger` : '',
-      different ? `${different} look different, left unpicked` : ''].filter(Boolean).join(' · ');
+    sub = [run.kept ? `${run.kept} 没有更大的东西` : '',
+      different ? `${different} 看起来不同，未挑选` : ''].filter(Boolean).join(' · ');
   } else {
-    head = run.upgraded ? `${plural(run.upgraded, 'cover')} replaced` : 'Nothing replaced';
-    sub = run.files ? `in ${plural(run.files, 'song')}` : '';
+    head = run.upgraded ? `${plural(run.upgraded, 'cover')} 已替换` : "没有更换任何东西";
+    sub = run.files ? `在${plural(run.files, 'song')}` : '';
   }
   if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || 'Stopped'} (${run.status.toLowerCase()})`;
   coverEl('cover-head').textContent = head;
@@ -5094,7 +5100,7 @@ function renderCovers(run) {
   const lastError = run.errors?.length ? run.errors[run.errors.length - 1] : '';
   more.hidden = !(rows.length > shown.length || lastError);
   more.innerHTML = [
-    rows.length > shown.length ? `Showing ${shown.length} of ${rows.length}. <button type="button" class="link-btn" id="cover-show-all">Show all</button> Select all includes the rest.` : '',
+    rows.length > shown.length ? `显示 ${rows.length} 的 ${shown.length}。 <button type="button" class="link-btn" id="cover-show-all">显示全部</button>选择全部包括其余的。` : '',
     lastError ? `<span class="field-error">${esc(lastError)}</span>` : '',
   ].filter(Boolean).join(' ');
   coverEl('cover-scan').disabled = running;
@@ -5120,13 +5126,13 @@ async function loadCoverUpgrade(retry = false) {
     if (run.smallerThan && [...coverEl('cover-threshold').options].some(o => o.value === String(run.smallerThan)))
       coverEl('cover-threshold').value = String(run.smallerThan);
     coverEl('cover-folder').checked = run.folderCovers;
-    document.querySelectorAll('.seg[data-seg-for="cover-scope"], .seg[data-seg-for="cover-threshold"]').forEach(seg => syncSegment(seg, false));
+    document.querySelectorAll(".seg[data-seg-for=\"cover-scope\"], .seg[data-seg-for=\"cover-threshold\"]").forEach(seg => syncSegment(seg, false));
   }
   coverControlsSet = true;
   renderCovers(run);
 
   if (previous?.status === 'Running' && run.status !== 'Running' && run.status === 'Failed')
-    coverNote(run.reason || 'The run stopped.', 'error');
+    coverNote(run.reason || "奔跑停止了。", 'error');
 
   if (run.status === 'Running') {
     if (!coverPoll) coverPoll = setInterval(() => loadCoverUpgrade(), 1500);
@@ -5149,7 +5155,7 @@ async function startCovers(mode, albums = null) {
     body: JSON.stringify({ scope, mode, folderCovers, smallerThan, albums }),
   }, true);
   if (!response.ok) {
-    coverNote(failureWords(await failure(response, 'Octo could not start it. Try again.'), 'Octo could not start it. Try again.'), 'error');
+    coverNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
     return;
   }
   await loadCoverUpgrade();
@@ -5162,7 +5168,7 @@ function coverPickedIds() {
 coverEl('cover-scan')?.addEventListener('click', () => startCovers('Scan'));
 coverEl('cover-scan-first')?.addEventListener('click', () => startCovers('Scan'));
 coverEl('cover-folder')?.addEventListener('change', () => {
-  if (lastCoverRun?.mode === 'Scan' && !lastCoverRun.undo) coverNote('Scan again to use this.', 'info');
+  if (lastCoverRun?.mode === 'Scan' && !lastCoverRun.undo) coverNote("再次扫描即可使用。", 'info');
 });
 coverEl('cover-wall')?.addEventListener('click', event => {
   const tile = event.target.closest('.cover-tile[role="checkbox"]');
@@ -5188,28 +5194,28 @@ coverEl('cover-none')?.addEventListener('click', () => {
 coverEl('cover-go')?.addEventListener('click', async () => {
   const run = lastCoverRun;
   const ids = coverPickedIds();
-  if (!run || !ids.length) { coverNote('Pick at least one album first.', 'info'); return; }
+  if (!run || !ids.length) { coverNote("首先至少选择一张专辑。", 'info'); return; }
   if (run.mode === 'Scan') { await startCovers('Preview', ids); return; }
   if (run.mode === 'Preview') {
-    if (!(await askConfirm(`Replace the cover of ${ids.length} album${ids.length === 1 ? '' : 's'}?`, 'Every old cover is kept, so Undo puts them back.', 'Replace covers'))) return;
+    if (!(await askConfirm(`更换${ids.length}专辑${ids.length === 1 ? '' : 's'}的封面？`, "每个旧封面都会被保留，因此撤消会将它们放回原处。", "更换封面"))) return;
     await startCovers('Apply', ids);
   }
 });
 coverEl('cover-stop')?.addEventListener('click', async () => {
   const response = await genreBackfillFetch('/api/admin/covers/upgrade/cancel', { method: 'POST' });
-  if (!response.ok) { coverNote('Could not stop.', 'error'); return; }
-  coverNote('Stopping after the current album.', 'info');
+  if (!response.ok) { coverNote("无法停下来。", 'error'); return; }
+  coverNote("在当前专辑之后停止。", 'info');
   await loadCoverUpgrade();
 });
 coverEl('cover-resume')?.addEventListener('click', async () => {
   const response = await genreBackfillFetch('/api/admin/covers/upgrade/resume', { method: 'POST' });
-  if (!response.ok) { coverNote(failureWords(await failure(response, "Couldn't do that. Try again in a moment."), "Couldn't do that. Try again in a moment."), 'error'); return; }
+  if (!response.ok) { coverNote(failureWords(await failure(response, "不能那样做。稍后再试一次。"), "不能那样做。稍后再试一次。"), 'error'); return; }
   await loadCoverUpgrade();
 });
 coverEl('cover-undo')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Put back the old covers?', 'Every song the upgrades changed gets its old cover back. Songs moved since then stay as they are.', 'Put back covers'))) return;
+  if (!(await askConfirm("把旧封面放回去？", "升级后的每首歌曲都会恢复原来的封面。从那时起，感动的歌曲就保持原样。", "装上后盖"))) return;
   const response = await genreBackfillFetch('/api/admin/covers/upgrade/undo', { method: 'POST' });
-  if (!response.ok) { coverNote(failureWords(await failure(response, "Couldn't do that. Try again in a moment."), "Couldn't do that. Try again in a moment."), 'error'); return; }
+  if (!response.ok) { coverNote(failureWords(await failure(response, "不能那样做。稍后再试一次。"), "不能那样做。稍后再试一次。"), 'error'); return; }
   await loadCoverUpgrade();
 });
 
@@ -5220,15 +5226,15 @@ let libraryActions = [];
 // The name each action goes by on this page. Settings and the server keep the enum; an action
 // this page does not know, from a newer server, shows as its enum.
 const LIBRARY_ACTION_NAMES = {
-  Delete: 'Delete',
-  WrongSong: 'Wrong song',
-  WrongVersion: 'Wrong version',
-  BetterQuality: 'Better quality',
-  Keep: 'Keep',
-  WrongLyrics: 'Wrong lyrics',
-  WrongCover: 'Wrong cover',
-  FixDuplicates: 'Fix duplicates',
-  CheckVersion: 'Check version',
+  Delete: '删除',
+  WrongSong: "唱错歌了",
+  WrongVersion: "版本错误",
+  BetterQuality: "更好的品质",
+  Keep: '保留',
+  WrongLyrics: "歌词错误",
+  WrongCover: "封面错误",
+  FixDuplicates: "修复重复项",
+  CheckVersion: "检查版本",
 };
 
 function libraryActionName(action) {
@@ -5238,15 +5244,15 @@ function libraryActionName(action) {
 
 // What each action does, under its name in the list.
 const libraryActionLabels = {
-  Delete: 'Remove the file and never download it again',
-  WrongSong: 'Replace it, and block the Soulseek user who sent it',
-  WrongVersion: 'Find the plain recording instead',
-  BetterQuality: 'Replace it only with a better FLAC copy',
-  Keep: 'The song is right, so stop asking. Removes nothing',
-  WrongLyrics: 'Look for other lyrics, and never show these again',
-  WrongCover: 'Look for another cover, and never use this one again',
-  FixDuplicates: 'Fix every copy of the song, as Library health does. Needs Delete on',
-  CheckVersion: 'Check the file is the version its tags say. Changes nothing',
+  Delete: "删除文件并不再下载",
+  WrongSong: "替换它，并阻止发送它的Soulseek用户",
+  WrongVersion: "而是找到纯录音",
+  BetterQuality: "仅用更好的 FLAC 副本替换它",
+  Keep: "这首歌是对的，所以别再问了。不删除任何内容",
+  WrongLyrics: "寻找其他歌词，不再显示这些歌词",
+  WrongCover: "寻找另一个封面，永远不要再使用这个封面",
+  FixDuplicates: "修复歌曲的每个副本，就像曲库健康所做的那样。需要删除于",
+  CheckVersion: "检查文件是否是其标签所示的版本。没有改变任何东西",
 };
 
 function normalizeLibraryAction(action = {}) {
@@ -5268,29 +5274,29 @@ function renderLibraryActions(actions = libraryActions) {
 
   // The head row labels the columns every row shares; with no rows the list stays empty.
   const head = libraryActions.length
-    ? '<div class="lib-actions-head" aria-hidden="true"><span>Action</span><span>Playlist name</span><span>Star</span><span>On</span></div>'
+    ? "<div class=\"lib-actions-head\" aria-hidden=\"true\"><span>动作</span><span>播放列表名称</span><span>星级</span><span>开启</span></div>"
     : '';
   list.innerHTML = head + libraryActions.map((action, index) => {
     const name = libraryActionName(action.Action);
     const detail = Object.hasOwn(libraryActionLabels, action.Action) ? libraryActionLabels[action.Action] : '';
     return `
-      <div class="source-priority-row library-action-row${action.Enabled ? '' : ' is-disabled'}" data-index="${index}">
-        <span class="source-copy">
-          <span class="source-title">${esc(name)}</span>
-          <span class="source-detail">${esc(detail)}</span>
-        </span>
-        <input class="set-input" data-action-field="Name" value="${esc(action.Name)}"
-               placeholder="Playlist name" aria-label="${esc(name)} playlist name" />
-        <select class="set-input" data-action-field="Rating" aria-label="${esc(name)} star">
-          <option value="0"${Number(action.Rating) === 0 ? ' selected' : ''}>None</option>
-          ${[1, 2, 3, 4, 5].map(star =>
-            `<option value="${star}"${Number(action.Rating) === star ? ' selected' : ''}>${star} star${star === 1 ? '' : 's'}</option>`).join('')}
-        </select>
-        <label class="switch source-kind-switch">
-          <input type="checkbox" data-action-field="Enabled" aria-label="${esc(name)} on" ${action.Enabled ? 'checked' : ''} />
-          <span class="sw-track"></span><span class="sw-thumb"></span>
-        </label>
-      </div>`;
+<div class="source-priority-row library-action-row${action.Enabled ? '' : ' is-disabled'}" data-index="${index}">
+<span class="source-copy">
+<span class="source-title">${esc(name)}</span>
+ <span class="source-detail">${esc(detail)}</span>
+</span>
+<input class="set-input" data-action-field="Name" value="${esc(action.Name)}"
+               placeholder="播放列表名称" aria-label="${esc(name)} 播放列表名称" />
+<select class="set-input" data-action-field="Rating" aria-label="${esc(name)} 星级">
+ <option value="0"${Number(action.Rating) === 0 ? ' selected' : ''}>无</option>
+${[1, 2, 3, 4, 5].map(star =>
+            `<option value="${star}"${Number(action.Rating) === star ? ' selected' : ''}>${star}星级${star === 1 ? '' : 's'}</option>`).join('')}
+</select>
+<label class="switch source-kind-switch">
+ <input type="checkbox" data-action-field="Enabled" aria-label="${esc(name)} 上" ${action.Enabled ? 'checked' : ''} />
+<span class="sw-track"></span><span class="sw-thumb"></span>
+</label>
+</div>`;
   }).join('');
   syncLibraryActionsInput(false);
 }
@@ -5315,10 +5321,10 @@ function syncLibraryActionsInput(showErrors = true) {
   const ratings = new Map();
   for (const action of libraryActions) {
     const name = libraryActionName(action.Action);
-    if ((action.Name || '').trim().length > 80) { message = `${name} has a playlist name longer than 80 characters.`; break; }
+    if ((action.Name || '').trim().length > 80) { message = `${name} 的播放列表名称长度超过 80 个字符。`; break; }
     const rating = Number(action.Rating) || 0;
     // A rating can only mean one thing, so two actions on the same star count is a mistake.
-    if (rating > 0 && ratings.has(rating)) { message = `${ratings.get(rating)} and ${name} both use ${rating} star${rating === 1 ? '' : 's'}.`; break; }
+    if (rating > 0 && ratings.has(rating)) { message = `${ratings.get(rating)} 和 ${name} 都使用了 ${rating} 星。`; break; }
     if (rating > 0) ratings.set(rating, name);
   }
 
@@ -5354,7 +5360,7 @@ function syncAddMe() {
   const show = Boolean(signedInAs) && !names.includes(signedInAs.toLowerCase());
   button.hidden = !show;
   const label = button.querySelector('span');
-  if (label) label.textContent = show ? `Add me (${signedInAs})` : 'Add me';
+  if (label) label.textContent = show ? `加我(${signedInAs})` : "加我";
 }
 
 // The warning while library actions are switched on, saved or not, and the calm line while off.
@@ -5366,7 +5372,7 @@ function syncLibraryActionsNotice() {
   if (off) off.hidden = on;
   const trash = document.getElementById('library-actions-warn-trash');
   if (trash && typeof manageHidden === 'function' && manageHidden('libraryactions')) {
-    trash.textContent = 'A song a music app asks to remove moves to the trash inside your music folder, and is only deleted when you empty the trash.';
+    trash.textContent = "音乐应用程序要求删除的歌曲会移动到音乐文件夹内的垃圾箱中，并且仅在你清空垃圾箱时才会被删除。";
   }
 }
 
@@ -5394,14 +5400,14 @@ document.getElementById('f-library-actions-enabled')?.addEventListener('change',
   if (visible.value.split(',').some(entry => entry.trim())) return;
   visible.value = signedInAs;
   visible.dispatchEvent(new Event('input', { bubbles: true }));
-  note(visible, 'Added you. An empty list means nobody.', 'info');
+  note(visible, "加了你。空列表意味着没有人。", 'info');
 });
 onViewShow('libraryactions', 'setup', syncAddMe);
 
 // The action history, Octo's questions and the ratings that did nothing all sit behind the admin
 // browse session and read the same way: fetch, sign in once on a 401, then one row per entry.
 // Each list says its own empty state and its own words for a failed read.
-async function showSessionTable(holder, path, head, row, summary = () => '', { empty = 'Nothing yet.', fallback = "Couldn't load this list. Try Refresh." } = {}) {
+async function showSessionTable(holder, path, head, row, summary = () => '', { empty = "还什么都没有。", fallback = "无法加载此列表。尝试刷新。" } = {}) {
   if (!holder) return;
   holder.innerHTML = stateBlock('loading', 'Loading…');
   try {
@@ -5433,20 +5439,20 @@ async function showSessionTable(holder, path, head, row, summary = () => '', { e
 // Who asked for an action. One started on this dashboard says so; the journal's `via` is
 // "dashboard" for those and null, or missing on older rows, for an app.
 function libraryActionWho(entry) {
-  const who = String(entry.username || '') || 'Not named';
-  return entry.via === 'dashboard' ? `${who} (dashboard)` : who;
+  const who = String(entry.username || '') || "未命名";
+  return entry.via === 'dashboard' ? `${who}（仪表板）` : who;
 }
 
 function showLibraryActionsHistory() {
   return showSessionTable(document.getElementById('library-actions-history'), '/api/admin/library-actions',
     ['Song', 'Action', 'Who', 'Result'], entry => `
             <span class="key">${esc(entry.artist)} - ${esc(entry.title)}</span>
-            <span class="value">${esc(libraryActionName(entry.action))}${entry.dryRun ? ' (rehearsal)' : ''}</span>
+            <span class="value">${esc(libraryActionName(entry.action))}${entry.dryRun ? " （排练）" : ''}</span>
             <span class="value">${esc(libraryActionWho(entry))}</span>
             <span class="value">${esc(entry.state)}${entry.detail ? `: ${esc(entry.detail)}` : ''}${entry.blocksDownloads
-              ? ` <button type="button" class="btn btn-ghost btn-sm" data-allow-download="${esc(entry.key)}">Allow downloading again</button>`
+              ? ` <button type="button" class="btn btn-ghost btn-sm" data-allow-download="${esc(entry.key)}">允许再次下载</button>`
               : ''}</span>`,
-    () => '', { empty: 'Nothing has been done yet.', fallback: 'Octo could not load the history. Try again.' });
+    () => '', { empty: "还没有采取任何行动。", fallback: "Octo 无法加载历史记录。再试一次。" });
 }
 
 // Recent actions shows one list at a time, picked by the Show choice. Once Show has been pressed,
@@ -5484,21 +5490,21 @@ document.getElementById('library-actions-history')?.addEventListener('click', as
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: button.dataset.allowDownload }),
     });
-    if (!response.ok) throw await failure(response, 'Octo could not allow this download. Try again.');
-    toast('It can be downloaded again.');
+    if (!response.ok) throw await failure(response, "Octo 无法允许此下载。再试一次。");
+    toast("可以再次下载。");
     await showLibraryActionsHistory();
   } catch (error) {
     button.disabled = false;
-    toast(failureWords(error, 'Octo could not allow this download. Try again.'), 'err');
+    toast(failureWords(error, "Octo 无法允许此下载。再试一次。"), 'err');
   }
 });
 
 const noticeStates = {
-  Waiting: 'Waiting its turn',
+  Waiting: "等待轮到",
   Queued: 'Asked',
   Kept: 'Kept',
-  Acted: 'Acted on',
-  Dismissed: 'Taken out of the playlist',
+  Acted: "采取行动",
+  Dismissed: "已从播放列表中删除",
   Expired: 'Expired',
 };
 
@@ -5510,11 +5516,11 @@ function noticeScore(entry) {
   const parts = [];
   if (typeof entry.acoustIdScore === 'number' && !String(entry.reason || '').includes(`${entry.acoustIdScore}% sure`)) {
     parts.push(typeof entry.threshold === 'number'
-      ? `${entry.acoustIdScore}% sure, needs ${entry.threshold}%`
-      : `${entry.acoustIdScore}% sure`);
+      ? `${entry.acoustIdScore}%确定，需要${entry.threshold}%`
+      : `${entry.acoustIdScore}%确定`);
   }
   const reason = String(entry.reason || '');
-  if (entry.matched && !reason.includes(entry.matched)) parts.push(`it matched ${entry.matched}`);
+  if (entry.matched && !reason.includes(entry.matched)) parts.push(`它匹配 ${entry.matched}`);
   else if (!entry.matched && entry.closest && !reason.includes(entry.closest)) parts.push(`closest: ${entry.closest}`);
   return parts.length ? ` (${parts.join('; ')})` : '';
 }
@@ -5529,26 +5535,26 @@ document.getElementById('notices-refresh')?.addEventListener('click', () =>
   showSessionTable(document.getElementById('notices-list'), '/api/admin/notices',
     ['Song', 'Why', 'Who', 'Answer'], entry => `
             <span class="key">${esc(entry.artist)} - ${esc(entry.title)}</span>
-            <span class="value">${esc(noticeKinds[entry.kind] || entry.kind)}: ${esc(entry.reason)}${esc(noticeScore(entry))}${entry.origin === 'LibrarySweep' ? ' (from the library)' : ''}</span>
+            <span class="value">${esc(noticeKinds[entry.kind] || entry.kind)}: ${esc(entry.reason)}${esc(noticeScore(entry))}${entry.origin === 'LibrarySweep' ? " （来自曲库）" : ''}</span>
             <span class="value">${esc(noticeWho(entry))}</span>
-            <span class="value">${esc(noticeStates[entry.state] || entry.state)}${entry.submitted ? ', sent to AcoustID' : ''}</span>`,
+            <span class="value">${esc(noticeStates[entry.state] || entry.state)}${entry.submitted ? "，发送至 AcoustID" : ''}</span>`,
     body => {
       const scan = body.duplicateScan;
       if (!scan) return '';
       const when = new Date(scan.atUtc).toLocaleString();
-      return `Last duplicate scan ${esc(when)}: ${scan.tracks} songs with a recording id, ${scan.groups} group${scan.groups === 1 ? '' : 's'}`
-        + (scan.complete ? '.' : ', but the walk did not finish, so nothing was settled.');
-    }, { fallback: 'Octo could not load the questions. Try again.' }));
+      return `上次重复扫描 ${esc(when)}：具有录制 ID 的 ${scan.tracks} 首歌曲，${scan.groups} 组 ${scan.groups === 1 ? '' : 's'}`
+        + (scan.complete ? '.' : "但步行并没有结束，所以什么也没有解决。");
+    }, { fallback: "Octo 无法加载问题。再试一次。" }));
 
 // A star rating that asked for an action and got none says why, with the setting to change.
 function showIgnoredRatings() {
   return showSessionTable(document.getElementById('ignored-ratings-list'), '/api/admin/library-actions/ignored-ratings',
     ['When', 'Song', 'Who', 'Why'], entry => `
-            <span class="value">${esc(new Date(entry.atUtc).toLocaleString())}</span>
-            <span class="key">${entry.title ? `${entry.artist ? `${esc(entry.artist)} - ` : ''}${esc(entry.title)}` : esc(entry.songId)}</span>
-            <span class="value">${esc(entry.username || 'Unknown')}</span>
-            <span class="value">${esc(String(entry.rating))} star${entry.rating === 1 ? '' : 's'} for ${esc(libraryActionName(entry.action))}: ${esc(entry.reason)}</span>`,
-    () => '', { empty: 'Every star rating lately was acted on, or there were none.', fallback: 'Octo could not load the ratings. Try again.' });
+<span class="value">${esc(new Date(entry.atUtc).toLocaleString())}</span>
+<span class="key">${entry.title ? `${entry.artist ? `${esc(entry.artist)} - ` : ''}${esc(entry.title)}` : esc(entry.songId)}</span>
+ <span class="value">${esc(entry.username || 'Unknown')}</span>
+<span class="value">${esc(String(entry.rating))}${entry.rating === 1 ? '' : 's'}${esc(libraryActionName(entry.action))}：${esc(entry.reason)}</span>`,
+    () => '', { empty: "最近的每一个星级评级都被采取了行动，或者没有。", fallback: "Octo 无法加载评级。再试一次。" });
 }
 
 document.getElementById('duplicates-scan')?.addEventListener('click', async (event) => {
@@ -5556,10 +5562,10 @@ document.getElementById('duplicates-scan')?.addEventListener('click', async (eve
   button.disabled = true;
   try {
     const response = await api('/api/admin/duplicates/scan', { method: 'POST' });
-    if (!response.ok) throw await failure(response, 'Octo could not start the scan. Try again.');
-    noteOrToast(button, 'Scanning now. What it finds shows under Questions, in Trash and history.');
+    if (!response.ok) throw await failure(response, "Octo 无法启动扫描。再试一次。");
+    noteOrToast(button, "现在扫描。它找到的内容显示在“问题”下、“垃圾箱”和“历史记录”中。");
   } catch (error) {
-    noteOrToast(button, failureWords(error, 'Octo could not start the scan. Try again.'), 'error');
+    noteOrToast(button, failureWords(error, "Octo 无法启动扫描。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     syncDependents();
@@ -5567,37 +5573,37 @@ document.getElementById('duplicates-scan')?.addEventListener('click', async (eve
 });
 
 // ---- Review: the library check (#72) ----
-const reviewSweepStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking', Done: 'Up to date' };
+const reviewSweepStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking', Done: "最新" };
 
 async function loadReviewSweep() {
   const status = document.getElementById('review-sweep-status');
   if (!status) return;
   try {
     const response = await api('/api/admin/review-sweep');
-    if (!response.ok) throw await failure(response, 'Octo could not read the library check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取库检查。再试一次。");
     const s = await response.json();
     const parts = [`${reviewSweepStates[s.state] || s.state}.`];
-    if (s.total > 0) parts.push(`Checked ${s.position} of ${s.total} songs (pass ${s.pass}).`);
+    if (s.total > 0) parts.push(`检查了 ${s.total} 首歌曲的 ${s.position}（通过 ${s.pass}）。`);
     parts.push(s.replaced > 0
-      ? `Found ${s.found}, ${s.replaced} of them replaced, ${s.open} waiting for an answer.`
-      : `Found ${s.found}, ${s.open} waiting for an answer.`);
-    if (s.undecodable > 0) parts.push(`${s.undecodable} could not be decoded.`);
-    if (s.keeper) parts.push(`Asking ${s.keeper}.`);
+      ? `找到${s.found}，其中${s.replaced}被替换，${s.open}等待答案。`
+      : `发现${s.found}，${s.open}正在等待答案。`);
+    if (s.undecodable > 0) parts.push(`${s.undecodable} 无法解码。`);
+    if (s.keeper) parts.push(`询问${s.keeper}。`);
     if (s.autoReplace) {
       const day = s.autoReplace;
       parts.push(day.failedToday >= 3
-        ? `Replaced ${day.replacedToday} today; three replacements failed, so the rest of today is asked about.`
-        : `Replaced ${day.replacedToday} of at most ${day.perDay} today.`);
+        ? `今天替换了${day.replacedToday}；三个替换都失败了，所以今天剩下的时间就问了。`
+        : `今天最多替换了 ${day.perDay} 的 ${day.replacedToday}。`);
     }
     if (s.reason) parts.push(s.reason);
     status.textContent = parts.join(' ');
     showRecheck(s);
     const toggle = document.getElementById('review-sweep-toggle');
     toggle.dataset.paused = s.paused ? 'true' : 'false';
-    toggle.querySelector('span').textContent = s.paused ? 'Start' : 'Pause';
-    holdControl(toggle, s.perHour === 0, 'Set songs an hour above first.');
+    toggle.querySelector('span').textContent = s.paused ? '开始' : '暂停';
+    holdControl(toggle, s.perHour === 0, "先把歌曲设置在一个小时以上。");
   } catch (error) {
-    status.textContent = failureWords(error, 'Octo could not read the library check. Try again.');
+    status.textContent = failureWords(error, "Octo 无法读取库检查。再试一次。");
   }
 }
 
@@ -5607,10 +5613,10 @@ function showRecheck(s) {
   const status = document.getElementById('review-sweep-recheck-status');
   const r = s.recheck;
   if (status && r) {
-    const found = `${r.found} asked about${r.replaced > 0 ? `, ${r.replaced} replaced` : ''}`;
+    const found = `${r.found}询问${r.replaced > 0 ? `, ${r.replaced} 替换` : ''}`;
     status.textContent = r.running
-      ? `Re-checking Octo's downloads: ${r.position} of ${r.total}, ${found}.`
-      : `Done: re-checked ${r.checked} of Octo's downloads at ${r.threshold}%, ${found}.`;
+      ? `重新检查 Octo 的下载：${r.total}、${found} 的 ${r.position}。`
+      : `完成：重新检查 Octo 的 ${r.checked} 在 ${r.threshold}%、${found} 处的下载。`;
   }
   const offer = document.getElementById('recheck-offer');
   if (offer) offer.hidden = !s.thresholdChanged || !!r?.running;
@@ -5622,10 +5628,10 @@ async function reviewSweepPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, 'Octo could not change the library check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法更改库检查。再试一次。");
     noteOrToast(button, message);
   } catch (error) {
-    noteOrToast(button, failureWords(error, 'Octo could not change the library check. Try again.'), 'error');
+    noteOrToast(button, failureWords(error, "Octo 无法更改库检查。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadReviewSweep();
@@ -5636,54 +5642,54 @@ async function reviewSweepPost(button, path, message) {
 document.getElementById('review-sweep-toggle')?.addEventListener('click', (event) => {
   const button = event.currentTarget;
   const start = button.dataset.paused === 'true';
-  reviewSweepPost(button, `/api/admin/review-sweep/${start ? 'start' : 'pause'}`, start ? 'Carrying on.' : 'Paused.');
+  reviewSweepPost(button, `/api/admin/review-sweep/${start ? 'start' : 'pause'}`, start ? "继续。" : 'Paused.');
 });
 document.querySelectorAll('[data-recheck-octo]').forEach(button => button.addEventListener('click', async (event) => {
   const clicked = event.currentTarget;
-  if (!(await askConfirm("Re-check Octo's downloads?", 'Every song Octo downloaded is checked once more, at least 60 an hour. Songs already answered in Review are not asked about again.', 'Re-check'))) return;
-  reviewSweepPost(clicked, '/api/admin/review-sweep/recheck-octo', "Re-checking Octo's downloads.");
+  if (!(await askConfirm("重新检查Octo的下载？", "下载的每首歌曲 Octo 都会再次检查一次，每小时至少 60 首。已在评论中回答的歌曲不会再次被询问。", 'Re-check'))) return;
+  reviewSweepPost(clicked, '/api/admin/review-sweep/recheck-octo', "重新检查 Octo 的下载。");
 }));
 document.getElementById('review-sweep-reset')?.addEventListener('click', async (event) => {
   // Taken before the question: once it is awaited the event no longer says which button it was.
   const button = event.currentTarget;
-  if (!(await askConfirm('Check every song again?', 'From the start. Questions you answered recently are not asked again.', 'Start over'))) return;
-  reviewSweepPost(button, '/api/admin/review-sweep/reset', 'Starting over.');
+  if (!(await askConfirm("再次检查每首歌吗？", "从一开始。你最近回答的问题不会再次被问到。", "重新开始"))) return;
+  reviewSweepPost(button, '/api/admin/review-sweep/reset', "重新开始。");
 });
 ready.then(loadReviewSweep);
 // Not while the sign-in screen is up: every refused poll would wait behind it and fire at once after.
 setInterval(() => { if (document.visibilityState === 'visible' && !gatePromise) loadReviewSweep(); }, 30000);
 
 // ---- Review: the one-time YouTube check ----
-const youtubeCheckStates = { Idle: 'Not started', Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking' };
+const youtubeCheckStates = { Idle: "未开始", Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking' };
 
 async function loadYoutubeCheck() {
   const status = document.getElementById('youtube-check-status');
   if (!status) return;
   try {
     const response = await api('/api/admin/youtube-check', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, 'Octo could not read the YouTube check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取 YouTube 检查。再试一次。");
     const s = await response.json();
     const parts = [];
     if (s.running) {
       parts.push(`${youtubeCheckStates[s.state] || s.state}.`);
-      parts.push(`Looked at ${s.position} of ${s.total} songs: AcoustID vouches for ${s.known}, ${s.asked} asked about, ${s.open} waiting for an answer.`);
-      if (s.keeper) parts.push(`Asking ${s.keeper}.`);
+      parts.push(`看了${s.total}歌曲的${s.position}：AcoustID担保${s.known}，${s.asked}询问，${s.open}等待答案。`);
+      if (s.keeper) parts.push(`询问${s.keeper}。`);
     } else if (s.finishedUtc) {
-      parts.push(`Done: looked at ${s.done} songs. AcoustID vouches for ${s.known}; of the rest, ${s.asked} asked about, ${s.unsure} left alone as unclear, ${s.noCopy} with no YouTube stream to compare.`);
+      parts.push(`完成：看了 ${s.done} 歌曲。 AcoustID 保证 ${s.known}；其余的，${s.asked} 询问，${s.unsure} 由于不清楚而单独留下，${s.noCopy} 没有 YouTube 流进行比较。`);
     } else {
-      parts.push('Compares the songs AcoustID cannot vouch for with their YouTube stream, once.');
+      parts.push("将 AcoustID 无法保证的歌曲与其 YouTube 流进行一次比较。");
     }
     if (s.running && s.reason && s.state !== 'Running') parts.push(s.reason);
     status.textContent = parts.join(' ');
     const start = document.getElementById('youtube-check-start');
     const pause = document.getElementById('youtube-check-pause');
-    start.querySelector('span').textContent = s.running || s.finishedUtc ? 'Start over' : 'Check';
-    holdControl(start, s.perHour === 0, 'Set songs an hour above first.');
+    start.querySelector('span').textContent = s.running || s.finishedUtc ? "重新开始" : '检查';
+    holdControl(start, s.perHour === 0, "先把歌曲设置在一个小时以上。");
     pause.hidden = !s.running;
     pause.dataset.paused = s.paused ? 'true' : 'false';
-    pause.querySelector('span').textContent = s.paused ? 'Carry on' : 'Pause';
+    pause.querySelector('span').textContent = s.paused ? "继续" : '暂停';
   } catch (error) {
-    status.textContent = failureWords(error, 'Octo could not read the YouTube check. Try again.');
+    status.textContent = failureWords(error, "Octo 无法读取 YouTube 检查。再试一次。");
   }
 }
 
@@ -5691,10 +5697,10 @@ async function youtubeCheckPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, 'Octo could not change the YouTube check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法更改 YouTube 检查。再试一次。");
     noteOrToast(button, message);
   } catch (error) {
-    noteOrToast(button, failureWords(error, 'Octo could not change the YouTube check. Try again.'), 'error');
+    noteOrToast(button, failureWords(error, "Octo 无法更改 YouTube 检查。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadYoutubeCheck();
@@ -5704,13 +5710,13 @@ async function youtubeCheckPost(button, path, message) {
 
 document.getElementById('youtube-check-start')?.addEventListener('click', async (event) => {
   const button = event.currentTarget;
-  if (!(await askConfirm('Compare every song with YouTube?', 'Songs AcoustID cannot vouch for are compared with their YouTube stream, a few an hour. A song that sounds nothing like it becomes a question in Review. Nothing is changed or removed. Earlier answers are forgotten.', 'Check'))) return;
+  if (!(await askConfirm("将每首歌曲与 YouTube 进行比较？", "AcoustID 无法保证的歌曲会与它们的 YouTube 流进行比较，每小时几首。一首听起来一点也不像的歌曲成为评论中的一个问题。没有任何内容被更改或删除。之前的答案都忘记了。", '检查'))) return;
   youtubeCheckPost(button, '/api/admin/youtube-check/start', 'Checking.');
 });
 document.getElementById('youtube-check-pause')?.addEventListener('click', (event) => {
   const button = event.currentTarget;
   const resume = button.dataset.paused === 'true';
-  youtubeCheckPost(button, `/api/admin/youtube-check/${resume ? 'resume' : 'pause'}`, resume ? 'Carrying on.' : 'Paused.');
+  youtubeCheckPost(button, `/api/admin/youtube-check/${resume ? 'resume' : 'pause'}`, resume ? "继续。" : 'Paused.');
 });
 ready.then(loadYoutubeCheck);
 setInterval(() => { if (document.visibilityState === 'visible' && !gatePromise) loadYoutubeCheck(); }, 30000);
@@ -5720,9 +5726,9 @@ setInterval(() => { if (document.visibilityState === 'visible' && !gatePromise) 
 // On Library health itself, `here` leaves out where the findings are.
 function tagCheckWords(t, here = false) {
   const parts = [t.line];
-  if (t.found && !here) parts.push(`${healthPlural(t.found, 'song')} to look at in Library health${t.sure ? `, ${t.sure.toLocaleString()} sure` : ''}.`);
-  if (t.spacesFixed) parts.push(`Stray spaces taken off ${healthPlural(t.spacesFixed, 'song')}.`);
-  if (t.namesFixed) parts.push(`Tags under other names taken off ${healthPlural(t.namesFixed, 'song')}.`);
+  if (t.found && !here) parts.push(`${healthPlural(t.found, 'song')} 在曲库健康状况${t.sure ? `, ${t.sure.toLocaleString()} 当然` : ''}中查看。`);
+  if (t.spacesFixed) parts.push(`杂散空间已从 ${healthPlural(t.spacesFixed, 'song')} 中删除。`);
+  if (t.namesFixed) parts.push(`其他名称下的标签已被删除${healthPlural(t.namesFixed, 'song')}。`);
   if (t.reason && t.state !== 'Done' && !t.paused) parts.push(t.reason);
   return parts.join(' ');
 }
@@ -5730,7 +5736,7 @@ function tagCheckWords(t, here = false) {
 function showTagCheckButtons(t, toggle) {
   if (!toggle) return;
   toggle.dataset.paused = t.paused ? 'true' : 'false';
-  toggle.querySelector('span').textContent = t.paused ? 'Start' : 'Pause';
+  toggle.querySelector('span').textContent = t.paused ? '开始' : '暂停';
   toggle.disabled = t.perHour === 0;
 }
 
@@ -5743,7 +5749,7 @@ function ensureTagRateChoice(value) {
   if ([...select.options].some(option => Number(option.value) === n)) return;
   const option = document.createElement('option');
   option.value = String(n);
-  option.textContent = `${n} an hour`;
+  option.textContent = `${n} 一个小时`;
   const after = [...select.options].find(o => Number(o.value) > n);
   select.insertBefore(option, after || null);
 }
@@ -5753,12 +5759,12 @@ async function loadTagCheck() {
   if (!status) return;
   try {
     const response = await api('/api/admin/health/tags', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, 'Octo could not read the tag check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取标签检查。再试一次。");
     const body = await response.json();
     status.textContent = tagCheckWords(body.tagCheck, true);
     showTagCheckButtons(body.tagCheck, document.getElementById('tag-check-toggle'));
   } catch (error) {
-    status.textContent = failureWords(error, 'Octo could not read the tag check. Try again.');
+    status.textContent = failureWords(error, "Octo 无法读取标签检查。再试一次。");
   }
 }
 
@@ -5766,10 +5772,10 @@ async function tagCheckPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, 'Octo could not change the tag check. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法更改标签检查。再试一次。");
     note(button, message);
   } catch (error) {
-    const words = failureWords(error, 'Octo could not change the tag check. Try again.');
+    const words = failureWords(error, "Octo 无法更改标签检查。再试一次。");
     if (words) note(button, words, 'error');
   } finally {
     button.disabled = false;
@@ -5780,12 +5786,12 @@ async function tagCheckPost(button, path, message) {
 
 async function tagCheckToggle(button) {
   const start = button.dataset.paused === 'true';
-  await tagCheckPost(button, `/api/admin/health/tags/${start ? 'start' : 'pause'}`, start ? 'Carrying on.' : 'Paused.');
+  await tagCheckPost(button, `/api/admin/health/tags/${start ? 'start' : 'pause'}`, start ? "继续。" : 'Paused.');
 }
 
 async function tagCheckReset(button) {
-  if (!(await askConfirm('Check every song again?', 'From the start. What it found is listed again as it finds it.', 'Start over'))) return;
-  await tagCheckPost(button, '/api/admin/health/tags/reset', 'Starting over.');
+  if (!(await askConfirm("再次检查每首歌吗？", "从一开始。它所发现的内容将按其发现情况再次列出。", "重新开始"))) return;
+  await tagCheckPost(button, '/api/admin/health/tags/reset', "重新开始。");
 }
 
 document.getElementById('tag-check-toggle')?.addEventListener('click', event => tagCheckToggle(event.currentTarget));
@@ -5818,7 +5824,7 @@ function musicGraphFormatSize(bytes) {
   if (!Number.isFinite(num) || num <= 0) return '';
   if (num >= 1073741824) return `${(num / 1073741824).toFixed(2)} GB`;
   if (num >= 1048576) return `${(num / 1048576).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(num / 1024))} KB`;
+  return `${Math.max(1, Math.round(num / 1024))} 知识库`;
 }
 
 function musicGraphFormatTime(iso) {
@@ -5837,21 +5843,21 @@ function musicGraphErrorLine(err) {
   const text = String(err || '').trim();
   if (!text) return '';
   const ended = /[.!?]$/.test(text) ? text : `${text}.`;
-  return `Last update issue: ${ended}`;
+  return `最后更新问题：${ended}`;
 }
 
 function musicGraphStatusText(status) {
-  if (!status || typeof status !== 'object') return 'Not loaded yet.';
-  if (status.updating) return 'Updating catalog now...';
-  if (!status.mounted) return 'No catalog loaded yet.';
+  if (!status || typeof status !== 'object') return "尚未加载。";
+  if (status.updating) return "正在更新目录...";
+  if (!status.mounted) return "尚未加载目录。";
   const artists = musicGraphCount(status.artists, 'artist');
   const songs = musicGraphCount(status.recordings, 'song');
   const styles = musicGraphCount(status.tags, 'style');
   const size = musicGraphFormatSize(status.sizeBytes);
-  const tail = `and ${styles}${size ? ` (${size})` : ''}.`.replaceAll(' ', ' ');
+  const tail = `和${styles}${size ? ` (${size})` : ''}。`.replaceAll(' ', ' ');
   const parts = [`${artists}, ${songs}, ${tail}`];
   if (Number(status.overlayEntries) > 0) {
-    parts.push(`Learned ${musicGraphCount(status.overlayEntries, 'fresh release link')}.`);
+    parts.push(`学习了${musicGraphCount(status.overlayEntries, "新发布链接")}。`);
   }
   return parts.join(' ');
 }
@@ -5861,7 +5867,7 @@ function musicGraphNoteText(status) {
   const note = String(status.note || '').trim();
   if (note) return note;
   if (status.mounted) return '';
-  return 'If this copy of Octo was built without its music catalog, download the file named in music-graph.pin into your server config folder once, then click Update now.';
+  return "如果 Octo 的此副本是在没有音乐目录的情况下构建的，请将 music-graph.pin 中命名的文件下载到你的服务器配置文件夹中一次，然后单击立即更新。";
 }
 
 function musicGraphNoteIsWarning(status) {
@@ -5876,12 +5882,12 @@ function musicGraphIssueText(status) {
 function musicGraphPillState(status) {
   if (!status || typeof status !== 'object') return null;
   if (status.updating) return { label: 'Updating', tone: 'busy' };
-  if (status.lastError && !status.mounted) return { label: 'Needs attention', tone: 'warn' };
-  if (status.mounted && status.lastError) return { label: 'Ready, update failed', tone: 'warn' };
+  if (status.lastError && !status.mounted) return { label: "需要注意", tone: 'warn' };
+  if (status.mounted && status.lastError) return { label: "准备好了，更新失败", tone: 'warn' };
   if (status.mounted && status.enabled === false) return { label: 'Paused', tone: 'off' };
   if (status.mounted) return { label: 'Ready', tone: 'ok' };
-  if (status.note) return { label: 'Needs attention', tone: 'warn' };
-  return { label: 'Not loaded', tone: 'off' };
+  if (status.note) return { label: "需要注意", tone: 'warn' };
+  return { label: "未加载", tone: 'off' };
 }
 
 function musicGraphBuiltMonth(builtUnixS) {
@@ -5894,31 +5900,31 @@ function musicGraphSourceText(status) {
   if (!status || typeof status !== 'object' || !status.mounted) return '';
   if (status.source === 'builtIn') {
     const month = musicGraphBuiltMonth(status.builtUnixS);
-    return month ? `Built in, ${month}` : 'Built in';
+    return month ? `内置，${month}` : "内置";
   }
-  if (status.source === 'named') return 'From the file set in OCTO_MUSIC_GRAPH_FILE';
+  if (status.source === 'named') return "来自 OCTO_MUSIC_GRAPH_FILE 中设置的文件";
   if (status.source !== 'configFolder') return '';
-  if (!status.sourceUrlConfigured) return 'From your config folder';
+  if (!status.sourceUrlConfigured) return "从你的配置文件夹";
   const when = musicGraphFormatTime(status.lastUpdatedUtc);
-  return when ? `Downloaded ${when}` : 'Downloaded';
+  return when ? `已下载 ${when}` : 'Downloaded';
 }
 
 function musicGraphMetricsItems(status) {
   if (!status || typeof status !== 'object' || !status.mounted || status.updating) return [];
   const source = musicGraphSourceText(status);
   const items = source ? [source] : [];
-  if (Number(status.artistEdges) > 0) items.push(musicGraphCount(status.artistEdges, 'artist link'));
-  if (Number(status.recordingEdges) > 0) items.push(musicGraphCount(status.recordingEdges, 'song link'));
+  if (Number(status.artistEdges) > 0) items.push(musicGraphCount(status.artistEdges, "艺人链接"));
+  if (Number(status.recordingEdges) > 0) items.push(musicGraphCount(status.recordingEdges, "歌曲链接"));
   const downloaded = status.source === 'configFolder' && Boolean(status.sourceUrlConfigured);
   const carried = status.source === 'builtIn' || status.source === 'named';
   if (status.lastUpdatedUtc && !carried && !downloaded) {
     const updated = musicGraphFormatTime(status.lastUpdatedUtc);
-    if (updated) items.push(`Updated ${updated}`);
+    if (updated) items.push(`已更新 ${updated}`);
   }
   const schedule = String(status.schedule || '').toLowerCase();
   if (schedule && schedule !== 'off' && status.nextScheduledUtc) {
     const next = musicGraphFormatTime(status.nextScheduledUtc);
-    if (next) items.push(`Next check ${next}`);
+    if (next) items.push(`接下来检查 ${next}`);
   }
   return items;
 }
@@ -5988,7 +5994,7 @@ function applyMusicGraphStatus(status) {
     button.disabled = busy;
     button.classList?.toggle?.('is-busy', busy);
     const label = button.querySelector?.('span');
-    if (label) label.textContent = busy ? 'Updating...' : 'Update now';
+    if (label) label.textContent = busy ? 'Updating...' : "立即更新";
   }
 }
 
@@ -5997,12 +6003,12 @@ async function loadMusicGraph() {
   if (!statusEl) return false;
   try {
     const response = await api('/api/admin/music-graph/status');
-    if (!response.ok) throw await failure(response, 'Could not load catalog status right now.');
+    if (!response.ok) throw await failure(response, "目前无法加载目录状态。");
     const s = await response.json();
     applyMusicGraphStatus(s);
     return true;
   } catch (error) {
-    statusEl.textContent = failureWords(error, 'Could not load catalog status right now.');
+    statusEl.textContent = failureWords(error, "目前无法加载目录状态。");
     for (const id of ['music-graph-pill', 'music-graph-metrics', 'music-graph-note', 'music-graph-issue']) {
       const el = document.getElementById(id);
       if (el) el.hidden = true;
@@ -6025,18 +6031,18 @@ async function triggerMusicGraphUpdate(button) {
   let drawn = false;
   try {
     const response = await api('/api/admin/music-graph/update', { method: 'POST' });
-    if (!response.ok) throw await failure(response, 'Could not update the catalog right now.');
+    if (!response.ok) throw await failure(response, "目前无法更新目录。");
     const body = await response.json().catch(() => ({}));
     applyMusicGraphStatus(body);
     said = musicGraphUpdateAnswer(before, body);
   } catch (error) {
-    const words = failureWords(error, 'Could not update the catalog right now.');
+    const words = failureWords(error, "目前无法更新目录。");
     if (words) said = [words, 'error'];
   } finally {
     musicGraphUpdatePending = false;
     button.disabled = false;
     button.classList?.remove?.('is-busy');
-    if (label) label.textContent = 'Update now';
+    if (label) label.textContent = "立即更新";
     drawn = await loadMusicGraph();
   }
   if (!said) return;
@@ -6046,12 +6052,12 @@ async function triggerMusicGraphUpdate(button) {
 
 function musicGraphUpdateAnswer(before, body) {
   if (body.lastError) return [body.lastError, 'error'];
-  if (body.updating) return ['Catalog update started.', 'info'];
+  if (body.updating) return ["目录更新开始。", 'info'];
   if (body.note && body.note !== before?.note) return [body.note, 'info'];
-  if (body.mounted && musicGraphChanged(before, body)) return ['Catalog updated.', 'ok'];
-  if (body.mounted && body.source === 'builtIn' && !body.sourceUrlConfigured) return ['No newer file found.', 'ok'];
-  if (body.mounted) return ['Already up to date.', 'ok'];
-  return ['No catalog file found yet.', 'info'];
+  if (body.mounted && musicGraphChanged(before, body)) return ["目录已更新。", 'ok'];
+  if (body.mounted && body.source === 'builtIn' && !body.sourceUrlConfigured) return ["未找到较新的文件。", 'ok'];
+  if (body.mounted) return ["已经是最新的了。", 'ok'];
+  return ["尚未找到目录文件。", 'info'];
 }
 
 function musicGraphCardSays(status, message) {
@@ -6068,19 +6074,19 @@ document.getElementById('f-music-graph-schedule')?.addEventListener('change', sy
 syncMusicGraphQuietHours();
 
 // octo-sonic's analysis of every song (how it sounds, and its transition profile), on the radio page.
-const sonicStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Analyzing', Done: 'Up to date' };
+const sonicStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Analyzing', Done: "最新" };
 
 // The analysis's status line. While songs are read again for a newer revision of their transition
 // profiles, the state stays as Sounds alike has it and a line says how far the update is.
 function sonicStatusText(s) {
   const parts = [`${sonicStates[s.state] || s.state}.`];
-  if (s.total > 0 && s.readsSound === false) parts.push(`${s.profiled} of ${s.total} songs have a transition profile (pass ${s.pass}).`);
-  else if (s.total > 0) parts.push(`${s.analysed} of ${s.total} songs analyzed (pass ${s.pass}).`);
-  if (s.readsSound !== false && s.profiled > 0) parts.push(`${s.profiled} have a transition profile.`);
+  if (s.total > 0 && s.readsSound === false) parts.push(`${s.total} 首歌曲的 ${s.profiled} 具有过渡配置文件（通过 ${s.pass}）。`);
+  else if (s.total > 0) parts.push(`分析 ${s.total} 首歌曲的 ${s.analysed}（通过 ${s.pass}）。`);
+  if (s.readsSound !== false && s.profiled > 0) parts.push(`${s.profiled} 有一个过渡轮廓。`);
   const updating = s.updatingProfiles;
-  if (updating) parts.push(`Updating song profiles, ${updating.done} of ${updating.total}.`);
-  if (s.failed > 0) parts.push(`${s.failed} could not be read.`);
-  if (s.skipped > 0) parts.push(`${s.skipped} left out: Octo cannot find the file, or the song has no length or runs over 45 minutes.`);
+  if (updating) parts.push(`正在更新歌曲配置文件，${updating.total} 的 ${updating.done}。`);
+  if (s.failed > 0) parts.push(`${s.failed} 无法读取。`);
+  if (s.skipped > 0) parts.push(`${s.skipped} 遗漏：Octo 找不到文件，或者歌曲没有长度或长度超过 45 分钟。`);
   if (s.reason) parts.push(s.reason);
   return parts.join(' ');
 }
@@ -6090,14 +6096,14 @@ async function loadSonic() {
   if (!status) return;
   try {
     const response = await api('/api/admin/sonic');
-    if (!response.ok) throw await failure(response, "Couldn't read the analysis. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法阅读分析。稍后再试一次。");
     const s = await response.json();
     status.textContent = sonicStatusText(s);
     const toggle = document.getElementById('sonic-toggle');
     toggle.dataset.paused = s.paused ? 'true' : 'false';
-    toggle.querySelector('span').textContent = s.paused ? 'Start' : 'Pause';
+    toggle.querySelector('span').textContent = s.paused ? '开始' : '暂停';
   } catch (error) {
-    status.textContent = failureWords(error, "Couldn't read the analysis. Try again in a moment.");
+    status.textContent = failureWords(error, "无法阅读分析。稍后再试一次。");
   }
 }
 
@@ -6105,10 +6111,10 @@ async function sonicPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Couldn't do that. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "不能那样做。稍后再试一次。");
     note(button, message);
   } catch (error) {
-    note(button, failureWords(error, "Couldn't do that. Try again in a moment."), 'error');
+    note(button, failureWords(error, "不能那样做。稍后再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadSonic();
@@ -6118,13 +6124,13 @@ async function sonicPost(button, path, message) {
 document.getElementById('sonic-toggle')?.addEventListener('click', (event) => {
   const button = event.currentTarget;
   const start = button.dataset.paused === 'true';
-  sonicPost(button, `/api/admin/sonic/${start ? 'start' : 'pause'}`, start ? 'Carrying on.' : 'Paused.');
+  sonicPost(button, `/api/admin/sonic/${start ? 'start' : 'pause'}`, start ? "继续。" : 'Paused.');
 });
 document.getElementById('sonic-reset')?.addEventListener('click', async (event) => {
   // Taken before the question: once it is awaited the event no longer says which button it was.
   const button = event.currentTarget;
-  if (!(await askConfirm('Analyze every song again?', 'Octo forgets what every song sounds like and reads them all again, one at a time.', 'Start over'))) return;
-  sonicPost(button, '/api/admin/sonic/reset', 'Starting over.');
+  if (!(await askConfirm("再次分析每首歌？", "Octo 忘记了每首歌听起来是什么样的，然后一次一首地重新读一遍。", "重新开始"))) return;
+  sonicPost(button, '/api/admin/sonic/reset', "重新开始。");
 });
 
 // What radio has learned from listening, per source, across listeners.
@@ -6134,14 +6140,14 @@ async function loadRadioOutcomes() {
   if (!table || !summary) return;
   try {
     const response = await api('/api/admin/radio-outcomes');
-    if (!response.ok) throw await failure(response, "Couldn't read what radio learned. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法阅读电台中学到的内容。稍后再试一次。");
     const rows = await response.json();
     const body = table.querySelector('tbody');
     body.replaceChildren(...rows.map(r => {
       const tr = document.createElement('tr');
       const range = r.lowestMultiplier === r.highestMultiplier
         ? `x${r.lowestMultiplier.toFixed(2)}`
-        : `x${r.lowestMultiplier.toFixed(2)} to x${r.highestMultiplier.toFixed(2)}`;
+        : `x${r.lowestMultiplier.toFixed(2)} 到 x${r.highestMultiplier.toFixed(2)}`;
       for (const text of [r.name, String(r.plays), `${Math.round(r.keepRate * 100)}%`, range]) {
         const td = document.createElement('td');
         td.textContent = text;
@@ -6151,24 +6157,24 @@ async function loadRadioOutcomes() {
     }));
     table.hidden = rows.length === 0;
     summary.textContent = rows.length === 0
-      ? 'Nothing yet: radio learns as songs it suggested are played or skipped.'
-      : 'Across every listener. Each listener has their own adjustments; the range shows how far apart they are.';
+      ? "还什么都没有：电台随着播放或跳过建议的歌曲而学习。"
+      : "传遍每一位听众。每个听众都有自己的调整；范围显示了它们之间的距离。";
   } catch (error) {
-    summary.textContent = failureWords(error, "Couldn't read what radio learned. Try again in a moment.");
+    summary.textContent = failureWords(error, "无法阅读电台中学到的内容。稍后再试一次。");
   }
 }
 
 document.getElementById('radio-outcomes-reset')?.addEventListener('click', async (event) => {
   // Taken before the question: once it is awaited the event no longer says which button it was.
   const button = event.currentTarget;
-  if (!(await askConfirm('Forget what radio learned?', 'Every listener goes back to the base weights, and radio starts learning again.', 'Forget'))) return;
+  if (!(await askConfirm("忘记电台学了什么？", "每个听众都回到基本权重，电台再次开始学习。", '忘记'))) return;
   button.disabled = true;
   try {
     const response = await api('/api/admin/radio-outcomes/reset', { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Couldn't forget it. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法忘记它。稍后再试一次。");
     note(button, 'Forgotten.');
   } catch (error) {
-    note(button, failureWords(error, "Couldn't forget it. Try again in a moment."), 'error');
+    note(button, failureWords(error, "无法忘记它。稍后再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadRadioOutcomes();
@@ -6176,8 +6182,8 @@ document.getElementById('radio-outcomes-reset')?.addEventListener('click', async
 });
 
 // ── Weekly upgrade
-const upgradeOutcomes = { Applied: 'upgraded', Failed: 'no better copy found', Rehearsed: 'rehearsal',
-  Skipped: 'skipped', Unresolved: 'file not found', Nothing: 'nothing left to try' };
+const upgradeOutcomes = { Applied: 'upgraded', Failed: "没有找到更好的副本", Rehearsed: 'rehearsal',
+  Skipped: 'skipped', Unresolved: "找不到文件", Nothing: "没有什么可尝试的了" };
 
 // A setting the words ask for, such as NAME=value: capitals, digits and underscores, an equals sign
 // and its value, without the punctuation that ends the sentence.
@@ -6202,16 +6208,16 @@ function showUpgradeReason(holder, words) {
 // server sends a tab, not a label; a tab that leads nowhere gets no button.
 function qualityUpgradeFixLabel(tab) {
   if (typeof tab !== 'string' || !tab) return '';
-  if (tab === 'subsonic/navidrome-admin') return 'Open Music server';
+  if (tab === 'subsonic/navidrome-admin') return "打开音乐服务器";
   const pane = tab.split('/')[0];
-  if (pane === 'soulseek') return 'Open Soulseek';
-  if (pane === 'lidarr') return 'Open Lidarr';
-  if (pane === 'libraryactions') return 'Open Library actions';
+  if (pane === 'soulseek') return "打开Soulseek";
+  if (pane === 'lidarr') return "打开Lidarr";
+  if (pane === 'libraryactions') return "打开库操作";
   const found = typeof resolveTab === 'function' ? resolveTab(tab)?.pane : null;
   const label = found && typeof document.querySelector === 'function'
     ? document.querySelector(`.sidebar-nav-item[data-tab="${found}"] span`)?.textContent?.trim()
     : '';
-  return label ? `Open ${label}` : '';
+  return label ? `打开${label}` : '';
 }
 
 // The weekly upgrade's routine words go on its status line, with a button right after the words
@@ -6257,11 +6263,11 @@ async function loadQualityUpgrade() {
     const data = await response.json();
     const when = value => new Date(value).toLocaleString();
     const sentences = [];
-    const off = data.perWeek > 0 && data.off ? `Not running: ${data.off}` : '';
+    const off = data.perWeek > 0 && data.off ? `未运行：${data.off}` : '';
     if (off) sentences.push(off);
-    if (data.lastRunUtc) sentences.push(`Last ran ${when(data.lastRunUtc)}`
+    if (data.lastRunUtc) sentences.push(`上次运行 ${when(data.lastRunUtc)}`
       + (data.lastOutcome ? ` (${upgradeOutcomes[data.lastOutcome] || data.lastOutcome}).` : '.'));
-    if (data.nextDueUtc) sentences.push(`Next one due ${when(data.nextDueUtc)}.`);
+    if (data.nextDueUtc) sentences.push(`下一篇到期 ${when(data.nextDueUtc)}。`);
     show(sentences, off ? qualityUpgradeFixLabel(data.offTab) : '', data.offTab);
     stopped(data.reason);
     if (rehearsing) rehearsing.hidden = data.rehearsing !== true;
@@ -6289,7 +6295,7 @@ document.getElementById('lidarr-test-connection')?.addEventListener('click', asy
       return;
     }
     populateLidarrOptions(result.options || {});
-    saveStatus(form, result.message || 'Connected to Lidarr.');
+    saveStatus(form, result.message || "连接到Lidarr。");
   } catch (err) {
     saveStatus(form, failureWords(err, TEST_CONNECTION_FAILED), 'error');
   } finally {
@@ -6300,7 +6306,7 @@ document.getElementById('lidarr-test-connection')?.addEventListener('click', asy
 // Test connection on the Soulseek and Mornye pages checks what the page holds, saved or not, and
 // lists each finding: what answered, what is missing, and what to do about it. Nothing is
 // downloaded and nothing is saved.
-const TEST_CONNECTION_FAILED = "Couldn't test the connection. Try again in a moment.";
+const TEST_CONNECTION_FAILED = "无法测试连接。稍后再试一次。";
 
 async function testSoulseekConnection(button) {
   const form = document.getElementById('soulseek-connection-form');
@@ -6350,7 +6356,7 @@ async function testMornyeConnection(button) {
     const answer = await r.json().catch(() => ({}));
     renderTestChecks('spotiflac-test', answer);
     // What is missing is in the list; the bar only confirms a pass the list has no sentence for.
-    saveStatus(form, answer.ok && !answer.message ? 'Mornye is ready.' : '', 'ok');
+    saveStatus(form, answer.ok && !answer.message ? "Mornye 已准备就绪。" : '', 'ok');
   } catch (error) {
     renderTestChecks('spotiflac-test', { checks: [] });
     saveStatus(form, failureWords(error, TEST_CONNECTION_FAILED), 'error');
@@ -6418,8 +6424,8 @@ function mornyeOffProbe() {
   const saved = String(currentSettings?.Spotiflac?.Url ?? '').trim() !== '';
   return {
     ...MORNYE_OFF_PROBE,
-    detail: saved ? 'Off.' : 'Not set up.',
-    fix: { tab: 'spotiflac', label: saved ? 'Turn on' : 'Set up' },
+    detail: saved ? 'Off.' : "没有设置。",
+    fix: { tab: 'spotiflac', label: saved ? "打开" : "设置" },
   };
 }
 
@@ -6447,58 +6453,58 @@ function applyMornyeNotifyRow(row, settings) {
 // own page, and whether Pass Mornye's check can start.
 function mornyeCard(status, now = new Date()) {
   if (status?.on === false && status.enabled) {
-    return { tone: 'warn', title: 'Mornye is switched on but has no address. Set it under Connection.', lines: [], canPass: false, webUrl: null };
+    return { tone: 'warn', title: "Mornye 已打开，但没有地址。将其设置在“连接”下。", lines: [], canPass: false, webUrl: null };
   }
   if (!status || status.on === false) {
-    return { tone: 'off', title: 'Mornye is off. Turn on Use Mornye under Connection to use it.', lines: [], canPass: false, webUrl: null };
+    return { tone: 'off', title: "Mornye 已关闭。打开“连接”下的“使用Mornye”即可使用它。", lines: [], canPass: false, webUrl: null };
   }
   const lines = [];
   const add = (state, text) => { if (text) lines.push({ state, text: mornyeSentence(String(text)) }); };
   const webUrl = status.webUrl || null;
   if (!status.reachable) {
-    add('fail', status.problem || 'Mornye did not answer at its address. Test the connection below.');
-    return { tone: 'bad', title: 'Octo cannot reach Mornye.', lines, canPass: false, webUrl };
+    add('fail', status.problem || "Mornye没有在其地址上回复。测试下面的连接。");
+    return { tone: 'bad', title: "Octo 无法到达 Mornye。", lines, canPass: false, webUrl };
   }
   const name = [status.name || 'Mornye', status.version].filter(Boolean).join(' ');
   add('warn', status.problem);
   if (status.utilitiesMissing) {
-    add('fail', 'Mornye needs its utilities extension, which your registry does not list.');
-    return { tone: 'bad', title: `${name} answers but cannot download.`, lines, canPass: false, webUrl };
+    add('fail', "Mornye 需要其实用程序扩展，但你的注册表未列出该扩展。");
+    return { tone: 'bad', title: `${name} 已回答但无法下载。`, lines, canPass: false, webUrl };
   }
 
   const checks = Array.isArray(status.checks) ? status.checks : [];
   const paused = checks.filter(check => check.pausedUntilUtc);
   const unpassed = checks.filter(check => !check.pausedUntilUtc && check.since);
   for (const check of checks) {
-    const label = check.label || 'an extension';
+    const label = check.label || "一个扩展";
     if (!check.pausedUntilUtc) {
-      if (check.since) add('warn', `Mornye has not passed its check for ${label} since ${mornyeWhen(check.since, now)}; the next song lets it try again`);
+      if (check.since) add('warn', `Mornye 自 ${mornyeWhen(check.since, now)} 以来尚未通过对 ${label} 的检查；下一首歌曲让它再试一次`);
       continue;
     }
     const opening = check.since
-      ? `Mornye has not passed its check for ${label} since ${mornyeWhen(check.since, now)}`
-      : `Mornye's check for ${label} is paused`;
+      ? `自 ${mornyeWhen(check.since, now)} 起，Mornye 尚未通过对 ${label} 的检查`
+      : `Mornye 对 ${label} 的检查已暂停`;
     const until = mornyeWhen(check.pausedUntilUtc, now, true);
-    add('warn', check.gatewayAsked ? `${opening}; the gateway asked it to wait until ${until}` : `${opening}; next try ${until}`);
+    add('warn', check.gatewayAsked ? `${opening};网关要求它等待 ${until}` : `${opening};下次尝试 ${until}`);
   }
   const failing = (Array.isArray(status.extensions) ? status.extensions : []).filter(ext => ext.state === 'failing');
-  failing.forEach(ext => add('warn', ext.lastError ? `${ext.name} failed its last try: ${ext.lastError}` : `${ext.name} failed its last try`));
-  if (status.reportsCheck === false) add('info', 'This Mornye does not report its check');
+  failing.forEach(ext => add('warn', ext.lastError ? `${ext.name} 上次尝试失败：${ext.lastError}` : `${ext.name} 最后一次尝试失败`));
+  if (status.reportsCheck === false) add('info', "此 Mornye 不报告其检查");
 
   const checkSongs = Number(status.checkSongs) || 0;
-  if (status.helper === 'no token') add('info', 'Set a web token for Mornye (SPOTIFLAC_WEB_TOKEN) to pass its check from Octo');
-  if (status.helper === 'refused') add('info', "Octo's helper beside Mornye refused the web token. Octo and Mornye must share SPOTIFLAC_WEB_TOKEN");
-  if (paused.length && status.helper === 'absent') add('info', "Passing the check from here needs the spotiflac service in Octo's compose file");
+  if (status.helper === 'no token') add('info', "为 Mornye (SPOTIFLAC_WEB_TOKEN) 设置网络令牌以通过 Octo 的检查");
+  if (status.helper === 'refused') add('info', "Octo 在 Mornye 旁边的助手拒绝了网络令牌。 Octo 和 Mornye 必须共享 SPOTIFLAC_WEB_TOKEN");
+  if (paused.length && status.helper === 'absent') add('info', "从这里通过检查需要Octo的compose文件中的spotiflac服务");
   if (paused.length && status.helper === 'ok' && checkSongs === 0) {
-    add('info', 'No song has asked Mornye since its check paused. Once one has, you can pass the check here');
+    add('info', "自从检查暂停以来，没有歌曲询问过 Mornye。一旦获得，你可以在此处通过检查");
   }
 
-  const title = paused.length ? `${name} answers, but its check is paused.`
-    : unpassed.length ? `${name} answers, but has not passed its check.`
-    : failing.length === 1 ? `${name} answers, but an extension failed its last try.`
-    : failing.length ? `${name} answers, but ${failing.length} extensions failed their last try.`
+  const title = paused.length ? `${name} 回答，但其检查已暂停。`
+    : unpassed.length ? `${name} 已回答，但尚未通过检查。`
+    : failing.length === 1 ? `${name} 已回答，但扩展程序上次尝试失败。`
+    : failing.length ? `${name} 已回答，但 ${failing.length} 扩展的最后一次尝试失败了。`
     : status.problem ? `${name} answers.`
-    : `${name} is ready.`;
+    : `${name} 已准备就绪。`;
   const tone = paused.length || unpassed.length || failing.length || status.problem ? 'warn' : 'ok';
   // The server decides when Pass can help (a pause Mornye made, the helper answering, a song to
   // ask with), the same rule the status grid's link follows.
@@ -6537,19 +6543,19 @@ function passView(assist, now = new Date()) {
   const state = assist?.state || 'idle';
   const waits = [...new Set((Array.isArray(assist?.gatewayAsked) ? assist.gatewayAsked : [])
     .map(row => mornyeWhen(row.until, now, true)).filter(Boolean))]
-    .map(until => `The gateway asked Mornye to wait until ${until}.`);
+    .map(until => `网关要求 Mornye 等待 ${until}。`);
   const another = Number(assist?.checkSongs) > 0;
   const views = {
-    opening: { text: "Opening Mornye's check…", busy: true, polls: true },
-    live: { text: "Mornye's check, live. Click or tap its box here; Octo passes on only your own pointer.", live: true, polls: true },
-    passed: { text: 'Passed. Songs ask Mornye again from now on; ones it could not get during the pause need a heart again.', tone: 'ok' },
-    closed: { text: 'The check closed before it was passed.', tone: 'warn', retry: 'Try again' },
+    opening: { text: "正在打开 Mornye 的验证...", busy: true, polls: true },
+    live: { text: "Mornye 的验证，实时。单击或点击这里的方框；Octo 只会传递你自己的指针。", live: true, polls: true },
+    passed: { text: "通过了。歌曲从现在开始再问Mornye；那些在暂停期间无法获得的东西需要再次获得红心。", tone: 'ok' },
+    closed: { text: "检查在通过之前就关闭了。", tone: 'warn', retry: "再试一次" },
     'no-check': another
-      ? { text: "That song did not reach Mornye's check.", tone: 'warn', retry: 'Try another song' }
-      : { text: "That song did not reach Mornye's check. No other song is waiting to try.", tone: 'warn' },
-    unavailable: { text: assist?.why || "Octo cannot open Mornye's check now.", tone: 'warn' },
+      ? { text: "那首歌没有达到Mornye的检查。", tone: 'warn', retry: "尝试另一首歌" }
+      : { text: "那首歌没有达到Mornye的检查。没有其他歌曲等待尝试。", tone: 'warn' },
+    unavailable: { text: assist?.why || "Octo 现在无法打开 Mornye 的验证。", tone: 'warn' },
   };
-  const view = views[state] || { text: assist?.why || "Mornye's check is not open.", tone: 'warn', retry: 'Try again' };
+  const view = views[state] || { text: assist?.why || "Mornye 的验证未打开。", tone: 'warn', retry: "再试一次" };
   return { state, tone: 'info', busy: false, live: false, polls: false, retry: null, ...view, notes: waits };
 }
 
@@ -6697,9 +6703,9 @@ function syncMornyeNotifyRow() {
   applyMornyeNotifyRow(document.getElementById('f-notify-mornye-check')?.closest('.set-row'), currentSettings);
 }
 
-const MORNYE_STATE_FAILED = "Octo couldn't read Mornye's state. Try again in a moment.";
-const MORNYE_BROWSER_OPEN_FAILED = "Octo couldn't open Mornye's browser. Try again in a moment.";
-const MORNYE_PASS_FAILED = "Octo couldn't pass that on to Mornye's browser.";
+const MORNYE_STATE_FAILED = "Octo 无法读取 Mornye 的状态。稍后再试一次。";
+const MORNYE_BROWSER_OPEN_FAILED = "Octo 无法打开 Mornye 的浏览器。稍后再试一次。";
+const MORNYE_PASS_FAILED = "Octo 无法将其传递到 Mornye 的浏览器。";
 
 // The "What you bring" list stays open while Mornye has not answered, is off or is in trouble,
 // and folds away once Mornye works.
@@ -6716,7 +6722,7 @@ function syncAsianScriptsHold() {
   const place = name => steps.findIndex(step => String(step?.Source ?? step?.source ?? '').toLowerCase() === name);
   const mornye = place('mornye');
   const soulseek = place('soulseek');
-  holdControl(box, mornye !== -1 && soulseek !== -1 && mornye < soulseek, 'Mornye is already above Soulseek in Streams & hearts.');
+  holdControl(box, mornye !== -1 && soulseek !== -1 && mornye < soulseek, "在 Streams & Hearts 中，Mornye 已经高于 Soulseek。");
 }
 
 // The Mornye now card: asked when the page opens, after a Mornye setting is saved, after a pass,
@@ -6737,7 +6743,7 @@ function loadMornyeNow() {
       const body = await r.json().catch(() => ({}));
       drawMornyeNow(mornyeCard(body));
     } catch (error) {
-      drawMornyeNow({ tone: 'bad', title: "Octo could not read Mornye's state.", lines: [{ state: 'fail', text: mornyeSentence(failureWords(error, MORNYE_STATE_FAILED)) }], canPass: false, webUrl: null });
+      drawMornyeNow({ tone: 'bad', title: "Octo 无法读取 Mornye 的状态。", lines: [{ state: 'fail', text: mornyeSentence(failureWords(error, MORNYE_STATE_FAILED)) }], canPass: false, webUrl: null });
     } finally {
       refresh?.classList.remove('busy');
       mornyeNowLoad = null;
@@ -7106,14 +7112,14 @@ function isFieldDirty(el) {
   return saved != live;
 }
 
-const LIDARR_CHOICES_FAILED = "Couldn't load the choices from Lidarr. Test the connection above.";
+const LIDARR_CHOICES_FAILED = "无法从 Lidarr 加载选择。测试上面的连接。";
 
 // "Send played albums to Lidarr" has nowhere to send to until Lidarr is connected: it is held
 // with a note while the saved address or key is empty.
 function syncLidarrGets() {
   const connected = !!(currentSettings?.Lidarr?.BaseUrl && currentSettings?.Lidarr?.ApiKey);
-  holdControl(document.getElementById('f-lidarr-album-on-play'), !connected, 'Connect Lidarr first.');
-  holdControl(document.getElementById('f-lidarr-keeps-albums'), !connected, 'Connect Lidarr first.');
+  holdControl(document.getElementById('f-lidarr-album-on-play'), !connected, "首先连接Lidarr。");
+  holdControl(document.getElementById('f-lidarr-keeps-albums'), !connected, "首先连接Lidarr。");
   syncLidarrKeeps(connected);
 }
 
@@ -7132,7 +7138,7 @@ function syncLidarrKeeps(connected) {
   holdControl(
     document.getElementById('f-lidarr-completion'),
     keeps,
-    'Octo tells you when a hearted album has arrived.',
+    "Octo 告诉你一张红心专辑何时到来。",
   );
   const rootEl = document.getElementById('f-lidarr-root');
   const qualityEl = document.getElementById('f-lidarr-quality');
@@ -7154,8 +7160,8 @@ function syncLidarrKeeps(connected) {
   const words = document.getElementById('lidarr-timeout-words');
   if (words) {
     words.textContent = keeps
-      ? "How long replacing a song waits for Lidarr's import. Hearted albums take the time they need."
-      : 'How long a heart waits for the import before the next source is tried.';
+      ? "更换歌曲需要等待 Lidarr 导入多长时间。热情的专辑需要他们需要的时间。"
+      : "在尝试下一个来源之前，红心需要等待导入多长时间。";
   }
 }
 document.getElementById('f-lidarr-keeps-albums')?.addEventListener('change', () => syncLidarrKeeps());
@@ -7169,7 +7175,7 @@ async function loadLidarrOptions() {
   const metadata = document.getElementById('f-lidarr-metadata');
   if (!root || !quality || !metadata) return;
 
-  if (status) status.textContent = 'Loading choices…';
+  if (status) status.textContent = "正在加载选择...";
   [root, quality, metadata].forEach(el => { el.disabled = true; });
   try {
     const r = await api('/api/admin/lidarr/options', { cache: 'no-store' });
@@ -7199,23 +7205,23 @@ function fillLidarrOptions(data) {
     ? quality.value : String(currentSettings?.Lidarr?.QualityProfileId ?? 0);
   const selectedMetadata = metadata.value !== '0'
     ? metadata.value : String(currentSettings?.Lidarr?.MetadataProfileId ?? 0);
-  root.innerHTML = '<option value="">Choose a root folder</option>' +
+  root.innerHTML = "<option value=\"\">选择根文件夹</option>" +
     (data.rootFolders || []).map(x => `<option value="${esc(x.path)}">${esc(x.path)}</option>`).join('');
-  quality.innerHTML = '<option value="0">Choose a quality profile</option>' +
+  quality.innerHTML = "<option value=\"0\">选择质量配置文件</option>" +
     (data.qualityProfiles || []).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
-  metadata.innerHTML = '<option value="0">Choose a metadata profile</option>' +
+  metadata.innerHTML = "<option value=\"0\">选择元数据配置文件</option>" +
     (data.metadataProfiles || []).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
   root.value = selectedRoot;
   quality.value = selectedQuality;
   metadata.value = selectedMetadata;
   [root, quality, metadata].forEach(el => { el.disabled = false; });
   const empty = [];
-  if (!(data.rootFolders || []).length) empty.push('root folders');
-  if (!(data.qualityProfiles || []).length) empty.push('quality profiles');
-  if (!(data.metadataProfiles || []).length) empty.push('metadata profiles');
+  if (!(data.rootFolders || []).length) empty.push("根文件夹");
+  if (!(data.qualityProfiles || []).length) empty.push("质量概况");
+  if (!(data.metadataProfiles || []).length) empty.push("元数据配置文件");
   if (status) status.textContent = empty.length
-    ? `Connected, but Lidarr returned no ${empty.join(', ')}.`
-    : 'Connected. Choices loaded from Lidarr.';
+    ? `已连接，但 Lidarr 未返回 ${empty.join(', ')}。`
+    : "已连接。从 Lidarr 加载的选项。";
   if (typeof syncLidarrKeeps === 'function') syncLidarrKeeps();
 }
 
@@ -7231,15 +7237,15 @@ function fillLidarrOptions(data) {
 // (`currentSettings._meta.Install`: docker, native or other). The Settings file page and About
 // share them.
 function configWhereWords(meta) {
-  if (meta?.Install === 'docker') return 'Saved in the folder mapped to /app/config in your docker-compose.yml (./octo-config unless you changed it).';
-  return meta?.ConfigFilePath ? `Saved at ${meta.ConfigFilePath}.` : '';
+  if (meta?.Install === 'docker') return "保存在映射到 docker-compose.yml 中 /app/config 的文件夹中（./octo-config，除非你更改了它）。";
+  return meta?.ConfigFilePath ? `保存在${meta.ConfigFilePath}。` : '';
 }
 
 // The environment in this install's words: the From column's word, and where a person changes it.
 function configEnvWords(meta) {
   return meta?.Install === 'docker'
-    ? { from: 'Environment (docker-compose.yml or .env)', where: 'in docker-compose.yml or .env' }
-    : { from: 'Environment', where: 'in the environment' };
+    ? { from: "环境（docker-compose.yml 或 .env）", where: "在 docker-compose.yml 或 .env 中" }
+    : { from: 'Environment', where: "在环境中" };
 }
 
 // Fills the lines that say where settings.json lives, and the environment's place in "Which one
@@ -7253,8 +7259,8 @@ function fillConfigWhere(meta = currentSettings?._meta) {
   const rank = document.getElementById('config-env-rank');
   if (rank) {
     rank.innerHTML = meta?.Install === 'docker'
-      ? 'Environment variables, from <code>docker-compose.yml</code> or <code>.env</code>.'
-      : 'Environment variables.';
+      ? "环境变量，来自 <code>docker-compose.yml</code> 或 <code>.env</code>。"
+      : "环境变量。";
   }
 }
 // ── end Config words
@@ -7291,23 +7297,23 @@ function showRawError(words) {
 // when it is one JSON object. The line and column come from the parser's message, which names a
 // line and column (Firefox, newer Chrome) or a position (older Chrome).
 function rawJsonProblem(text) {
-  if (!text.trim()) return 'The text is empty. Write {} for a settings file with no settings.';
+  if (!text.trim()) return "文字为空。为没有设置的设置文件写入 {}。";
   let parsed;
   try {
     parsed = JSON.parse(text);
   } catch (error) {
     const said = String(error?.message ?? ''); // error-words: only the line and column are read from it
     const lineColumn = /line (\d+) column (\d+)/.exec(said);
-    if (lineColumn) return `This isn't valid JSON. Look near line ${lineColumn[1]}, column ${lineColumn[2]}.`;
+    if (lineColumn) return `这不是有效的 JSON。查看行 ${lineColumn[1]}、列 ${lineColumn[2]} 附近。`;
     const position = /position (\d+)/.exec(said);
     if (position) {
       const before = text.slice(0, Number(position[1])).split('\n');
-      return `This isn't valid JSON. Look near line ${before.length}, column ${before[before.length - 1].length + 1}.`;
+      return `这不是有效的 JSON。查看行 ${before.length}、列 ${before[before.length - 1].length + 1} 附近。`;
     }
-    return "This isn't valid JSON.";
+    return "这不是有效的 JSON。";
   }
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    return 'settings.json must be one JSON object, starting with { and ending with }.';
+    return "settings.json 必须是一个 JSON 对象，以 { 开头并以 } 结尾。";
   }
   return '';
 }
@@ -7331,8 +7337,8 @@ function showRawSource(answer) {
   if (unreadable) {
     unreadable.hidden = answer?.source !== 'unreadable';
     unreadable.textContent = at
-      ? `settings.json isn't valid JSON. Look near line ${at.line}, column ${at.column}, fix the text below, and save.`
-      : "settings.json isn't valid JSON. Fix the text below, and save.";
+      ? `settings.json 不是有效的 JSON。查看第 ${at.line} 行、${at.column} 列附近，修复下面的文本，然后保存。`
+      : "settings.json 不是有效的 JSON。修改下面的文本，然后保存。";
   }
   if (missing) missing.hidden = answer?.source !== 'missingFile';
 }
@@ -7344,7 +7350,7 @@ async function loadRawConfig(force = false) {
   if (rawDirty && !force) return false;
   try {
     const response = await api('/api/admin/settings-file', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, 'Octo could not read settings.json. Try Reload from disk.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取 settings.json。尝试从磁盘重新加载。");
     const answer = await response.json();
     // Typing that started while the file was being read wins over the file.
     if (rawDirty && !force) return false;
@@ -7355,7 +7361,7 @@ async function loadRawConfig(force = false) {
     setRawDirty(false);
     return true;
   } catch (error) {
-    showRawError(failureWords(error, 'Octo could not read settings.json. Try Reload from disk.'));
+    showRawError(failureWords(error, "Octo 无法读取 settings.json。尝试从磁盘重新加载。"));
     return false;
   }
 }
@@ -7374,9 +7380,9 @@ function rawUnsavedPages() {
 // The save confirm's words. Unsaved card edits are named, because every card reloads after the
 // file is saved.
 function rawSaveWords(pages) {
-  const named = pages.length > 1 ? `${pages.slice(0, -1).join(', ')} and ${pages[pages.length - 1]}` : pages[0];
-  const lost = named ? ` Unsaved changes on ${named} are lost, because every card reloads.` : '';
-  return `Octo saves exactly this text and applies it. A value in this file wins over the same value in your environment.${lost}`;
+  const named = pages.length > 1 ? `${pages.slice(0, -1).join(', ')} 和 ${pages[pages.length - 1]}` : pages[0];
+  const lost = named ? ` ${named} 上未保存的更改将会丢失，因为每张卡都会重新加载。` : '';
+  return `Octo 准确保存此文本并应用它。此文件中的值优于你环境中的相同值。${lost}`;
 }
 
 // Sends `text` with If-Match `match`, or with none when the file was never read, which the server
@@ -7393,26 +7399,26 @@ async function saveRawFile(text, match) {
     if (response.status === 409) {
       const answer = await response.json().catch(() => null);
       if (rawSavedStatus) rawSavedStatus.textContent = '';
-      if (await askConfirm('settings.json changed', serverWords(answer, 'settings.json changed since you opened it.'), 'Save over it', true)) {
+      if (await askConfirm("settings.json 已更改", serverWords(answer, "settings.json 自你打开以来已更改。"), "保存下来", true)) {
         return await saveRawFile(text, '*');
       }
-      showRawError('Not saved. Reload from disk to see the new text.');
+      showRawError("没有保存。从磁盘重新加载以查看新文本。");
       return false;
     }
     if (response.status === 400 || response.status === 428) {
       const answer = await response.json().catch(() => null);
       if (rawSavedStatus) rawSavedStatus.textContent = '';
-      showRawError(serverWords(answer, response.status === 428 ? 'Reload this page, then save again.' : 'Octo could not save this text. Check it and try again.'));
+      showRawError(serverWords(answer, response.status === 428 ? "重新加载此页面，然后再次保存。" : "Octo 无法保存此文本。检查并重试。"));
       if (Number.isInteger(answer?.line) && Number.isInteger(answer?.column)) rawCaretTo(answer.line, answer.column);
       return false;
     }
-    if (!response.ok) throw await failure(response, 'Octo could not save settings.json. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法保存 settings.json。再试一次。");
     const answer = await response.json();
     rawVersion = answer.version ?? rawVersion;
     showRawError('');
     showRawSource({ source: 'file' });
     const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    if (rawSavedStatus) rawSavedStatus.innerHTML = `${icon('i-check-circle-fill')}<span>Saved at ${esc(time)}, ${esc(answer.bytes)} bytes</span>`;
+    if (rawSavedStatus) rawSavedStatus.innerHTML = `${icon('i-check-circle-fill')}<span>保存在${esc(time)}，${esc(answer.bytes)}字节</span>`;
     setRawDirty(false);
     // Every card reloads, so each shows what the file now says.
     await loadSettings();
@@ -7421,7 +7427,7 @@ async function saveRawFile(text, match) {
     return true;
   } catch (error) {
     if (rawSavedStatus) rawSavedStatus.textContent = '';
-    showRawError(failureWords(error, 'Octo could not save settings.json. Try again.'));
+    showRawError(failureWords(error, "Octo 无法保存 settings.json。再试一次。"));
     return false;
   } finally {
     submit.disabled = false;
@@ -7445,14 +7451,14 @@ if (rawForm) {
       return;
     }
     const pages = rawUnsavedPages();
-    if (!(await askConfirm('Save settings.json?', rawSaveWords(pages), 'Save file', pages.length > 0))) return;
+    if (!(await askConfirm("保存设置.json？", rawSaveWords(pages), "保存文件", pages.length > 0))) return;
     await saveRawFile(text, rawVersion);
   });
 
   document.getElementById('raw-reload')?.addEventListener('click', async () => {
-    if (rawDirty && !(await askConfirm('Discard your edits?', 'settings.json is read again from disk.', 'Discard edits', true))) return;
+    if (rawDirty && !(await askConfirm("放弃你的编辑吗？", "再次从磁盘读取settings.json。", "放弃编辑", true))) return;
     if ((await loadRawConfig(true)) && rawSavedStatus) {
-      rawSavedStatus.innerHTML = `${icon('i-check-circle-fill')}<span>Reloaded from disk</span>`;
+      rawSavedStatus.innerHTML = `${icon('i-check-circle-fill')}<span>已从磁盘重新加载</span>`;
     }
   });
 }
@@ -7489,7 +7495,7 @@ function configValue(row) {
 // server) reads as a plain settings.json value.
 function configFrom(row, meta) {
   if (row.Pinned) return 'settings.json';
-  if (row.Source === 'file') return row.SameAsDefault === true ? 'settings.json (same as default)' : 'settings.json';
+  if (row.Source === 'file') return row.SameAsDefault === true ? "settings.json（与默认值相同）" : 'settings.json';
   if (row.Source === 'environment') return configEnvWords(meta).from;
   return 'Default';
 }
@@ -7504,7 +7510,7 @@ const CONFIG_FROM_FILTERS = {
 
 // Removes every row but the header, and any loading, empty or error line.
 function clearConfigRows() {
-  configTable.querySelectorAll('.config-row:not(.config-row-head), .config-loading').forEach(el => el.remove());
+  configTable.querySelectorAll(".config-row:not(.config-row-head), .config-loading").forEach(el => el.remove());
 }
 
 // A loading, empty or error line in the table.
@@ -7533,13 +7539,13 @@ function drawConfigValues() {
     const valueClass = row.IsSecret ? 'value secret' : (value === '' ? 'value empty' : 'value');
     div.innerHTML = `
       <span class="key">${configBreaks(row.Key)}</span>
-      <span class="${valueClass}">${value === '' ? 'Not set' : configBreaks(value)}</span>
+      <span class="${valueClass}">${value === '' ? "未设置" : configBreaks(value)}</span>
       <span class="from config-from">${escapeHtml(from)}</span>
     `;
     configTable.appendChild(div);
     shown += 1;
   }
-  if (!shown) addConfigState(stateBlock('empty', 'No setting matches.'));
+  if (!shown) addConfigState(stateBlock('empty', "没有设置匹配。"));
 }
 
 // Let .env decide waits while the editor holds edits: removing keys would change the file under them.
@@ -7567,7 +7573,7 @@ function drawConfigNotices() {
   const words = document.getElementById('config-pinned-words');
   if (pinned.length && words) {
     const one = pinned.length === 1;
-    words.textContent = `${pinned.length} ${one ? 'setting' : 'settings'} in settings.json ${one ? 'repeats' : 'repeat'} what your environment sets, so changing ${one ? 'it' : 'them'} ${configEnvWords(currentSettings?._meta).where} does nothing.`;
+    words.textContent = `settings.json 中的 ${pinned.length} ${one ? 'setting' : 'settings'} ${one ? 'repeats' : 'repeat'} 你的环境设置，因此更改 ${one ? 'it' : 'them'} ${configEnvWords(currentSettings?._meta).where} 不会执行任何操作。`;
   }
   syncUnpinHold();
 }
@@ -7580,14 +7586,14 @@ async function loadConfigSources() {
   let answer;
   try {
     const response = await api('/api/admin/config-sources', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, 'Octo could not read the values in use. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取正在使用的值。再试一次。");
     answer = await response.json();
   } catch (error) {
     if (read !== configReads) return;
     configAnswer = null;
     clearConfigRows();
     drawConfigNotices();
-    const words = failureWords(error, 'Octo could not read the values in use. Try again.');
+    const words = failureWords(error, "Octo 无法读取正在使用的值。再试一次。");
     if (words) addConfigState(stateBlock('error', words));
     return;
   }
@@ -7608,7 +7614,9 @@ async function unpinConfig() {
   const keys = answer?.pinned ?? [];
   const button = document.getElementById('config-unpin');
   if (!keys.length || rawDirty || !button) return;
-  if (!(await askConfirm('Let .env decide?', `${keys.join(', ')}\n\nThey are removed from settings.json. Each keeps the same value, now read from your environment.`, 'Let .env decide'))) return;
+  if (!(await askConfirm("让 .env 决定吗？", `${keys.join(', ')}
+
+它们已从 settings.json 中删除。每个都保持相同的值，现在从你的环境中读取。`, "让 .env 决定"))) return;
   button.disabled = true;
   try {
     const headers = { 'Content-Type': 'application/json' };
@@ -7617,10 +7625,10 @@ async function unpinConfig() {
     if (response.status === 409) {
       const refused = await response.json().catch(() => null);
       await loadConfigSources();
-      noteOrToast(button, serverWords(refused, 'settings.json changed meanwhile. The list is up to date now; press Let .env decide again.'), 'error');
+      noteOrToast(button, serverWords(refused, "同时settings.json发生了变化。该列表现已更新；按 让 .env 再次决定。"), 'error');
       return;
     }
-    if (!response.ok) throw await failure(response, 'Octo could not change settings.json. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法更改 settings.json。再试一次。");
     const done = await response.json();
     const kept = (done.kept ?? []).map(entry => `${entry.key}: ${entry.why}`);
     await loadConfigSources();
@@ -7629,9 +7637,9 @@ async function unpinConfig() {
     if (typeof loadSettings === 'function') await loadSettings();
     if (typeof refreshStatus === 'function') refreshStatus();
     if (typeof refreshLibraryStatus === 'function') refreshLibraryStatus();
-    noteOrToast(button, kept.length ? kept.join(' ') : 'Removed from settings.json. Your environment decides these now.', kept.length ? 'info' : 'ok');
+    noteOrToast(button, kept.length ? kept.join(' ') : "从 settings.json 中删除。你的环境现在就决定了这些。", kept.length ? 'info' : 'ok');
   } catch (error) {
-    const words = failureWords(error, 'Octo could not change settings.json. Try again.');
+    const words = failureWords(error, "Octo 无法更改 settings.json。再试一次。");
     if (words) noteOrToast(button, words, 'error');
   } finally {
     syncUnpinHold();
@@ -7672,16 +7680,18 @@ function broadcastServerModeChange(mode) {
 function restartSignInNote() {
   if (!signedInWithCode) return '';
   return currentSettings?.Subsonic?.Url?.trim()
-    ? "\n\nYou'll sign in again after the restart, with your Navidrome admin account."
-    : "\n\nYou'll sign in again after the restart, with a new recovery code. Octo prints it in its log when it starts.";
+    ? "\n\n重新启动后，你将使用你的 Navidrome 管理员账户再次登录。"
+    : "\n\n重新启动后，你将使用新的恢复代码再次登录。 Octo 启动时将其打印在日志中。";
 }
 
 document.getElementById('restart-btn').addEventListener('click', async () => {
   const unsavedCards = document.querySelectorAll('form[data-section].unsaved').length;
   const unsavedNote = unsavedCards
-    ? `\n\nYou have unsaved changes on ${unsavedCards} card${unsavedCards === 1 ? '' : 's'}; restarting discards them.`
+    ? `
+
+你在${unsavedCards}卡${unsavedCards === 1 ? '' : 's'}上有未保存的更改；重新启动会丢弃它们。`
     : '';
-  if (!(await askConfirm('Restart Octo?', `Requests in flight are dropped, and Octo is back in 5 to 10 seconds.${restartSignInNote()}${unsavedNote}`, 'Restart', true))) return;
+  if (!(await askConfirm("重新启动Octo？", `正在传输的请求将被丢弃，Octo 将在 5 到 10 秒内返回。${restartSignInNote()}${unsavedNote}`, '重启', true))) return;
   if (restartSwitchesToOcto() && ensureLibScan()) {
     ensureLibScan().beginSwitch({ fromMigration: false });
     return;
@@ -7690,7 +7700,7 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
   const label = btn.querySelector('span');
   btn.disabled = true;
   if (label) label.textContent = 'Restarting…';
-  toast('Restart triggered. Waiting for service…');
+  toast("重启已触发。等待服务...");
 
   try { await api('/api/admin/restart', { method: 'POST' }); }
   catch { /* expected: the connection drops */ }
@@ -7704,9 +7714,9 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
       const r = await api('/api/admin/status', { cache: 'no-store' });
       const waitedForExit = Date.now() - startedWaiting > 15_000;
       if (r.ok && (sawItGo || waitedForExit)) {
-        toast('Octo is back online.', 'ok');
+        toast("Octo 已恢复在线。", 'ok');
         btn.disabled = false;
-        if (label) label.textContent = 'Restart';
+        if (label) label.textContent = '重启';
         await loadSettings();
         await refreshStatus();
         await loadBackup();
@@ -7717,9 +7727,9 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
       if (!r.ok) sawItGo = true;
     } catch { sawItGo = true; }
   }
-  toast("Octo hasn't come back after a minute. Its log on the server says why.", 'error');
+  toast("Octo 一分钟后还没有回来。它在服务器上的日志说明了原因。", 'error');
   btn.disabled = false;
-  if (label) label.textContent = 'Restart';
+  if (label) label.textContent = '重启';
 });
 
 // Pinned tag stations. The editor keeps each original object intact so fields introduced by a
@@ -7727,9 +7737,9 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
 // belongs to each Subsonic client, so the admin UI intentionally does not promise reordering.
 let radioDiscoveryStations = [];
 const radioPresets = {
-  rock: { Name: 'Rock Discovery', Tags: ['rock', 'alternative rock'] },
-  jazz: { Name: 'Jazz Discovery', Tags: ['jazz', 'contemporary jazz'] },
-  electronic: { Name: 'Electronic Discovery', Tags: ['electronic', 'electronica', 'idm'] },
+  rock: { Name: "岩石探索", Tags: ['rock', "另类摇滚"] },
+  jazz: { Name: "爵士乐探索", Tags: ['jazz', "当代爵士乐"] },
+  electronic: { Name: "电子发现", Tags: ['electronic', 'electronica', 'idm'] },
 };
 
 function radioId() {
@@ -7747,16 +7757,16 @@ function renderRadioDiscovery(stations = radioDiscoveryStations) {
   if (!list) return;
   radioDiscoveryStations = (Array.isArray(stations) ? stations : []).map(normalizeRadioStation);
   list.innerHTML = radioDiscoveryStations.length ? radioDiscoveryStations.map((station, index) => `
-    <div class="radio-discovery-row${station.Enabled ? '' : ' is-disabled'}" data-index="${index}">
-      <div class="radio-discovery-fields">
-        <label><span>Station name</span><input class="set-input" data-radio-field="Name" value="${escapeHtml(station.Name)}" maxlength="100" /></label>
-        <label><span>Tags</span><input class="set-input" data-radio-field="Tags" value="${escapeHtml(station.Tags.join(', '))}" placeholder="electronic, electronica, idm" /></label>
-      </div>
-      <label class="switch" title="Show this station"><input type="checkbox" data-radio-field="Enabled" ${station.Enabled ? 'checked' : ''} aria-label="Enable ${escapeHtml(station.Name || 'station')}" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-      <div class="radio-row-actions" role="group" aria-label="Actions for ${escapeHtml(station.Name || 'station')}">
-        <button class="btn btn-ghost" type="button" data-radio-action="remove" data-held-too>Remove</button>
-      </div>
-    </div>`).join('') : '<div class="radio-empty">No tag stations yet. Add one above.</div>';
+ <div class="radio-discovery-row${station.Enabled ? '' : ' is-disabled'}" data-index="${index}">
+ <div class="radio-discovery-fields">
+<label><span>站名称</span><input class="set-input" data-radio-field="Name" value="${escapeHtml(station.Name)}" maxlength="100" /></label>
+<label><span>标签</span><input class="set-input" data-radio-field="Tags" value="${escapeHtml(station.Tags.join(', '))}" placeholder="电子、Electronica、IDM" /></label>
+ </div>
+<label class="switch" title="显示此电台"><input type="checkbox" data-radio-field="Enabled" ${station.Enabled ? 'checked' : ''} aria-label="启用 ${escapeHtml(station.Name || 'station')}" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+ <div class="radio-row-actions" role="group" aria-label="行动： ${escapeHtml(station.Name || 'station')}">
+<button class="btn btn-ghost" type="button" data-radio-action="remove" data-held-too>删除</button>
+</div>
+</div>`).join('') : "<div class=\"radio-empty\">尚无标签站。上面加一个。</div>";
   syncRadioDiscoveryInput(false);
   syncDependents();
 }
@@ -7773,14 +7783,14 @@ function readRadioDiscoveryRows() {
 
 function syncRadioDiscoveryInput(showErrors = true) {
   readRadioDiscoveryRows(); const errors = []; const names = new Set();
-  if (radioDiscoveryStations.length > 12) errors.push('Use no more than 12 tag stations.');
+  if (radioDiscoveryStations.length > 12) errors.push("使用不超过 12 个标签站。");
   radioDiscoveryStations.forEach((station, index) => {
-    const label = `Station ${index + 1}`; const nameKey = station.Name.toLowerCase();
-    if (!station.Name) errors.push(`${label} needs a name.`);
-    else if (names.has(nameKey)) errors.push(`Station names must be unique (${station.Name}).`);
+    const label = `站 ${index + 1}`; const nameKey = station.Name.toLowerCase();
+    if (!station.Name) errors.push(`${label} 需要一个名称。`);
+    else if (names.has(nameKey)) errors.push(`站名称必须是唯一的 (${station.Name})。`);
     names.add(nameKey);
-    if (!station.Tags.length) errors.push(`${station.Name || label} needs at least one tag.`);
-    if (station.Tags.length > 5) errors.push(`${station.Name || label} has more than five tags.`);
+    if (!station.Tags.length) errors.push(`${station.Name || label} 需要至少一个标签。`);
+    if (station.Tags.length > 5) errors.push(`${station.Name || label} 具有五个以上标签。`);
   });
   const error = document.getElementById('radio-discovery-error');
   if (error) { error.hidden = !showErrors || errors.length === 0; error.textContent = errors.join(' '); }
@@ -7791,13 +7801,13 @@ function syncRadioDiscoveryInput(showErrors = true) {
 
 document.querySelectorAll('[data-radio-preset]').forEach(button => button.addEventListener('click', () => {
   readRadioDiscoveryRows();
-  if (radioDiscoveryStations.length >= 12) return toast('Up to 12 tag stations.', 'error');
+  if (radioDiscoveryStations.length >= 12) return toast("最多 12 个标签站。", 'error');
   radioDiscoveryStations.push(normalizeRadioStation({ Id: radioId(), Enabled: true, ...radioPresets[button.dataset.radioPreset] })); renderRadioDiscovery();
 }));
 document.getElementById('radio-add-custom')?.addEventListener('click', () => {
   readRadioDiscoveryRows();
-  if (radioDiscoveryStations.length >= 12) return toast('Up to 12 tag stations.', 'error');
-  radioDiscoveryStations.push(normalizeRadioStation({ Id: radioId(), Name: 'Custom Discovery', Enabled: true, Tags: [] })); renderRadioDiscovery();
+  if (radioDiscoveryStations.length >= 12) return toast("最多 12 个标签站。", 'error');
+  radioDiscoveryStations.push(normalizeRadioStation({ Id: radioId(), Name: "定制发现", Enabled: true, Tags: [] })); renderRadioDiscovery();
   document.querySelector('.radio-discovery-row:last-child [data-radio-field="Name"]')?.focus();
 });
 document.getElementById('radio-discovery-list')?.addEventListener('input', () => syncRadioDiscoveryInput(false));
@@ -7814,7 +7824,7 @@ document.getElementById('radio-discovery-list')?.addEventListener('click', async
 
 async function loadRadioStatus() {
   const output = document.getElementById('radio-status'); const select = document.getElementById('radio-user');
-  if (!output || !select) return; output.textContent = 'Loading radio status…';
+  if (!output || !select) return; output.textContent = "正在加载电台状态…";
   try {
     const query = select.value ? `?user=${encodeURIComponent(select.value)}` : '';
     const response = await api(`/api/admin/lastfm/radio${query}`);
@@ -7833,12 +7843,12 @@ async function loadRadioStatus() {
     select.disabled = users.length === 0;
     const listenerSummary = document.getElementById('radio-listener-summary');
     if (listenerSummary) listenerSummary.textContent = users.length === 0
-      ? 'Shows up once someone plays music through Octo.'
+      ? "一旦有人通过 Octo 播放音乐就会出现。"
       : users.length === 1
-        ? `Radio learns from ${users[0].username}'s plays.`
-        : 'Choose whose stations to see.';
+        ? `电台从${users[0].username}的播放中学习。`
+        : "选择要查看的电台。";
     const resetTitle = document.getElementById('radio-reset-title');
-    if (resetTitle) resetTitle.textContent = select.value ? `Forget what radio learned about ${select.value}` : 'Forget what radio learned';
+    if (resetTitle) resetTitle.textContent = select.value ? `忘记电台学到了什么${select.value}` : "忘记电台学过的内容";
     const resetButton = document.getElementById('radio-reset');
     if (resetButton) resetButton.disabled = users.length === 0;
     const learning = data.learning;
@@ -7847,26 +7857,26 @@ async function loadRadioStatus() {
     const refreshError = learning?.lastRefreshError && learning.lastRefreshError !== carried ? learning.lastRefreshError : '';
     const refreshWords = refreshError ? peopleText(refreshError) : false;
     const refreshFailed = !refreshError ? ''
-      : refreshWords ? `Last refresh failed: ${refreshWords}`
-      : 'The last refresh failed. Octo tries again on its own.';
-    const stateMessage = !data.enabled ? 'Radio is off. Stations and their history are kept.'
-      : lastFmKeyState === 'refused' ? 'Last.fm refused the saved key, so stations use your other radio sources.'
-      : !learning ? 'Waiting for the first song played to the end.'
-      : learning.needed > 0 ? `${learning.plays} songs played to the end · ${learning.needed} more before Your Radio.`
-      : learning.refreshing ? 'Refreshing now. The last good songs stay playable.'
-      : refreshFailed || `${learning.plays} songs played to the end.`;
+      : refreshWords ? `上次刷新失败：${refreshWords}`
+      : "上次刷新失败。 Octo 自行再次尝试。";
+    const stateMessage = !data.enabled ? "电台已关闭。电台及其历史记录均被保留。"
+      : lastFmKeyState === 'refused' ? "Last.fm 拒绝了保存的密钥，因此电台会使用其他来源。"
+      : !learning ? "等待第一首歌播放到结束。"
+      : learning.needed > 0 ? `${learning.plays} 首歌曲已播放到最后 · ${learning.needed} 首歌曲在你的电台之前播放。`
+      : learning.refreshing ? "现在神清气爽。最后的好听歌曲仍然可以播放。"
+      : refreshFailed || `${learning.plays}歌曲播放至最后。`;
     // A no-break space keeps the number and its unit on one line.
     const carriedLine = carried
-      ? `<p class="radio-carried-note">${escapeHtml(`${carried}. Octo tries again every ${learning.carriedRetryMinutes} minutes.`)}</p>`
+      ? `<p class="radio-carried-note">${escapeHtml(`${carried}。 Octo 每 ${learning.carriedRetryMinutes} 分钟重试一次。`)}</p>`
       : '';
     output.innerHTML = `<p class="radio-state-copy">${escapeHtml(stateMessage)}</p>` + carriedLine + ((data.stations || []).length
-      ? `<div class="radio-station-grid">${data.stations.map(station => `<article class="radio-station-item"><div><strong>${escapeHtml(station.name)}</strong><span>${escapeHtml(station.kind)} · ${station.trackCount} songs</span></div><p>${(station.preview || []).map(track => `${escapeHtml(track.title)} by ${escapeHtml(track.artist)}`).join(' · ') || 'No songs to show yet.'}</p></article>`).join('')}</div>`
-      : '<div class="radio-empty">No stations yet. They appear as Octo learns what is played.</div>');
+      ? `<div class="radio-station-grid">${data.stations.map(station => `<article class="radio-station-item"><div><strong>${escapeHtml(station.name)}</strong><span>${escapeHtml(station.kind)}·${station.trackCount}歌曲</span></div><p>${(station.preview || []).map(track => `${escapeHtml(track.title)} by ${escapeHtml(track.artist)}`).join(' · ') || "还没有可以显示的歌曲。"}</p></article>`).join('')}</div>`
+      : "<div class=\"radio-empty\">尚无电台。它们在 Octo 学习演奏的内容时出现。</div>");
   } catch (error) { output.textContent = failureWords(error, RADIO_READ_WORDS); }
 }
 
-const RADIO_READ_WORDS = "Octo couldn't read the radio stations. Try again in a moment.";
-const RADIO_FORGET_WORDS = "Couldn't forget it. Try again in a moment.";
+const RADIO_READ_WORDS = "Octo 无法读取电台。稍后再试一次。";
+const RADIO_FORGET_WORDS = "无法忘记它。稍后再试一次。";
 
 // Whether the saved Last.fm key works, as the radio answer says it: 'ok', 'missing' (no key),
 // 'refused' (a key Last.fm does not accept), or null while that is not known.
@@ -7882,11 +7892,11 @@ function keyStateFrom(answer) {
 }
 
 function keyLineHtml(state) {
-  const page = '<button type="button" class="link-button" data-open-tab="lastfm">Last.fm page</button>';
-  if (state === 'ok') return "On: Last.fm's suggestions join the blend.";
-  if (state === 'missing') return `Off: no Last.fm key. Add one on the ${page}; a key needs Last.fm Pro.`;
-  if (state === 'refused') return `Off: Last.fm refused the saved key. Check it on the ${page}.`;
-  return 'Used while a Last.fm key works.';
+  const page = "<button type=\"button\" class=\"link-button\" data-open-tab=\"lastfm\">Last.fm页</button>";
+  if (state === 'ok') return "开启：Last.fm 的建议会加入混音电台。";
+  if (state === 'missing') return `关闭：无 Last.fm 键。在${page}上加一；一键需要 Last.fm Pro。`;
+  if (state === 'refused') return `关：Last.fm 拒绝保存的密钥。在${page}上检查一下。`;
+  return "当 Last.fm 键起作用时使用。";
 }
 
 // The Radio sources line that depends on the key.
@@ -7917,9 +7927,9 @@ function renderNewShareMirror() {
   if (!line) return;
   const share = Math.round(Number(currentSettings?.GeneratedPlaylists?.NewShare) || 0);
   const lead = share > 0
-    ? `Also keeps ${share}% for library songs new to the listener.`
-    : 'Songs new to the listener: none set aside.';
-  const set = '<button type="button" class="link-button" data-open-tab="mixes/mix-new-share">Set on Mixes</button>, What goes in.';
+    ? `还保留 ${share}% 库歌曲对听众来说是新的。`
+    : "对于听众来说新的歌曲：没有一个被搁置。";
+  const set = "<button type=\"button\" class=\"link-button\" data-open-tab=\"mixes/mix-new-share\">设置混音电台</button>查看详情。";
   const extra = peopleText(radioNotes.discovery);
   line.innerHTML = `${lead} ${set}${extra ? ` ${escapeHtml(extra)}` : ''}`;
   line.hidden = false;
@@ -7939,7 +7949,7 @@ async function loadRadioKeyState() {
 }
 document.getElementById('radio-user')?.addEventListener('change', loadRadioStatus);
 document.getElementById('radio-reset')?.addEventListener('click', async event => {
-  const user = document.getElementById('radio-user')?.value; if (!user || !(await askConfirm(`Forget what radio learned about ${user}?`, 'Downloaded music is not removed.', 'Forget', true))) return;
+  const user = document.getElementById('radio-user')?.value; if (!user || !(await askConfirm(`忘记了哪些电台了解了 ${user}？`, "下载的音乐不会被删除。", '忘记', true))) return;
   const button = event.currentTarget;
   button.disabled = true;
   try {
@@ -7953,15 +7963,15 @@ document.getElementById('radio-reset')?.addEventListener('click', async event =>
 // Last.fm account: check the API key and shared secret with Last.fm
 // ────────────────────────────────────────────────────────────────
 const LFM_KEY_TEXT = {
-  ok: ['ok', 'Last.fm knows this key.'],
-  invalid: ['bad', "Last.fm doesn't know this key. Copy the API key from your app's page on Last.fm."],
-  unreachable: ['warn', "Couldn't reach Last.fm to check this key."],
+  ok: ['ok', "Last.fm 知道这个键。"],
+  invalid: ['bad', "Last.fm 不知道这个密钥。从 Last.fm 上的应用程序页面复制 API 密钥。"],
+  unreachable: ['warn', "无法到达 Last.fm 来检查此密钥。"],
 };
 const LFM_SECRET_TEXT = {
-  ok: ['ok', 'Matches this key. Scrobbling is ready.'],
-  invalid: ['bad', "This isn't the shared secret of that API key. Copy both from the same app on Last.fm."],
-  'same-as-key': ['bad', 'This is the API key again. The shared secret is the other value, on the line under it.'],
-  missing: ['warn', 'Add it to scrobble. Radio uses the key alone.'],
+  ok: ['ok', "密钥匹配。可以开始记录播放。"],
+  invalid: ['bad', "这不是该 API 密钥的共享密钥。请从 Last.fm 上的同一个应用复制这两个值。"],
+  'same-as-key': ['bad', "这又是 API 密钥。共享密钥是另一个值，位于下一行。"],
+  missing: ['warn', "请将其添加到 Last.fm 播放记录。电台只使用这个密钥。"],
 };
 
 function showLastFmCheck(id, entry) {
@@ -7986,7 +7996,7 @@ async function checkLastFmAccount(apiKey, apiSecret) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ apiKey, apiSecret }),
   });
-  if (!r.ok) throw await failure(r, "Last.fm didn't answer. Try again in a moment.");
+  if (!r.ok) throw await failure(r, "Last.fm没有回答。稍后再试一次。");
   return r.json();
 }
 
@@ -8007,7 +8017,7 @@ async function lastFmAccountMaySave(form) {
   try { check = await checkLastFmAccount(key, secret); } catch { return true; }
   renderLastFmCheck(check);
   if (check.key === 'invalid' || ['invalid', 'same-as-key'].includes(check.secret)) {
-    toast('Nothing saved. Last.fm did not accept these; see the note under each field.', 'error');
+    toast("什么也没保存。 Last.fm不接受这些；请参阅每个字段下的注释。", 'error');
     return false;
   }
   return true;
@@ -8027,9 +8037,9 @@ let lfmLastUsers = [];
 
 function lfmAgo(iso) {
   const seconds = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
-  if (seconds < 90) return 'just now';
-  if (seconds < 3600) return `${Math.round(seconds / 60)} min ago`;
-  if (seconds < 86400) return `${Math.round(seconds / 3600)} h ago`;
+  if (seconds < 90) return "刚才";
+  if (seconds < 3600) return `${Math.round(seconds / 60)} 分钟前`;
+  if (seconds < 86400) return `${Math.round(seconds / 3600)} 小时前`;
   return new Date(iso).toLocaleDateString();
 }
 
@@ -8039,19 +8049,19 @@ async function loadLastFmScrobbling() {
   if (!list || !state) return;
   try {
     const r = await api('/api/admin/lastfm/scrobble', { cache: 'no-store' });
-    if (!r.ok) throw await failure(r, "Couldn't load the listeners. Try again in a moment.");
+    if (!r.ok) throw await failure(r, "无法加载听众。稍后再试一次。");
     const d = await r.json();
     const ready = d.hasApiKey && d.hasApiSecret;
     state.hidden = d.available && ready && d.enabled;
     state.className = `lfm-scrobble-state notice ${ready ? '' : 'notice-warn'}`;
-    state.textContent = !d.available ? 'Last.fm scrobbling is not available in this build.'
-      : !d.hasApiKey ? 'Save a Last.fm API key and shared secret above to connect listeners.'
-      : !d.hasApiSecret ? 'Save the shared secret above to connect listeners. Last.fm needs it to take plays from Octo.'
-      : 'Scrobbling is switched off. Connected listeners stay connected.';
+    state.textContent = !d.available ? "Last.fm 记录功能在此版本中不可用。"
+      : !d.hasApiKey ? "保存上面的 Last.fm API 密钥和共享密钥后才能连接听众。"
+      : !d.hasApiSecret ? "保存上面的共享密钥以连接听众。Last.fm 需要它来接收来自 Octo 的播放记录。"
+      : "记录播放已关闭。已连接的听众仍保持连接。";
     const users = d.users || [];
     lfmLastUsers = users;
     list.innerHTML = users.length ? users.map(u => lfmRow(u, ready)).join('')
-      : '<div class="radio-empty">Listeners appear here once they have used Octo. You can also connect one by name below.</div>';
+      : "<div class=\"radio-empty\">听众一旦使用了Octo就会出现在这里。你还可以通过下面的名称连接之一。</div>";
     const add = document.getElementById('lfm-scrobble-add');
     if (add) add.disabled = !ready;
     // Keep waiting on every Connect the server still holds, and stop for the rest.
@@ -8059,7 +8069,7 @@ async function loadLastFmScrobbling() {
     for (const u of users) if (waiting.has(u.user.toLowerCase())) lfmWatch(u.user);
     for (const key of [...lfmPolls.keys()]) if (!waiting.has(key)) lfmStopWatching(key);
   } catch (e) {
-    list.innerHTML = `<div class="radio-empty">${escapeHtml(failureWords(e, "Couldn't load the listeners. Try again in a moment."))}</div>`;
+    list.innerHTML = `<div class="radio-empty">${escapeHtml(failureWords(e, "无法加载听众。稍后再试一次。"))}</div>`;
   }
 }
 
@@ -8070,19 +8080,19 @@ function lfmRow(u, ready) {
   let actions;
   if (u.connected) {
     const sent = u.lastSent
-      ? `<span class="set-info-d">Last sent: ${escapeHtml(u.lastSent.title)} by ${escapeHtml(u.lastSent.artist)}, ${lfmAgo(u.lastSent.playedAtUtc)}.</span>`
+      ? `<span class="set-info-d">最后发送：${escapeHtml(u.lastSent.title)}，作者：${escapeHtml(u.lastSent.artist)}，${lfmAgo(u.lastSent.playedAtUtc)}。</span>`
       : '';
-    detail = `<span class="set-info-d lfm-state"><span class="status-dot ok"></span><span>Connected as <strong>${escapeHtml(u.lastFmUser || 'a Last.fm account')}</strong>.</span></span>${sent}`;
-    actions = `<button class="btn btn-ghost" type="button" data-lfm-action="disconnect" data-user="${name}">Disconnect</button>`;
+    detail = `<span class="set-info-d lfm-state"><span class="status-dot ok"></span><span>连接为<strong>${escapeHtml(u.lastFmUser || "Last.fm账户")}</strong>.</span></span>${sent}`;
+    actions = `<button class="btn btn-ghost" type="button" data-lfm-action="disconnect" data-user="${name}">断开连接</button>`;
   } else if (waiting) {
-    detail = `<span class="set-info-d lfm-state"><span class="status-dot pending"></span><span>Waiting for Last.fm. Allow access in the tab that opened; this updates by itself.</span></span>
-      <span class="set-info-d lfm-hint">Signed in to Last.fm as someone else? Sign in as ${name} there first, or copy the link and send it to them.</span>`;
-    actions = `<a class="btn btn-primary" href="${escapeHtml(u.approvalUrl)}" target="lastfm-${name}" rel="noopener">Open Last.fm</a>
-      <button class="btn btn-ghost" type="button" data-lfm-action="copy" data-user="${name}">Copy link</button>
-      <button class="btn btn-ghost" type="button" data-lfm-action="cancel" data-user="${name}">Cancel</button>`;
+    detail = `<span class="set-info-d lfm-state"><span class="status-dot pending"></span><span>等待Last.fm。允许在打开的选项卡中进行访问；这会自行更新。</span></span>
+<span class="set-info-d lfm-hint">以其他人身份登录到 Last.fm？首先以 ${name} 身份登录，或复制链接并将其发送给他们。</span>`;
+    actions = `<a class="btn btn-primary" href="${escapeHtml(u.approvalUrl)}" target="lastfm-${name}" rel="noopener">打开Last.fm</a>
+<button class="btn btn-ghost" type="button" data-lfm-action="copy" data-user="${name}">复制链接</button>
+<button class="btn btn-ghost" type="button" data-lfm-action="cancel" data-user="${name}">取消</button>`;
   } else {
-    detail = '<span class="set-info-d">Not connected.</span>';
-    actions = `<button class="btn" type="button" data-lfm-action="connect" data-user="${name}" ${ready ? '' : 'disabled title="Save the API key and shared secret first"'}>Connect</button>`;
+    detail = "<span class=\"set-info-d\">未连接。</span>";
+    actions = `<button class="btn" type="button" data-lfm-action="connect" data-user="${name}" ${ready ? '' : 'disabled title="请先保存 API 密钥和共享密钥"'}>连接</button>`;
   }
   const notice = u.notice ? `<span class="set-info-d lfm-user-notice">${escapeHtml(u.notice)}</span>` : '';
   return `<div class="set-row lfm-user"><div class="set-info"><span class="set-info-t">${name}</span>${detail}${notice}</div><div class="set-ctrl lfm-actions">${actions}</div></div>`;
@@ -8115,9 +8125,9 @@ async function lfmTryFinish(user) {
     lfmTabs.delete(key);
     if (r.ok) {
       try { tab?.close(); } catch { /* not ours to close any more */ }
-      toast(`${user} is connected to Last.fm as ${d.lastFmUser || 'their account'}.`, 'ok');
+      toast(`${user} 作为 ${d.lastFmUser || "他们的账户"} 连接到 Last.fm。`, 'ok');
     } else {
-      toast(d.error || `Connecting ${user} failed.`, 'error');
+      toast(d.error || `连接 ${user} 失败。`, 'error');
     }
     await loadLastFmScrobbling();
   } catch {
@@ -8133,19 +8143,19 @@ async function lastFmScrobbleAction(action, user, button) {
   if (action === 'copy') {
     const url = lfmLastUsers.find(u => u.user.toLowerCase() === key)?.approvalUrl;
     if (!url) return;
-    try { await navigator.clipboard.writeText(url); toast('Link copied. It works for an hour.', 'ok'); }
-    catch { await askDialog({ title: 'Copy this link', message: 'It works for an hour.', confirm: 'Done', cancel: null, input: { value: url, readOnly: true } }); }
+    try { await navigator.clipboard.writeText(url); toast("链接已复制。有效期一小时。", 'ok'); }
+    catch { await askDialog({ title: "复制此链接", message: "有效期一小时。", confirm: '完成', cancel: null, input: { value: url, readOnly: true } }); }
     return;
   }
   if (action === 'disconnect'
-      && !(await askConfirm(`Stop scrobbling outside plays for “${user}”?`, 'Their Last.fm history is untouched.', 'Stop scrobbling', true))) return;
+      && !(await askConfirm(`停止为“${user}”记录 Octo 播放之外的播放吗？`, "他们的 Last.fm 历史不受影响。", "停止记录", true))) return;
   // The tab has to open inside the click or the browser blocks it; Last.fm's page goes into it
   // once Octo has the link.
   let tab = null;
   if (action === 'connect') {
     tab = window.open('', `lastfm-${user}`);
     try {
-      tab?.document.write('<title>Last.fm</title><p style="font:15px system-ui;padding:32px;color:#555">Opening Last.fm…</p>');
+      tab?.document.write("<title>Last.fm</title><p style=\"font:15px system-ui;padding:32px;color:#555\">打开 Last.fm…</p>");
     } catch { /* already showing Last.fm */ }
   }
   if (button) button.disabled = true;
@@ -8153,7 +8163,7 @@ async function lastFmScrobbleAction(action, user, button) {
     const r = await api(`/api/admin/lastfm/scrobble/${action}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ user }),
     });
-    if (!r.ok) throw await failure(r, "Last.fm didn't answer. Try again in a moment.");
+    if (!r.ok) throw await failure(r, "Last.fm没有回答。稍后再试一次。");
     const d = await r.json().catch(() => ({}));
     if (action === 'connect') {
       if (tab && !tab.closed) {
@@ -8162,7 +8172,7 @@ async function lastFmScrobbleAction(action, user, button) {
         tab.location.href = d.url;
         lfmTabs.set(key, tab);
       } else {
-        toast('Your browser kept the Last.fm tab from opening. Use Open Last.fm.', 'error');
+        toast("你的浏览器无法打开 Last.fm 选项卡。使用打开Last.fm。", 'error');
       }
       lfmWatch(user);
     } else if (action === 'cancel') {
@@ -8175,7 +8185,7 @@ async function lastFmScrobbleAction(action, user, button) {
     await loadLastFmScrobbling();
   } catch (e) {
     try { tab?.close(); } catch { /* ignore */ }
-    toast(failureWords(e, "Last.fm didn't answer. Try again in a moment."), 'error');
+    toast(failureWords(e, "Last.fm没有回答。稍后再试一次。"), 'error');
   } finally {
     if (button) button.disabled = false;
   }
@@ -8202,15 +8212,15 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) lfmC
 // ────────────────────────────────────────────────────────────────
 // ListenBrainz: the main token, a token for each listener, and the radio reach
 // ────────────────────────────────────────────────────────────────
-const LB_CHECK_WORDS = "Couldn't check the token. Try again in a moment.";
+const LB_CHECK_WORDS = "无法检查令牌。稍后再试一次。";
 // Names of the people who have used Octo, from the last read of the listeners.
 let lbListeners = [];
 
 // A check's answer as [kind, words], kind being what `lfm-check-` styles: ok, bad or warn.
 function lbCheckLine(answer) {
-  if (!answer?.configured) return ['warn', 'No token saved or typed.'];
-  if (answer.valid) return ['ok', answer.userName ? `Valid, for ${answer.userName}.` : 'Valid token.'];
-  return ['bad', peopleText(answer.detail) || "This token wasn't accepted."];
+  if (!answer?.configured) return ['warn', "没有保存或输入令牌。"];
+  if (answer.valid) return ['ok', answer.userName ? `对于 ${answer.userName} 有效。` : "有效令牌。"];
+  return ['bad', peopleText(answer.detail) || "该令牌未被接受。"];
 }
 
 function showLbCheck(el, entry) {
@@ -8252,9 +8262,9 @@ function lbServerElement(name, url) {
     const open = document.createElement('button');
     open.type = 'button';
     open.className = 'link-btn';
-    open.textContent = 'Use another server';
+    open.textContent = "使用另一台服务器";
     open.dataset.lbElsewhere = name;
-    open.setAttribute('aria-label', `Use another server for ${name}`);
+    open.setAttribute('aria-label', `使用另一台服务器 ${name}`);
     holder.append(open);
     return holder;
   }
@@ -8269,10 +8279,10 @@ function lbAddressInput(name, url) {
   input.inputMode = 'url';
   input.autocomplete = 'off';
   input.spellcheck = false;
-  input.placeholder = 'Server address, blank for ListenBrainz';
+  input.placeholder = "服务器地址，ListenBrainz 为空";
   input.value = url;
   input.dataset.lbUrl = name;
-  input.setAttribute('aria-label', `Server address for ${name}, blank for ListenBrainz`);
+  input.setAttribute('aria-label', `${name} 为服务器地址，ListenBrainz 为空白`);
   return input;
 }
 
@@ -8300,11 +8310,11 @@ function lbRowElement(name, value, url) {
   input.autocomplete = 'new-password';
   input.value = value || '';
   input.dataset.lbUser = name;
-  input.setAttribute('aria-label', `ListenBrainz token for ${name}`);
+  input.setAttribute('aria-label', `ListenBrainz ${name} 的令牌`);
   const check = document.createElement('button');
   check.type = 'button';
   check.className = 'btn';
-  check.textContent = 'Check';
+  check.textContent = '检查';
   check.dataset.lbCheck = name;
   check.disabled = !input.value;
   ctrl.append(input, check);
@@ -8360,7 +8370,7 @@ function applyListenBrainzTroubles(status) {
   if (!status || typeof status !== 'object') return;
   const troubles = status.troubles && typeof status.troubles === 'object' ? status.troubles : {};
   const byLower = new Map(Object.entries(troubles).map(([user, info]) => [user.toLowerCase(), info]));
-  const entryFor = info => [info.status === 429 ? 'warn' : 'bad', peopleText(info.message) || 'ListenBrainz had trouble with recent plays.'];
+  const entryFor = info => [info.status === 429 ? 'warn' : 'bad', peopleText(info.message) || "ListenBrainz 最近记录播放时遇到问题。"];
   lbRows().forEach(row => {
     const info = byLower.get(String(row.dataset.lbRow || '').toLowerCase());
     const line = row.querySelector('.lfm-check');
@@ -8424,8 +8434,8 @@ function syncLbReach() {
   const select = document.querySelector('select[name="RadioSources.ListenBrainzRadioMode"]');
   const saved = currentSettings?.ListenBrainz;
   holdControl(select, !saved?.Token || Boolean(saved.Url), saved?.Url
-    ? 'Needs a main token from ListenBrainz itself. Yours is from another server.'
-    : 'Needs the main ListenBrainz token, on the ListenBrainz page.');
+    ? "需要 ListenBrainz 本身的主要令牌。你的是另一台服务器的。"
+    : "需要 ListenBrainz 页面上的主 ListenBrainz 令牌。");
 }
 
 document.getElementById('lb-token-check-main')?.addEventListener('click', event => {
@@ -8463,7 +8473,7 @@ document.getElementById('lb-token-new-user')?.addEventListener('keydown', event 
 // Notifications: send a test through every configured transport
 // ────────────────────────────────────────────────────────────────
 // ── Notifications
-const NOTIFY_TEST_FAILED = "Couldn't send the test. Try again in a moment.";
+const NOTIFY_TEST_FAILED = "无法发送测试。稍后再试一次。";
 
 // The Notifications page on load: the Family alert rows follow Family, and the sign-in fold opens
 // when a token is saved.
@@ -8485,7 +8495,7 @@ function drawNotifyTest(answer, unsaved) {
     const state = item.ok ? 'ok' : item.configured === false ? 'off' : 'bad';
     parts.push(`<div class="dot-line"><span class="status-dot ${state}" aria-hidden="true"></span><div class="dot-line-body"><div class="set-info-d">${esc(item.words || '')}</div></div></div>`);
   });
-  if (unsaved && results.some(item => item.ok)) parts.push('<div class="set-info-d">This tested what you typed. Save to keep it.</div>');
+  if (unsaved && results.some(item => item.ok)) parts.push("<div class=\"set-info-d\">这测试了你输入的内容。保存以保留它。</div>");
   out.innerHTML = parts.join('');
   if (row) row.hidden = parts.length === 0;
 }
@@ -8556,9 +8566,9 @@ async function refreshLibraryStatus() {
     const libs = s.libraries || [];
     if (pick && pickRow && libs.length > 1) {
       markCleanIfWasClean(pick.closest('form'), () => {
-        pick.innerHTML = [`<option value="">First library Navidrome reports</option>`]
+        pick.innerHTML = [`<option value="">第一个曲库Navidrome报告</option>`]
           .concat(libs.map(l => {
-            const label = `${l.name || l.folder}${l.visible ? '' : ' (not visible to Octo)'}`;
+            const label = `${l.name || l.folder}${l.visible ? '' : " （Octo不可见）"}`;
             return `<option value="${esc(l.folder)}">${esc(label)}</option>`;
           })).join('');
         pick.value = s.pinnedLibraryPath || '';
@@ -8575,7 +8585,7 @@ async function refreshLibraryStatus() {
 ready.then(refreshLibraryStatus);
 
 // ── Library folder
-const BROWSE_FAILED = "Couldn't list the folders. Try again in a moment.";
+const BROWSE_FAILED = "无法列出文件夹。稍后再试一次。";
 
 // The dotted lines under "Where songs go", from the answer of /api/admin/library-status.
 function libraryStatusLines(status) {
@@ -8585,29 +8595,29 @@ function libraryStatusLines(status) {
   if (status.serverMode === 'octo') {
     const folder = `<code>${esc(status.effectiveDownloadPath || '(unset)')}</code>`;
     if (!status.visibleToOcto) {
-      return line('bad', `Octo can't find your music folder, ${folder}.`,
-        `<div class="set-info-more">In Docker, give Octo's container a folder at this path. Or pick another one below.</div>`);
+      return line('bad', `Octo 找不到你的音乐文件夹，${folder}。`,
+        `<div class="set-info-more">在 Docker 中，在此路径上为 Octo 的容器提供一个文件夹。或者选择下面的另一个。</div>`);
     }
-    return line('ok', `Octo plays the music in ${folder}.`)
+    return line('ok', `Octo 播放 ${folder} 中的音乐。`)
       + (status.writable
-        ? line('ok', 'New songs are saved there too.')
-        : line('bad', `Octo can't write to ${folder}, so new songs can't be saved.`));
+        ? line('ok', "新歌曲也保存在那里。")
+        : line('bad', `Octo 无法写入 ${folder}，因此无法保存新歌曲。`));
   }
   const navidromeFolder = `<code>${esc(status.navidromeReports || '')}</code>`;
   if (status.navidromeReports && status.visibleToOcto) {
-    lines.push(line('ok', `Navidrome keeps your music in ${navidromeFolder}. Octo can see it.`));
+    lines.push(line('ok', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Octo可以看到。`));
   } else if (status.navidromeReports) {
-    lines.push(line('bad', `Navidrome keeps your music in ${navidromeFolder}. Octo can't see it.`,
-      `<div class="set-info-more" id="library-unseen-more">In Docker, give Octo's container the same folder at the same path. Or choose A folder I choose below.</div>`));
+    lines.push(line('bad', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Octo看不到。`,
+      `<div class="set-info-more" id="library-unseen-more">在 Docker 中，为 Octo 的容器提供相同路径下的相同文件夹。或者选择我在下面选择的文件夹。</div>`));
   } else if (status.autoDetect) {
-    lines.push(line('pending', 'Waiting for Navidrome to say where its music is.'));
+    lines.push(line('pending', "等待Navidrome说出它的音乐在哪里。"));
   }
   const saving = `<code>${esc(status.effectiveDownloadPath || '(unset)')}</code>`;
   lines.push(status.writable
-    ? line('ok', `New songs are saved to ${saving}.`)
-    : line('bad', `Octo can't write to ${saving}.`));
+    ? line('ok', `新歌曲将保存到 ${saving}。`)
+    : line('bad', `Octo 无法写入 ${saving}。`));
   if (!status.rescanAuthenticated) {
-    lines.push(line('warn', 'Navidrome may not notice new songs until Octo has an admin account. <button type="button" class="link-button" data-open-tab="subsonic/navidrome-admin">Add one on Music server</button>'));
+    lines.push(line('warn', "在 Octo 拥有管理员账户之前，Navidrome 可能不会注意到新歌曲。 <button type=\"button\" class=\"link-button\" data-open-tab=\"subsonic/navidrome-admin\">在音乐服务器上添加一个</button>"));
   }
   return lines.join('');
 }
@@ -8701,7 +8711,7 @@ function askCredentialsOnce() {
     };
     const onSubmit = () => {
       if (!user.value.trim() || !pass.value) {
-        err.textContent = 'Both a username and a password are required.';
+        err.textContent = "需要用户名和密码。";
         return;
       }
       close({ username: user.value.trim(), password: pass.value });
@@ -8746,14 +8756,14 @@ function setCrashesBadge(count) {
   const n = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
   crashesBadge.className = n ? 'sidebar-nav-badge neutral' : 'sidebar-nav-badge';
   crashesBadge.textContent = n ? String(n) : '';
-  if (n) crashesBadge.setAttribute('aria-label', `${n} new crash${n === 1 ? '' : 'es'}`);
+  if (n) crashesBadge.setAttribute('aria-label', `${n}新崩溃${n === 1 ? '' : 'es'}`);
   else crashesBadge.removeAttribute('aria-label');
   // Status says it too, with the way to them, since Crashes & logs sits low in the sidebar.
   const line = document.getElementById('status-crashes');
   const words = document.getElementById('status-crashes-words');
   if (line && words) {
     line.hidden = !n;
-    words.textContent = n ? `${n} new crash report${n === 1 ? '' : 's'} since you last looked.` : '';
+    words.textContent = n ? `自你上次查看以来的${n}新的崩溃报告${n === 1 ? '' : 's'}。` : '';
   }
 }
 
@@ -8827,7 +8837,7 @@ document.getElementById('crashes-refresh')?.addEventListener('click', () => cras
 // A destructive question opens on Cancel and colours its button red. Resolves true or false, or,
 // with a typed answer, the text entered or null. `mustEqual` keeps the button off until it matches.
 // A `link` ({ href, label }, https only) swaps OK for a real link that opens in a new tab and closes the box.
-function askDialog({ title, message = '', confirm = 'OK', cancel = 'Cancel', danger = false, input = null, link = null }) {
+function askDialog({ title, message = '', confirm = '确定', cancel = '取消', danger = false, input = null, link = null }) {
   const modal = document.getElementById('ask-modal');
   if (!modal) return Promise.resolve(input && !input.readOnly ? null : false);
   const byId = id => document.getElementById(id);
@@ -8919,7 +8929,7 @@ let browseAuthPending = null;
 
 async function browseAuthenticateOnce() {
   const creds = await askCredentials();
-  if (!creds) return { ok: false, words: 'Sign-in canceled. This needs a Navidrome admin account.' };
+  if (!creds) return { ok: false, words: "登录已取消。这需要一个 Navidrome 管理员账户。" };
   const r = await api('/api/admin/browse/auth', {
     method: 'POST',
     credentials: 'same-origin',
@@ -8927,7 +8937,7 @@ async function browseAuthenticateOnce() {
     body: JSON.stringify(creds),
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) return { ok: false, words: serverWords(data, "Couldn't sign in. Try again in a moment.") };
+  if (!r.ok) return { ok: false, words: serverWords(data, "无法登录。请稍后再试。") };
   showSignedIn(data.user);
   return { ok: true, words: '' };   // the session is now in the cookie the response set, kept for this browser
 }
@@ -8948,10 +8958,10 @@ async function browseAuthenticate(result) {
 function needsAdminCard(holder, retry, words = '') {
   if (!holder) return;
   holder.innerHTML = `<div class="notice notice-warn needs-admin" role="status">
-      <p>This needs your Navidrome admin account.${signedInWithCode ? ' You are signed in with the recovery code, which is not enough here.' : ''}</p>
-      ${words ? `<p class="needs-admin-words">${esc(words)}</p>` : ''}
-      <button type="button" class="btn btn-sm" data-needs-admin>Sign in with Navidrome</button>
-    </div>`;
+ <p>这需要你的Navidrome管理员账户。${signedInWithCode ? " 你已使用恢复代码登录，但这在这里还不够。" : ''}</p>
+${words ? `<p class="needs-admin-words">${esc(words)}</p>` : ''}
+<button type="button" class="btn btn-sm" data-needs-admin>登录Navidrome</button>
+</div>`;
   holder.querySelector('[data-needs-admin]').addEventListener('click', async () => {
     const scratch = document.createElement('div');
     if (await browseAuthenticate(scratch)) { retry(); return; }
@@ -8972,7 +8982,7 @@ function showSignedIn(user, recovery = false) {
   if (!line) return;
   line.hidden = !user;
   document.getElementById('signed-in-user').textContent =
-    !user ? '' : recovery ? 'Signed in with the recovery code' : `Signed in as ${user}`;
+    !user ? '' : recovery ? "使用恢复代码登录" : `登录身份为 ${user}`;
   const everywhere = document.getElementById('sign-out-everywhere');
   if (everywhere) everywhere.hidden = !user || recovery;
   const navidrome = document.getElementById('sign-in-navidrome');
@@ -8998,7 +9008,7 @@ document.getElementById('sign-out')?.addEventListener('click', async () => {
 });
 
 document.getElementById('sign-out-everywhere')?.addEventListener('click', async () => {
-  if (!await askConfirm('Sign out everywhere?', 'Every browser and script signed in as you has to sign in again.', 'Sign out everywhere', true)) return;
+  if (!await askConfirm("到处注销？", "每个浏览器和脚本都已登录，因为你必须再次登录。", "到处注销", true)) return;
   await api('/api/admin/browse/signout?everywhere=true', { method: 'POST' });
   location.reload();
 });
@@ -9006,7 +9016,7 @@ document.getElementById('sign-out-everywhere')?.addEventListener('click', async 
 function renderBrowse(data, result, input) {
   const rows = [];
   if (data.parent) {
-    rows.push(`<button type="button" class="btn btn-ghost detect-pick browse-nav" data-path="${esc(data.parent)}">.. <span class="detect-tag">up</span></button>`);
+    rows.push(`<button type="button" class="btn btn-ghost detect-pick browse-nav" data-path="${esc(data.parent)}">..<span class="detect-tag">向上</span></button>`);
   }
   for (const e of data.entries || []) {
     rows.push(`<button type="button" class="btn btn-ghost detect-pick browse-nav" data-path="${esc(e.path)}">${esc(e.name)}<span class="detect-tag">${e.writable ? 'writable' : 'read-only'}</span></button>`);
@@ -9015,18 +9025,18 @@ function renderBrowse(data, result, input) {
   // loose files under a few album folders otherwise renders as almost empty,
   // because only directories are listed.
   const tracks = data.audioFiles > 0
-    ? ` <span class="detect-tag">${data.audioFiles.toLocaleString()} audio ${data.audioFiles === 1 ? 'file' : 'files'} here</span>`
-    : (data.path && !data.entries?.length ? ' <span class="detect-tag">empty</span>' : '');
+    ? ` <span class="detect-tag">${data.audioFiles.toLocaleString()} 音频 ${data.audioFiles === 1 ? 'file' : 'files'} 这里</span>`
+    : (data.path && !data.entries?.length ? " <span class=\"detect-tag\">空</span>" : '');
   const here = data.path
-    ? `<code>${esc(data.path)}</code>${tracks} ${data.writable ? '' : '<strong>(Octo cannot write here)</strong>'}`
+    ? `<code>${esc(data.path)}</code>${tracks}${data.writable ? '' : "<strong>(Octo这里不能写)</strong>"}`
     : 'Drives';
   const note = data.containerised
-    ? '<div class="detect-tag">Octo runs in a container, so this is what it can see. The host\'s own drives show only if they are mounted.</div>'
+    ? "<div class=\"detect-tag\">Octo 在容器中运行，因此这是它可以看到的内容。主机自己的驱动器仅在安装后才会显示。</div>"
     : '';
   const useBtn = data.path && data.exists
-    ? `<button type="button" class="btn" id="browse-use" data-path="${esc(data.path)}">Use this folder</button>`
+    ? `<button type="button" class="btn" id="browse-use" data-path="${esc(data.path)}">使用此文件夹</button>`
     : '';
-  const truncated = data.truncated ? '<div class="detect-tag">Showing the first 1000 folders.</div>' : '';
+  const truncated = data.truncated ? "<div class=\"detect-tag\">显示前 1000 个文件夹。</div>" : '';
 
   result.innerHTML = `${here}${note}<div class="detect-list">${rows.join('')}</div>${truncated}<div style="margin-top:8px">${useBtn}</div>`;
 
@@ -9035,7 +9045,7 @@ function renderBrowse(data, result, input) {
   document.getElementById('browse-use')?.addEventListener('click', () => {
     input.value = data.path;
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    result.innerHTML = `Set to <code>${esc(data.path)}</code>. Save, then restart Octo to apply.`;
+    result.innerHTML = `设置为 <code>${esc(data.path)}</code>。保存，然后重新启动Octo即可应用。`;
   });
 }
 
@@ -9067,9 +9077,9 @@ document.getElementById('btn-browse-path')?.addEventListener('click', () => {
 // Music server: what access Octo has, Test connection, and the reverse proxy fold
 // ────────────────────────────────────────────────────────────────
 // ── Music server
-const NAVIDROME_TEST_FAILED = "Couldn't test the connection. Try again in a moment.";
-const DETECT_FAILED = "Couldn't look for servers. Type Navidrome's address instead.";
-const DETECT_NONE = "No server found. Octo in Docker often can't see your network. If Navidrome runs in Octo's docker-compose, type http://navidrome:4533. Otherwise type its network address, such as http://192.168.1.10:4533.";
+const NAVIDROME_TEST_FAILED = "无法测试连接。稍后再试一次。";
+const DETECT_FAILED = "无法寻找服务器。请输入 Navidrome 的地址。";
+const DETECT_NONE = "未找到服务器。 Docker 中的 Octo 经常看不到你的网络。如果 Navidrome 在 Octo 的 docker-compose 中运行，则输入 http://navidrome:4533. 否则输入其网络地址，例如 http://192.168.1.10:4533.";
 const DEFAULT_TRUSTED_PROXIES = ['127.0.0.0/8', '::1/128'];
 
 // The last answer of /api/admin/library-status, kept for the line under the admin account.
@@ -9085,16 +9095,16 @@ function renderNavidromeAdminLine() {
   let words;
   if (libraryFacts.isNavidrome === false) {
     state = 'bad';
-    words = "The server at this address doesn't say it's Navidrome. Music can still play, but none of its accounts can open this dashboard, only the recovery code.";
+    words = "该地址的服务器没有说它是Navidrome。音乐仍然可以播放，但其账户都无法打开此仪表板，只能打开恢复代码。";
   } else if (libraryFacts.rescanAuthenticated && user) {
     state = 'ok';
-    words = `Octo has admin access as ${user}.`;
+    words = `Octo 具有 ${user} 的管理员访问权限。`;
   } else if (libraryFacts.rescanAuthenticated) {
     state = 'warn';
-    words = 'Octo has admin access now, from your sign-in. Save an account here so it keeps it after a restart.';
+    words = "Octo 现在通过你的登录获得管理员访问权限。在此处保存账户，以便在重新启动后保留该账户。";
   } else {
     state = 'bad';
-    words = 'Octo has no admin access yet, so Navidrome may not notice new songs.';
+    words = "Octo 尚无管理员权限，因此 Navidrome 可能不会注意到新歌曲。";
   }
   line.querySelector('.status-dot').className = `status-dot ${state}`;
   line.querySelector('.dot-line-body').textContent = words;
@@ -9152,7 +9162,7 @@ detectBtn?.addEventListener('click', async () => {
   const label = detectBtn.querySelector('span') ?? detectBtn;
   const original = label.textContent;
   label.textContent = 'Scanning…';
-  if (result) { result.hidden = false; result.textContent = 'Scanning the local network…'; }
+  if (result) { result.hidden = false; result.textContent = "正在扫描本地网络..."; }
   try {
     const r = await api('/api/admin/discover-servers', { cache: 'no-store' });
     if (!r.ok) throw await failure(r, DETECT_FAILED);
@@ -9164,17 +9174,17 @@ detectBtn?.addEventListener('click', async () => {
       urlInput.value = servers[0].url;
       urlInput.dispatchEvent(new Event('input', { bubbles: true }));
       if (result) result.innerHTML =
-        `Found <strong>${esc(servers[0].type || 'Subsonic')}</strong> ${esc(servers[0].serverVersion || '')} at <code>${esc(servers[0].url)}</code>, filled in above. Save to apply.`;
+        `在<code>${esc(servers[0].url)}</code>找到<strong>${esc(servers[0].type || 'Subsonic')}</strong>${esc(servers[0].serverVersion || '')}，在上面填写。保存即可申请。`;
     } else {
       const rows = servers.map(s =>
         `<button type="button" class="btn btn-ghost detect-pick" data-url="${esc(s.url)}">${esc(s.url)} <span class="detect-tag">${esc(s.type || 'subsonic')} ${esc(s.serverVersion || '')}</span></button>`).join('');
-      if (result) result.innerHTML = `Found ${servers.length} servers. Pick one:<div class="detect-list">${rows}</div>`;
+      if (result) result.innerHTML = `找到 ${servers.length} 服务器。选择一项：<div class="detect-list">${rows}</div>`;
       result.querySelectorAll('.detect-pick').forEach(b =>
         b.addEventListener('click', () => {
           urlInput.value = b.dataset.url;
           urlInput.dispatchEvent(new Event('input', { bubbles: true }));
           result.querySelectorAll('.detect-pick').forEach(other => other.classList.toggle('is-picked', other === b));
-          note(result.querySelector('.detect-list'), 'Filled in above. Save to apply.');
+          note(result.querySelector('.detect-list'), "上面已经填了。保存即可申请。");
         }));
     }
   } catch (e) {
@@ -9196,23 +9206,23 @@ function relTime(iso) {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return '';
   const s = Math.max(0, (Date.now() - t) / 1000);
-  if (s < 60) return 'just now';
-  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
-  if (s < 604800) return `${Math.floor(s / 86400)}d ago`;
+  if (s < 60) return "刚才";
+  if (s < 3600) return `${Math.floor(s / 60)}分钟前`;
+  if (s < 86400) return `${Math.floor(s / 3600)}小时前`;
+  if (s < 604800) return `${Math.floor(s / 86400)}天前`;
   return new Date(t).toLocaleDateString();
 }
 function fmtSize(bytes) {
   if (!bytes) return '';
   const mb = bytes / 1048576;
-  return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+  return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} 知识库`;
 }
 // Hearted downloads still running, or failed in the last three hours. Finished ones are left to
 // the log below, which gets them the moment they land. Polled while the pane is open and
 // something is still moving, and not otherwise.
 const ACQ_LABELS = {
   queued: 'Queued', searching: 'Searching', downloading: 'Downloading',
-  verifying: 'Checking', importing: 'Adding to library', failed: 'Failed',
+  verifying: 'Checking', importing: "添加到库", failed: 'Failed',
 };
 let acqTimer = null;
 let acqMoving = new Set();
@@ -9286,16 +9296,16 @@ async function loadAcquisitions() {
       : a.waitsAside
         ? 'Kept'
         : a.state === 'downloading' && pct !== null
-          ? `Downloading ${pct}%`
+          ? `正在下载 ${pct}%`
           : a.state === 'queued' && a.ahead > 0
-            ? `Queued, ${a.ahead} ahead`
+            ? `已排队，${a.ahead} 领先`
             : (ACQ_LABELS[a.state] || a.state);
     const askers = Array.isArray(a.requestedBy) ? a.requestedBy.filter(Boolean) : [];
     const size = fmtSize(a.bytesTotal);
     const sub = [
       a.artist ? escapeHtml(a.artist) : '',
       a.source ? escapeHtml(a.source) : '',
-      askers.length ? `asked by <span class="dl-asker">${escapeHtml(askers.join(', '))}</span>` : '',
+      askers.length ? `<span class="dl-asker">${escapeHtml(askers.join(', '))}</span> 询问` : '',
       escapeHtml(relTime(a.startedAt)),
       size,
     ].filter(Boolean).join(' · ');
@@ -9343,10 +9353,10 @@ function fetchedRow(d) {
   const askers = Array.isArray(d.requestedBy) ? d.requestedBy.filter(Boolean) : [];
   const who = askers.length
     ? `<span class="dl-asker">${escapeHtml(askers.join(', '))}</span>`
-    : d.nameHidden ? '<span class="dl-asker dl-asker-hidden">Hidden</span>' : '';
-  const by = [d.artist, d.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ');
-  const saved = `<div class="dl-saved">Saved at <bdi>${escapeHtml(d.path)}</bdi></div>`;
-  const more = `<details class="dl-tagging"><summary>${d.tagging ? 'How it was tagged' : 'Where it was saved'}</summary>${saved}${d.tagging ? renderTagReport(d.tagging) : ''}</details>`;
+    : d.nameHidden ? "<span class=\"dl-asker dl-asker-hidden\">隐藏</span>" : '';
+  const by = [d.artist, d.album].filter(Boolean).map(escapeHtml).join(" <span class=\"dl-dash\">·</span> ");
+  const saved = `<div class="dl-saved">保存在<bdi>${escapeHtml(d.path)}</bdi></div>`;
+  const more = `<details class="dl-tagging"><summary>${d.tagging ? "它是如何被标记的" : "保存在哪里"}</summary>${saved}${d.tagging ? renderTagReport(d.tagging) : ''}</details>`;
   return `<div class="dl-item">
     ${art}
     <div class="dl-main">
@@ -9367,7 +9377,7 @@ async function loadFetched({ withAcquisitions = true } = {}) {
   // The filter's words are read here, so Refresh, the activity refresh and opening the page all
   // keep the filter; an empty one lists the newest.
   const q = (document.getElementById('fetched-q')?.value || '').trim();
-  const words = q ? "Couldn't search the fetched songs. Try again in a moment." : "Couldn't load the fetched songs. Try Refresh.";
+  const words = q ? "无法搜索获取的歌曲。稍后再试一次。" : "无法加载获取的歌曲。尝试刷新。";
   const token = ++fetchedToken;
   try {
     const r = await api(q ? `/api/admin/downloads?q=${encodeURIComponent(q)}` : '/api/admin/downloads', { cache: 'no-store' });
@@ -9378,7 +9388,7 @@ async function loadFetched({ withAcquisitions = true } = {}) {
     if (items.length) {
       list.innerHTML = items.map(fetchedRow).join('');
     } else if (q) {
-      list.innerHTML = stateBlock('empty', 'No fetched song matches. Only songs Octo downloaded are listed, and only the newest 500 are kept.');
+      list.innerHTML = stateBlock('empty', "没有获取匹配的歌曲。仅列出下载的歌曲Octo，并且仅保留最新的 500 首。");
     } else {
       list.dataset.empty = 'true';
       list.innerHTML = fetchedEmptyBlock();
@@ -9402,9 +9412,9 @@ let fetchedSetupMissing = null;
 function fetchedEmptyBlock() {
   const missing = lastStatus?.setup?.summary?.missing;
   const setup = missing > 0
-    ? ' Setup isn\'t finished yet. <button type="button" class="link-button" data-open-tab="status">See Status</button>'
+    ? " 设置尚未完成。 <button type=\"button\" class=\"link-button\" data-open-tab=\"status\">查看状态</button>"
     : '';
-  const words = 'Nothing fetched yet. Heart a song Octo found for you in your music app, and it shows up here once it is in your library.';
+  const words = "还没有获取到任何歌曲。在音乐应用中给 Octo 为你找到的一首歌加红心，等它进入你的曲库后，就会显示在这里。";
   return `<div class="state state-empty">${icon('i-circle-dashed')}<span>${escapeHtml(words)}${setup}</span></div>`;
 }
 
@@ -9504,7 +9514,7 @@ function renderLatestFetched(lights = false) {
   art.hidden = false;
   art.onerror = () => { art.onerror = null; art.src = NO_ART; };
   art.src = song.cover ? `${song.cover}&size=504` : NO_ART;
-  document.getElementById('latest-kicker').textContent = song === ambientSongs[0] ? 'Latest fetched' : 'Coloring the dashboard';
+  document.getElementById('latest-kicker').textContent = song === ambientSongs[0] ? "最新获取的" : "为仪表板着色";
   document.getElementById('latest-title').textContent = song.title;
   document.getElementById('latest-sub').textContent = [song.artist, song.album].filter(Boolean).join(' · ');
   const chips = [
@@ -9518,7 +9528,7 @@ function renderLatestFetched(lights = false) {
   const covers = document.getElementById('latest-covers');
   covers.innerHTML = ambientSongs.map((s, i) => {
     const on = s === song;
-    const label = `Color the dashboard from ${s.title}${s.colors ? '' : ' (no color in this cover)'}`;
+    const label = `从 ${s.title}${s.colors ? '' : " （本封面无颜色）"} 为仪表板着色`;
     const img = s.cover
       ? `<img src="${escapeHtml(s.cover)}" alt="" loading="lazy" onerror="this.remove()">`
       : '';
@@ -9565,7 +9575,7 @@ function ensureKeepDaysChoice(days) {
   if (![...select.options].some(option => Number(option.value) === n)) {
     const option = document.createElement('option');
     option.value = String(n);
-    option.textContent = `${n} days`;
+    option.textContent = `${n} 天`;
     const after = [...select.options].find(o => Number(o.value) > n);
     select.insertBefore(option, after || null);
   }
@@ -9574,7 +9584,7 @@ function ensureKeepDaysChoice(days) {
 // card (so it is not left showing off, and is marked changed only for the person's other edit),
 // and reads the page again. Answers true, or the words to show when it did not work.
 async function turnOnListeningRecording() {
-  const words = "Couldn't turn on recording. Use the Record listening switch below.";
+  const words = "无法开启录音。使用下面的录音监听开关。";
   try {
     const r = await api('/api/admin/settings', {
       method: 'POST',
@@ -9631,21 +9641,21 @@ function showListening(on) {
       const query = `range=${days}${user ? `&user=${encodeURIComponent(user)}` : ''}`;
       const r = await api(`/api/admin/listening?${query}`, { cache: 'no-store' });
       const data = await r.json().catch(() => null);
-      return { ok: r.ok, status: r.status, data, error: serverWords(data ?? {}, "Couldn't load listening. Try again in a moment.") };
+      return { ok: r.ok, status: r.status, data, error: serverWords(data ?? {}, "无法加载收听。稍后再试一次。") };
     },
   });
 }
 
 document.getElementById('listening-clear')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Clear listening history?', 'Every play on record is removed, for everyone, and the Listening pages start over.', 'Clear history', true))) return;
+  if (!(await askConfirm("清除播放历史？", "所有人的播放记录都会被删除，收听页面会重新开始。", "清除历史记录", true))) return;
   try {
     const r = await api('/api/admin/listening/clear', { method: 'POST' });
-    if (!r.ok) throw await failure(r, "Couldn't clear the history. Try again in a moment.");
+    if (!r.ok) throw await failure(r, "无法清除历史记录。稍后再试一次。");
     const data = await r.json().catch(() => ({}));
-    toast(data.cleared === 1 ? 'Cleared 1 play' : `Cleared ${data.cleared ?? 0} plays`);
+    toast(data.cleared === 1 ? "已清除 1 次播放" : `已清除 ${data.cleared ?? 0} 次播放`);
     listeningPage?.reload();
   } catch (e) {
-    toast(failureWords(e, "Couldn't clear the history. Try again in a moment."), 'err');
+    toast(failureWords(e, "无法清除历史记录。稍后再试一次。"), 'err');
   }
 });
 
@@ -9657,35 +9667,35 @@ function renderTagReport(report) {
   if (!report) return '';
   const confidence = String(report.confidence || 'None');
   const badge = { Strong: 'good', Medium: 'state', Ambiguous: 'warn', Low: 'warn', None: 'mp3' }[confidence] || 'mp3';
-  const distance = typeof report.distance === 'number' ? ` · distance ${report.distance.toFixed(3)}` : '';
+  const distance = typeof report.distance === 'number' ? ` ·距离${report.distance.toFixed(3)}` : '';
   const chosen = report.releaseTitle
-    ? `<strong>${escapeHtml(report.releaseTitle)}</strong>${report.releaseDate ? ' (' + escapeHtml(report.releaseDate) + ')' : ''} from ${escapeHtml(report.source || '?')}`
-    : 'No release was chosen; the tags came from the catalog and the file as before.';
-  const rehearsed = report.rehearsed ? '<span class="dl-badge warn">rehearsal</span>' : '';
+    ? `<strong>${escapeHtml(report.releaseTitle)}</strong>${report.releaseDate ? ' (' + escapeHtml(report.releaseDate) + ')' : ''} 来自 ${escapeHtml(report.source || '?')}`
+    : "没有选择发布；标签像以前一样来自目录和文件。";
+  const rehearsed = report.rehearsed ? "<span class=\"dl-badge warn\">排练</span>" : '';
 
   const candidates = (report.candidates || []).map(c => `<div class="config-row tag-candidate">
-      <div><span class="key">${escapeHtml(c.source)}</span> ${escapeHtml(c.title)}<div class="tag-sub">${escapeHtml(c.album || '')}${c.type ? ' · ' + escapeHtml(c.type) : ''}${c.date ? ' · ' + escapeHtml(c.date) : ''}</div></div>
-      <div class="value">${Number(c.distance).toFixed(3)}<div class="tag-sub">${escapeHtml((c.biggestPenalties || []).join(', ') || 'nothing against it')}</div></div>
-    </div>`).join('');
+<div><span class="key">${escapeHtml(c.source)}</span> ${escapeHtml(c.title)}<div class="tag-sub">${escapeHtml(c.album || '')}${c.type ? ' · ' + escapeHtml(c.type) : ''}${c.date ? ' · ' + escapeHtml(c.date) : ''}</div></div>
+ <div class="value">${Number(c.distance).toFixed(3)}<div class="tag-sub">${escapeHtml((c.biggestPenalties || []).join(', ') || "没有什么反对的")}</div></div>
+</div>`).join('');
 
   const fields = Object.entries(report.fields || {}).map(([name, f]) => `<div class="config-row">
-      <div class="key">${escapeHtml(name)}</div>
-      <div class="value">${escapeHtml(f?.value ?? '')}<span class="tag-sub"> from ${escapeHtml(f?.source || '?')}</span></div>
-    </div>`).join('');
+ <div class="key">${escapeHtml(name)}</div>
+ <div class="value">${escapeHtml(f?.value ?? '')}<span class="tag-sub"> 来自${escapeHtml(f?.source || '?')}</span></div>
+</div>`).join('');
 
   const notes = (report.notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('');
   const stages = Object.entries(report.stageSeconds || {}).map(([k, v]) => `${escapeHtml(k)} ${Number(v).toFixed(1)}s`).join(' · ');
   const loudness = typeof report.integratedLufs === 'number'
-    ? `${report.integratedLufs.toFixed(1)} LUFS, peak ${Number(report.truePeakDbfs ?? 0).toFixed(1)} dBTP`
-    : 'not measured';
+    ? `${report.integratedLufs.toFixed(1)} LUFS，峰值 ${Number(report.truePeakDbfs ?? 0).toFixed(1)} dBTP`
+    : "未测量";
 
   return `<div class="tag-report">
-    <div class="tag-report-head"><span class="dl-badge ${badge}">${escapeHtml(confidence)}</span>${rehearsed}<span>${chosen}${distance}</span></div>
-    ${candidates ? `<div class="tag-report-title">Candidates</div><div class="config-table">${candidates}</div>` : ''}
-    ${fields ? `<div class="tag-report-title">Fields</div><div class="config-table">${fields}</div>` : ''}
-    ${notes ? `<ul class="tag-report-notes">${notes}</ul>` : ''}
-    <div class="tag-sub">${stages ? stages + ' · ' : ''}loudness ${escapeHtml(loudness)}${report.detailsPrefetchHit ? ' · release details prefetched' : ''}</div>
-  </div>`;
+ <div class="tag-report-head"><span class="dl-badge ${badge}">${escapeHtml(confidence)}</span>${rehearsed}<span>${chosen}${distance}</span></div>
+${candidates ? `<div class="tag-report-title">候选人</div><div class="config-table">${candidates}</div>` : ''}
+ ${fields ? `<div class="tag-report-title">字段</div><div class="config-table">${fields}</div>` : ''}
+ ${notes ? `<ul class="tag-report-notes">${notes}</ul>` : ''}
+ <div class="tag-sub">${stages ? stages + ' · ' : ''}响度${escapeHtml(loudness)}${report.detailsPrefetchHit ? " · 预取发布详细信息" : ''}</div>
+</div>`;
 }
 
 // "Try it on a song": the whole identification on a library file or on a name, never written.
@@ -9700,12 +9710,12 @@ document.getElementById('tags-preview-run')?.addEventListener('click', async () 
     album: document.getElementById('tags-preview-album')?.value.trim() || null,
   };
   if (!body.path && !(body.artist && body.title)) { // error-words: request field
-    status.textContent = 'Give a path inside the music folder, or an artist and a title.';
+    status.textContent = "给出音乐文件夹内的路径，或艺人和标题。";
     status.hidden = false;
     return;
   }
   button.disabled = true;
-  status.textContent = 'Asking the fingerprint service, the catalog and the music database…';
+  status.textContent = "询问指纹服务、目录和音乐数据库……";
   status.hidden = false;
   out.hidden = true;
   try {
@@ -9714,13 +9724,13 @@ document.getElementById('tags-preview-run')?.addEventListener('click', async () 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
-    if (!r.ok) throw await failure(r, "Couldn't try it. Check the path or the name, then try again.");
+    if (!r.ok) throw await failure(r, "无法尝试。检查路径或名称，然后重试。");
     const result = await r.json().catch(() => ({}));
     out.innerHTML = renderTagReport(result);
     out.hidden = false;
     status.hidden = true;
   } catch (e) {
-    status.textContent = failureWords(e, "Couldn't try it. Check the path or the name, then try again.");
+    status.textContent = failureWords(e, "无法尝试。检查路径或名称，然后重试。");
   } finally {
     button.disabled = false;
   }
@@ -9740,7 +9750,7 @@ async function parityFetch(path, options = {}, holder = null, { ask = true } = {
   return response;
 }
 const parityJson = body => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-const PARITY_FALLBACK = "Octo couldn't do that. Try again in a moment.";
+const PARITY_FALLBACK = "Octo 无法做到这一点。稍后再试一次。";
 async function parityError(response, fallback = PARITY_FALLBACK) {
   return failureWords(await failure(response, fallback), fallback);
 }
@@ -9776,20 +9786,20 @@ function dlogClock(iso) {
 // One copy on a log line: its quality, size, length and peer, and Octo's verdict on it.
 function dlogCopy(c) {
   const facts = [c.quality || (c.format || '').toUpperCase(), fmtSize(c.size), parityLength(c.length),
-    c.peer ? `from ${c.peer}` : '', typeof c.queueLength === 'number' && c.queueLength > 0 ? `${c.queueLength} in their queue` : '',
-    c.freeSlot === true ? 'free slot' : ''].filter(Boolean);
+    c.peer ? `来自 ${c.peer}` : '', typeof c.queueLength === 'number' && c.queueLength > 0 ? `${c.queueLength} 在他们的队列中` : '',
+    c.freeSlot === true ? "空闲槽位" : ''].filter(Boolean);
   const verdict = typeof c.rank === 'number'
-    ? `<span class="dl-badge good">${c.rank === 1 ? "Octo's first choice" : `Choice ${c.rank}`}</span>`
+    ? `<span class="dl-badge good">${c.rank === 1 ? "Octo的首选" : `选择${c.rank}`}</span>`
     : '';
   return `<div class="dlog-copy">
-    <div class="dlog-copy-head">${verdict}<span class="dlog-copy-facts">${escapeHtml(facts.join(' · '))}</span></div>
-    ${c.file ? `<div class="dl-path" title="${escapeHtml(c.file)}"><bdi>${escapeHtml(c.file)}</bdi></div>` : ''}
-    ${c.note ? `<div class="dlog-copy-note">${escapeHtml(c.note)}</div>` : ''}
-  </div>`;
+<div class="dlog-copy-head">${verdict}<span class="dlog-copy-facts">${escapeHtml(facts.join(' · '))}</span></div>
+${c.file ? `<div class="dl-path" title="${escapeHtml(c.file)}"><bdi>${escapeHtml(c.file)}</bdi></div>` : ''}
+ ${c.note ? `<div class="dlog-copy-note">${escapeHtml(c.note)}</div>` : ''}
+</div>`;
 }
 
 function renderDlog(events) {
-  if (!events?.length) return stateBlock('empty', 'Nothing logged yet.');
+  if (!events?.length) return stateBlock('empty', "尚未记录任何内容。");
   return `<ol class="dlog">${events.map(line => {
     const kind = DLOG_GLYPH[line.kind] ? line.kind : 'note';
     const copies = Array.isArray(line.candidate) ? line.candidate : [];
@@ -9797,7 +9807,7 @@ function renderDlog(events) {
     const many = copies.length > 3;
     const list = copies.length
       ? (many
-        ? `<details class="dlog-more"><summary>${copies.length} copies</summary><div class="dlog-copies">${copies.map(dlogCopy).join('')}</div></details>`
+        ? `<details class="dlog-more"><summary>${copies.length}份</summary><div class="dlog-copies">${copies.map(dlogCopy).join('')}</div></details>`
         : `<div class="dlog-copies">${copies.map(dlogCopy).join('')}</div>`)
       : '';
     return `<li class="dlog-line k-${kind}">
@@ -9805,18 +9815,18 @@ function renderDlog(events) {
       <div class="dlog-body">
         <div class="dlog-head"><span class="dlog-text">${escapeHtml(line.text)}</span><time class="dlog-time" datetime="${escapeHtml(line.at)}">${escapeHtml(dlogClock(line.at))}</time></div>
         ${line.detail ? `<div class="dlog-detail">${escapeHtml(line.detail)}</div>` : ''}
-        ${heard.length ? `<div class="dlog-detail">Also heard: ${escapeHtml(heard.map(h => `${h.artist} - ${h.title}, ${h.score}% sure`).join('; '))}</div>` : ''}
+        ${heard.length ? `<div class="dlog-detail">还听过：${escapeHtml(heard.map(h => `${h.artist} - ${h.title}, ${h.score}% 确定`).join('; '))}</div>` : ''}
         ${list}
       </div>
     </li>`;
   }).join('')}</ol>`;
 }
 
-const DLOG_NONE = 'Octo did not keep a log for this download. It saves each download\'s log from this version on, and lets the oldest ones go once they fill their room.';
+const DLOG_NONE = "Octo 没有保留此下载的日志。它会保存从此版本开始的每个下载日志，空间用满后就让最旧的日志消失。";
 
 // What a log answer draws, cached so a list that redraws every few seconds keeps it in place.
 function dlogBody(entry) {
-  if (!entry) return stateBlock('loading', 'Reading the log…');
+  if (!entry) return stateBlock('loading', "正在阅读日志...");
   if (entry.error) return stateBlock('error', entry.error);
   if (entry.kept === 'none') return stateBlock('empty', DLOG_NONE);
   return renderDlog(entry.events);
@@ -9830,11 +9840,11 @@ async function dlogLoad(cacheKey, key, at, holder) {
     const query = new URLSearchParams({ key });
     if (at) query.set('at', at);
     const response = await parityFetch(`/api/admin/downloads/log?${query}`, {}, holder);
-    if (!response.ok) throw await failure(response, "Couldn't read the download log. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法读取下载日志。稍后再试一次。");
     const body = await response.json();
     dlog.cache.set(cacheKey, { kept: body.kept, events: body.event || [] });
   } catch (error) {
-    dlog.cache.set(cacheKey, { error: failureWords(error, "Couldn't read the download log. Try again in a moment.") });
+    dlog.cache.set(cacheKey, { error: failureWords(error, "无法读取下载日志。稍后再试一次。") });
   } finally {
     dlog.loading.delete(cacheKey);
   }
@@ -9853,15 +9863,15 @@ function acqActions(a) {
   const album = a.kind === 'album' || a.heldTracks != null;
   const inProgress = Boolean(a.state && a.state !== 'done' && a.state !== 'failed');
   const cancelling = typeof acqCancelling !== 'undefined' && acqCancelling.has(a.key);
-  const cancelLabel = cancelling ? 'Cancelling…' : (a.removable ? 'Cancel download' : 'Cancel');
+  const cancelLabel = cancelling ? '取消中…' : (a.removable ? "取消下载" : '取消');
   const cancel = inProgress ? `
-    <button type="button" class="btn btn-ghost btn-sm btn-danger${cancelling ? ' is-busy' : ''}" data-acq-cancel="${escapeHtml(a.key)}" data-focus-id="cancel:${escapeHtml(a.key)}" aria-disabled="${cancelling ? 'true' : 'false'}" aria-busy="${cancelling ? 'true' : 'false'}"${a.removable ? ' aria-label="Cancel download for everyone"' : ''}>${icon(cancelling ? 'i-circle-notch' : 'i-x-circle')}<span>${cancelLabel}</span></button>` : '';
+    <button type="button" class="btn btn-ghost btn-sm btn-danger${cancelling ? ' is-busy' : ''}" data-acq-cancel="${escapeHtml(a.key)}" data-focus-id="cancel:${escapeHtml(a.key)}" aria-disabled="${cancelling ? 'true' : 'false'}" aria-busy="${cancelling ? 'true' : 'false'}"${a.removable ? ' aria-label="取消所有人的下载"' : ''}>${icon(cancelling ? 'i-circle-notch' : 'i-x-circle')}<span>${cancelLabel}</span></button>` : '';
   const find = album ? '' : `
-    <button type="button" class="btn btn-ghost btn-sm" data-find-id="${escapeHtml(a.key)}" data-find-title="${escapeHtml(a.title || '')}" data-find-artist="${escapeHtml(a.artist || '')}" data-focus-id="find:${escapeHtml(a.key)}">${icon('i-magnifying-glass')}<span>Find songs</span></button>`;
+ <button type="button" class="btn btn-ghost btn-sm" data-find-id="${escapeHtml(a.key)}" data-find-title="${escapeHtml(a.title || '')}" data-find-artist="${escapeHtml(a.artist || '')}" data-focus-id="find:${escapeHtml(a.key)}">${icon('i-magnifying-glass')}<span>查找歌曲</span></button>`;
   return `<div class="acq-actions">
-    <button type="button" class="btn btn-ghost btn-sm" data-dlog-toggle="${escapeHtml(a.key)}" aria-expanded="${open}" data-focus-id="log:${escapeHtml(a.key)}">${icon(open ? 'i-caret-down' : 'i-caret-right')}<span>Log${a.logLines ? ` (${a.logLines})` : ''}</span></button>${find}${cancel}
-    ${acqHeldMenus(a)}
-  </div>`;
+<button type="button" class="btn btn-ghost btn-sm" data-dlog-toggle="${escapeHtml(a.key)}" aria-expanded="${open}" data-focus-id="log:${escapeHtml(a.key)}">${icon(open ? 'i-caret-down' : 'i-caret-right')}<span>日志${a.logLines ? ` (${a.logLines})` : ''}</span></button>${find}${cancel}
+ ${acqHeldMenus(a)}
+</div>`;
 }
 function acqLog(a) {
   if (!dlogIsOpen(a.key)) return '';
@@ -9905,8 +9915,8 @@ document.getElementById('acq-list')?.addEventListener('click', event => {
 // action the apps' keepAcquisitionAnyway runs, for that token. What the menu shows is kept here,
 // so the list's redraw every few seconds leaves an open menu as it was.
 const ACQ_MENUS = {
-  keep: { people: 'keepers', path: '/api/admin/acquisitions/keep', caption: 'Whose copy to keep', none: 'Nothing is waiting to be kept', doing: 'Keeping', done: 'Kept' },
-  remove: { people: 'removers', path: '/api/admin/acquisitions/remove', caption: 'Whose download to remove', none: 'Nothing to remove', doing: 'Removing', done: 'Removed' },
+  keep: { people: 'keepers', path: '/api/admin/acquisitions/keep', caption: "保留谁的副本", none: "没有什么等待被保留", doing: 'Keeping', done: 'Kept' },
+  remove: { people: 'removers', path: '/api/admin/acquisitions/remove', caption: "要删除谁的下载", none: "没有什么可删除的", doing: 'Removing', done: 'Removed' },
 };
 // The rows of the list on screen, by key, so a card's Remove question can name what it removes.
 const acqRows = new Map();
@@ -9919,7 +9929,7 @@ const acqCancelling = new Set();
 
 // A menu's person in a sentence: "you" when they are the admin signed in, else their label.
 const acqIsViewer = label => Boolean(label && signedInAs) && label.toLowerCase() === signedInAs.toLowerCase();
-const acqFor = label => (acqIsViewer(label) ? 'you' : label || 'this person');
+const acqFor = label => (acqIsViewer(label) ? 'you' : label || "这个人");
 // What a row is called: an album's row by its album.
 const acqName = row => (row.kind === 'album' ? row.album || row.title : row.title || row.album) || '';
 
@@ -9957,7 +9967,7 @@ function acqFitWrap() {
 }
 
 function acqKeepLabel(a) {
-  return a.heldTracks >= 2 ? 'Keep these anyway' : 'Keep anyway';
+  return a.heldTracks >= 2 ? "无论如何保留这些" : "无论如何都要保留";
 }
 
 // Whether a row draws its holder menu (Keep anyway): someone waiting in its holds may keep it. The
@@ -9972,7 +9982,7 @@ function acqOffersRemove(a) {
 function acqHeldMenus(a) {
   return [
     acqOffersKeep(a) ? acqMenuMarkup(a.key, 'keep', acqKeepLabel(a)) : '',
-    acqOffersRemove(a) ? acqMenuMarkup(a.key, 'remove', 'Remove') : '',
+    acqOffersRemove(a) ? acqMenuMarkup(a.key, 'remove', '移除') : '',
   ].join('');
 }
 
@@ -9983,12 +9993,12 @@ function acqRemoveWords(a, label) {
   const row = a || {};
   const held = Number(row.heldTracks) || 0;
   if (row.kind === 'album' && held > 0) {
-    const stay = `songs already in ${acqIsViewer(label) ? 'your' : 'their'} library stay.`;
+    const stay = `歌曲已在 ${acqIsViewer(label) ? 'your' : 'their'} 库中保留。`;
     return held > 1
-      ? `The ${held} songs of ${acqName(row)} that wait are deleted; ${stay}`
-      : `The song of ${acqName(row)} that waits is deleted; ${stay}`;
+      ? `${acqName(row)}等待的${held}歌曲被删除； ${stay}`
+      : `等待的${acqName(row)}歌曲被删除； ${stay}`;
   }
-  return `Octo stops getting ${acqName(row)} for ${acqFor(label)}.`;
+  return `Octo 停止获取 ${acqFor(label)} 的 ${acqName(row)}。`;
 }
 
 function acqMenuMarkup(key, kind, label) {
@@ -10004,7 +10014,7 @@ function acqMenuBody(key, kind) {
   const menu = ACQ_MENUS[kind];
   const id = acqMenuId(kind, key);
   const people = acqMenu.people.get(key);
-  if (!people) return stateBlock('loading', 'Reading who is waiting…');
+  if (!people) return stateBlock('loading', "读着谁在等待……");
   if (people.error) return stateBlock('error', people.error);
   const holders = (Array.isArray(people[menu.people]) ? people[menu.people] : [])
     .filter(holder => holder && holder.token);
@@ -10012,11 +10022,11 @@ function acqMenuBody(key, kind) {
   const busy = acqMenu.busy.has(id);
   // While one runs, the caption's line says so, so nothing under it moves.
   const caption = busy
-    ? `<div class="acq-menu-caption acq-busy" role="status">${icon('i-circle-notch')}<span>${escapeHtml(`${menu.doing} for ${acqFor(acqMenu.busy.get(id))}…`)}</span></div>`
+    ? `<div class="acq-menu-caption acq-busy" role="status">${icon('i-circle-notch')}<span>${escapeHtml(`${menu.doing} ${acqFor(acqMenu.busy.get(id))}…`)}</span></div>`
     : `<div class="acq-menu-caption">${escapeHtml(menu.caption)}</div>`;
   const list = holders.length
     ? `${caption}
-      <div class="acq-menu-people">${holders.map(holder => `<button type="button" class="btn btn-ghost btn-sm" data-acq-act="${kind}" data-acq-key="${escapeHtml(key)}" data-acq-token="${escapeHtml(holder.token)}" data-acq-label="${escapeHtml(holder.label || '')}" data-focus-id="${escapeHtml(`${id}|${holder.token}`)}"${busy ? ' disabled' : ''}>${escapeHtml(holder.label || '')}</button>`).join('')}</div>`
+<div class="acq-menu-people">${holders.map(holder => `<button type="button" class="btn btn-ghost btn-sm" data-acq-act="${kind}" data-acq-key="${escapeHtml(key)}" data-acq-token="${escapeHtml(holder.token)}" data-acq-label="${escapeHtml(holder.label || '')}" data-focus-id="${escapeHtml(`${id}|${holder.token}`)}"${busy ? ' disabled' : ''}>${escapeHtml(holder.label || '')}</button>`).join('')}</div>`
     : stateBlock('empty', menu.none);
   return `${list}${error ? `<div class="acq-error acq-refused" role="alert">${icon('i-x-circle-fill')}<span>${escapeHtml(error)}</span></div>` : ''}`;
 }
@@ -10037,10 +10047,10 @@ async function acqMenuLoad(key, holder) {
   let people;
   try {
     const response = await parityFetch(`/api/admin/acquisitions/holders?key=${encodeURIComponent(key)}`, {}, holder);
-    if (!response.ok) throw await failure(response, "Couldn't read who is waiting. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法读取谁在等待。稍后再试一次。");
     people = await response.json();
   } catch (error) {
-    people = { error: failureWords(error, "Couldn't read who is waiting. Try again in a moment.") };
+    people = { error: failureWords(error, "无法读取谁在等待。稍后再试一次。") };
   }
   acqMenu.reading.delete(key);
   acqMenu.people.set(key, people);
@@ -10077,8 +10087,8 @@ async function acqMenuAct(button) {
   const row = acqRows.get(key) || {};
   // Remove takes a heart back, so it asks first, naming the person it acts for.
   if (kind === 'remove') {
-    const title = acqIsViewer(label) ? 'Remove your download?' : `Remove this download for ${acqFor(label)}?`;
-    if (!(await askConfirm(title, acqRemoveWords(row, label), 'Remove', true))) {
+    const title = acqIsViewer(label) ? "删除你的下载内容？" : `删除 ${acqFor(label)} 的此下载吗？`;
+    if (!(await askConfirm(title, acqRemoveWords(row, label), '移除', true))) {
       if (typeof acqDrawOwed !== 'undefined' && acqDrawOwed) {
         acqDrawOwed = false;
         setTimeout(loadAcquisitions, 0);
@@ -10094,21 +10104,21 @@ async function acqMenuAct(button) {
   let done = false;
   try {
     const response = await parityFetch(menu.path, parityJson({ key, token }), holder);
-    if (!response.ok) throw await failure(response, "Couldn't do that. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "不能那样做。稍后再试一次。");
     done = true;
     acqMenu.open.delete(id);
     acqMenu.people.delete(key);
   } catch (error) {
     // The menu still lists the person, so the refusal says whom nothing is left for.
-    const said = failureWords(error, "Couldn't do that. Try again in a moment.");
-    acqMenu.error.set(id, said === menu.none ? `Octo has nothing left to ${kind} for ${acqFor(label)}.` : said);
+    const said = failureWords(error, "不能那样做。稍后再试一次。");
+    acqMenu.error.set(id, said === menu.none ? `对于 ${acqFor(label)}，Octo 已没有剩余 ${kind}。` : said);
   } finally {
     acqMenu.busy.delete(id);
   }
   const reading = done && Object.keys(ACQ_MENUS).some(other => acqMenu.open.has(acqMenuId(other, key)))
     ? acqMenuLoad(key, holder)
     : null;
-  if (done) acqSay(`${menu.done} ${acqName(row) || 'the download'} for ${acqFor(label)}.`);
+  if (done) acqSay(`${menu.done} ${acqName(row) || "下载"} 为 ${acqFor(label)}。`);
   await loadAcquisitions();
   if (done) document.getElementById('acq-said')?.scrollIntoView({ block: 'nearest' });
   await reading;
@@ -10118,24 +10128,24 @@ async function acqMenuAct(button) {
 // impact, held copies that will be deleted, and preserves songs already in the library for albums.
 function acqCancelWords(row) {
   const r = row || {};
-  const name = acqName(r) || 'this download';
+  const name = acqName(r) || "这个下载";
   const isAlbum = r.kind === 'album' || r.heldTracks != null;
   const held = Number(r.heldTracks) || 0;
   const askers = Array.isArray(r.requestedBy) ? r.requestedBy.filter(Boolean) : [];
   const hasOthers = askers.some(who => !acqIsViewer(who));
   const scope = askers.length > 1 || (hasOthers && r.removable)
-    ? ' for everyone who asked'
+    ? "对于所有提出问题的人"
     : hasOthers && askers.length === 1
-      ? ` for ${askers[0]}`
+      ? ` 对于 ${askers[0]}`
       : r.removable
-        ? ' for everyone who asked'
+        ? "对于所有提出问题的人"
         : '';
-  const lead = `Octo stops downloading ${name}${scope} and removes it from In progress.`;
+  const lead = `Octo 停止下载 ${name}${scope} 并将其从“正在进行”中删除。`;
   if (r.keepAnyway || held > 0) {
-    return `${lead} Any waiting copies not yet kept are deleted; songs already in the library stay.`;
+    return `${lead} 任何尚未保留的等待副本都将被删除；库中已有的歌曲将保留。`;
   }
   if (isAlbum) {
-    return `${lead} Songs already in the library stay.`;
+    return `${lead} 歌曲已在库中保留。`;
   }
   return lead;
 }
@@ -10149,11 +10159,11 @@ async function acqCancel(button) {
   const key = button.dataset.acqCancel;
   if (!key || acqCancelling.has(key)) return;
   const row = acqRows.get(key) || {};
-  const name = acqName(row) || 'this download';
+  const name = acqName(row) || "这个下载";
   const body = acqCancelWords(row);
   const confirmed = typeof askDialog === 'function'
-    ? await askDialog({ title: 'Stop this download?', message: body, confirm: 'Stop download', cancel: 'Keep going', danger: true })
-    : await askConfirm('Stop this download?', body, 'Stop download', true);
+    ? await askDialog({ title: "停止此下载吗？", message: body, confirm: "停止下载", cancel: "继续前进", danger: true })
+    : await askConfirm("停止此下载吗？", body, "停止下载", true);
   if (!confirmed) {
     if (button.isConnected === false) {
       document.querySelector?.(`#acq-list [data-focus-id="cancel:${CSS.escape(key)}"]`)?.focus?.();
@@ -10169,7 +10179,7 @@ async function acqCancel(button) {
   liveBtn.setAttribute?.('aria-disabled', 'true');
   liveBtn.setAttribute?.('aria-busy', 'true');
   liveBtn.classList?.add('is-busy');
-  liveBtn.innerHTML = `${icon('i-circle-notch')}<span>Cancelling…</span>`;
+  liveBtn.innerHTML = `${icon('i-circle-notch')}<span>取消…</span>`;
   acqSay('');
   // Pass a scratch holder so browseAuthenticate never overwrites the Cancel button's own markup.
   const authHolder = document.createElement?.('div') || { textContent: '' };
@@ -10180,7 +10190,7 @@ async function acqCancel(button) {
     if (!response.ok) {
       const authNote = response.status === 401 && authHolder.textContent ? authHolder.textContent.trim() : '';
       if (authNote) errorWords = authNote;
-      else throw await failure(response, "Couldn't cancel this download. Try again in a moment.");
+      else throw await failure(response, "无法取消此下载。稍后再试一次。");
     } else {
       done = true;
       for (const kind of Object.keys(ACQ_MENUS)) acqMenu.open.delete(acqMenuId(kind, key));
@@ -10191,7 +10201,7 @@ async function acqCancel(button) {
       }
     }
   } catch (error) {
-    errorWords = failureWords(error, "Couldn't cancel this download. Try again in a moment.");
+    errorWords = failureWords(error, "无法取消此下载。稍后再试一次。");
   } finally {
     acqCancelling.delete(key);
     if (!done) {
@@ -10199,11 +10209,11 @@ async function acqCancel(button) {
       resetBtn.setAttribute?.('aria-disabled', 'false');
       resetBtn.setAttribute?.('aria-busy', 'false');
       resetBtn.classList?.remove?.('is-busy');
-      const label = row.removable ? 'Cancel download' : 'Cancel';
+      const label = row.removable ? "取消下载" : '取消';
       resetBtn.innerHTML = `${icon('i-x-circle')}<span>${label}</span>`;
     }
   }
-  if (done) acqSay(`Cancelled ${name}.`, 'ok');
+  if (done) acqSay(`已取消${name}。`, 'ok');
   else if (errorWords) acqSay(errorWords, 'error');
   await loadAcquisitions();
   if (done) {
@@ -10243,9 +10253,9 @@ function fetchedLog(d) {
   const cacheKey = `${d.key || ''}|${d.downloadedAt || ''}`;
   const open = dlog.open.has(cacheKey);
   return `<details class="dl-tagging dl-log" data-dlog-key="${escapeHtml(d.key || '')}" data-dlog-at="${escapeHtml(d.downloadedAt || '')}"${open ? ' open' : ''}>
-    <summary>Download log${d.hasLog ? '' : d.key ? '' : ' (not kept)'}</summary>
-    <div data-dlog-holder="${escapeHtml(cacheKey)}">${open ? dlogBody(dlog.cache.get(cacheKey)) : ''}</div>
-  </details>`;
+ <summary>下载日志${d.hasLog ? '' : d.key ? '' : " （未保留）"}</summary>
+<div data-dlog-holder="${escapeHtml(cacheKey)}">${open ? dlogBody(dlog.cache.get(cacheKey)) : ''}</div>
+</details>`;
 }
 function fetchedFindButton(d) {
   const title = d.title || '';
@@ -10253,7 +10263,7 @@ function fetchedFindButton(d) {
   const data = d.key
     ? `data-find-id="${escapeHtml(d.key)}"`
     : `data-find-q="${escapeHtml([d.artist, title].filter(Boolean).join(' '))}"`;
-  return `<button type="button" class="btn btn-ghost btn-icon btn-sm dl-find" ${data} data-find-title="${escapeHtml(title)}" data-find-artist="${escapeHtml(d.artist || '')}" data-find-cover="${escapeHtml(d.cover || '')}" aria-label="Find songs for ${escapeHtml(title)}" title="Find songs">${icon('i-magnifying-glass')}</button>`;
+  return `<button type="button" class="btn btn-ghost btn-icon btn-sm dl-find" ${data} data-find-title="${escapeHtml(title)}" data-find-artist="${escapeHtml(d.artist || '')}" data-find-cover="${escapeHtml(d.cover || '')}" aria-label="查找歌曲 ${escapeHtml(title)}" title="查找歌曲">${icon('i-magnifying-glass')}</button>`;
 }
 function fetchedLogToggle(event) {
   const details = event.target;
@@ -10284,7 +10294,7 @@ const findArt = (src, cls = 'dl-art') => src
 
 function lossyFindButton(row) {
   if (!row?.id) return '';
-  return ` <button type="button" class="btn btn-ghost btn-sm lossy-find" data-find-id="${esc(row.id)}" data-find-title="${esc(row.title || '')}" data-find-artist="${esc(row.artist || '')}">${icon('i-magnifying-glass')}<span>Find songs</span></button>`;
+  return ` <button type="button" class="btn btn-ghost btn-sm lossy-find" data-find-id="${esc(row.id)}" data-find-title="${esc(row.title || '')}" data-find-artist="${esc(row.artist || '')}">${icon('i-magnifying-glass')}<span>查找歌曲</span></button>`;
 }
 
 // Anywhere a row offers Find songs, it lands here.
@@ -10312,9 +10322,9 @@ async function findSearch(query, reveal = false) {
   if (!holder) return;
   if (!q) { holder.hidden = true; holder.innerHTML = ''; return; }
   holder.hidden = false;
-  holder.innerHTML = stateBlock('loading', 'Searching your library and beyond…');
+  holder.innerHTML = stateBlock('loading', "搜索你的曲库及其他地方...");
   const token = ++finder.token;
-  const words = "Couldn't search your download sources. Try again in a moment.";
+  const words = "无法搜索你的下载源。请稍后再试。";
   const [library, outside] = await Promise.all([
     parityFetch(`/api/admin/lyrics/songs?q=${encodeURIComponent(q)}`, {}, holder)
       .then(async r => {
@@ -10331,33 +10341,33 @@ async function findSearch(query, reveal = false) {
   ]);
   if (token !== finder.token) return;
   const row = (song, cover, where) => {
-    const outside = where !== 'In your library';
+    const outside = where !== "在你的曲库里";
     const hint = `data-find-title="${escapeHtml(song.title || '')}" data-find-artist="${escapeHtml(song.artist || '')}" data-find-cover="${escapeHtml(outside ? (cover || '') : '')}"`;
     // A song found online plays from a YouTube video, so it can be given another one.
     const versions = outside
       ? `<button type="button" class="btn btn-ghost btn-sm" data-versions-id="${escapeHtml(song.id)}" ${hint}>${icon('i-stack')}<span>${VERSION_WORDS.menuRow}</span></button>`
       : '';
     return `<div class="dl-item find-hit">
-      ${findArt(cover)}
-      <div class="dl-main">
-        <div class="dl-title">${escapeHtml(song.title || '?')}</div>
-        <div class="dl-by">${[song.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
-        <div class="dl-sub">${escapeHtml([where, parityLength(song.duration)].filter(Boolean).join(' · '))}</div>
-      </div>
-      <div class="dl-side find-hit-actions">
-        <button type="button" class="btn btn-ghost btn-sm" data-find-id="${escapeHtml(song.id)}" ${hint}>${icon('i-magnifying-glass')}<span>Find copies</span></button>
-        ${versions}
-      </div>
-    </div>`;
+${findArt(cover)}
+<div class="dl-main">
+<div class="dl-title">${escapeHtml(song.title || '?')}</div>
+ <div class="dl-by">${[song.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
+<div class="dl-sub">${escapeHtml([where, parityLength(song.duration)].filter(Boolean).join(' · '))}</div>
+</div>
+ <div class="dl-side find-hit-actions">
+<button type="button" class="btn btn-ghost btn-sm" data-find-id="${escapeHtml(song.id)}" ${hint}>${icon('i-magnifying-glass')}<span>查找副本</span></button>
+${versions}
+ </div>
+</div>`;
   };
   const group = (title, body) => `<div class="find-group"><h4 class="find-group-title">${escapeHtml(title)}</h4>${body}</div>`;
   const libraryBody = library.error ? stateBlock('error', library.error)
-    : library.songs.length ? library.songs.map(song => row(song, `/api/admin/find/cover?id=${encodeURIComponent(song.id)}`, 'In your library')).join('')
-      : stateBlock('empty', 'No song in your library matches.');
+    : library.songs.length ? library.songs.map(song => row(song, `/api/admin/find/cover?id=${encodeURIComponent(song.id)}`, "在你的曲库里")).join('')
+      : stateBlock('empty', "你的曲库中没有匹配的歌曲。");
   const outsideBody = outside.error ? stateBlock('error', outside.error)
-    : (outside.songs || []).length ? outside.songs.map(song => row(song, song.coverUrl, 'Not in your library')).join('')
-        : stateBlock('empty', 'Nothing outside your library matches.');
-  holder.innerHTML = group('In your library', libraryBody) + group('Not in your library', outsideBody);
+    : (outside.songs || []).length ? outside.songs.map(song => row(song, song.coverUrl, "不在你的曲库里")).join('')
+        : stateBlock('empty', "你的曲库之外没有任何东西可以匹配。");
+  holder.innerHTML = group("在你的曲库里", libraryBody) + group("不在你的曲库里", outsideBody);
 }
 findEl('find-form')?.addEventListener('submit', event => {
   event.preventDefault();
@@ -10377,18 +10387,18 @@ async function findSongs(id, hint = {}) {
   finder.hint = hint;
   finder.shown = FIND_PAGE;
   look.hidden = false;
-  look.innerHTML = findTargetHead({ title: hint.title, artist: hint.artist }, hint) + stateBlock('loading', 'Starting the search…');
+  look.innerHTML = findTargetHead({ title: hint.title, artist: hint.artist }, hint) + stateBlock('loading', "开始搜索...");
   findShowSection();
   try {
     const response = await parityFetch('/api/admin/find', parityJson({ id }), look);
-    if (!response.ok) throw await failure(response, "Couldn't look for copies of this song. Try again in a moment.");
+    if (!response.ok) throw await failure(response, "无法找到这首歌的副本。稍后再试一次。");
     if (token !== finder.token) return;
     finder.look = await response.json();
     renderFindLook();
     findFollow(token);
   } catch (error) {
     if (token !== finder.token) return;
-    look.innerHTML = findTargetHead({ title: hint.title, artist: hint.artist }, hint) + stateBlock('error', failureWords(error, "Couldn't look for copies of this song. Try again in a moment."));
+    look.innerHTML = findTargetHead({ title: hint.title, artist: hint.artist }, hint) + stateBlock('error', failureWords(error, "无法找到这首歌的副本。稍后再试一次。"));
   }
 }
 
@@ -10399,14 +10409,14 @@ function findFollow(token) {
     if (token !== finder.token) return;
     try {
       const response = await parityFetch(`/api/admin/find/${encodeURIComponent(finder.look.id)}`);
-      if (!response.ok) throw await failure(response, "Octo lost this search. Search again.");
+      if (!response.ok) throw await failure(response, "Octo 丢失了此搜索。再搜索一下。");
       const body = await response.json();
       if (token !== finder.token) return;
       finder.look = body;
       renderFindLook();
     } catch (error) {
       if (token !== finder.token) return;
-      finder.look = { ...finder.look, state: 'failed', error: failureWords(error, "Octo lost this search. Search again.") };
+      finder.look = { ...finder.look, state: 'failed', error: failureWords(error, "Octo 丢失了此搜索。再搜索一下。") };
       renderFindLook();
       return;
     }
@@ -10416,53 +10426,53 @@ function findFollow(token) {
 
 function findTargetHead(song, hint) {
   const owned = song.libraryId
-    ? `In your library as ${[song.quality || (song.format || '').toUpperCase(), fmtSize(song.size)].filter(Boolean).join(', ')}`
-    : song.title ? 'Not in your library yet' : '';
+    ? `在你的库中为 ${[song.quality || (song.format || '').toUpperCase(), fmtSize(song.size)].filter(Boolean).join(', ')}`
+    : song.title ? "尚未在你的曲库中" : '';
   return `<div class="find-target">
-    ${findArt(findCover(song, hint))}
-    <div class="dl-main">
-      <div class="find-target-title">${escapeHtml(song.title || hint.title || 'Finding the song…')}</div>
-      <div class="dl-by">${[song.artist || hint.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}${parityLength(song.duration) ? ` <span class="dl-dash">·</span> ${parityLength(song.duration)}` : ''}</div>
-      ${owned ? `<div class="dl-sub">${escapeHtml(owned)}</div>` : ''}
-    </div>
-    <button type="button" class="btn btn-ghost btn-icon" id="find-close" aria-label="Close this search" title="Close">${icon('i-x')}</button>
-  </div>`;
+${findArt(findCover(song, hint))}
+<div class="dl-main">
+<div class="find-target-title">${escapeHtml(song.title || hint.title || "寻找歌曲...")}</div>
+ <div class="dl-by">${[song.artist || hint.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}${parityLength(song.duration) ? ` <span class="dl-dash">·</span> ${parityLength(song.duration)}` : ''}</div>
+${owned ? `<div class="dl-sub">${escapeHtml(owned)}</div>` : ''}
+</div>
+ <button type="button" class="btn btn-ghost btn-icon" id="find-close" aria-label="关闭此搜索" title="关闭">${icon('i-x')}</button>
+</div>`;
 }
 
-const FIND_SOURCE_WORDS = { searching: 'Searching', done: 'Done', failed: 'Failed', off: 'Off' };
+const FIND_SOURCE_WORDS = { searching: '搜索中', done: '完成', failed: '失败', off: '关闭' };
 const FIND_SOURCE_TONE = { searching: 'state', done: 'good', failed: 'failed', off: 'mp3' };
 
 function findCopyRow(c, song, cover, searching) {
   const lossless = parityLossless(c.format);
   const quality = c.bitDepth && c.sampleRate
-    ? `${c.bitDepth}-bit ${(c.sampleRate / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })} kHz`
+    ? `${c.bitDepth} 位 ${(c.sampleRate / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })} kHz`
     : c.bitRate ? `${c.bitRate} kbps` : '';
   const facts = [quality, fmtSize(c.size), parityLength(c.length),
-    typeof c.queueLength === 'number' ? (c.queueLength > 0 ? `${c.queueLength} in their queue` : 'no queue') : '',
-    c.freeSlot === true ? 'free slot' : c.freeSlot === false ? 'no free slot' : '',
+    typeof c.queueLength === 'number' ? (c.queueLength > 0 ? `${c.queueLength} 在他们的队列中` : "没有队列") : '',
+    c.freeSlot === true ? "空闲槽位" : c.freeSlot === false ? "没有空闲插槽" : '',
     typeof c.speed === 'number' && c.speed > 0 ? `${fmtSize(c.speed)}/s` : ''].filter(Boolean);
   const title = c.title || parityFileName(c.file) || song.title;
   const ranked = typeof c.rank === 'number';
   const why = ranked
-    ? `<div class="find-why good">${escapeHtml(c.rank === 1 ? "Octo's first choice" : `Octo's choice ${c.rank}`)}${c.note ? ` <span class="find-why-more">${escapeHtml(c.note)}</span>` : ''}</div>`
+    ? `<div class="find-why good">${escapeHtml(c.rank === 1 ? "Octo的首选" : `Octo的选择${c.rank}`)}${c.note ? ` <span class="find-why-more">${escapeHtml(c.note)}</span>` : ''}</div>`
     : c.note ? `<div class="find-why">${escapeHtml(c.note)}</div>` : '';
   const format = (c.format || '').replace(/^\./, '').toUpperCase() || '?';
   return `<div class="dl-item find-copy${ranked && c.rank === 1 ? ' best' : ''}">
-    ${findArt(cover)}
-    <div class="dl-main">
-      <div class="dl-title">${escapeHtml(title)}</div>
-      <div class="dl-by">${[c.album || song.album, c.source, c.peer].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
-      ${c.file ? `<div class="dl-path" title="${escapeHtml(c.file)}"><bdi>${escapeHtml(c.file)}</bdi></div>` : ''}
-      ${why}
-    </div>
-    <div class="dl-side">
-      <div class="dl-tags"><span class="dl-badge ${lossless ? 'flac' : 'mp3'}">${escapeHtml(format)}</span>${c.vsYoursText ? `<span class="dl-badge state find-vs" aria-label="${escapeHtml(`${c.vsYoursText} in quality`)}">${escapeHtml(c.vsYoursText)}</span>` : ''}</div>
-      ${facts.length ? `<div class="dl-sub">${escapeHtml(facts.join(' · '))}</div>` : ''}
-      <button type="button" class="btn btn-sm ${ranked && c.rank === 1 ? 'btn-primary' : 'btn-ghost'}" data-find-pick="${escapeHtml(c.id)}"
-        ${searching ? 'disabled title="Pick a copy once the search ends"' : ''}>Get this copy</button>
-      ${findStatusHtml(c.id)}
-    </div>
-  </div>`;
+${findArt(cover)}
+<div class="dl-main">
+<div class="dl-title">${escapeHtml(title)}</div>
+ <div class="dl-by">${[c.album || song.album, c.source, c.peer].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
+${c.file ? `<div class="dl-path" title="${escapeHtml(c.file)}"><bdi>${escapeHtml(c.file)}</bdi></div>` : ''}
+${why}
+</div>
+ <div class="dl-side">
+<div class="dl-tags"><span class="dl-badge ${lossless ? 'flac' : 'mp3'}">${escapeHtml(format)}</span>${c.vsYoursText ? `<span class="dl-badge state find-vs" aria-label="${escapeHtml(`质量${c.vsYoursText}`)}">${escapeHtml(c.vsYoursText)}</span>` : ''}</div>
+${facts.length ? `<div class="dl-sub">${escapeHtml(facts.join(' · '))}</div>` : ''}
+ <button type="button" class="btn btn-sm ${ranked && c.rank === 1 ? 'btn-primary' : 'btn-ghost'}" data-find-pick="${escapeHtml(c.id)}"
+        ${searching ? 'disabled title="搜索结束后选择一份副本"' : ''}>获取此副本</button>
+${findStatusHtml(c.id)}
+</div>
+</div>`;
 }
 
 // What happened to a copy picked to replace the library's, kept across redraws of the list:
@@ -10471,7 +10481,7 @@ function findStatusHtml(copyId) {
   const status = finder.status?.[copyId];
   if (!status) return '';
   const glyph = { ok: 'i-check-circle-fill', error: 'i-x-circle-fill', info: 'i-info-fill', busy: 'i-circle-notch' }[status.kind] ?? 'i-info-fill';
-  const undo = status.undo ? ` <button type="button" class="btn btn-ghost btn-sm" data-find-undo="${escapeHtml(status.undo)}">${icon('i-arrow-counter-clockwise')}<span>Undo</span></button>` : '';
+  const undo = status.undo ? ` <button type="button" class="btn btn-ghost btn-sm" data-find-undo="${escapeHtml(status.undo)}">${icon('i-arrow-counter-clockwise')}<span>撤消</span></button>` : '';
   return `<div class="inline-note ${status.kind} find-status" role="status" data-find-status="${escapeHtml(copyId)}">${icon(glyph)}<span>${escapeHtml(status.text)}</span>${undo}</div>`;
 }
 
@@ -10497,17 +10507,17 @@ function followReplacement(copyId, libraryId, plain) {
     const state = job?.state || 'queued';
     if (['queued', 'waiting', 'working'].includes(state)) {
       const pct = typeof job?.progress === 'number' ? ` ${Math.round(job.progress * 100)}%` : '';
-      const how = state === 'waiting' ? 'Waiting for Soulseek' : job?.note || (state === 'queued' ? 'Waiting its turn' : 'Getting it');
-      setFindStatus(copyId, { kind: 'busy', text: `Replacing...${pct} ${how.replace(/\.$/, '')}.` });
+      const how = state === 'waiting' ? "等待Soulseek" : job?.note || (state === 'queued' ? "等待轮到" : "得到它");
+      setFindStatus(copyId, { kind: 'busy', text: `正在替换...${pct}${how.replace(/\.$/, '')}。` });
       setTimeout(step, 2000);
       return;
     }
     if (state === 'upgraded') {
-      setFindStatus(copyId, { kind: 'ok', text: `Replaced with ${plain ? 'the plain song' : 'the copy you picked'}. Put back stays in Recently removed.`, undo: libraryId });
+      setFindStatus(copyId, { kind: 'ok', text: `替换为 ${plain ? "朴素的歌" : "你选择的副本"}。将撑条放回最近移除的位置。`, undo: libraryId });
       loadAcquisitions();
       return;
     }
-    setFindStatus(copyId, { kind: 'error', text: `${job?.detail || 'The copy you picked did not replace yours. Your copy was kept.'} Details are in Downloads.` });
+    setFindStatus(copyId, { kind: 'error', text: `${job?.detail || "你选择的副本并未取代你的副本。你的副本已保留。"} 详细信息在下载中。` });
   };
   step();
 }
@@ -10523,21 +10533,21 @@ function renderFindLook() {
       <strong>${escapeHtml(source.name)}</strong>
       <span class="dl-badge ${FIND_SOURCE_TONE[source.state] || 'state'}">${escapeHtml(FIND_SOURCE_WORDS[source.state] || source.state)}</span>
       ${source.text ? `<span class="find-source-text">${escapeHtml(source.text)}</span>` : ''}
-      ${(source.query || []).length ? `<span class="find-source-text">Asked: ${escapeHtml(source.query.join(', '))}</span>` : ''}
+      ${(source.query || []).length ? `<span class="find-source-text">询问：${escapeHtml(source.query.join(', '))}</span>` : ''}
     </div>`).join('');
   const copies = found.candidate || [];
   const shown = copies.slice(0, finder.shown);
   const list = copies.length
     ? `<div class="find-copies">${shown.map(c => findCopyRow(c, song, cover, searching)).join('')}</div>
-       ${copies.length > shown.length ? `<button type="button" class="btn btn-ghost" id="find-more">Show ${Math.min(FIND_PAGE, copies.length - shown.length)} more of ${copies.length - shown.length}</button>` : ''}`
-    : searching ? stateBlock('loading', 'Asking every peer. This takes up to a minute.') : stateBlock('empty', 'No copies were found.');
+${copies.length > shown.length ? `<button type="button" class="btn btn-ghost" id="find-more">显示${Math.min(FIND_PAGE, copies.length - shown.length)}更多${copies.length - shown.length}</button>` : ''}`
+    : searching ? stateBlock('loading', "询问每一位同行。这最多需要一分钟。") : stateBlock('empty', "没有找到副本。");
   const failed = found.state === 'failed' && found.error ? `<div class="notice notice-warn">${escapeHtml(found.error)}</div>` : '';
   const replaces = song.libraryId && copies.length
-    ? `<p class="set-info-d">A copy you pick replaces the one in your library through Better quality. One that is no better than yours asks first, and yours stays until the new one passes every check.</p>` : '';
+    ? `<p class="set-info-d">你选择的副本将通过更好的质量替换你库中的副本。不比你的更好的会先提出要求，而你的会一直保留，直到新的通过每项检查。</p>` : '';
   const take = song.libraryId && song.take ? `<div class="notice find-take" role="note">${escapeHtml(song.take)}</div>` : '';
   look.innerHTML = `${findTargetHead(song, finder.hint)}
-    <div class="find-sources">${sources}</div>
-    ${failed}${take}${replaces}${list}`;
+<div class="find-sources">${sources}</div>
+${failed}${take}${replaces}${list}`;
 }
 
 findEl('find-look')?.addEventListener('click', async event => {
@@ -10556,11 +10566,11 @@ findEl('find-look')?.addEventListener('click', async event => {
     undo.disabled = true;
     try {
       const response = await parityFetch('/api/admin/trash/restore', parityJson({ id: undo.dataset.findUndo }), findEl('find-look'));
-      if (!response.ok) throw await failure(response, "Couldn't put it back. Try again in a moment.");
+      if (!response.ok) throw await failure(response, "无法把它放回去。稍后再试一次。");
       const body = await response.json().catch(() => ({}));
-      setFindStatus(copyId, { kind: body.state === 'applied' ? 'ok' : 'info', text: body.detail || 'Put back.' });
+      setFindStatus(copyId, { kind: body.state === 'applied' ? 'ok' : 'info', text: body.detail || "放回去。" });
     } catch (error) {
-      setFindStatus(copyId, { kind: 'error', text: failureWords(error, "Couldn't put it back. Try again in a moment.") });
+      setFindStatus(copyId, { kind: 'error', text: failureWords(error, "无法把它放回去。稍后再试一次。") });
     }
     return;
   }
@@ -10574,7 +10584,7 @@ findEl('find-look')?.addEventListener('click', async event => {
   try {
     const send = async anyway => {
       const response = await parityFetch(`/api/admin/find/${encodeURIComponent(found.id)}/pick`, parityJson({ copy: copyId, anyway }), findEl('find-look'));
-      if (!response.ok) throw await failure(response, "Couldn't fetch this copy. Try again in a moment.");
+      if (!response.ok) throw await failure(response, "无法获取此副本。稍后再试一次。");
       return response.json();
     };
     // A library song is asked about first: nothing is fetched until the person says yes, and
@@ -10582,19 +10592,19 @@ findEl('find-look')?.addEventListener('click', async event => {
     let outcome = await send(false);
     let plain = false;
     if (outcome.state === 'ready') {
-      const what = [copy?.quality || (copy?.format || '').toUpperCase(), copy?.peer ? `from ${copy.peer}` : copy?.source].filter(Boolean).join(' ');
-      const yours = song.quality || (song.format || '').toUpperCase() || 'your copy';
-      if (!(await askConfirm(`Replace your copy of ${song.title}?`,
-        `Octo fetches ${what || 'this copy'} and puts it in place of your ${yours} once it passes every check. Your copy waits in the trash until then.`,
-        'Replace it'))) return;
+      const what = [copy?.quality || (copy?.format || '').toUpperCase(), copy?.peer ? `来自 ${copy.peer}` : copy?.source].filter(Boolean).join(' ');
+      const yours = song.quality || (song.format || '').toUpperCase() || "你的副本";
+      if (!(await askConfirm(`替换你的 ${song.title} 副本？`,
+        `Octo 获取 ${what || "这个副本"} 并在通过每项检查后将其替换为 ${yours}。在此之前，你的副本将在垃圾箱中等待。`,
+        "更换它"))) return;
       outcome = await send(true);
     } else if (outcome.state === 'confirm') {
       const side = (label, facts) => `${label}: ${[facts?.quality, parityLength(facts?.length), facts?.take].filter(Boolean).join(', ')}`;
       const compare = outcome.compare
-        ? `${side('Yours', outcome.compare.yours)}\n${side('This copy', outcome.compare.copy)}\n\n` : '';
+        ? `${side('Yours', outcome.compare.yours)}\n${side("这个副本", outcome.compare.copy)}\n\n` : '';
       plain = outcome.compare?.copy?.take === 'the plain song';
-      const replace = await askDialog({ title: 'Replace your copy?', message: `${song.title}\n\n${compare}${outcome.detail}`, confirm: 'Replace anyway', cancel: 'Keep mine' });
-      if (!replace) { setFindStatus(copyId, { kind: 'info', text: 'Kept yours. Nothing was fetched.' }); return; }
+      const replace = await askDialog({ title: "替换你的副本？", message: `${song.title}\n\n${compare}${outcome.detail}`, confirm: "无论如何都要更换", cancel: "保留我的" });
+      if (!replace) { setFindStatus(copyId, { kind: 'info', text: "保留了你的。什么也没取出来。" }); return; }
       outcome = await send(true);
     }
     const queued = outcome.state === 'queued';
@@ -10606,7 +10616,7 @@ findEl('find-look')?.addEventListener('click', async event => {
     }
     if (queued) loadAcquisitions();
   } catch (error) {
-    note(pick, failureWords(error, "Couldn't fetch this copy. Try again in a moment."), 'error');
+    note(pick, failureWords(error, "无法获取此副本。稍后再试一次。"), 'error');
   } finally {
     pick.disabled = false;
   }
@@ -10619,41 +10629,41 @@ findEl('find-look')?.addEventListener('click', async event => {
 // StreamVersionsSheetState there), so the dashboard says and does what the phones do.
 // tests/song_versions.test.mjs runs this part outside the page.
 const VERSION_WORDS = {
-  menuRow: 'Try another version',
-  title: 'Choose the version',
-  done: 'Done',
-  playingNow: 'Playing now',
-  otherVersions: 'Other versions',
-  yourPick: 'Your pick',
-  pickedBySomeone: 'Picked by someone on this server',
-  pickFromBefore: 'A pick from before',
-  octosPick: "Octo's pick",
-  nextStart: 'Plays from your next start',
-  kindRelease: 'Official audio',
-  kindMusicVideo: 'Music video',
+  menuRow: "尝试另一个版本",
+  title: "选择版本",
+  done: '完成',
+  playingNow: "正在播放",
+  otherVersions: "其他版本",
+  yourPick: "你的选择",
+  pickedBySomeone: "由该服务器上的某人挑选",
+  pickFromBefore: "之前的精选",
+  octosPick: "Octo的选择",
+  nextStart: "从你下一次开始播放",
+  kindRelease: "官方音频",
+  kindMusicVideo: "音乐录影带",
   kindVideo: 'Video',
-  looking: 'Looking on YouTube',
-  couldNotReach: 'Could not reach YouTube just now.',
-  serverUnreachable: 'Could not reach your server just now.',
-  tryAgain: 'Try again',
-  nothing: 'No other versions found.',
-  missedYouTubeMusic: 'YouTube Music could not answer this time, so this list may be short.',
-  missedYouTube: 'YouTube could not answer this time, so this list may be short.',
+  looking: "正在看YouTube",
+  couldNotReach: "刚才无法到达YouTube。",
+  serverUnreachable: "刚才无法访问你的服务器。",
+  tryAgain: "再试一次",
+  nothing: "没有找到其他版本。",
+  missedYouTubeMusic: "YouTube Music 这次无法回答，所以这个列表可能很短。",
+  missedYouTube: "YouTube 这次无法回答，所以这个列表可能很短。",
   checking: 'Checking',
-  playsFromDownload: "This server adds every song it plays to the library, so a song's version can't be chosen here.",
-  playsFromFile: "This song plays from a file in your library, so its version can't be chosen here.",
-  busy: 'This song is being added to your library right now. You can choose its version once that finishes.',
-  note: 'The version you choose plays for everyone on this server, on every device.',
-  goBack: "Go back to Octo's pick",
-  pickUnreachable: 'Could not reach your server. Try again.',
+  playsFromDownload: "该服务器将其播放的每首歌曲添加到库中，因此无法在此处选择歌曲的版本。",
+  playsFromFile: "这首歌曲从你的曲库中的文件中播放，因此无法在此处选择其版本。",
+  busy: "这首歌正在添加到你的曲库中。完成后你可以选择其版本。",
+  note: "你选择的版本可供该服务器上的每个设备上的每个人播放。",
+  goBack: "返回Octo的选择",
+  pickUnreachable: "无法到达你的服务器。再试一次。",
 };
 // The video a pick names to go back to Octo's own pick.
 const VERSION_AUTO = 'auto';
 const VERSIONS_CLOSED = { kind: 'closed' };
 
-const versionPickedBy = name => `Picked by ${name}`;
+const versionPickedBy = name => `由 ${name} 选择`;
 // The panel's muted second line: the song and its artist.
-const versionSongLine = (title, artist) => (String(artist ?? '').trim() ? `${title} by ${artist}` : title);
+const versionSongLine = (title, artist) => (String(artist ?? '').trim() ? `${title} 由 ${artist}` : title);
 const versionLength = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const versionKind = kind => ({ release: VERSION_WORDS.kindRelease, musicVideo: VERSION_WORDS.kindMusicVideo, video: VERSION_WORDS.kindVideo }[kind] ?? null);
 
@@ -10784,30 +10794,30 @@ function versionsHtml(state) {
   const song = state.song;
   const waiting = view.checking != null;
   const head = `<div class="ver-head">
-      ${findArt(song.cover)}
-      <div class="dl-main">
-        <div class="ver-title-row">
-          <h4 class="ver-title" id="ver-title">${esc(VERSION_WORDS.title)}</h4>
-          <button type="button" class="btn btn-ghost btn-sm ver-done" id="ver-done" data-ver-focus="done">${esc(VERSION_WORDS.done)}</button>
-        </div>
-        <div class="ver-song">${esc(versionSongLine(song.title || '', song.artist || ''))}</div>
-      </div>
-    </div>`;
+${findArt(song.cover)}
+<div class="dl-main">
+<div class="ver-title-row">
+ <h4 class="ver-title" id="ver-title">${esc(VERSION_WORDS.title)}</h4>
+<button type="button" class="btn btn-ghost btn-sm ver-done" id="ver-done" data-ver-focus="done">${esc(VERSION_WORDS.done)}</button>
+</div>
+ <div class="ver-song">${esc(versionSongLine(song.title || '', song.artist || ''))}</div>
+</div>
+</div>`;
   const parts = [];
   if (view.playing) {
     const p = view.playing;
     const detail = versionRowDetail(p.channel, p.duration, p.kind);
     parts.push(`<div class="ver-group">
-        <h5 class="ver-section">${esc(VERSION_WORDS.playingNow)}</h5>
-        <div class="ver-list"><div class="ver-row ver-playing" aria-current="true">
-          <span class="ver-main">
-            <span class="ver-row-title">${esc(p.title || p.videoId)}</span>
-            ${detail ? `<span class="ver-row-detail">${esc(detail)}</span>` : ''}
-            <span class="ver-row-note">${esc(view.playingNote || '')}</span>
-          </span>
-          <span class="ver-mark" aria-hidden="true">${icon('i-check')}</span>
-        </div></div>
-      </div>`);
+<h5 class="ver-section">${esc(VERSION_WORDS.playingNow)}</h5>
+<div class="ver-list"><div class="ver-row ver-playing" aria-current="true">
+<span class="ver-main">
+ <span class="ver-row-title">${esc(p.title || p.videoId)}</span>
+${detail ? `<span class="ver-row-detail">${esc(detail)}</span>` : ''}
+<span class="ver-row-note">${esc(view.playingNote || '')}</span>
+ </span>
+<span class="ver-mark" aria-hidden="true">${icon('i-check')}</span>
+</div></div>
+</div>`);
   }
   if (!view.listed && view.line) parts.push(versionLineHtml(view.line, view));
   if (view.retry) parts.push(`<div class="ver-retry"><button type="button" class="btn btn-sm" id="ver-retry" data-ver-focus="retry">${icon('i-arrow-clockwise')}<span>${esc(VERSION_WORDS.tryAgain)}</span></button></div>`);
@@ -10949,10 +10959,10 @@ findEl('find-versions')?.addEventListener('click', event => {
 // Library health opens and when a fix ends, with no sign-in box unless a person asks.
 const TRASH_DAY = 24 * 3600 * 1000;
 function trashLeft(goneAt) {
-  if (!goneAt) return { text: 'Kept until you empty the trash', tone: 'mp3' };
+  if (!goneAt) return { text: "保留直至清空垃圾箱", tone: 'mp3' };
   const days = Math.ceil((Date.parse(goneAt) - Date.now()) / TRASH_DAY);
-  if (days <= 1) return { text: 'Deleted for good within a day', tone: 'warn' };
-  return { text: `${days} days left`, tone: days <= 3 ? 'warn' : 'state' };
+  if (days <= 1) return { text: "一天内永久删除", tone: 'warn' };
+  return { text: `还剩 ${days} 天`, tone: days <= 3 ? 'warn' : 'state' };
 }
 
 async function loadTrash({ ask = true } = {}) {
@@ -10960,52 +10970,52 @@ async function loadTrash({ ask = true } = {}) {
   const list = findEl('trash-list');
   const summary = findEl('trash-summary');
   if (!list) return;
-  list.innerHTML = stateBlock('loading', 'Reading the trash…');
+  list.innerHTML = stateBlock('loading', "阅读垃圾...");
   try {
     const response = await parityFetch('/api/admin/trash', {}, list, { ask });
     if (response.status === 401 && !ask) {
-      summary.innerHTML = 'Needs your Navidrome admin sign-in. <button type="button" class="link-button" data-trash-signin>Sign in</button>';
+      summary.innerHTML = "需要你的 Navidrome 管理员登录。 <button type=\"button\" class=\"link-button\" data-trash-signin>登录</button>";
       list.innerHTML = '';
       return;
     }
-    if (!response.ok) throw await failure(response, 'Octo could not read the trash. Try Refresh.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取垃圾箱。尝试刷新。");
     const body = await response.json();
     const songs = body.songs || [];
-    const keep = body.keepDays > 0 ? `The sweep deletes a song ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'} after it was removed.` : 'Nothing is ever deleted from the trash.';
-    summary.innerHTML = `${songs.length} ${songs.length === 1 ? 'song' : 'songs'} in the trash. ${escapeHtml(keep)} <a class="link-button" href="#libraryactions/history">Change how long</a>`;
+    const keep = body.keepDays > 0 ? `删除歌曲后，扫描会删除歌曲 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'}。` : "垃圾箱中没有任何内容被删除。";
+    summary.innerHTML = `${songs.length} ${songs.length === 1 ? 'song' : 'songs'} 在垃圾桶中。 ${escapeHtml(keep)} <a class="link-button" href="#libraryactions/history">更改多长时间</a>`;
     const foot = findEl('health-foot-keep');
     if (foot && typeof body.keepDays === 'number') {
       foot.textContent = body.keepDays > 0
-        ? `Fixes move files to Octo's trash for ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'}.`
-        : "Fixes move files to Octo's trash, where they stay.";
+        ? `修复了将 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'} 的文件移至 Octo 垃圾箱的问题。`
+        : "修复了将文件移至 Octo 垃圾箱的问题。";
     }
-    if (!songs.length) { list.innerHTML = stateBlock('empty', 'Nothing has been removed lately.'); return; }
+    if (!songs.length) { list.innerHTML = stateBlock('empty', "最近没有删除任何内容。"); return; }
     list.innerHTML = songs.map(song => {
       const left = trashLeft(song.goneAt);
-      const sidecars = (song.sidecars || []).length ? `with ${song.sidecars.join(', ')}` : '';
+      const sidecars = (song.sidecars || []).length ? `与 ${song.sidecars.join(', ')}` : '';
       const replaced = song.kind === 'replaced';
-      const sub = [`${replaced ? 'Replaced' : 'Removed'} ${relTime(song.removedAt)} by ${song.removedBy || 'someone'}`, sidecars].filter(Boolean).join(' · ');
-      const both = replaced ? `<div class="dl-sub">Was ${escapeHtml(song.was || 'the old copy')}, now ${escapeHtml(song.now || 'the new copy')}. Put back swaps them.</div>` : '';
+      const sub = [`${replaced ? 'Replaced' : 'Removed'} ${relTime(song.removedAt)} 由 ${song.removedBy || 'someone'}`, sidecars].filter(Boolean).join(' · ');
+      const both = replaced ? `<div class="dl-sub">以前是${escapeHtml(song.was || "旧副本")}，现在是${escapeHtml(song.now || "新副本")}。把它们放回去交换。</div>` : '';
       return `<div class="dl-item trash-item">
-        <div class="acq-art">${icon('i-trash')}</div>
-        <div class="dl-main">
-          <div class="dl-title">${escapeHtml(song.title || '?')}</div>
-          <div class="dl-by">${[song.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
-          <div class="dl-sub">${escapeHtml(sub)}</div>
-          ${both}${song.blocksDownloads ? '<div class="dl-sub">Removed from disk, so a heart does not download it again.</div>' : ''}
-        </div>
-        <div class="dl-side">
-          <div class="dl-tags"><span class="dl-badge ${left.tone}">${escapeHtml(left.text)}</span></div>
-          <div class="trash-actions">
-            ${song.blocksDownloads ? `<button type="button" class="btn btn-ghost btn-sm" data-trash-allow="${escapeHtml(song.key || '')}">Allow downloading again</button>` : ''}
-            <button type="button" class="btn btn-primary btn-sm" data-trash-restore="${escapeHtml(song.id)}">${icon('i-arrow-counter-clockwise')}<span>Put back</span></button>
-          </div>
-        </div>
-      </div>`;
+<div class="acq-art">${icon('i-trash')}</div>
+<div class="dl-main">
+ <div class="dl-title">${escapeHtml(song.title || '?')}</div>
+<div class="dl-by">${[song.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
+ <div class="dl-sub">${escapeHtml(sub)}</div>
+${both}${song.blocksDownloads ? "<div class=\"dl-sub\">已从磁盘中删除，因此红心不会再次下载它。</div>" : ''}
+</div>
+ <div class="dl-side">
+<div class="dl-tags"><span class="dl-badge ${left.tone}">${escapeHtml(left.text)}</span></div>
+<div class="trash-actions">
+ ${song.blocksDownloads ? `<button type="button" class="btn btn-ghost btn-sm" data-trash-allow="${escapeHtml(song.key || '')}">允许再次下载</button>` : ''}
+<button type="button" class="btn btn-primary btn-sm" data-trash-restore="${escapeHtml(song.id)}">${icon('i-arrow-counter-clockwise')}<span>放回去</span></button>
+</div>
+ </div>
+</div>`;
     }).join('');
   } catch (error) {
-    summary.textContent = 'Needs your Navidrome admin sign-in.';
-    list.innerHTML = stateBlock('error', failureWords(error, 'Octo could not read the trash. Try Refresh.'));
+    summary.textContent = "需要你的 Navidrome 管理员登录。";
+    list.innerHTML = stateBlock('error', failureWords(error, "Octo 无法读取垃圾箱。尝试刷新。"));
   }
 }
 
@@ -11023,15 +11033,15 @@ findEl('trash-list')?.addEventListener('click', async event => {
     const response = restore
       ? await parityFetch('/api/admin/trash/restore', parityJson({ id: restore.dataset.trashRestore }), findEl('trash-list'))
       : await parityFetch('/api/admin/library-actions/allow-download', parityJson({ key: allow.dataset.trashAllow }), findEl('trash-list'));
-    if (!response.ok) throw await failure(response, restore ? 'Octo could not put this song back. Try again.' : 'Octo could not allow this download. Try again.');
+    if (!response.ok) throw await failure(response, restore ? "Octo 无法放回这首歌。再试一次。" : "Octo 无法允许此下载。再试一次。");
     const body = await response.json().catch(() => ({}));
     const done = restore ? body.state === 'applied' : true;
-    if (!done) { note(button, serverWords({ error: body.detail }, 'Octo could not put this song back. Try again.'), 'error'); button.disabled = false; return; }
-    const words = restore ? body.detail || 'Put back.' : 'It can be downloaded again.';
-    toast(restore ? `${words} Navidrome shows it after its next scan.` : words);
+    if (!done) { note(button, serverWords({ error: body.detail }, "Octo 无法放回这首歌。再试一次。"), 'error'); button.disabled = false; return; }
+    const words = restore ? body.detail || "已放回。" : "可以再次下载。";
+    toast(restore ? `${words} Navidrome 在下次扫描后显示它。` : words);
     await loadTrash();
   } catch (error) {
-    const words = failureWords(error, restore ? 'Octo could not put this song back. Try again.' : 'Octo could not allow this download. Try again.');
+    const words = failureWords(error, restore ? "Octo 无法放回这首歌。再试一次。" : "Octo 无法允许此下载。再试一次。");
     if (words) note(button, words, 'error');
     button.disabled = false;
   }
@@ -11092,7 +11102,7 @@ function renderChartCountry() {
   const select = document.getElementById('f-chart-country');
   if (!select || !chartsInfo) return;
   const detected = chartsInfo.country?.detected;
-  const options = [['auto', detected ? `Automatic (${regionName(detected)})` : 'Automatic']]
+  const options = [['auto', detected ? `自动（${regionName(detected)}）` : 'Automatic']]
     .concat((chartsInfo.countries || [])
       .map(code => [code, regionName(code)])
       .sort((a, b) => a[1].localeCompare(b[1])));
@@ -11140,30 +11150,30 @@ document.getElementById('charts-choices')?.addEventListener('change', event => {
 function renderChartStatus() {
   const box = document.getElementById('charts-status');
   if (!box || !chartsInfo) return;
-  const sourceWords = { apple: 'Apple Music', deezer: "Deezer (the server's country)", lastfm: 'Last.fm' };
+  const sourceWords = { apple: "Apple Music", deezer: "Deezer（服务器所在国家/地区）", lastfm: 'Last.fm' };
   const lines = (chartsInfo.lists || []).map(list => {
     const line = document.createElement('div');
     if (list.inCountry === false) {
-      line.textContent = `${list.name}: not in this country's charts`;
+      line.textContent = `${list.name}：不在该国家/地区的排行榜中`;
     } else if (list.error && !list.songs) {
       line.textContent = `${list.name}: ${list.error}`;
     } else if (list.source) {
       const when = list.fetchedUtc ? ` ${relativeTime(list.fetchedUtc)}` : '';
-      line.textContent = `${list.name}: ${list.songs} songs from ${sourceWords[list.source] || list.source},${when}`;
+      line.textContent = `${list.name}：${list.songs}来自${sourceWords[list.source] || list.source}、${when}的歌曲`;
     } else {
-      line.textContent = `${list.name}: not fetched yet`;
+      line.textContent = `${list.name}：尚未获取`;
     }
     return line;
   });
   const chosen = (chartsInfo.listenerCountries || []).map(code => regionName(code));
   if (chosen.length) {
     const line = document.createElement('div');
-    line.textContent = `Also read for ${chosen.join(', ')}, which people chose.`;
+    line.textContent = `另请阅读人们选择的 ${chosen.join(', ')}。`;
     lines.push(line);
   }
   const note = document.createElement('div');
   note.className = 'chart-status-note';
-  note.textContent = "Read from Apple Music's public web pages.";
+  note.textContent = "阅读 Apple Music 的公共网页。";
   box.replaceChildren(...lines, note);
 }
 
@@ -11208,10 +11218,10 @@ function fillChartCountries(select, first, saved, missing) {
     .sort((a, b) => a[1].localeCompare(b[1]));
   const options = [first].concat(codes);
   if (saved && !options.some(([value]) => value === saved)) {
-    options.push([saved, `${regionName(saved)} (not on Apple Music)`]);
+    options.push([saved, `${regionName(saved)}（不在 Apple Music 上）`]);
   } else if (saved && missing.includes(saved)) {
     const at = options.findIndex(([value]) => value === saved);
-    options[at] = [saved, `${regionName(saved)} (not on Apple Music)`];
+    options[at] = [saved, `${regionName(saved)}（不在 Apple Music 上）`];
   }
   select.replaceChildren(...options.map(([value, label]) => {
     const option = document.createElement('option');
@@ -11235,7 +11245,7 @@ function renderChartPeople(force = false) {
   if (!person || !country || !pinsBox || !empty) return;
   if (!people.length) {
     [person, country, pinsBox, ...labels].forEach(el => { el.hidden = true; });
-    chartPeopleNote('People show up here once someone has played something.', 'info');
+    chartPeopleNote("一旦有人播放过某些东西，人们就会出现在这里。", 'info');
     return;
   }
   [country, pinsBox, ...labels].forEach(el => { el.hidden = false; });
@@ -11252,7 +11262,7 @@ function renderChartPeople(force = false) {
   const mine = people.find(p => p.user === chartPeopleUser);
   const missing = mine.notOnAppleMusic || [];
   const used = chartsInfo?.country?.used;
-  const server = used ? `Same as the server (${regionName(used)})` : 'Same as the server';
+  const server = used ? `与服务器相同 (${regionName(used)})` : "与服务器相同";
   fillChartCountries(country, ['auto', server], mine.country === 'auto' ? '' : mine.country, missing);
   pins.forEach((select, i) => fillChartCountries(select, ['', 'None'], mine.pinned?.[i] || '', missing));
 }
@@ -11280,9 +11290,9 @@ function saveChartPeople() {
         // A refusal for a row that changed elsewhere carries the latest rows.
         const latest = await r.clone().json().catch(() => null);
         if (latest?.people) chartPeople = latest;
-        throw await failure(r, 'Changed elsewhere just now; showing the latest.');
+        throw await failure(r, "刚才在别处改了；显示最新的。");
       }
-      if (!r.ok) throw await failure(r, 'Not saved. Try again in a moment.');
+      if (!r.ok) throw await failure(r, "没有保存。稍后再试一次。");
       chartPeople = await r.json();
     },
     restore: () => { if (chartPeopleUser === user) renderChartPeople(); },
@@ -11336,10 +11346,10 @@ document.querySelectorAll('#charts-people .charts-pin').forEach(select => {
 function relativeTime(iso) {
   const seconds = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
   if (!Number.isFinite(seconds)) return '';
-  if (seconds < 90) return 'just now';
+  if (seconds < 90) return "刚才";
   const minutes = Math.round(seconds / 60);
-  if (minutes < 90) return `${minutes} minutes ago`;
-  return `${Math.round(minutes / 60)} hours ago`;
+  if (minutes < 90) return `${minutes} 分钟前`;
+  return `${Math.round(minutes / 60)} 小时前`;
 }
 
 // Segmented controls: buttons built from a hidden <select> they proxy to,
@@ -11467,13 +11477,13 @@ function bindCopy(buttonId, getAddress) {
       }
     }
     if (label) {
-      label.textContent = copied ? 'Copied' : 'Press Ctrl+C';
-      setTimeout(() => { label.textContent = 'Copy'; }, copied ? 1600 : 3200);
+      label.textContent = copied ? 'Copied' : "按 Ctrl+C";
+      setTimeout(() => { label.textContent = '复制'; }, copied ? 1600 : 3200);
     }
   });
 }
 
-const ADDRESS_FINDING = 'Finding the address…';
+const ADDRESS_FINDING = "寻找地址...";
 
 // Where music apps reach Octo on this network, from the status read's appAddress and from how
 // this page was opened. Returns { url, sentence, hint, port }; exactly one of url and sentence is
@@ -11483,7 +11493,7 @@ const ADDRESS_FINDING = 'Finding the address…';
 function appAddress() {
   const info = lastStatus?.appAddress;
   const pagePort = location.port || '5274';
-  const says = port => `Use this server's network address with port ${port}.`;
+  const says = port => `使用此服务器的网络地址和端口 ${port}。`;
   if (!lastStatus) return { url: null, sentence: ADDRESS_FINDING, hint: null, port: null };
   const loopback = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/i.test(location.hostname);
   if (loopback) {
@@ -11493,8 +11503,8 @@ function appAddress() {
   if (!info?.split) return { url: location.origin, sentence: null, hint: null, port: pagePort };
   if (info.appPortGuessed) {
     const hint = info.publicUrl
-      ? 'This is the port Octo listens on. If Docker maps it to a different port, use that one.'
-      : 'This is the port Octo listens on. If Docker maps it to a different port, use that one, or set the outside address on Music server.';
+      ? "这是 Octo 监听的端口。如果 Docker 将其映射到不同的端口，请使用该端口。"
+      : "这是 Octo 监听的端口。如果 Docker 将其映射到其他端口，请使用该端口，或在音乐服务器上设置外部地址。";
     return { url: null, sentence: says(info.appPort), hint, port: info.appPort };
   }
   const openedOn = Number(location.port || (location.protocol === 'https:' ? 443 : 80));
@@ -11508,7 +11518,7 @@ function lidarrWebhookAddress() {
   const where = appAddress();
   if (where.url) return `${where.url}/api/lidarr/webhook`;
   if (where.port === null) return ADDRESS_FINDING;
-  return `Use this server's network address with port ${where.port}, followed by /api/lidarr/webhook.`;
+  return `使用此服务器的网络地址和端口 ${where.port}，后跟 /api/lidarr/webhook。`;
 }
 
 // The outside address as saved: from the status read when it carries appAddress, else from the
@@ -11575,7 +11585,7 @@ renderOctoAddresses();
 function decoratePageHeaders() {
   navItems.forEach(item => {
     const header = document.querySelector(`section[data-pane="${item.dataset.tab}"] .page-header`);
-    const glyph = item.querySelector('svg.icon, img.icon');
+    const glyph = item.querySelector("svg.icon, img.icon");
     if (!header || !glyph || header.querySelector('.page-icon')) return;
     const tile = document.createElement('span');
     tile.className = 'page-icon';
@@ -11603,12 +11613,12 @@ function buildHints() {
     toggle.className = 'hint-toggle';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', more.id);
-    toggle.innerHTML = `<span>More</span>${icon('i-caret-down')}`;
+    toggle.innerHTML = `<span>更多</span>${icon('i-caret-down')}`;
     toggle.addEventListener('click', () => {
       const open = more.hidden;
       more.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.querySelector('span').textContent = open ? 'Less' : 'More';
+      toggle.querySelector('span').textContent = open ? '更少' : '更多';
     });
     const desc = more.previousElementSibling?.classList.contains('set-info-d') ? more.previousElementSibling : null;
     if (desc) desc.append(' ', toggle);
@@ -11642,7 +11652,7 @@ function labelSettingControls() {
     });
     if (row.querySelector('[data-restart="true"]') && !title.querySelector('.restart-badge')) {
       title.insertAdjacentHTML('beforeend',
-        ' <span class="restart-badge restart-badge-inline" title="Takes effect after Octo restarts">Restart</span>');
+        " <span class=\"restart-badge restart-badge-inline\" title=\"Octo重启后生效\">重新启动</span>");
     }
   });
 }
@@ -11657,7 +11667,7 @@ function labelSettingControls() {
 // (Connect for the AcoustID row that asks for it, else the row's fix).
 function setupRowMarkup(row) {
   const button = row.action === 'acoustidConnect'
-    ? '<button type="button" class="btn btn-primary btn-sm" data-acoustid="connect">Connect AcoustID</button>'
+    ? "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-acoustid=\"connect\">连接 AcoustID</button>"
     : fixButton(row.fix, row.title);
   return `<li class="setup-row">
       <span class="setup-state ${escapeHtml(row.state)}" aria-hidden="true"></span>
@@ -11674,7 +11684,7 @@ function setupMarkup(rows) {
   const required = rows.filter(row => row.required);
   const others = rows.filter(row => !row.required);
   return (required.length ? `<ol class="setup-list">${required.map(setupRowMarkup).join('')}</ol>` : '')
-    + (others.length ? `<h4 class="setup-group">Also worth setting up</h4><ul class="setup-list">${others.map(setupRowMarkup).join('')}</ul>` : '');
+    + (others.length ? `<h4 class="setup-group">也值得设置</h4><ul class="setup-list">${others.map(setupRowMarkup).join('')}</ul>` : '');
 }
 
 // The summary line: the server's words, and a meter of the required steps done (left out while
@@ -11682,7 +11692,7 @@ function setupMarkup(rows) {
 function setupSummaryMarkup(summary) {
   const text = `<span class="setup-summary-text">${escapeHtml(summary.text)}</span>`;
   if (summary.checking > 0 || !(summary.required > 0)) return text;
-  return `${text}<span class="setup-meter" role="img" aria-label="${summary.done} of ${summary.required} required steps done"><span style="width:${Math.round(100 * summary.done / summary.required)}%"></span></span>`;
+  return `${text}<span class="setup-meter" role="img" aria-label="${summary.done} 的 ${summary.required} 完成所需步骤"><span style="width:${Math.round(100 * summary.done / summary.required)}%"></span></span>`;
 }
 
 // The sidebar marks the page where each missing required step is fixed, so setup shows from every
@@ -11698,7 +11708,7 @@ function syncSetupFlags(rows) {
       const made = document.createElement('span');
       made.className = 'nav-flag';
       made.dataset.setup = '1';
-      made.innerHTML = '<span class="visually-hidden"> (needs setting up)</span>';
+      made.innerHTML = "<span class=\"visually-hidden\">（需要设置）</span>";
       item.appendChild(made);
     } else if (!wanted && flag) {
       flag.remove();
@@ -11727,7 +11737,7 @@ function renderSetupChecklist() {
     holder.innerHTML = markup;
     holder.dataset.rendered = markup;
   }
-  const summaryMarkup = setup?.summary ? setupSummaryMarkup(setup.summary) : '<span class="setup-summary-text">Checking setup…</span>';
+  const summaryMarkup = setup?.summary ? setupSummaryMarkup(setup.summary) : "<span class=\"setup-summary-text\">正在检查设置...</span>";
   if (summary.innerHTML !== summaryMarkup) summary.innerHTML = summaryMarkup;
   syncSetupFlags(rows);
   if (!setup?.summary) return;
@@ -11753,11 +11763,11 @@ document.getElementById('setup-summary')?.addEventListener('click', () => {
 // The order is the saved LYRICS_SOURCES string: the sources that are on, top first. A source
 // that is off keeps its place on the page until the next load, where it goes to the bottom.
 const lyricsSourceMeta = {
-  song: { title: "The song’s own lyrics", detail: 'Already in its tags or a file beside it. Always on; rank it to decide when they win.', fixed: true },
-  kugou: { title: 'KuGou', detail: 'Word-timed lyrics for most songs. An unofficial API that can change without notice.' },
-  lrclib: { title: 'LRCLIB', detail: 'Open and keyless. Timed line by line, now and then word by word.' },
-  netease: { title: 'NetEase', detail: 'Deep on non-Western and older music. An unofficial API.' },
-  lyricsovh: { title: 'lyrics.ovh', detail: 'Plain text only, the last resort.' },
+  song: { title: "这首歌自己的歌词", detail: "已经在它的标签或旁边的文件中。始终开启；对其进行排名以决定他们何时获胜。", fixed: true },
+  kugou: { title: 'KuGou', detail: "大多数歌曲的歌词。非官方 API，可能会更改，恕不另行通知。" },
+  lrclib: { title: 'LRCLIB', detail: "打开且无钥匙。逐行计时，时不时逐字计时。" },
+  netease: { title: 'NetEase', detail: "深入研究非西方和古老的音乐。非官方 API。" },
+  lyricsovh: { title: 'lyrics.ovh', detail: "仅纯文本，最后的手段。" },
 };
 let lyricsSources = [];
 
@@ -11778,8 +11788,8 @@ function renderLyricsSources(saved) {
     return `
       <div class="source-priority-row${source.on ? '' : ' is-disabled'}" data-source="${source.name}" data-index="${index}">
         <button type="button" class="source-drag" draggable="true"
-                aria-label="Drag ${esc(meta.title)} to reorder. Use arrow keys to move it."
-                title="Drag to reorder; arrow keys also work">
+                aria-label="拖动 ${esc(meta.title)} 重新排序。使用箭头键移动它。"
+                title="拖动可排序；方向键也可移动">
           ${icon('i-dots-six-vertical')}
         </button>
         <span class="source-step" aria-hidden="true">${index + 1}</span>
@@ -11788,7 +11798,7 @@ function renderLyricsSources(saved) {
           <span class="source-detail">${esc(meta.detail)}</span>
         </span>
         ${meta.fixed ? '' : `<label class="switch source-kind-switch">
-          <input type="checkbox" data-lyrics-source-on aria-label="Use ${esc(meta.title)}" ${source.on ? 'checked' : ''} />
+          <input type="checkbox" data-lyrics-source-on aria-label="使用 ${esc(meta.title)}" ${source.on ? 'checked' : ''} />
           <span class="sw-track"></span><span class="sw-thumb"></span>
         </label>`}
       </div>`;
@@ -11807,7 +11817,7 @@ function syncLyricsSourcesInput() {
   const looksUp = lyricsSources.some(source => source.on && !lyricsSourceMeta[source.name].fixed);
   if (help) {
     help.hidden = looksUp;
-    help.textContent = looksUp ? '' : 'Every source is off, so only the lyrics songs already have will show.';
+    help.textContent = looksUp ? '' : "所有来源均已关闭，因此只会显示已有的歌词歌曲。";
   }
 }
 
@@ -11900,7 +11910,7 @@ async function lyricsFetch(url, options = {}, retry = true, holderId = 'lyrics-b
   return response;
 }
 
-const LYRICS_FALLBACK = "Couldn't reach the lyrics sources. Try again in a moment.";
+const LYRICS_FALLBACK = "无法访问歌词来源。稍后再试一次。";
 async function lyricsError(response) {
   return failureWords(await failure(response, LYRICS_FALLBACK), LYRICS_FALLBACK);
 }
@@ -11919,9 +11929,9 @@ let lyricsControlsSet = false;
 let lyricsPace = null;
 const LYRICS_ROW_CAP = 400;
 const lyricsEl = id => document.getElementById(id);
-const lyricsHasLabel = { none: 'No lyrics', plain: 'Not timed', line: 'Timed by line', word: 'Word by word' };
-const lyricsKindLabel = { word: 'Word by word', line: 'Timed by line', plain: 'Not timed', instrumental: 'Instrumental' };
-const lyricsSaveLabel = { beside: 'beside each song', inside: 'inside each song', both: 'beside and inside each song' };
+const lyricsHasLabel = { none: "没有歌词", plain: "不定时", line: "按线路计时", word: "逐字逐句" };
+const lyricsKindLabel = { word: "逐字逐句", line: "按线路计时", plain: "不定时", instrumental: 'Instrumental' };
+const lyricsSaveLabel = { beside: "每首歌旁边", inside: "每首歌里面", both: "每首歌的旁边和里面" };
 
 function lyricsNote(message, kind = 'ok') {
   note(lyricsEl('lyrics-head')?.closest('.cover-summary'), message, kind);
@@ -11955,30 +11965,30 @@ function lyricsItem(run, row) {
   const kind = lyricsKindLabel[row.kind] || row.kind || '';
   if (row.result === 'found') {
     badges.push(row.doubt
-      ? `<span class="lyrics-badge warn" title="${esc(row.doubt)}">${esc(kind)} · ${esc(row.source)} · not certain</span>`
-      : `<span class="lyrics-badge good">${esc(kind)} · ${esc(row.source)}</span>`);
-  } else if (row.result === 'saved') badges.push(`<span class="lyrics-badge done">${icon('i-check')} ${esc(kind)} · saved</span>`);
-  else if (row.result === 'none') badges.push(`<span class="lyrics-badge">${row.kind === 'instrumental' ? 'Instrumental' : 'Nothing better'}</span>`);
-  else if (row.result === 'busy') badges.push('<span class="lyrics-badge warn">No answer, try again</span>');
-  else if (row.result === 'kept') badges.push('<span class="lyrics-badge">Already as good</span>');
-  else if (row.result === 'blocked') badges.push('<span class="lyrics-badge warn" title="Its lyrics file is one Octo did not write, so Octo leaves it alone.">Has lyrics Octo will not replace</span>');
-  else if (row.result === 'failed') badges.push('<span class="lyrics-badge warn">Could not read the file</span>');
+      ? `<span class="lyrics-badge warn" title="${esc(row.doubt)}">${esc(kind)}·${esc(row.source)}·不确定</span>`
+      : `<span class="lyrics-badge good">${esc(kind)}·${esc(row.source)}</span>`);
+  } else if (row.result === 'saved') badges.push(`<span class="lyrics-badge done">${icon('i-check')} ${esc(kind)}·已保存</span>`);
+  else if (row.result === 'none') badges.push(`<span class="lyrics-badge">${row.kind === 'instrumental' ? 'Instrumental' : "没有什么比这更好的了"}</span>`);
+  else if (row.result === 'busy') badges.push("<span class=\"lyrics-badge warn\">无人应答，请重试</span>");
+  else if (row.result === 'kept') badges.push("<span class=\"lyrics-badge\">已经很好了</span>");
+  else if (row.result === 'blocked') badges.push("<span class=\"lyrics-badge warn\" title=\"它的歌词文件不是奥克托写的，所以奥克托不管它。\">有歌词Octo不会取代</span>");
+  else if (row.result === 'failed') badges.push("<span class=\"lyrics-badge warn\">无法读取文件</span>");
   const preview = row.preview?.length && ['found', 'saved'].includes(row.result)
     ? `<span class="lyrics-preview">${row.preview.map(esc).join(' / ')}</span>` : '';
   return `<div class="lyrics-item" role="listitem">
-    <button type="button" class="lyrics-pick" data-lyrics-row="${esc(row.id)}" title="${esc(row.path)}"
+<button type="button" class="lyrics-pick" data-lyrics-row="${esc(row.id)}" title="${esc(row.path)}"
         ${pickable ? `role="checkbox" aria-checked="${picked}"` : 'aria-disabled="true"'}
         aria-label="${esc(`${row.title} by ${row.artist}`)}">
-      <span class="lyrics-check">${icon('i-check')}</span>
-      <span class="lyrics-song">
-        <span class="lyrics-title">${esc(row.title)}</span>
-        <span class="set-info-d">${esc([row.artist, row.album].filter(Boolean).join(' · '))}</span>
-        ${preview}
-      </span>
-      <span class="lyrics-badges">${badges.join('')}</span>
-    </button>
-    <button type="button" class="link-btn" data-lyrics-choose="${esc(row.path)}">Choose</button>
-  </div>`;
+<span class="lyrics-check">${icon('i-check')}</span>
+<span class="lyrics-song">
+ <span class="lyrics-title">${esc(row.title)}</span>
+<span class="set-info-d">${esc([row.artist, row.album].filter(Boolean).join(' · '))}</span>
+${preview}
+ </span>
+<span class="lyrics-badges">${badges.join('')}</span>
+</button>
+ <button type="button" class="link-btn" data-lyrics-choose="${esc(row.path)}">选择</button>
+</div>`;
 }
 
 function renderLyricsBar(run) {
@@ -12001,31 +12011,31 @@ function renderLyricsBar(run) {
 
   if (running) {
     hint.textContent = {
-      Scan: 'Reading your songs. Nothing is looked up or changed.',
-      Preview: 'Looking up each picked song, a couple of seconds apiece. Nothing changes yet.',
-      Save: 'Saving lyrics. Whatever they replace is kept, so you can undo.',
-      Undo: 'Putting the old lyrics back.',
+      Scan: "读取你的歌曲。没有任何内容被查找或更改。",
+      Preview: "查找每首精选歌曲，每首歌曲几秒钟。一切还没有改变。",
+      Save: "保存歌词。无论它们替换的内容都会保留，以便你可以撤消。",
+      Undo: "把旧歌词放回去。",
     }[run.mode] || 'Working.';
   } else if (run.mode === 'Scan' && pickableRows.length) {
-    countEl.textContent = `${count.toLocaleString()} selected`;
+    countEl.textContent = `已选择 ${count.toLocaleString()}`;
     // A lookup and the pause after it come to about 2.5 seconds a song.
     const minutes = Math.round(count * 2.5 / 60);
-    const takes = minutes >= 90 ? `about ${Math.round(minutes / 60)} hours` : minutes >= 2 ? `about ${minutes} minutes` : 'a minute or two';
-    hint.textContent = `Looks up better lyrics for each, ${takes}. Nothing changes yet, and you can stop and resume.`;
-    go.textContent = 'Find better lyrics';
+    const takes = minutes >= 90 ? `约 ${Math.round(minutes / 60)} 小时` : minutes >= 2 ? `约 ${minutes} 分钟` : "一两分钟";
+    hint.textContent = `为每个查找更好的歌词，${takes}。一切都还没有改变，你可以停下来然后继续。`;
+    go.textContent = "寻找更好的歌词";
     go.hidden = false;
   } else if (run.mode === 'Preview' && pickableRows.length) {
-    countEl.textContent = `${count.toLocaleString()} selected`;
-    hint.textContent = `Saved ${lyricsSaveLabel[run.saveTo] || 'beside each song'}. Whatever they replace is kept, so you can undo.`;
-    go.textContent = `Save ${count} lyric${count === 1 ? '' : 's'}`;
+    countEl.textContent = `已选择 ${count.toLocaleString()}`;
+    hint.textContent = `已保存${lyricsSaveLabel[run.saveTo] || "每首歌旁边"}。无论它们替换的内容都会保留，以便你可以撤消。`;
+    go.textContent = `保存${count}歌词${count === 1 ? '' : 's'}`;
     go.hidden = false;
   } else if (run.mode === 'Save' && run.status === 'Completed') {
-    hint.textContent = !run.written ? 'Nothing needed saving.'
-      : run.saveTo === 'beside' ? 'Every app shows them now.' : 'Navidrome picks up lyrics inside songs at its next scan, which Octo asked for.';
+    hint.textContent = !run.written ? "没有什么需要保存的。"
+      : run.saveTo === 'beside' ? "现在每个应用程序都会显示它们。" : "Navidrome 在下次扫描时拾取歌曲中的歌词，这是 Octo 要求的。";
   } else if (run.mode === 'Undo' && run.status === 'Completed') {
-    hint.textContent = run.reason || 'The old lyrics are back.';
+    hint.textContent = run.reason || "旧歌词又回来了。";
   } else if (run.status === 'Cancelled' || run.status === 'Interrupted') {
-    hint.textContent = run.mode === 'Scan' ? 'Stopped part way. Scan again to see every song.' : (run.reason || 'Stopped.');
+    hint.textContent = run.mode === 'Scan' ? "中途停了下来。再次扫描即可查看每首歌曲。" : (run.reason || "已停止。");
   }
   lyricsEl('lyrics-bar').hidden = run.status === 'Idle'
     || (go.hidden && lyricsEl('lyrics-stop').hidden && lyricsEl('lyrics-resume').hidden && lyricsEl('lyrics-undo').hidden && !hint.textContent);
@@ -12057,40 +12067,40 @@ function renderLyricsLibrary(run) {
   let sub = '';
   if (run.status === 'Idle') head = '';
   else if (starting) {
-    head = 'Getting started';
-    sub = 'Listing your songs';
+    head = "开始使用";
+    sub = "列出你的歌曲";
   } else if (running) {
-    head = { Scan: 'Scanning', Preview: 'Finding better lyrics', Save: 'Saving lyrics', Undo: 'Putting lyrics back', Walk: 'Finding lyrics' }[run.mode] || 'Working';
-    sub = `${run.processed.toLocaleString()} of ${plural(run.total, 'song')}`;
-    if (run.mode === 'Scan' && all.length) sub += ` · ${all.length.toLocaleString()} could have better lyrics so far`;
-    if (run.mode === 'Preview' && run.upgraded) sub += ` · ${run.upgraded.toLocaleString()} found so far`;
+    head = { Scan: 'Scanning', Preview: "寻找更好的歌词", Save: "保存歌词", Undo: "把歌词放回去", Walk: "寻找歌词" }[run.mode] || 'Working';
+    sub = `${plural(run.total, 'song')} 的 ${run.processed.toLocaleString()}`;
+    if (run.mode === 'Scan' && all.length) sub += ` · ${all.length.toLocaleString()} 到目前为止可能有更好的歌词`;
+    if (run.mode === 'Preview' && run.upgraded) sub += ` · 到目前为止找到的${run.upgraded.toLocaleString()}`;
     if (lyricsPace?.runId !== run.runId) lyricsPace = { runId: run.runId, at: Date.now(), done: run.processed };
     const moved = run.processed - lyricsPace.done;
     if (moved >= 3) {
       const left = (Date.now() - lyricsPace.at) / moved * Math.max(0, run.total - run.processed) / 1000;
-      if (left >= 5) sub += left < 90 ? ` · about ${Math.round(left / 5) * 5} s left` : ` · about ${Math.round(left / 60)} min left`;
+      if (left >= 5) sub += left < 90 ? ` · 还剩 ${Math.round(left / 5) * 5} 秒` : ` · 大约还剩 ${Math.round(left / 60)} 分钟`;
     }
   } else if (run.mode === 'Scan') {
-    head = all.length ? plural(all.length, 'song could have better lyrics', 'songs could have better lyrics') : 'Every song has word-by-word lyrics';
+    head = all.length ? plural(all.length, "歌曲可以有更好的歌词", "歌曲可以有更好的歌词") : "每首歌都有逐字歌词";
     const n = value => value.toLocaleString();
-    sub = [countHas('none') ? `${n(countHas('none'))} with none` : '', countHas('plain') ? `${n(countHas('plain'))} not timed` : '',
-      countHas('line') ? `${n(countHas('line'))} timed by line` : '', run.wordAlready ? `${n(run.wordAlready)} already word by word` : '']
+    sub = [countHas('none') ? `${n(countHas('none'))} 没有` : '', countHas('plain') ? `${n(countHas('plain'))} 未计时` : '',
+      countHas('line') ? `${n(countHas('line'))} 按行计时` : '', run.wordAlready ? `${n(run.wordAlready)} 已经逐字逐句` : '']
       .filter(Boolean).join(' · ');
   } else if (run.mode === 'Preview') {
     const found = all.filter(row => row.result === 'found');
-    head = found.length ? `Better lyrics found for ${plural(found.length, 'song')}` : 'No better lyrics found';
+    head = found.length ? `为 ${plural(found.length, 'song')} 找到更好的歌词` : "没有找到更好的歌词";
     const unsure = found.filter(row => row.doubt).length;
-    sub = [run.notFound ? `${run.notFound} with nothing better` : '', unsure ? `${unsure} not certain, left unpicked` : '',
-      run.busy ? `${run.busy} not answered` : ''].filter(Boolean).join(' · ');
+    sub = [run.notFound ? `${run.notFound} 没有更好的了` : '', unsure ? `${unsure} 不确定，未选择` : '',
+      run.busy ? `${run.busy} 未回复` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Save') {
-    head = run.written ? `Lyrics saved for ${plural(run.written, 'song')}` : 'Nothing saved';
-    sub = [run.alreadyHad ? `${run.alreadyHad} already as good` : '', run.skipped ? `${run.skipped} with lyrics Octo will not replace` : '',
-      run.failed ? `${run.failed} failed` : ''].filter(Boolean).join(' · ');
+    head = run.written ? `歌词已保存为 ${plural(run.written, 'song')}` : "没有保存任何内容";
+    sub = [run.alreadyHad ? `${run.alreadyHad} 已经很好了` : '', run.skipped ? `${run.skipped} 歌词 Octo 不会替换` : '',
+      run.failed ? `${run.failed} 失败` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Undo') {
-    head = run.written ? `Old lyrics put back for ${plural(run.written, 'file')}` : 'Nothing put back';
+    head = run.written ? `旧歌词放回${plural(run.written, 'file')}` : "没有放回任何东西";
   } else {
-    head = 'Library walk';
-    sub = `${run.written} written · ${run.notFound} not found`;
+    head = "曲库漫步";
+    sub = `${run.written} 已写 · ${run.notFound} 未找到`;
   }
   if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || 'Stopped'} (${run.status.toLowerCase()})`;
   lyricsEl('lyrics-head').textContent = head;
@@ -12103,7 +12113,7 @@ function renderLyricsLibrary(run) {
   const lastError = run.errors?.length ? run.errors[run.errors.length - 1] : '';
   more.hidden = !(rows.length > shown.length || lastError);
   more.innerHTML = [
-    rows.length > shown.length ? `Showing ${shown.length} of ${rows.length}. <button type="button" class="link-btn" id="lyrics-show-all">Show all</button> Select all includes the rest.` : '',
+    rows.length > shown.length ? `显示 ${rows.length} 的 ${shown.length}。 <button type="button" class="link-btn" id="lyrics-show-all">显示全部</button>选择全部包括其余的。` : '',
     lastError ? `<span class="field-error">${esc(lastError)}</span>` : '',
   ].filter(Boolean).join(' ');
   lyricsEl('lyrics-scan').disabled = running;
@@ -12121,12 +12131,12 @@ function lyricsWatch(on) {
 // What the page shows when Octo could not say how the lyrics run stands.
 function renderLyricsTrouble(message, signIn) {
   if (!lyricsEl('lyrics-list')) return;
-  lyricsEl('lyrics-head').textContent = signIn ? '' : lyricsExpectRunning ? 'Still working' : 'Could not load the lyrics scan';
+  lyricsEl('lyrics-head').textContent = signIn ? '' : lyricsExpectRunning ? "仍在工作" : "无法加载歌词扫描";
   lyricsEl('lyrics-sub').textContent = signIn ? '' : message;
   if (signIn && !lyricsRun) {
     lyricsEl('lyrics-empty').hidden = false;
     lyricsEl('lyrics-empty').querySelector('.set-info-d').textContent =
-      'Sign in with your Navidrome admin account to scan. A scan only reads your songs: it looks nothing up and changes nothing.';
+      "使用你的 Navidrome 管理员账户登录进行扫描。扫描仅读取你的歌曲：它不会查找任何内容，也不会更改任何内容。";
   }
 }
 
@@ -12139,9 +12149,9 @@ async function loadLyricsLibrary(retry = false) {
   }
   if (!response?.ok) {
     const signIn = response?.status === 401;
-    lyricsLoadError = signIn ? '' : response ? await lyricsError(response) : 'Octo did not answer.';
+    lyricsLoadError = signIn ? '' : response ? await lyricsError(response) : "Octo没有回答。";
     renderLyricsTrouble(lyricsExpectRunning
-      ? `Octo did not say how far it got (${lyricsLoadError}). Checking again.`
+      ? `Octo 没有说它走了多远（${lyricsLoadError}）。再次检查。`
       : lyricsLoadError, signIn);
     // A step started from here goes on on the server; keep asking until it can be shown.
     lyricsWatch(lyricsExpectRunning && !signIn);
@@ -12160,7 +12170,7 @@ async function loadLyricsLibrary(retry = false) {
   }
   lyricsControlsSet = true;
   renderLyricsLibrary(run);
-  if (previous?.status === 'Running' && run.status === 'Failed') lyricsNote(run.reason || 'The run stopped.', 'error');
+  if (previous?.status === 'Running' && run.status === 'Failed') lyricsNote(run.reason || "奔跑停止了。", 'error');
 
   lyricsWatch(run.status === 'Running');
   return run;
@@ -12224,18 +12234,18 @@ lyricsEl('lyrics-none')?.addEventListener('click', () => {
 lyricsEl('lyrics-go')?.addEventListener('click', async () => {
   const run = lyricsRun;
   const ids = lyricsPickedIds();
-  if (!run || !ids.length) { lyricsNote('Pick at least one song first.', 'info'); return; }
+  if (!run || !ids.length) { lyricsNote("首先至少选择一首歌曲。", 'info'); return; }
   if (run.mode === 'Scan') { await startLyrics('Preview', ids); return; }
   if (run.mode === 'Preview') {
-    if (!(await askConfirm(`Save lyrics for ${ids.length} song${ids.length === 1 ? '' : 's'}?`,
-      'Octo replaces only lyrics it wrote, and keeps what it replaces, so Undo puts it back.', 'Save lyrics'))) return;
+    if (!(await askConfirm(`保存 ${ids.length} 歌曲 ${ids.length === 1 ? '' : 's'} 的歌词吗？`,
+      "Octo 仅替换其编写的歌词，并保留其替换的内容，因此“撤消”将其放回原处。", "保存歌词"))) return;
     await startLyrics('Save', ids);
   }
 });
 lyricsEl('lyrics-stop')?.addEventListener('click', async () => {
   const response = await lyricsFetch('/api/admin/lyrics/library/cancel', { method: 'POST' });
-  if (!response.ok) { lyricsNote('Could not stop.', 'error'); return; }
-  lyricsNote('Stopping after the current song.', 'info');
+  if (!response.ok) { lyricsNote("无法停下来。", 'error'); return; }
+  lyricsNote("在当前歌曲后停止。", 'info');
   await loadLyricsLibrary();
 });
 lyricsEl('lyrics-resume')?.addEventListener('click', async () => {
@@ -12244,14 +12254,14 @@ lyricsEl('lyrics-resume')?.addEventListener('click', async () => {
   await loadLyricsLibrary();
 });
 lyricsEl('lyrics-undo')?.addEventListener('click', async () => {
-  if (!(await askConfirm('Put back the old lyrics?', 'Every lyrics file and tag Save wrote goes back to what it was. Anything changed since is left alone.', 'Put back lyrics'))) return;
+  if (!(await askConfirm("把旧歌词放回去？", "保存写入的每个歌词文件和标签都会恢复到原来的状态。此后发生的任何变化都将被保留。", "把歌词放回去"))) return;
   await startLyrics('Undo');
 });
 
 // ---- Fix a song's lyrics -------------------------------------------------
 
 let lyricsPicked = null;
-const lyricsChoiceLabel = choice => choice === 'auto' ? 'Automatic' : choice === 'none' ? 'Hidden' : 'Chosen by hand';
+const lyricsChoiceLabel = choice => choice === 'auto' ? 'Automatic' : choice === 'none' ? 'Hidden' : "手工挑选";
 
 async function searchLyricsSongs() {
   const q = document.getElementById('lyrics-song-search')?.value.trim();
@@ -12265,11 +12275,11 @@ async function searchLyricsSongs() {
   }
   const { songs } = await response.json();
   results.innerHTML = songs.length ? songs.map(song => `
-    <div class="config-row lyrics-row">
-      <span class="lyrics-song"><strong>${esc(song.title)}</strong> <span class="set-opt">${esc(song.artist)}</span>
-        <span class="set-info-d">${esc(song.album ?? '')}${song.choice !== 'auto' ? ` · ${lyricsChoiceLabel(song.choice)}` : ''}</span></span>
-      <span><button class="btn btn-ghost" type="button" data-lyrics-song="${esc(song.id)}">Lyrics…</button></span>
-    </div>`).join('') : stateBlock('empty', 'No songs found.');
+ <div class="config-row lyrics-row">
+ <span class="lyrics-song"><strong>${esc(song.title)}</strong> <span class="set-opt">${esc(song.artist)}</span>
+ <span class="set-info-d">${esc(song.album ?? '')}${song.choice !== 'auto' ? ` · ${lyricsChoiceLabel(song.choice)}` : ''}</span></span>
+<span><button class="btn btn-ghost" type="button" data-lyrics-song="${esc(song.id)}">歌词…</button></span>
+</div>`).join('') : stateBlock('empty', "没有找到歌曲。");
 }
 
 document.getElementById('lyrics-song-search-go')?.addEventListener('click', searchLyricsSongs);
@@ -12286,7 +12296,7 @@ async function openLyricsPicker(target, manual = null) {
   const list = document.getElementById('lyrics-candidates');
   if (!picker || !list) return;
   picker.hidden = false;
-  list.innerHTML = stateBlock('loading', 'Asking every lyrics source. This takes a few seconds.');
+  list.innerHTML = stateBlock('loading', "询问每首歌词的来源。这需要几秒钟。");
   picker.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
   const query = new URLSearchParams();
@@ -12302,7 +12312,7 @@ async function openLyricsPicker(target, manual = null) {
   const song = await response.json();
   lyricsPicked = { id: song.id, path: song.path };
   document.getElementById('lyrics-picker-title').textContent = `${song.title} · ${song.artist}`;
-  document.getElementById('lyrics-picker-state').textContent = `Now: ${lyricsChoiceLabel(song.choice)}.`;
+  document.getElementById('lyrics-picker-state').textContent = `现在：${lyricsChoiceLabel(song.choice)}。`;
   if (!manual) {
     document.getElementById('lyrics-picker-artist').value = song.artist ?? '';
     document.getElementById('lyrics-picker-song').value = song.title ?? '';
@@ -12313,11 +12323,11 @@ async function openLyricsPicker(target, manual = null) {
     <div class="config-row lyrics-row${candidate.id === song.choice ? ' is-chosen' : ''}">
       <span class="lyrics-song">
         <strong>${esc(candidate.title)}</strong> <span class="set-opt">${esc(candidate.artist)}</span>
-        <span class="set-info-d">${esc(lyricsSourceMeta[candidate.source]?.title ?? candidate.source)} · ${esc({ word: 'timed word by word', line: 'timed line by line', plain: 'not timed', instrumental: 'instrumental' }[candidate.kind] ?? candidate.kind)}${candidate.album ? ` · ${esc(candidate.album)}` : ''}${candidate.duration ? ` · ${Math.floor(candidate.duration / 60)}:${String(candidate.duration % 60).padStart(2, '0')}` : ''}${candidate.sameSong ? '' : ' · <em>may be another song</em>'}</span>
+        <span class="set-info-d">${esc(lyricsSourceMeta[candidate.source]?.title ?? candidate.source)} · ${esc({ word: "逐字计时", line: "逐行计时", plain: "不定时", instrumental: 'instrumental' }[candidate.kind] ?? candidate.kind)}${candidate.album ? ` · ${esc(candidate.album)}` : ''}${candidate.duration ? ` · ${Math.floor(candidate.duration / 60)}:${String(candidate.duration % 60).padStart(2, '0')}` : ''}${candidate.sameSong ? '' : " · <em>可能是另一首歌</em>"}</span>
         <span class="lyrics-preview">${candidate.preview.map(esc).join('<br>')}</span>
       </span>
-      <span><button class="btn btn-ghost" type="button" data-lyrics-candidate="${esc(candidate.id)}" ${candidate.kind === 'instrumental' ? 'disabled' : ''}>${candidate.id === song.choice ? 'In use' : 'Use these'}</button></span>
-    </div>`).join('') : stateBlock('empty', 'No source has lyrics for this. Try another title or artist above.');
+      <span><button class="btn btn-ghost" type="button" data-lyrics-candidate="${esc(candidate.id)}" ${candidate.kind === 'instrumental' ? 'disabled' : ''}>${candidate.id === song.choice ? "使用中" : "使用这些"}</button></span>
+    </div>`).join('') : stateBlock('empty', "没有来源有这方面的歌词。尝试上面的其他标题或艺人。");
 }
 
 async function chooseLyrics(candidate) {
@@ -12335,8 +12345,8 @@ async function chooseLyrics(candidate) {
     note(where, await lyricsError(response), 'error');
     return;
   }
-  note(where, candidate === 'none' ? 'Lyrics hidden for this song.' : candidate === 'auto' ? 'Back to automatic lyrics.' : 'Lyrics chosen for this song.');
-  document.getElementById('lyrics-picker-state').textContent = `Now: ${lyricsChoiceLabel(candidate === 'none' || candidate === 'auto' ? candidate : 'pinned')}.`;
+  note(where, candidate === 'none' ? "这首歌的歌词被隐藏。" : candidate === 'auto' ? "回到自动歌词。" : "为这首歌选择的歌词。");
+  document.getElementById('lyrics-picker-state').textContent = `现在：${lyricsChoiceLabel(candidate === 'none' || candidate === 'auto' ? candidate : 'pinned')}。`;
   loadLyricsChoices();
   loadLyricsLibrary();
 }
@@ -12364,11 +12374,11 @@ async function loadLyricsChoices(retry = false) {
   if (!wrap || !list) return;
   wrap.hidden = !choices.length;
   list.innerHTML = choices.slice(0, 100).map(choice => `
-    <div class="config-row lyrics-row">
-      <span class="lyrics-song"><strong>${esc(choice.title ?? choice.id)}</strong> <span class="set-opt">${esc(choice.artist ?? '')}</span>
-        <span class="set-info-d">${choice.choice === 'none' ? 'Hidden' : `${esc(lyricsSourceMeta[choice.source?.toLowerCase()]?.title ?? choice.source ?? '')}, ${esc(choice.kind)}`}${choice.setBy ? ` · by ${esc(choice.setBy)}` : ''}</span></span>
-      <span><button class="btn btn-ghost" type="button" data-lyrics-reset="${esc(choice.id)}">Back to automatic</button></span>
-    </div>`).join('');
+ <div class="config-row lyrics-row">
+ <span class="lyrics-song"><strong>${esc(choice.title ?? choice.id)}</strong> <span class="set-opt">${esc(choice.artist ?? '')}</span>
+ <span class="set-info-d">${choice.choice === 'none' ? 'Hidden' : `${esc(lyricsSourceMeta[choice.source?.toLowerCase()]?.title ?? choice.source ?? '')}, ${esc(choice.kind)}`}${choice.setBy ? ` · ${esc(choice.setBy)}` : ''}</span></span>
+ <span><button class="btn btn-ghost" type="button" data-lyrics-reset="${esc(choice.id)}">返回自动</button></span>
+</div>`).join('');
 }
 
 document.getElementById('lyrics-choices-list')?.addEventListener('click', async event => {
@@ -12397,8 +12407,8 @@ const lossyFoldFilterIds = ['lossy-bitrate', 'lossy-match', 'lossy-added', 'loss
 const lossyNum = n => Number(n).toLocaleString();
 const lossySongs = n => `${lossyNum(n)} ${n === 1 ? 'song' : 'songs'}`;
 const upgradeWords = {
-  queued: 'Queued', waiting: 'Waiting for Soulseek', working: 'Looking', upgraded: 'Upgraded',
-  notFound: 'No higher quality found', rehearsed: 'Rehearsed', skipped: 'Skipped', failed: 'Failed',
+  queued: 'Queued', waiting: "等待Soulseek", working: 'Looking', upgraded: 'Upgraded',
+  notFound: "没有找到更高质量的", rehearsed: 'Rehearsed', skipped: 'Skipped', failed: 'Failed',
 };
 const upgradeTone = { upgraded: 'good', waiting: 'warn', notFound: 'warn', skipped: 'warn', failed: 'failed' };
 const isOpenJob = job => ['queued', 'waiting', 'working'].includes(job?.state);
@@ -12416,10 +12426,10 @@ async function loadLossy(refresh = false) {
   if (typeof manageHidden === 'function' && manageHidden('lossy')) return loadUpgrades();
   const list = document.getElementById('lossy-list');
   if (!list) return;
-  list.innerHTML = stateBlock('loading', 'Reading your library…');
+  list.innerHTML = stateBlock('loading', "阅读你的曲库...");
   try {
     const response = await lossyFetch(`/api/admin/lossy${refresh ? '?refresh=true' : ''}`);
-    if (!response.ok) throw await failure(response, 'Octo could not read your library. Try Refresh.');
+    if (!response.ok) throw await failure(response, "Octo 无法读取你的曲库。请尝试刷新。");
     const body = await response.json().catch(() => ({}));
     lossy.rows = body.songs || [];
     if (body.limits) lossy.limits = body.limits;
@@ -12427,7 +12437,7 @@ async function loadLossy(refresh = false) {
     const formats = [...new Set(lossy.rows.map(row => (row.suffix || '').toLowerCase()).filter(Boolean))].sort();
     const select = document.getElementById('lossy-format');
     const current = select.value;
-    select.innerHTML = '<option value="">Every format</option>'
+    select.innerHTML = "<option value=\"\">每种格式</option>"
       + formats.map(f => `<option value="${esc(f)}">${esc(f.toUpperCase())}</option>`).join('');
     select.value = formats.includes(current) ? current : '';
     // Genres by how many of these songs carry them, the commonest first.
@@ -12436,12 +12446,12 @@ async function loadLossy(refresh = false) {
     const genreSelect = document.getElementById('lossy-genre');
     const genre = genreSelect.value;
     const named = [...genres].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    genreSelect.innerHTML = '<option value="">Every genre</option>'
+    genreSelect.innerHTML = "<option value=\"\">每个流派</option>"
       + named.map(([name, n]) => `<option value="${esc(name)}">${esc(name)} (${lossyNum(n)})</option>`).join('');
     genreSelect.value = genres.has(genre) ? genre : '';
     await loadUpgrades();
   } catch (error) {
-    list.innerHTML = stateBlock('error', failureWords(error, 'Octo could not read your library. Try Refresh.'));
+    list.innerHTML = stateBlock('error', failureWords(error, "Octo 无法读取你的曲库。请尝试刷新。"));
   }
 }
 
@@ -12456,7 +12466,7 @@ async function loadUpgrades() {
       renderLossy();
       return;
     }
-    if (!response.ok) throw await failure(response, 'Octo could not check the upgrade queue. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法检查升级队列。再试一次。");
     lossy.view = await response.json();
     lossy.viewError = null;
     const jobs = new Map((lossy.view.jobs || []).map(job => [job.id, job]));
@@ -12471,7 +12481,7 @@ async function loadUpgrades() {
     // A song that became lossless leaves the list, so the list is read again once work ends.
     if (finishedSome && open === 0) { loadLossy(true); return; }
   } catch (error) {
-    lossy.viewError = failureWords(error, 'Octo could not check the upgrade queue. Try again.');
+    lossy.viewError = failureWords(error, "Octo 无法检查升级队列。再试一次。");
     renderLossy();
   }
   if (open > 0 && document.querySelector('section[data-pane="lossy"].active')) {
@@ -12525,8 +12535,8 @@ function syncLossyFilterFold() {
   const summary = fold?.querySelector('summary');
   if (!summary) return;
   const set = lossyFoldFilterIds.filter(id => lossyFilterSet(id)).length;
-  summary.textContent = set ? `More filters · ${set}` : 'More filters';
-  if (set) summary.setAttribute('aria-label', `More filters, ${set} set`);
+  summary.textContent = set ? `更多滤镜·${set}` : "更多过滤器";
+  if (set) summary.setAttribute('aria-label', `更多滤镜，${set}已设置`);
   else summary.removeAttribute('aria-label');
   if (typeof openFoldOnce === 'function') openFoldOnce(fold, set > 0);
 }
@@ -12544,7 +12554,7 @@ function lossyOffer(visible = lossyVisible()) {
 
 // The select button's label.
 function lossySelectWords(n, all) {
-  return all ? `Select all ${lossyNum(n)} that match` : `Select ${lossyNum(n)} more that match`;
+  return all ? `选择所有匹配的 ${lossyNum(n)}` : `选择更多匹配的${lossyNum(n)}`;
 }
 
 // Picks what the select button offers.
@@ -12555,7 +12565,7 @@ function lossySelectMatching() {
 
 // The first status line: how many compressed songs, and how many of them came from YouTube.
 function lossyTotalWords(total, youTube) {
-  return `${lossyNum(total)} compressed ${total === 1 ? 'song' : 'songs'}${youTube ? `, ${lossyNum(youTube)} of them from YouTube` : ''}.`;
+  return `${lossyNum(total)}压缩${total === 1 ? 'song' : 'songs'}${youTube ? `, 其中${lossyNum(youTube)}来自YouTube` : ''}。`;
 }
 
 // Picks `rows` in order until one press is full; says so when that stopped it.
@@ -12564,7 +12574,7 @@ function lossyPick(rows) {
   for (const row of rows) {
     if (lossy.picked.has(row.id)) continue;
     if (!lossyRoom()) {
-      lossy.note = `${lossyNum(lossy.limits.perPress)} is the most one press sends; Select again once these are queued.`;
+      lossy.note = `${lossyNum(lossy.limits.perPress)} 为最多一按发送；这些排队后再次选择。`;
       return added;
     }
     lossy.picked.add(row.id);
@@ -12579,22 +12589,22 @@ function lossyMatchWords(row) {
   const match = row.match;
   if (match?.state !== 'unsure') return '';
   const score = typeof match.score === 'number' ? ` (${match.score}%)` : '';
-  return match.by === 'tagCheck' ? 'tag check unsure' : `AcoustID unsure${score}`;
+  return match.by === 'tagCheck' ? "标签检查不确定" : `AcoustID 不确定${score}`;
 }
 
 // Why the page can't find copies now, or null. The server says it, with the pages that fix it.
 function lossyGateClosed() {
   if (lossy.viewError) return lossy.viewError;
   const gate = lossy.view?.gate;
-  if (!gate) return 'Sign in with your Navidrome admin account to use this page.';
+  if (!gate) return "使用你的 Navidrome 管理员账户登录以使用此页面。";
   if (gate.open === false) return gate.why;
   return null;
 }
 
 // What a running upgrade is doing, from its download's own row.
 const stageWords = {
-  Queued: 'Waiting for a download slot', Searching: 'Searching', Downloading: 'Downloading',
-  Verifying: 'Checking it is the same song and really full quality', Importing: 'Swapping it in',
+  Queued: "等待下载槽", Searching: 'Searching', Downloading: 'Downloading',
+  Verifying: "检查它是同一首歌并且质量非常好", Importing: "换进去",
 };
 const mb = bytes => typeof bytes === 'number' && bytes > 0 ? `${(bytes / 1048576).toFixed(1)} MB` : '';
 
@@ -12604,13 +12614,13 @@ function lossyStage(job) {
   // The download's own source, never a name the page assumes.
   const source = job.source ?? lossy.view?.source;
   if (source && job.stage === 'Searching') words += ` ${source}`;
-  if (source && job.stage === 'Downloading') words += ` from ${source}`;
+  if (source && job.stage === 'Downloading') words += ` 来自 ${source}`;
   if (job.stage === 'Downloading' && pct !== null) {
     words += ` ${pct}%`;
-    if (job.bytesTotal) words += `, ${mb(job.bytesDone)} of ${mb(job.bytesTotal)}`;
+    if (job.bytesTotal) words += `, ${mb(job.bytesDone)} 的 ${mb(job.bytesTotal)}`;
   }
   const meter = pct !== null ? `<span class="lossy-meter"><span style="width:${pct}%"></span></span>` : '';
-  return `<span class="dl-badge state">Working</span><span class="lossy-detail">${esc(words)}${job.note ? ` · ${esc(job.note)}` : ''}</span>${meter}`;
+  return `<span class="dl-badge state">正在工作</span><span class="lossy-detail">${esc(words)}${job.note ? ` · ${esc(job.note)}` : ''}</span>${meter}`;
 }
 
 function lossyStatus(row) {
@@ -12622,7 +12632,7 @@ function lossyStatus(row) {
     return `<span class="dl-badge ${tone}">${esc(word)}</span>${line ? `<span class="lossy-detail">${esc(line)}</span>` : ''}`;
   }
   if (row.lastTried) {
-    return `<span class="lossy-sub">Tried ${esc(new Date(row.lastTried.atUtc).toLocaleDateString())}: ${esc(row.lastTried.outcome)}</span>`;
+    return `<span class="lossy-sub">尝试${esc(new Date(row.lastTried.atUtc).toLocaleDateString())}：${esc(row.lastTried.outcome)}</span>`;
   }
   return '';
 }
@@ -12636,15 +12646,15 @@ function renderLossy() {
   const total = document.getElementById('lossy-total');
   if (total) {
     total.textContent = typeof manageHidden === 'function' && manageHidden('lossy')
-      ? (jobs.length ? '' : 'No better copies are being fetched right now.')
+      ? (jobs.length ? '' : "目前没有更好的副本被获取。")
       : lossyTotalWords(lossy.rows.length, youTube);
     total.hidden = !total.textContent;
   }
   const count = state => jobs.filter(job => job.state === state).length;
   const tally = [
     [count('working'), 'running', 'state'], [count('queued'), 'waiting', 'state'],
-    [count('waiting'), 'waiting for Soulseek', 'warn'], [count('upgraded'), 'upgraded', 'good'],
-    [count('notFound'), 'with no copy found', 'warn'], [count('failed'), 'failed', 'failed'],
+    [count('waiting'), "等待Soulseek", 'warn'], [count('upgraded'), 'upgraded', 'good'],
+    [count('notFound'), "没有找到副本", 'warn'], [count('failed'), 'failed', 'failed'],
   ].filter(([n]) => n > 0);
   const queue = document.getElementById('lossy-queue');
   if (queue) {
@@ -12652,13 +12662,13 @@ function renderLossy() {
     queue.innerHTML = tally.map(([n, label, tone]) => `<span class="dl-badge ${tone}">${esc(`${lossyNum(n)} ${label}`)}</span>`).join('');
   }
   const from = [];
-  if (view?.source) from.push(`Copies come from ${view.source}.`);
+  if (view?.source) from.push(`副本来自${view.source}。`);
   if (view?.why) from.push(view.why);
   // Soulseek's state matters only while Soulseek is one of the sources, and with Lidarr beside
   // it an outage just means Lidarr is asked alone.
   const plan = Array.isArray(view?.plan) ? view.plan : ['Soulseek'];
   if (view?.soulseek?.warning && plan.includes('Soulseek'))
-    from.push(plan.includes('Lidarr') ? `${view.soulseek.detail} Lidarr is asked alone until it is back.` : view.soulseek.detail);
+    from.push(plan.includes('Lidarr') ? `${view.soulseek.detail} Lidarr 被单独询问，直到它回来。` : view.soulseek.detail);
   const sourceLine = document.getElementById('lossy-source');
   if (sourceLine) {
     sourceLine.textContent = from.join(' ');
@@ -12667,7 +12677,7 @@ function renderLossy() {
 
   const shut = lossyGateClosed();
   const savesOff = typeof outsideMusicSavesOff === 'function' ? outsideMusicSavesOff() : '';
-  const closed = shut || (savesOff ? `${savesOff}, so Octo doesn't download better copies of your songs now.` : null);
+  const closed = shut || (savesOff ? `${savesOff}，因此 Octo 现在不会下载更好的歌曲副本。` : null);
   const gate = document.getElementById('lossy-gate');
   gate.hidden = !closed;
   if (closed) {
@@ -12682,8 +12692,8 @@ function renderLossy() {
     const filtered = lossyFiltered();
     shownLine.hidden = !lossy.rows.length;
     shownLine.innerHTML = filtered
-      ? `${esc(lossySongs(visible.length))} of ${esc(lossyNum(lossy.rows.length))} match these filters. <button type="button" class="link-btn" id="lossy-unfilter">Clear filters</button>`
-      : `Showing all ${esc(lossySongs(lossy.rows.length))}.`;
+      ? `${esc(lossyNum(lossy.rows.length))} 的 ${esc(lossySongs(visible.length))} 与这些过滤器匹配。 <button type="button" class="link-btn" id="lossy-unfilter">清除过滤器</button>`
+      : `显示所有${esc(lossySongs(lossy.rows.length))}。`;
     document.getElementById('lossy-unfilter')?.addEventListener('click', () => {
       for (const id of lossyFilterIds) {
         const input = document.getElementById(id);
@@ -12701,37 +12711,37 @@ function renderLossy() {
   for (const row of lossy.rows) if (isOpenJob(row.job)) lossy.picked.delete(row.id);
 
   if (!lossy.rows.length) {
-    list.innerHTML = stateBlock('empty', 'Every song in your library is already FLAC or another full-quality format.');
+    list.innerHTML = stateBlock('empty', "你库中的每首歌曲都已经是 FLAC 或其他全质量格式。");
   } else if (!visible.length) {
-    list.innerHTML = stateBlock('empty', 'No song matches these filters.');
+    list.innerHTML = stateBlock('empty', "没有歌曲符合这些过滤器。");
   } else {
     const shown = visible.slice(0, lossy.shown);
     const added = row => {
       const at = Date.parse(row.added ?? '');
-      return Number.isNaN(at) ? '' : `Added ${new Date(at).toLocaleDateString()}`;
+      return Number.isNaN(at) ? '' : `添加了 ${new Date(at).toLocaleDateString()}`;
     };
     list.innerHTML = `
-      <div class="config-table">
-        <div class="config-row config-row-head lossy-row">
-          <span><input type="checkbox" class="pick" id="lossy-pick-all" aria-label="Select the songs on this page" title="Select the songs on this page" /></span>
-          <span>Song</span><span>Album</span><span>Format</span><span>Status</span>
-        </div>
-        ${shown.map(row => {
+<div class="config-table">
+<div class="config-row config-row-head lossy-row">
+<span><input type="checkbox" class="pick" id="lossy-pick-all" aria-label="选择本页歌曲" title="选择本页歌曲" /></span>
+ <span>歌曲</span><span>专辑</span><span>格式</span><span>状态</span>
+</div>
+ ${shown.map(row => {
           const match = lossyMatchWords(row);
           const albumSub = [added(row), (row.genres || []).join(', ')].filter(Boolean).join(' · ');
           return `
           <label class="config-row lossy-row${lossy.picked.has(row.id) ? ' picked' : ''}">
             <span><input type="checkbox" class="pick" data-lossy-id="${esc(row.id)}" ${lossy.picked.has(row.id) ? 'checked' : ''}
               ${isOpenJob(row.job) ? 'disabled' : ''} aria-label="Pick ${esc(row.title)}" /></span>
-            <span class="key">${esc(row.title)}<span class="lossy-sub">${esc(row.artist)}${row.fromYouTube ? ' · from YouTube' : ''}${match ? ` · <span class="lossy-unsure">${esc(match)}</span>` : ''}</span></span>
+            <span class="key">${esc(row.title)}<span class="lossy-sub">${esc(row.artist)}${row.fromYouTube ? " · 从YouTube开始" : ''}${match ? ` · <span class="lossy-unsure">${esc(match)}</span>` : ''}</span></span>
             <span class="value">${esc(row.album ?? '')}${albumSub ? `<span class="lossy-sub">${esc(albumSub)}</span>` : ''}</span>
             <span><span class="dl-badge mp3">${esc((row.suffix || '?').toUpperCase())}</span>${row.bitRate > 0 ? `<span class="lossy-sub">${esc(lossyNum(row.bitRate))} kbps</span>` : ''}</span>
             <span>${lossyStatus(row)}${lossyFindButton(row)}</span>
           </label>`;
         }).join('')}
-      </div>
-      ${visible.length > shown.length
-        ? `<button type="button" class="btn btn-ghost" id="lossy-more">Show ${Math.min(LOSSY_PAGE, visible.length - shown.length)} more of ${visible.length - shown.length}</button>`
+</div>
+${visible.length > shown.length
+        ? `<button type="button" class="btn btn-ghost" id="lossy-more">显示${Math.min(LOSSY_PAGE, visible.length - shown.length)}更多${visible.length - shown.length}</button>`
         : ''}`;
     document.getElementById('lossy-more')?.addEventListener('click', () => { lossy.shown += LOSSY_PAGE; renderLossy(); });
   }
@@ -12753,7 +12763,7 @@ function renderLossy() {
   select.hidden = offer.n === 0;
   select.textContent = lossySelectWords(offer.n, offer.all);
   document.getElementById('lossy-none').hidden = n === 0;
-  document.getElementById('lossy-count').textContent = n ? `${lossySongs(n)} picked` : 'Nothing picked';
+  document.getElementById('lossy-count').textContent = n ? `${lossySongs(n)} 已选择` : "没有挑选任何东西";
   // What pressing Find does with these picks: how many go, how many run at once, and how many
   // the queue still has room for.
   const hint = [];
@@ -12761,16 +12771,16 @@ function renderLossy() {
   if (n) {
     const room = Math.max(0, lossy.limits.openJobs - lossy.open);
     if (n > room) {
-      hint.push(`Only ${lossyNum(room)} fit in the queue now, with ${lossyNum(lossy.open)} already waiting; the rest are left out.`);
+      hint.push(`现在只有 ${lossyNum(room)} 适合队列，${lossyNum(lossy.open)} 已经在等待；其余的都被排除在外。`);
     } else if (typeof view?.parallel === 'number') {
-      hint.push(`${lossyNum(view.parallel)} run at a time.`);
+      hint.push(`${lossyNum(view.parallel)} 一次运行。`);
     }
   } else if (!lossy.note) {
-    hint.push(`Up to ${lossyNum(lossy.limits.perPress)} songs a press.`);
+    hint.push(`按一次最多可播放 ${lossyNum(lossy.limits.perPress)} 首歌曲。`);
   }
   document.getElementById('lossy-hint').textContent = hint.join(' ');
   const go = document.getElementById('lossy-go');
-  go.textContent = n ? `Find higher quality for ${lossySongs(n)}` : 'Find higher quality';
+  go.textContent = n ? `寻找更高质量的 ${lossySongs(n)}` : "寻找更高品质";
   go.disabled = !n || !!closed;
   document.getElementById('lossy-cancel').hidden = !(view?.jobs || []).some(job => ['queued', 'waiting'].includes(job.state));
   renderLossyResults();
@@ -12785,15 +12795,15 @@ function renderLossyResults() {
   const done = (lossy.view?.jobs || []).filter(job => !isOpenJob(job))
     .sort((a, b) => Date.parse(b.updatedUtc) - Date.parse(a.updatedUtc));
   if (!done.length) { holder.innerHTML = ''; return; }
-  const took = s => typeof s === 'number' ? (s >= 90 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.round(s)} s`) : '';
+  const took = s => typeof s === 'number' ? (s >= 90 ? `${Math.floor(s / 60)} 分 ${Math.round(s % 60)} 秒` : `${Math.round(s)} s`) : '';
   holder.className = 'lossy-results';
-  holder.innerHTML = `<h4>Results</h4>${done.slice(0, 50).map(job => {
+  holder.innerHTML = `<h4>结果</h4>${done.slice(0, 50).map(job => {
     const r = job.result;
     const facts = [];
     if (r?.before || r?.after) facts.push(['Changed', `${esc(r.before ?? '?')}${r.beforeBytes ? `, ${mb(r.beforeBytes)}` : ''} → ${esc(r.after ?? '?')}${r.afterBytes ? `, ${mb(r.afterBytes)}` : ''}`]);
-    if (r?.newFile) facts.push(['New file', esc(r.newFile)]);
+    if (r?.newFile) facts.push(["新文件", esc(r.newFile)]);
     if (r?.checks?.length) facts.push(['Passed', esc(r.checks.join(', '))]);
-    if (r?.keptAt) facts.push(['Original kept in', esc(r.keptAt)]);
+    if (r?.keptAt) facts.push(["原件保存在", esc(r.keptAt)]);
     if (r?.seconds != null) facts.push(['Took', took(r.seconds)]);
     if (!r && job.detail) facts.push(['Why', esc(job.detail)]);
     return `<div class="lossy-result">
@@ -12838,9 +12848,9 @@ document.getElementById('lossy-go')?.addEventListener('click', async () => {
   const songs = lossy.rows.filter(row => lossy.picked.has(row.id)).slice(0, lossy.limits.perPress);
   if (!songs.length) return;
   const n = songs.length;
-  const pace = typeof lossy.view?.parallel === 'number' ? ` ${lossyNum(lossy.view.parallel)} run at a time; the rest wait their turn.` : '';
-  if (!(await askConfirm(`Find higher quality for ${lossySongs(n)}?`, `Octo looks for a FLAC copy of each on ${lossy.view?.source ?? 'the upgrade source'}.${pace} Each original stays in Octo's trash until its replacement passes the checks.`, 'Find higher quality'))) return;
-  const failed = 'Octo could not queue these songs. Try again.';
+  const pace = typeof lossy.view?.parallel === 'number' ? ` ${lossyNum(lossy.view.parallel)} 一次运行；其余的人等待轮到他们。` : '';
+  if (!(await askConfirm(`寻找更高质量的 ${lossySongs(n)}？`, `Octo 在 ${lossy.view?.source ?? "升级源"} 上查找每个副本的 FLAC 副本。${pace} 每个原始副本都保留在 Octo 的垃圾箱中，直到其替代品通过检查。`, "寻找更高品质"))) return;
+  const failed = "Octo 无法对这些歌曲进行排队。再试一次。";
   let response;
   try {
     response = await lossyFetch('/api/admin/upgrades', {
@@ -12858,7 +12868,7 @@ document.getElementById('lossy-go')?.addEventListener('click', async () => {
     return;
   }
   const body = await response.json().catch(() => ({}));
-  toast(`Looking for higher quality for ${lossySongs(body.queued)}.${body.refused ? ` ${body.refused}` : ''}`);
+  toast(`寻找更高质量的 ${lossySongs(body.queued)}.${body.refused ? ` ${body.refused}` : ''}`);
   lossy.picked.clear();
   lossy.note = '';
   await loadUpgrades();
@@ -12867,7 +12877,7 @@ document.getElementById('lossy-go')?.addEventListener('click', async () => {
 document.getElementById('lossy-cancel')?.addEventListener('click', async () => {
   const ids = (lossy.view?.jobs || []).filter(job => ['queued', 'waiting'].includes(job.state)).map(job => job.id);
   if (!ids.length) return;
-  const failed = 'Octo could not take these songs back. Try again.';
+  const failed = "Octo无法收回这些歌曲。再试一次。";
   let response;
   try {
     response = await lossyFetch('/api/admin/upgrades/cancel', {
@@ -12879,13 +12889,13 @@ document.getElementById('lossy-cancel')?.addEventListener('click', async () => {
     return;
   }
   const body = await response.json().catch(() => ({}));
-  toast(`Took back ${body.cancelled} ${body.cancelled === 1 ? 'song' : 'songs'}.`);
+  toast(`收回${body.cancelled}${body.cancelled === 1 ? 'song' : 'songs'}。`);
   for (const row of lossy.rows) if (ids.includes(row.id)) row.job = null;
   await loadUpgrades();
 });
 
 document.getElementById('lossy-clear')?.addEventListener('click', async () => {
-  const failed = 'Octo could not clear the finished songs. Try again.';
+  const failed = "Octo无法清除已完成的歌曲。再试一次。";
   try {
     const response = await lossyFetch('/api/admin/upgrades/clear', { method: 'POST' });
     if (!response.ok) throw await failure(response, failed);
@@ -12908,10 +12918,10 @@ let updatePollTimer = null;
 let updateOutageSince = null;
 const UPDATE_RUNNING = ['accepted', 'fetching', 'building', 'restarting'];
 const UPDATE_STEPS = [
-  ['accepted', 'Handed to the update helper'],
-  ['fetching', 'Fetching the release'],
-  ['building', 'Pulling the new Octo'],
-  ['restarting', 'Restarting Octo'],
+  ['accepted', "交给更新助手"],
+  ['fetching', "获取版本"],
+  ['building', "拉出新的Octo"],
+  ['restarting', "重新启动 Octo"],
 ];
 const UPDATE_LATER_KEY = 'octo.update.later';
 
@@ -12926,7 +12936,7 @@ function renderNotes(markdown) {
   const inline = s => escapeHtml(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[^)\s]+)\)/g, "<a href=\"$2\" target=\"_blank\" rel=\"noopener noreferrer\">$1</a>")
     // A link anywhere else keeps its words and loses the address.
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
   const out = [];
@@ -12969,10 +12979,10 @@ function showReleaseNotes() {
   if (!releases.length) return;
   const modal = document.getElementById('notes-modal');
   document.getElementById('notes-title').textContent = releases.length > 1
-    ? `What's new in the last ${releases.length} releases` : `What's new in ${releases[0].tag}`;
+    ? `最新 ${releases.length} 版本中的新增内容` : `${releases[0].tag} 中的新内容`;
   document.getElementById('notes-body').innerHTML = releases.map(release => {
     const when = release.publishedUtc ? new Date(release.publishedUtc).toLocaleDateString() : '';
-    const notes = renderNotes(release.notes) || '<p>This release has no notes.</p>';
+    const notes = renderNotes(release.notes) || "<p>此版本没有注释。</p>";
     return `<section class="notes-release"><h3>${escapeHtml(release.name || release.tag)}${when ? ` <span class="notes-date">${escapeHtml(when)}</span>` : ''}</h3>${notes}</section>`;
   }).join('');
   const link = document.getElementById('notes-link');
@@ -13059,11 +13069,11 @@ function codeBreaks(text) {
 // (download this CPU's files, check SHA256SUMS, replace the files, add the memory drop-in, restart
 // the units), as escaped HTML, the same steps as one command, and what stays.
 function nativeUpdateSteps(native, latest) {
-  const tag = escapeHtml(latest?.tag || 'the new release');
+  const tag = escapeHtml(latest?.tag || "新版本");
   const code = text => `<code>${codeBreaks(text)}</code>`;
   if (!native.command) {
     return {
-      where: `This Octo runs without Docker, from ${code(native.dir)}. Releases carry no build for its CPU (${escapeHtml(native.cpu)}), so update it the way you built it.`,
+      where: `这个Octo在没有Docker的情况下运行，来自${code(native.dir)}。版本不包含其 CPU 的构建 (${escapeHtml(native.cpu)})，因此请按照构建方式进行更新。`,
       items: [],
       command: null,
       fine: '',
@@ -13072,19 +13082,19 @@ function nativeUpdateSteps(native, latest) {
   const [octoFile, shimFile, sums] = native.files;
   const cpu = { amd64: 'x86-64', arm64: 'ARM64' }[native.arch] || native.arch;
   const release = latest?.url
-    ? `<a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener">the release</a>`
-    : 'the release';
+    ? `<a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener">发布</a>`
+    : "释放";
   return {
-    where: `This Octo runs without Docker, from ${code(native.dir)}. To update it to ${tag}, as root on this server:`,
+    where: `这个Octo在没有Docker的情况下运行，来自${code(native.dir)}。要将其更新为 ${tag}，在此服务器上以 root 身份运行：`,
     items: [
-      `From ${release}, download ${code(octoFile)} (Octo for this ${escapeHtml(cpu)} server), ${code(shimFile)} and ${code(sums)}.`,
-      `Check them: ${code(`sha256sum -c --ignore-missing ${sums}`)}.`,
-      `Replace ${code(native.dir)} with the new Octo folder (the old one stays as ${code(`${native.dir}.previous`)}), and the shim's Python files and ${code('requirements.txt')} in ${code(native.shimDir)}, then install its requirements again.`,
-      `Add Octo's memory setting, so memory it frees goes back to the system: the small systemd file ${code('/etc/systemd/system/octo.service.d/memory.conf')}, then ${code('systemctl daemon-reload')}.`,
-      `Restart both: ${code('systemctl restart octo-yt-dlp-shim octo')}.`,
+      `从 ${release} 下载 ${code(octoFile)}（此 ${escapeHtml(cpu)} 服务器的 Octo、${code(shimFile)} 和 ${code(sums)}。`,
+      `检查它们：${code(`sha256sum -c --ignore-missing ${sums}`)}。`,
+      `将 ${code(native.dir)} 替换为新的 Octo 文件夹（旧文件夹保留为 ${code(`${native.dir}.previous`)}），以及 ${code(native.shimDir)} 中的 shim 的 Python 文件和 ${code('requirements.txt')}，然后再次安装其要求。`,
+      `添加 Octo 的内存设置，以便其释放的内存返回到系统：小 systemd 文件 ${code('/etc/systemd/system/octo.service.d/memory.conf')}，然后是 ${code('systemctl daemon-reload')}。`,
+      `重新启动两者：${code('systemctl restart octo-yt-dlp-shim octo')}。`,
     ],
     command: native.command,
-    fine: `${native.keeps ? `Settings and everything Octo keeps in ${code(native.keeps)} stay as they are. ` : ''}The commands use the README's shim folder, ${code(native.shimDir)}; change it in them if yours is elsewhere.`,
+    fine: `${native.keeps ? `设置和 Octo 保留在 ${code(native.keeps)} 中的内容保持原样。 ` : ''}命令使用自述文件的填充文件夹，${code(native.shimDir)}；如果你的在其他地方，请在其中更改它。`,
   };
 }
 
@@ -13104,24 +13114,24 @@ function renderUpdate() {
   const ours = !!run && !!updateRequestId && run.id === updateRequestId;
 
   // The last check's failure in words a person can act on, or '' when it worked.
-  const checkProblem = info.error ? serverWords(info, "Couldn't check for updates. Try again in a moment.") : ''; // error-words: a presence test; the words come from serverWords
+  const checkProblem = info.error ? serverWords(info, "无法检查更新。稍后再试一次。") : ''; // error-words: a presence test; the words come from serverWords
   let line;
-  if (!info.enabled && !info.askedByHand) line = 'Automatic checks are off. Check for updates looks once.';
-  else if (active) line = `Updating to ${run?.tag || latest?.tag || 'the newest release'}…`;
+  if (!info.enabled && !info.askedByHand) line = "自动检查已关闭。检查更新一次。";
+  else if (active) line = `正在更新至 ${run?.tag || latest?.tag || "最新版本"}...`;
   else if (info.updateAvailable) {
     // The version this server runs is the panel's heading, so the line names only the new one.
-    const behind = info.newer.length > 1 ? `, ${info.newer.length} releases newer than yours` : '';
-    line = `Octo ${latest.tag} is out${behind}.`;
+    const behind = info.newer.length > 1 ? `，${info.newer.length} 发布的版本比你的版本更新` : '';
+    line = `Octo ${latest.tag} 已出 ${behind}。`;
   } else if (latest) {
-    const checked = info.checkedUtc ? `, checked ${relTime(info.checkedUtc)}` : '';
+    const checked = info.checkedUtc ? `，检查${relTime(info.checkedUtc)}` : '';
     line = info.standing === 'ahead'
-      ? `Up to date: this build is newer than the newest release, ${latest.tag}${checked}.`
-      : info.standing === 'current' ? `Up to date${checked}.`
-        : `The newest release is ${latest.tag}${checked}. This build names no release, so Octo cannot compare.`;
-  } else line = checkProblem ? '' : 'Not checked yet.';
+      ? `最新：此版本比最新版本 ${latest.tag}${checked} 更新。`
+      : info.standing === 'current' ? `最新${checked}。`
+        : `最新版本是${latest.tag}${checked}。此版本未命名任何版本，因此 Octo 无法进行比较。`;
+  } else line = checkProblem ? '' : "尚未检查。";
   if (checkProblem && (info.enabled || info.askedByHand)) line = `${line} ${checkProblem}`.trim();
   // With checks off the line says what Check for updates found, then that checks are off.
-  if (!info.enabled && info.askedByHand) line = `${line} Automatic checks are off.`.trim();
+  if (!info.enabled && info.askedByHand) line = `${line} 自动检查已关闭。`.trim();
   byId('update-line').textContent = line;
   // The dot beside it: green when current, the accent when a release waits, amber when the check
   // failed, a pulse while updating, and hollow when checks are off and nobody has checked by hand,
@@ -13141,7 +13151,7 @@ function renderUpdate() {
   const old = byId('update-helper-old');
   old.hidden = !helperOld || active || !!native;
   if (!old.hidden) {
-    byId('update-helper-old-where').textContent = info.helper?.dir ? `in ${info.helper.dir}` : 'in your Octo folder';
+    byId('update-helper-old-where').textContent = info.helper?.dir ? `在${info.helper.dir}` : "在你的 Octo 文件夹中";
     byId('update-reinstall-command').innerHTML = codeBreaks(info.reinstallCommand || 'scripts/updater/install-updater.sh');
   }
   byId('update-notes').hidden = !latest;
@@ -13159,10 +13169,10 @@ function renderUpdate() {
     const state = updateOutageSince ? 'restarting' : (info.pending ? 'accepted' : run?.state);
     const at = UPDATE_STEPS.findIndex(([key]) => key === state);
     if (state === 'failed') {
-      steps.innerHTML = `<li class="is-failed">${escapeHtml(run.error || 'The update failed.')}</li>`;
+      steps.innerHTML = `<li class="is-failed">${escapeHtml(run.error || "更新失败。")}</li>`;
       if (run.log?.length) { log.textContent = run.log.join('\n'); log.hidden = false; }
     } else if (state === 'done') {
-      steps.innerHTML = `<li class="is-done">${escapeHtml(run.step || `Octo now runs ${run.tag}`)}</li>`;
+      steps.innerHTML = `<li class="is-done">${escapeHtml(run.step || `Octo 现在运行 ${run.tag}`)}</li>`;
     } else {
       steps.innerHTML = UPDATE_STEPS.map(([key, label], i) => {
         const cls = at < 0 ? '' : i < at ? 'is-done' : i === at ? 'is-current' : '';
@@ -13173,7 +13183,7 @@ function renderUpdate() {
   } else if (run && run.state === 'failed') {
     // A failed run is worth seeing, even on a page that did not start it.
     steps.hidden = false;
-    steps.innerHTML = `<li class="is-failed">The last update, to ${escapeHtml(run.tag || 'a release')}, failed: ${escapeHtml(run.error || 'no reason given')}</li>`;
+    steps.innerHTML = `<li class="is-failed">上次更新至 ${escapeHtml(run.tag || "释放")}，失败：${escapeHtml(run.error || "没有给出理由")}</li>`;
     if (run.log?.length) { log.textContent = run.log.join('\n'); log.hidden = false; }
   }
 
@@ -13204,13 +13214,13 @@ function renderUpdate() {
     byId('update-native-fine').hidden = true;
     byId('update-command-row').hidden = false;
     command.classList.remove('is-script');
-    const where = info.helper?.dir ? `in ${info.helper.dir}` : 'in your Octo folder';
+    const where = info.helper?.dir ? `在${info.helper.dir}` : "在你的 Octo 文件夹中";
     const image = info.helper?.mode === 'image';
     byId('update-manual-where').textContent = unanswered
-      ? `The update helper on this server's host did not answer, so nothing changed. To update by hand, run this ${where}:`
-      : helperOld ? `Or update by hand: run this ${where}:`
-        : image ? `To update, set OCTO_IMAGE_TAG=latest in .env if it is not set, then run this ${where}:`
-          : `To update, run this ${where}:`;
+      ? `该服务器主机上的更新助手没有响应，因此没有任何变化。要手动更新，请运行此 ${where}：`
+      : helperOld ? `或者手动更新：运行此${where}：`
+        : image ? `要更新，请在 .env 中设置 OCTO_IMAGE_TAG=latest（如果未设置），然后运行此 ${where}：`
+          : `要更新，请运行此${where}：`;
     command.innerHTML = codeBreaks(image ? info.imageCommand : info.command);
     byId('update-image-line').hidden = image;
     byId('update-image-command').innerHTML = codeBreaks(info.imageCommand);
@@ -13221,16 +13231,16 @@ function renderUpdate() {
   const banner = byId('update-banner');
   banner.hidden = !(info.updateAvailable && !active && updateLater() !== latest?.tag);
   if (!banner.hidden) {
-    byId('update-banner-text').textContent = `Octo ${latest.tag} is out. You run ${info.running}.`;
+    byId('update-banner-text').textContent = `Octo ${latest.tag} 已出。你运行${info.running}。`;
     // Without a helper that takes the update, the About page shows a command to run instead.
-    byId('update-banner-go').textContent = updateHelperReady(info) ? 'Update' : 'How to update';
+    byId('update-banner-go').textContent = updateHelperReady(info) ? '更新' : "如何更新";
   }
   const about = document.querySelector('.sidebar-nav-item[data-tab="about"]');
   let flag = about?.querySelector('.nav-flag');
   if (about && info.updateAvailable && !flag) {
     flag = document.createElement('span');
     flag.className = 'nav-flag nav-flag-update';
-    flag.innerHTML = '<span class="visually-hidden"> (update available)</span>';
+    flag.innerHTML = "<span class=\"visually-hidden\">（有更新）</span>";
     about.appendChild(flag);
   } else if (flag && !info.updateAvailable) flag.remove();
 
@@ -13246,7 +13256,7 @@ async function loadUpdate({ check = false } = {}) {
     updateInfo = await response.json();
   } catch {
     if (!updateInfo) {
-      document.getElementById('update-line').textContent = "Couldn't ask Octo about new releases.";
+      document.getElementById('update-line').textContent = "无法询问 Octo 有关新版本的信息。";
       setUpdateDot('warn');
     }
     return;
@@ -13271,7 +13281,7 @@ function welcomeFinishedUpdate() {
   } catch { /* nothing to welcome */ }
   if (!finished || finished.tag !== updateInfo?.running) return;
   updateRequestId = finished.id ?? null;
-  toast(`Octo now runs ${updateInfo.running}.`, 'ok');
+  toast(`Octo 现在运行 ${updateInfo.running}。`, 'ok');
   // The helper reinstalls itself just after Octo is back, so its version is read again.
   setTimeout(() => loadUpdate(), 15_000);
 }
@@ -13298,7 +13308,7 @@ async function pollUpdateNow() {
     if (Date.now() - updateOutageSince > 15 * 60_000) {
       updatePollTimer = null;
       updateOutageSince = null;
-      document.getElementById('update-line').textContent = 'Octo has not come back after the update. "docker compose logs octo" on the host says why.';
+      document.getElementById('update-line').textContent = "Octo更新后还没有回来。主机上的“docker compose logs octo”说明了原因。";
       setUpdateDot('bad');
       return;
     }
@@ -13319,9 +13329,9 @@ async function pollUpdateNow() {
   renderUpdate();
   if (updateRunActive()) { pollUpdate(); return; }
   if (run?.state === 'failed' && run.id === updateRequestId) {
-    toast('The update failed. Octo still runs the old version.', 'error');
+    toast("更新失败。 Octo 仍然运行旧版本。", 'error');
   } else if (updateRequestId && updateInfo.unanswered === updateRequestId) {
-    toast('The update helper did not answer. The command to run is on the About page.', 'error');
+    toast("更新助手没有回答。要运行的命令位于“关于”页面上。", 'error');
   }
 }
 
@@ -13342,11 +13352,13 @@ async function startUpdate() {
   if (!tag) return;
   const unsavedCards = document.querySelectorAll('form.unsaved').length;
   const unsavedNote = unsavedCards
-    ? `\n\nYou have unsaved changes on ${unsavedCards} card${unsavedCards === 1 ? '' : 's'}; the restart discards them.`
+    ? `
+
+你在${unsavedCards}卡${unsavedCards === 1 ? '' : 's'}上有未保存的更改；重新启动会丢弃它们。`
     : '';
-  if (!(await askConfirm(`Update to ${tag}?`,
-    `Octo fetches ${tag}, builds it, and restarts. Playback through Octo stops for a minute or two. If the build fails, nothing changes.${unsavedNote}`,
-    'Update now'))) return;
+  if (!(await askConfirm(`更新到${tag}？`,
+    `Octo 获取 ${tag}，构建它，然后重新启动。通过 Octo 播放会停止一两分钟。如果构建失败，则不会发生任何变化。${unsavedNote}`,
+    "立即更新"))) return;
   let response;
   try {
     response = await api('/api/admin/update', {
@@ -13354,9 +13366,9 @@ async function startUpdate() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tag }),
     });
-    if (!response.ok) throw await failure(response, 'Octo could not start the update. Try again.');
+    if (!response.ok) throw await failure(response, "Octo 无法开始更新。再试一次。");
   } catch (error) {
-    const words = failureWords(error, 'Octo could not start the update. Try again.');
+    const words = failureWords(error, "Octo 无法开始更新。再试一次。");
     if (words) toast(words, 'error');
     await loadUpdate();
     return;
@@ -13382,8 +13394,8 @@ document.getElementById('update-banner-later')?.addEventListener('click', () => 
 });
 async function copyCommand(id) {
   const text = document.getElementById(id).textContent;
-  try { await navigator.clipboard.writeText(text); toast('Command copied.', 'ok'); }
-  catch { await askDialog({ title: 'Copy the command', confirm: 'Done', cancel: null, input: { value: text, readOnly: true } }); }
+  try { await navigator.clipboard.writeText(text); toast("命令已复制。", 'ok'); }
+  catch { await askDialog({ title: "复制命令", confirm: '完成', cancel: null, input: { value: text, readOnly: true } }); }
 }
 document.getElementById('update-copy')?.addEventListener('click', () => copyCommand('update-command'));
 document.getElementById('update-reinstall-copy')?.addEventListener('click', () => copyCommand('update-reinstall-command'));
@@ -13456,13 +13468,13 @@ const shareEvery = minutes => {
 };
 
 function sharePortText(port) {
-  const when = port?.checkedAt ? `, tested ${new Date(port.checkedAt).toLocaleString()}` : '';
+  const when = port?.checkedAt ? `，经过测试 ${new Date(port.checkedAt).toLocaleString()}` : '';
   const number = port?.port ?? 'unknown';
   switch (port?.state) {
-    case 'Open': return `${number}, open: other people can connect${when}`;
-    case 'Closed': return `${number}, closed: other people cannot connect${when}`;
-    case 'Off': return `${number}, not tested (the port check is off)`;
-    default: return `${number}, ${port?.error ? `not known. ${port.error}` : 'not tested yet'}`;
+    case 'Open': return `${number}，开放：其他人可以连接${when}`;
+    case 'Closed': return `${number}，已关闭：其他人无法连接${when}`;
+    case 'Off': return `${number}，未测试（端口检查关闭）`;
+    default: return `${number}, ${port?.error ? `不知道。 ${port.error}` : "尚未测试"}`;
   }
 }
 
@@ -13493,7 +13505,7 @@ function showShareUnreachable(line) {
     field?.scrollIntoView({ block: 'center' });
     field?.focus();
   });
-  line.replaceChildren("Octo can't reach Soulseek. Test the address and sign-in under ", link, '.');
+  line.replaceChildren("Octo 无法到达 Soulseek。测试地址并登录 ", link, '.');
 }
 
 function renderSharing(report) {
@@ -13509,17 +13521,17 @@ function renderSharing(report) {
     toggle.checked = !!choice.on;
     shareControlOff(toggle, !report.reachable);
   }
-  const outside = choice.control === 'Outside' ? " Your shared folders are set outside Octo, in slskd.yml, so the switch above stands aside." : '';
+  const outside = choice.control === 'Outside' ? " 你的共享文件夹设置在 slskd.yml 中的 Octo 外部，因此上面的开关处于一边。" : '';
   if (!report.reachable) showShareUnreachable(line);
   else if (shared.length === 0 && !choice.on && choice.control !== 'Outside')
-    line.textContent = 'Sharing is off, so nothing in your library is shared. Many people on Soulseek send files more readily to someone who shares, so turning it on can help your own downloads.';
-  else if (shared.length === 0) line.textContent = `You share nothing yet.${outside}`;
+    line.textContent = "分享已关闭，因此曲库中的任何内容都不会被分享。Soulseek 上很多人更愿意向分享者发送文件，所以开启分享也有助于你自己下载。";
+  else if (shared.length === 0) line.textContent = `你还没有分享任何内容。${outside}`;
   else {
     let text = report.files == null ? 'Sharing.'
-      : `Sharing ${sharePlural(report.files, 'file')} in ${sharePlural(report.directories ?? 0, 'folder')}.`;
-    if (report.scanning) text += ` Soulseek is reading your folders now${report.scanProgress != null ? ` (${Math.round(report.scanProgress * 100)}%)` : ''}.`;
+      : `在 ${sharePlural(report.directories ?? 0, 'folder')} 中共享 ${sharePlural(report.files, 'file')}。`;
+    if (report.scanning) text += ` Soulseek 正在读取你的文件夹${report.scanProgress != null ? ` (${Math.round(report.scanProgress * 100)}%)` : ''}。`;
     if (report.networkFiles != null && report.files != null && report.networkFiles !== report.files && !report.scanning)
-      text += ` Soulseek has ${sharePlural(report.networkFiles, 'file')} on record for you.`;
+      text += ` Soulseek 已为你记录了 ${sharePlural(report.networkFiles, 'file')}。`;
     line.textContent = text + outside;
   }
 
@@ -13528,20 +13540,20 @@ function renderSharing(report) {
     const folderText = folder => `${folder.alias || folder.path}${folder.alias && folder.path ? ` (${folder.path})` : ''}${folder.files != null ? `, ${sharePlural(folder.files, 'file')}` : ''}`;
     rows.push(['Shared', shared.length ? shared.map(folderText).join('; ') : 'nothing']);
     const kept = (report.folders || []).filter(folder => folder.excluded);
-    if (kept.length) rows.push(['Kept out', kept.map(folder => folder.path).join('; ')]);
+    if (kept.length) rows.push(["被拒之门外", kept.map(folder => folder.path).join('; ')]);
     const up = report.uploads;
-    rows.push(['Uploading now', `${up.sending.toLocaleString()} sending, ${up.waiting.toLocaleString()} waiting`]);
-    rows.push(['Last 7 days', up.files
-      ? `${sharePlural(up.files, 'file')}, ${shareSize(up.bytes)}, to ${sharePlural(up.people, 'person', 'people')}${up.failed ? `; ${up.failed.toLocaleString()} failed` : ''}`
-      : `nothing downloaded from you${up.failed ? `; ${up.failed.toLocaleString()} failed` : ''}`]);
-    if (up.lastUploadAt) rows.push(['Last upload', new Date(up.lastUploadAt).toLocaleString()]);
-    const slots = report.uploadSlots != null ? `${report.uploadSlots.toLocaleString()} at a time` : 'not known';
-    const speed = report.uploadSpeedLimitKiB != null ? `${report.uploadSpeedLimitKiB.toLocaleString()} KiB/s in all` : 'no speed limit';
-    rows.push(['Upload limits', `${slots}, ${speed}`]);
+    rows.push(["正在上传", `${up.sending.toLocaleString()} 正在发送，${up.waiting.toLocaleString()} 正在等待`]);
+    rows.push(["过去 7 天", up.files
+      ? `${sharePlural(up.files, 'file')}、${shareSize(up.bytes)}、至 ${sharePlural(up.people, 'person', 'people')}${up.failed ? `; ${up.failed.toLocaleString()} failed` : ''}`
+      : `你没有下载任何内容${up.failed ? `; ${up.failed.toLocaleString()} failed` : ''}`]);
+    if (up.lastUploadAt) rows.push(["最后上传", new Date(up.lastUploadAt).toLocaleString()]);
+    const slots = report.uploadSlots != null ? `一次${report.uploadSlots.toLocaleString()}` : "未知";
+    const speed = report.uploadSpeedLimitKiB != null ? `总共 ${report.uploadSpeedLimitKiB.toLocaleString()} KiB/s` : "没有速度限制";
+    rows.push(["上传限制", `${slots}, ${speed}`]);
     rows.push(['Rescans', report.rescanMinutes
-      ? `every ${shareEvery(report.rescanMinutes)}`
-      : 'when Soulseek starts, or when you press Rescan']);
-    rows.push(['Listening port', sharePortText(report.port)]);
+      ? `每${shareEvery(report.rescanMinutes)}`
+      : "当 Soulseek 启动时，或按重新扫描时"]);
+    rows.push(["监听端口", sharePortText(report.port)]);
   }
   facts.innerHTML = rows.map(([term, value]) => `<div><dt>${esc(term)}</dt><dd>${esc(value)}</dd></div>`).join('');
   facts.hidden = rows.length === 0;
@@ -13559,7 +13571,7 @@ function renderSharing(report) {
   shareControlOff(document.getElementById('share-test-port'), !report.reachable || report.port?.state === 'Off' || report.listenPort == null);
 }
 
-const SHARING_CHECK_FAILED = "Couldn't check sharing. Try again in a moment.";
+const SHARING_CHECK_FAILED = "无法检查共享。稍后再试一次。";
 
 async function loadSharing({ testPort = false } = {}) {
   const line = document.getElementById('share-line');
@@ -13579,7 +13591,7 @@ async function loadSharing({ testPort = false } = {}) {
 }
 
 document.getElementById('share-refresh')?.addEventListener('click', () => loadSharing());
-const SHARE_SAVE_FAILED = 'Not saved. Try again in a moment.';
+const SHARE_SAVE_FAILED = "没有保存。稍后再试一次。";
 
 // The share switch saves as soon as it changes, one run at a time under the key `share`: the
 // run sends the state the person ended on, and a refusal puts the switch back.
@@ -13587,7 +13599,7 @@ document.getElementById('share-switch')?.addEventListener('change', event => {
   const toggle = event.currentTarget;
   const want = toggle.checked;
   const line = document.getElementById('share-line');
-  note(line, want ? 'Turning sharing on…' : 'Turning sharing off…', 'busy');
+  note(line, want ? "正在开启共享..." : "正在关闭共享...", 'busy');
   saveInline('share', {
     was: !want,
     want,
@@ -13601,8 +13613,8 @@ document.getElementById('share-switch')?.addEventListener('change', event => {
       if (!r.ok) throw await failure(r, SHARE_SAVE_FAILED);
       const body = await r.json().catch(() => ({}));
       renderSharing(body);
-      if (body.switch?.problem) note(line, "Saved, but Soulseek didn't take it. See the note below.", 'error');
-      else note(line, state ? 'Sharing is on. Soulseek is reading your library.' : 'Sharing is off. Nothing is shared.', 'ok');
+      if (body.switch?.problem) note(line, "已保存，但Soulseek没有接受。请参阅下面的注释。", 'error');
+      else note(line, state ? "共享已开启。 Soulseek 正在阅读你的曲库。" : "共享已关闭。没有什么是共享的。", 'ok');
     },
     restore: state => {
       toggle.checked = state;
@@ -13636,20 +13648,20 @@ document.getElementById('f-port-check')?.addEventListener('change', event => {
 document.getElementById('share-test-port')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   button.disabled = true;
-  note(button, 'Asking Soulseek\'s port test…', 'busy');
+  note(button, "询问Soulseek的端口测试...", 'busy');
   const report = await loadSharing({ testPort: true });
   const state = report?.port?.state;
-  if (state === 'Open') note(button, 'Open. Other people can connect to you.', 'ok');
-  else if (state === 'Closed') note(button, 'Closed. See the note below.', 'error');
-  else note(button, report?.port?.error || 'No answer from the port test.', 'info');
+  if (state === 'Open') note(button, "打开。其他人可以与你联系。", 'ok');
+  else if (state === 'Closed') note(button, "关闭。请参阅下面的注释。", 'error');
+  else note(button, report?.port?.error || "端口测试没有答案。", 'info');
 });
 document.getElementById('share-rescan')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   button.disabled = true;
   const r = await api('/api/admin/soulseek/sharing/rescan', { method: 'POST' }).catch(() => null);
   const body = r ? await r.json().catch(() => ({})) : {};
-  if (r?.ok) note(button, 'Soulseek is reading your shared folders. A big library takes a while.', 'ok');
-  else note(button, serverWords(body, "Couldn't start the rescan. Try again in a moment."), 'error');
+  if (r?.ok) note(button, "Soulseek 正在读取你的共享文件夹。一个大曲库需要一段时间。", 'ok');
+  else note(button, serverWords(body, "无法开始重新扫描。稍后再试一次。"), 'error');
   setTimeout(() => loadSharing(), 2000);
 });
 
@@ -13661,37 +13673,37 @@ document.getElementById('share-rescan')?.addEventListener('click', async event =
 const imp = { view: null, user: null, open: null, detail: null, picked: new Set(), timer: null, services: null, choice: null, busy: false, people: null, forUser: null };
 const impEl = id => document.getElementById(id);
 const impStateWords = {
-  have: 'In your library', missing: 'Not on this server yet', queued: 'Waiting', downloading: 'Fetching',
-  done: 'Kept', notFound: 'No copy found', skipped: 'Skipped',
+  have: "在你的曲库里", missing: "尚未在此服务器上", queued: 'Waiting', downloading: 'Fetching',
+  done: 'Kept', notFound: "未找到副本", skipped: 'Skipped',
 };
 const impStateTone = { have: 'good', done: 'good', missing: 'state', queued: 'state', downloading: 'state', notFound: 'warn', skipped: 'warn' };
-const impSourceWords = { spotifyLiked: 'Spotify', spotifyPlaylist: 'Spotify', link: 'Spotify link', file: 'File' };
+const impSourceWords = { spotifyLiked: 'Spotify', spotifyPlaylist: 'Spotify', link: "Spotify 链接", file: 'File' };
 // Services with a badge in the sprite; any other one the server lists gets a plain note glyph.
 const IMP_BADGES = new Set(['spotify', 'apple-music', 'youtube-music', 'amazon-music', 'tidal', 'deezer', 'qobuz', 'soundcloud', 'pandora', 'youtube', 'yandex-music']);
 // Two ways in that are not a service, after the services.
 const IMP_OTHER = [
-  { id: 'file', name: 'Another file', glyph: 'i-file-arrow-up' },
-  { id: 'paste', name: 'Paste a list', glyph: 'i-clipboard-text' },
+  { id: 'file', name: "另一个文件", glyph: 'i-file-arrow-up' },
+  { id: 'paste', name: "粘贴列表", glyph: 'i-clipboard-text' },
 ];
 // The services whose public lists can also come in by a link, and the words of the link box.
 const IMP_LINK_WAYS = {
   spotify: {
-    title: 'Or a public playlist or album',
-    desc: 'Share, then Copy link, on Spotify. No sign-in needed, and Octo reads every song on it. A private playlist comes in as a file, above.',
+    title: "或者公共播放列表或专辑",
+    desc: "在 Spotify 上分享，然后复制链接。无需登录，Octo 可以读取其中的每首歌曲。私人播放列表以文件形式出现，如上所示。",
     placeholder: 'https://open.spotify.com/playlist/…',
-    label: 'Spotify playlist or album link',
+    label: "Spotify 播放列表或专辑链接",
   },
   'youtube-music': {
-    title: 'Or a public or unlisted playlist link',
-    desc: 'Paste a YouTube Music playlist link. No sign-in needed. Octo uses each entry\'s exact video as its preview, and can follow the playlist as it changes.',
+    title: "或者公开或不公开的播放列表链接",
+    desc: "粘贴 YouTube Music 播放列表链接。无需登录。 Octo 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
     placeholder: 'https://music.youtube.com/playlist?list=…',
-    label: 'YouTube Music playlist link',
+    label: "YouTube Music 播放列表链接",
   },
   youtube: {
-    title: 'Or a public or unlisted playlist link',
-    desc: 'Paste a YouTube playlist link. No sign-in needed. Octo uses each entry\'s exact video as its preview, and can follow the playlist as it changes.',
+    title: "或者公开或不公开的播放列表链接",
+    desc: "粘贴 YouTube 播放列表链接。无需登录。 Octo 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
     placeholder: 'https://www.youtube.com/playlist?list=…',
-    label: 'YouTube playlist link',
+    label: "YouTube 播放列表链接",
   },
 };
 const IMP_CHOICE_KEY = 'octo.import.choice';
@@ -13738,7 +13750,7 @@ async function loadImportPeople() {
   select.innerHTML = people.map(person => {
     const label = person.you ? 'Yourself'
       : person.name && person.name !== person.username ? `${person.name} (${person.username})` : person.username;
-    return `<option value="${person.you ? '' : esc(person.username)}">${esc(label)}${person.member ? ' · Family member' : ''}</option>`;
+    return `<option value="${person.you ? '' : esc(person.username)}">${esc(label)}${person.member ? " · 家庭成员" : ''}</option>`;
   }).join('');
   select.value = imp.forUser ?? '';
   // One account on the server leaves nobody else to import for.
@@ -13750,11 +13762,11 @@ function renderImportFor() {
   const person = imp.people?.find(p => p.username === imp.forUser);
   const name = impForName();
   impEl('imp-for-line').textContent = !person
-    ? 'Lists, playlists and fetched songs go to the person you pick.'
+    ? "列表、播放列表和获取的歌曲都会发送给你选择的人。"
     : person.member
-      ? `Lists and playlists below are ${name}'s, as if ${name} imported them. ${name} is a Family member, so fetched songs go to their own library.`
-      : `Lists and playlists below are ${name}'s, as if ${name} imported them.`;
-  impEl('imp-lists-title').textContent = person ? `${name}'s lists` : 'Your lists';
+      ? `下面的列表和播放列表是 ${name} 的，就像 ${name} 导入它们一样。 ${name} 是家庭成员，因此获取的歌曲会转到他们自己的库中。`
+      : `下面的列表和播放列表是 ${name} 的，就像 ${name} 导入它们一样。`;
+  impEl('imp-lists-title').textContent = person ? `${name} 的列表` : "你的清单";
 }
 
 impEl('imp-for')?.addEventListener('change', event => {
@@ -13781,7 +13793,7 @@ async function impPost(path, body, anchor) {
     body: body instanceof FormData ? body : JSON.stringify(body ?? {}),
   });
   const answer = await response.json().catch(() => ({}));
-  const message = response.ok ? answer.message || '' : impRefusal(answer, "Couldn't reach Octo. Try again in a moment.");
+  const message = response.ok ? answer.message || '' : impRefusal(answer, "无法到达 Octo。稍后再试一次。");
   if (anchor && message) note(anchor, message, response.ok ? 'ok' : 'error');
   return { ok: response.ok, answer, message };
 }
@@ -13819,9 +13831,9 @@ function impSwitchCell(id, kind) {
 function impAutoRefreshNote(list, on = Boolean(list.autoRefresh)) {
   const kept = list.keepPlaylist || list.getMissing;
   const hours = imp.view?.refreshHours;
-  if ((on || kept) && typeof hours === 'number' && hours <= 0) return 'Scheduled checks are off in Import settings';
+  if ((on || kept) && typeof hours === 'number' && hours <= 0) return "导入设置中的计划检查已关闭";
   if (on || !kept) return '';
-  return list.keepPlaylist ? 'Updates anyway while kept as a playlist' : 'Updates anyway while getting missing songs';
+  return list.keepPlaylist ? "无论如何更新，同时保留为播放列表" : "无论如何更新，同时丢失歌曲";
 }
 
 // Puts the note line of an Update automatically cell in step with `words`, after the switch.
@@ -13841,14 +13853,14 @@ function impSetAutoRefreshNote(cell, words) {
 // a file, pasted or account list gets an empty cell instead of a switch that could only refuse.
 // A list kept as a playlist or getting its missing songs is read again anyway; its note says so.
 function impAutoRefreshCell(list) {
-  if (!list.canRefresh) return '<span class="imp-switch-cell imp-switch-none"></span>';
+  if (!list.canRefresh) return "<span class=\"imp-switch-cell imp-switch-none\"></span>";
   const on = Boolean(list.autoRefresh);
   const anyway = !on && (list.keepPlaylist || list.getMissing);
-  const title = anyway ? 'Updates anyway while it is kept as a playlist or getting missing songs' : 'Update automatically';
+  const title = anyway ? "无论如何更新，同时将其保留为播放列表或丢失歌曲" : "自动更新";
   const words = impAutoRefreshNote(list, on);
   const note = words ? `<span class="imp-switch-note">${words}</span>` : '';
-  return `<span class="imp-switch-cell"><span class="imp-cell-label">Update automatically</span><label class="switch" title="${title}"><input type="checkbox" data-imp-auto-refresh="${esc(list.id)}" ${on ? 'checked' : ''}
-              aria-label="Read ${esc(list.name)} again on the schedule" /><span class="sw-track"></span><span class="sw-thumb"></span></label>${note}</span>`;
+  return `<span class="imp-switch-cell"><span class="imp-cell-label">自动更新</span><label class="switch" title="${title}"><input type="checkbox" data-imp-auto-refresh="${esc(list.id)}" ${on ? 'checked' : ''}
+              aria-label="阅读 ${esc(list.name)} 又在日程上" /><span class="sw-track"></span><span class="sw-thumb"></span></label>${note}</span>`;
 }
 
 // Only TuneMyMusic's own https pages are opened from the guide.
@@ -13868,8 +13880,8 @@ function impLogo(id, extraClass = '') {
 }
 
 function impSize(bytes) {
-  if (bytes < 1024) return `${bytes} bytes`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024).toLocaleString()} KB`;
+  if (bytes < 1024) return `${bytes} 字节`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024).toLocaleString()} 知识库`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
@@ -13881,7 +13893,7 @@ async function loadImportServices() {
   if (response?.status === 401) return;
   const body = await response?.json().catch(() => null);
   if (!response?.ok || !Array.isArray(body?.services)) {
-    impEl('imp-services').innerHTML = `<p class="set-info-d">Octo couldn't list the services. Reload the page to try again.</p>`;
+    impEl('imp-services').innerHTML = `<p class="set-info-d">Octo 无法列出服务。重新加载页面并重试。</p>`;
     return;
   }
   imp.services = body.services.filter(service => impExportUrl(service.exportUrl));
@@ -13917,12 +13929,12 @@ function renderImportPanel() {
   const guided = !!service;
 
   impEl('imp-panel-logo').innerHTML = impLogo(choice, 'imp-logo-l');
-  impEl('imp-panel-title').textContent = service ? `From ${service.name}` : isPaste ? 'Paste a list' : 'From a file';
+  impEl('imp-panel-title').textContent = service ? `来自 ${service.name}` : isPaste ? "粘贴列表" : "来自文件";
   impEl('imp-panel-sub').textContent = isSpotify
-    ? 'TuneMyMusic exports your Spotify playlists and liked songs to a file for free, private playlists too. Three steps, then the file comes here. One public playlist or album can also come in by its link.'
-    : guided ? `TuneMyMusic exports your ${service.name} playlists and liked songs to a file for free. Three steps, then the file comes here.${IMP_LINK_WAYS[choice] ? ' One public or unlisted playlist can also come in by its link.' : ''}`
-      : isPaste ? 'One song a line, written Artist - Title. Octo reads Title - Artist too when that names more of your library.'
-        : 'A CSV from Exportify, Soundiiz or any other tool with a title and an artist column, or a plain list with one Artist - Title a line.';
+    ? "TuneMyMusic 将你的 Spotify 播放列表和喜欢的歌曲导出到免费的私人播放列表文件中。三个步骤，然后文件就到了这里。一个公共播放列表或专辑也可以通过其链接进入。"
+    : guided ? `TuneMyMusic 将你的 ${service.name} 播放列表和喜欢的歌曲免费导出到文件。三个步骤，文件就到了。${IMP_LINK_WAYS[choice] ? " 一个公共或未列出的播放列表也可以通过其链接进入。" : ''}`
+      : isPaste ? "每行一首歌，写为“艺人 - 标题”。当 Octo 为你的曲库中更多内容命名时，也会显示“标题 - 艺人”。"
+        : "来自 Exportify、Soundiiz 或任何其他带有标题和艺人列的工具的 CSV，或者带有一位艺人的简单列表 - 标题一行。";
 
   const linkWay = IMP_LINK_WAYS[choice];
   impEl('imp-spotify').hidden = !linkWay;
@@ -13942,16 +13954,16 @@ function renderImportPanel() {
   open.hidden = !guided;
   if (guided) {
     steps.innerHTML = [
-      `Open TuneMyMusic, pick the <strong>${esc(service.tile)}</strong> tile and sign in to ${esc(service.name)}.`,
-      'Choose your playlists or liked songs, then <strong>Export to file</strong>, as CSV.',
-      'Drop the file below.',
+      `打开 TuneMyMusic，选择 <strong>${esc(service.tile)}</strong> 图块并登录到 ${esc(service.name)}。`,
+      "选择你的播放列表或喜欢的歌曲，然后<strong>导出到文件</strong>，如CSV。",
+      "放下下面的文件。",
     ].map(step => `<li><span>${step}</span></li>`).join('');
     open.href = impExportUrl(service.exportUrl);
-    open.querySelector('span').textContent = `Open TuneMyMusic for ${service.name}`;
+    open.querySelector('span').textContent = `打开 TuneMyMusic 为 ${service.name}`;
   }
-  impEl('imp-drop-hint').textContent = isSpotify ? 'The CSV TuneMyMusic made, Spotify\'s Download your data zip, or a CSV from Exportify'
-    : guided ? 'The CSV or TXT file TuneMyMusic made'
-      : 'CSV, TXT, JSON, or Spotify\'s zip';
+  impEl('imp-drop-hint').textContent = isSpotify ? "CSV TuneMyMusic 制作，Spotify 下载你的数据 zip，或来自 Exportify 的 CSV"
+    : guided ? "CSV 或 TXT 文件 TuneMyMusic"
+      : "CSV、TXT、JSON 或 Spotify 的 zip";
 }
 
 impEl('imp-services')?.addEventListener('click', event => {
@@ -13969,8 +13981,8 @@ impEl('imp-services')?.addEventListener('click', event => {
 // ── a file: sent with its progress, then read and matched on the server ──────────────────────
 // Steps a file goes through, as the drop area lists them.
 const IMP_PHASES = [
-  ['send', 'Sending the file'],
-  ['read', 'Reading the songs and checking your library'],
+  ['send', "发送文件"],
+  ['read', "阅读歌曲并检查你的曲库"],
 ];
 
 function impShowRun(file) {
@@ -14018,8 +14030,8 @@ function impSendFile(file, onProgress, onSent) {
       try { body = JSON.parse(xhr.responseText || '{}'); } catch { /* not JSON */ }
       resolve({ status: xhr.status, body });
     });
-    xhr.addEventListener('error', () => resolve({ status: 0, body: { message: 'The file did not reach Octo. Check the connection and try again.' } }));
-    xhr.addEventListener('abort', () => resolve({ status: 0, body: { message: 'Sending the file stopped.' } }));
+    xhr.addEventListener('error', () => resolve({ status: 0, body: { message: "文件未到达 Octo。检查连接并重试。" } }));
+    xhr.addEventListener('abort', () => resolve({ status: 0, body: { message: "文件发送已停止。" } }));
     xhr.send(form);
   });
 }
@@ -14027,7 +14039,7 @@ function impSendFile(file, onProgress, onSent) {
 async function impUpload(file) {
   if (!file || imp.busy) return;
   if (file.size > IMP_MAX_BYTES) {
-    impShowResult({ error: `${file.name} is ${impSize(file.size)}, more than any export Octo reads (64 MB). Split it into smaller files.` });
+    impShowResult({ error: `${file.name} 是 ${impSize(file.size)}，超过任何导出 Octo 读取 (64 MB)。将其分割成更小的文件。` });
     return;
   }
   imp.busy = true;
@@ -14038,9 +14050,9 @@ async function impUpload(file) {
     let answer = null;
     // A lapsed sign-in answers 401: sign in through the page's own prompt, then send once more.
     for (let attempt = 0; attempt < 2; attempt++) {
-      impPhase('send', `0 of ${impSize(file.size)}`, 0);
+      impPhase('send', `0 个 ${impSize(file.size)}`, 0);
       answer = await impSendFile(file,
-        (loaded, total) => impPhase('send', `${impSize(loaded)} of ${impSize(total)}`, loaded / total),
+        (loaded, total) => impPhase('send', `${impSize(total)} 的 ${impSize(loaded)}`, loaded / total),
         () => impPhase('read'));
       if (answer.status !== 401) break;
       const check = await impFetch('/api/admin/imports');
@@ -14050,7 +14062,7 @@ async function impUpload(file) {
     if (answer.status >= 200 && answer.status < 300 && answer.body.ok !== false) {
       await impFinished(answer.body, file.name);
     } else {
-      impShowResult({ error: impRefusal(answer.body, "Couldn't read that file. Try again in a moment.") });
+      impShowResult({ error: impRefusal(answer.body, "无法读取该文件。稍后再试一次。") });
     }
   } finally {
     imp.busy = false;
@@ -14094,13 +14106,13 @@ function impShowResult({ error = null, list = null, message = '', from = '' }) {
   box.classList.toggle('failed', !!error);
   if (error) {
     box.innerHTML = `
-      <div class="imp-result-head">${icon('i-x-circle-fill')}<div><strong>That did not import</strong><p>${esc(error)}</p></div></div>`;
+ <div class="imp-result-head">${icon('i-x-circle-fill')}<div><strong>未导入</strong><p>${esc(error)}</p></div></div>`;
     return;
   }
   if (!list) {
     box.innerHTML = `<div class="imp-result-head">${icon('i-check-circle-fill')}<div><strong>${esc(message)}</strong>
-      <p>Every list is under Your lists below.</p></div></div>
-      <div class="imp-result-actions"><button type="button" class="btn" data-imp-jump="lists">See your lists</button></div>`;
+<p>每个列表都在下面你的列表中。</p></div></div>
+ <div class="imp-result-actions"><button type="button" class="btn" data-imp-jump="lists">查看你的列表</button></div>`;
     return;
   }
   const total = list.total || list.have + list.missing + list.queued + list.downloading + list.done + list.notFound + list.skipped;
@@ -14108,23 +14120,23 @@ function impShowResult({ error = null, list = null, message = '', from = '' }) {
   const pct = total ? Math.round(list.have / total * 100) : 0;
   const fetching = list.getMissing && missing > 0;
   box.innerHTML = `
-    <div class="imp-result-head">${icon('i-check-circle-fill')}<div><strong>Added ${esc(list.name)}</strong>
-      <p>${esc(impCount(total, 'song'))}${from ? ` from ${esc(from)}` : ''}</p></div></div>
-    <div class="imp-result-stats">
-      <div class="imp-stat"><span class="imp-stat-n">${list.have.toLocaleString()}</span><span class="imp-stat-l">${imp.forUser ? 'already in their library' : 'already in your library'}</span></div>
-      <div class="imp-stat"><span class="imp-stat-n">${missing.toLocaleString()}</span><span class="imp-stat-l">${missing ? 'not on this server yet' : 'not on this server, so nothing to keep'}</span></div>
-    </div>
-    <span class="lossy-meter imp-result-meter" aria-hidden="true"><span style="width:${pct}%"></span></span>
-    ${list.partial ? `<p class="imp-result-partial">${icon('i-warning')}<span>${esc(list.partial)}</span></p>` : ''}
-    <div class="imp-result-actions">
-      ${list.streamWithoutDownloading ? `<span class="imp-result-note">${icon('i-check')}Streaming in Octo</span>`
-        : `<button type="button" class="btn btn-primary" data-imp-result-stream="${esc(list.id)}">${icon('i-playlist')}<span>Stream without downloading</span></button>`}
-      ${missing && !fetching ? `<button type="button" class="btn btn-primary" data-imp-result-fetch="${esc(list.id)}">${icon('i-tray-arrow-down')}<span>Get the ${missing.toLocaleString()} missing</span></button>` : ''}
-      ${fetching ? `<span class="imp-result-note">${icon('i-check')}Getting the missing songs</span>` : ''}
-      ${list.keepPlaylist ? `<span class="imp-result-note">${icon('i-check')}Kept as a playlist</span>`
-        : `<button type="button" class="btn" data-imp-result-playlist="${esc(list.id)}">${icon('i-playlist')}<span>Keep as playlist</span></button>`}
-      <button type="button" class="btn btn-ghost" data-imp-result-open="${esc(list.id)}">See the songs</button>
-    </div>`;
+<div class="imp-result-head">${icon('i-check-circle-fill')}<div><strong>已添加${esc(list.name)}</strong>
+ <p>${esc(impCount(total, 'song'))}${from ? ` 从 ${esc(from)}` : ''}</p></div></div>
+<div class="imp-result-stats">
+ <div class="imp-stat"><span class="imp-stat-n">${list.have.toLocaleString()}</span><span class="imp-stat-l">${imp.forUser ? "已经在他们的曲库里了" : "已经在你的曲库里了"}</span></div>
+ <div class="imp-stat"><span class="imp-stat-n">${missing.toLocaleString()}</span><span class="imp-stat-l">${missing ? "尚未在此服务器上" : "不在该服务器上，所以没有什么可保留的"}</span></div>
+</div>
+ <span class="lossy-meter imp-result-meter" aria-hidden="true"><span style="width:${pct}%"></span></span>
+${list.partial ? `<p class="imp-result-partial">${icon('i-warning')}<span>${esc(list.partial)}</span></p>` : ''}
+<div class="imp-result-actions">
+ ${list.streamWithoutDownloading ? `<span class="imp-result-note">${icon('i-check')}流媒体Octo</span>`
+        : `<button type="button" class="btn btn-primary" data-imp-result-stream="${esc(list.id)}">${icon('i-playlist')}<span>无需下载即可直播</span></button>`}
+ ${missing && !fetching ? `<button type="button" class="btn btn-primary" data-imp-result-fetch="${esc(list.id)}">${icon('i-tray-arrow-down')}<span>获取缺失的${missing.toLocaleString()}</span></button>` : ''}
+ ${fetching ? `<span class="imp-result-note">${icon('i-check')}获取丢失的歌曲</span>` : ''}
+ ${list.keepPlaylist ? `<span class="imp-result-note">${icon('i-check')}保留为播放列表</span>`
+        : `<button type="button" class="btn" data-imp-result-playlist="${esc(list.id)}">${icon('i-playlist')}<span>保留为播放列表</span></button>`}
+<button type="button" class="btn btn-ghost" data-imp-result-open="${esc(list.id)}">查看歌曲</button>
+</div>`;
 }
 
 // After a file, a link or a pasted list: the lists read again, then what the new one holds.
@@ -14163,7 +14175,7 @@ async function loadImports() {
   clearTimeout(imp.timer);
   if (!imp.people) await loadImportPeople();
   loadImportServices();
-  if (!imp.view) impEl('imp-lists').innerHTML = stateBlock('loading', imp.forUser ? `Reading ${impForName()}'s lists…` : 'Reading your lists…');
+  if (!imp.view) impEl('imp-lists').innerHTML = stateBlock('loading', imp.forUser ? `正在阅读 ${impForName()} 的列表...` : "正在阅读你的清单...");
   const forUser = imp.forUser;
   try {
     const response = await impFetch('/api/admin/imports', {}, imp.forUser, { ask: false });
@@ -14171,7 +14183,7 @@ async function loadImports() {
       needsAdminCard(impEl('imp-lists'), loadImports);
       return;
     }
-    const failed = response.ok ? null : await impFailure(response, "Couldn't load your lists. Try again in a moment.");
+    const failed = response.ok ? null : await impFailure(response, "无法加载你的列表。稍后再试一次。");
     const body = failed ? null : await response.json().catch(() => ({}));
     // A pick changed while this was read: the newer read shows its own person.
     if (imp.forUser !== forUser) return;
@@ -14181,7 +14193,7 @@ async function loadImports() {
     renderImports();
     if (imp.open) await loadImportDetail(imp.open, false);
   } catch (error) {
-    const words = failureWords(error, "Couldn't load your lists. Try again in a moment.");
+    const words = failureWords(error, "无法加载你的列表。稍后再试一次。");
     if (words) impEl('imp-lists').innerHTML = stateBlock('error', words);
   }
   // Live while something is moving and the page is open.
@@ -14213,54 +14225,54 @@ function renderImportLists() {
   const holder = impEl('imp-lists');
   if (!lists.length) {
     holder.innerHTML = stateBlock('empty', imp.forUser
-      ? `No lists for ${impForName()} yet. Pick where their music is now, above, to bring the first one.`
-      : 'No lists yet. Pick where your music is now, above, to bring your first one.');
+      ? `还没有 ${impForName()} 的列表。在上面选择他们的音乐现在所在的位置，以带来第一首音乐。`
+      : "还没有列表。在上方选择你的音乐现在所在的位置，以带来你的第一首音乐。");
     return;
   }
   // A row whose switch is saving stays as it is, so its switch, tick and reason are not drawn over.
   const busy = [...holder.querySelectorAll('[data-imp-row]')]
     .filter(row => IMP_SWITCH_KINDS.some(kind => inlineBusy(`import:${row.getAttribute('data-imp-row')}:${kind}`)));
   holder.innerHTML = `
-    <div class="config-table">
-      <div class="config-row config-row-head imp-row">
-        <span>List</span><span>In your library</span><span>Stream without downloading</span><span>Keep as playlist</span><span>Get missing songs</span><span>Update automatically</span><span></span>
-      </div>
-      ${lists.map(list => {
+ <div class="config-table">
+ <div class="config-row config-row-head imp-row">
+ <span>列表</span><span>在你的曲库中</span><span>流式传输下载</span><span>保留为播放列表</span><span>获取丢失的歌曲</span><span>自动更新</span><span></span>
+ </div>
+${lists.map(list => {
         const total = list.total || list.have + list.missing + list.queued + list.downloading + list.done + list.notFound + list.skipped;
         const pct = total ? Math.round(list.have / total * 100) : 0;
         const coming = list.queued + list.downloading;
         // A list read from a YouTube or YouTube Music link.
         const fromYouTube = String(list.id ?? '').startsWith('link-youtube-');
         const sub = [
-          fromYouTube ? 'YouTube link' : impSourceWords[list.source] ?? list.source,
-          list.by ? `by ${list.by}` : null,
-          list.gone ? 'no longer on your Spotify' : null,
-          `read ${impWhen(list.readUtc)}`,
+          fromYouTube ? "YouTube 链接" : impSourceWords[list.source] ?? list.source,
+          list.by ? `通过 ${list.by}` : null,
+          list.gone ? "不再在你的Spotify上" : null,
+          `阅读${impWhen(list.readUtc)}`,
         ].filter(Boolean).join(' · ');
-        const counts = [`${list.have} of ${total}`, list.missing ? `${list.missing} not on this server yet` : null,
-          coming ? `${coming} coming` : null, list.notFound ? `${list.notFound} no copy found` : null].filter(Boolean).join(' · ');
+        const counts = [`${list.have} / ${total}`, list.missing ? `${list.missing} 尚未在此服务器上` : null,
+          coming ? `${coming}来了` : null, list.notFound ? `${list.notFound} 未找到副本` : null].filter(Boolean).join(' · ');
         return `
-          <div class="config-row imp-row${imp.open === list.id ? ' picked' : ''}" data-imp-row="${esc(list.id)}">
-            <span class="key imp-list-name">${impLogo(fromYouTube ? 'youtube' : list.source === 'file' ? 'file' : 'spotify', 'imp-logo-s')}<span class="imp-list-words">
-              <button type="button" class="link-btn imp-name" data-imp-open="${esc(list.id)}">${esc(list.name)}</button>
-              <span class="lossy-sub">${esc(sub)}</span>
-              ${list.partial ? `<span class="lossy-detail">${esc(list.partial)}</span>` : ''}
-              ${list.playlistNote ? `<span class="lossy-detail">${esc(list.playlistNote)}</span>` : ''}</span></span>
-            <span><span class="lossy-sub">${esc(counts)}</span><span class="lossy-meter"><span style="width:${pct}%"></span></span></span>
-            <span class="imp-switch-cell"><span class="imp-cell-label">Stream without downloading</span><label class="switch" title="Stream without downloading"><input type="checkbox" data-imp-stream="${esc(list.id)}" ${list.streamWithoutDownloading ? 'checked' : ''}
-              aria-label="Stream ${esc(list.name)} in Octo without downloading" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
-            <span class="imp-switch-cell"><span class="imp-cell-label">Keep as playlist</span><label class="switch" title="Keep as playlist"><input type="checkbox" data-imp-playlist="${esc(list.id)}" ${list.keepPlaylist ? 'checked' : ''}
-              aria-label="Keep ${esc(list.name)} as a Navidrome playlist" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
-            <span class="imp-switch-cell"><span class="imp-cell-label">Get missing songs</span><label class="switch" title="Get missing songs"><input type="checkbox" data-imp-fetch="${esc(list.id)}" ${list.getMissing ? 'checked' : ''}
-              aria-label="Get the songs ${esc(list.name)} is missing" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
-            ${impAutoRefreshCell(list)}
-            <span class="imp-row-actions">
-              ${list.canRefresh ? `<button type="button" class="btn btn-ghost" data-imp-refresh="${esc(list.id)}">Read again</button>` : ''}
-              <button type="button" class="btn btn-ghost" data-imp-remove="${esc(list.id)}" aria-label="Remove ${esc(list.name)}">${icon('i-trash')}</button>
-            </span>
-          </div>`;
+<div class="config-row imp-row${imp.open === list.id ? ' picked' : ''}" data-imp-row="${esc(list.id)}">
+<span class="key imp-list-name">${impLogo(fromYouTube ? 'youtube' : list.source === 'file' ? 'file' : 'spotify', 'imp-logo-s')}<span class="imp-list-words">
+ <button type="button" class="link-btn imp-name" data-imp-open="${esc(list.id)}">${esc(list.name)}</button>
+<span class="lossy-sub">${esc(sub)}</span>
+${list.partial ? `<span class="lossy-detail">${esc(list.partial)}</span>` : ''}
+ ${list.playlistNote ? `<span class="lossy-detail">${esc(list.playlistNote)}</span>` : ''}</span></span>
+ <span><span class="lossy-sub">${esc(counts)}</span><span class="lossy-meter"><span style="width:${pct}%"></span></span></span>
+<span class="imp-switch-cell"><span class="imp-cell-label">无流下载</span><label class="switch" title="仅流式播放，不下载"><input type="checkbox" data-imp-stream="${esc(list.id)}" ${list.streamWithoutDownloading ? 'checked' : ''}
+              aria-label="串流${esc(list.name)}在 Octo 中，无需下载" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
+<span class="imp-switch-cell"><span class="imp-cell-label">保留为播放列表</span><label class="switch" title="保留为播放列表"><input type="checkbox" data-imp-playlist="${esc(list.id)}" ${list.keepPlaylist ? 'checked' : ''}
+              aria-label="保留 ${esc(list.name)} 作为 Navidrome 播放列表" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
+<span class="imp-switch-cell"><span class="imp-cell-label">失踪歌曲</span><label class="switch" title="获取缺失歌曲"><input type="checkbox" data-imp-fetch="${esc(list.id)}" ${list.getMissing ? 'checked' : ''}
+              aria-label="获取歌曲 ${esc(list.name)} 失踪了" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
+ ${impAutoRefreshCell(list)}
+<span class="imp-row-actions">
+${list.canRefresh ? `<button type="button" class="btn btn-ghost" data-imp-refresh="${esc(list.id)}">再读一遍</button>` : ''}
+ <button type="button" class="btn btn-ghost" data-imp-remove="${esc(list.id)}" aria-label="删除 ${esc(list.name)}">${icon('i-trash')}</button>
+</span>
+</div>`;
       }).join('')}
-    </div>`;
+</div>`;
   for (const row of busy) {
     const id = row.getAttribute('data-imp-row');
     const drawn = [...holder.querySelectorAll('[data-imp-row]')].find(found => found.getAttribute('data-imp-row') === id);
@@ -14274,18 +14286,18 @@ async function loadImportDetail(id, scroll = true) {
   box.hidden = false;
   if (!imp.detail || imp.detail.list.id !== id) {
     imp.picked.clear();
-    box.innerHTML = stateBlock('loading', 'Reading the list…');
+    box.innerHTML = stateBlock('loading', "阅读列表...");
   }
   let response;
   try {
     response = await impFetch(`/api/admin/imports/lists/${encodeURIComponent(id)}`);
   } catch (error) {
-    const words = failureWords(error, "Couldn't open this list. Try again in a moment.");
+    const words = failureWords(error, "无法打开此列表。稍后再试一次。");
     if (words) box.innerHTML = stateBlock('error', words);
     return;
   }
   if (!response.ok) {
-    box.innerHTML = stateBlock('error', (await impFailure(response, "Couldn't open this list. Try again in a moment.")).message);
+    box.innerHTML = stateBlock('error', (await impFailure(response, "无法打开此列表。稍后再试一次。")).message);
     return;
   }
   const body = await response.json().catch(() => ({}));
@@ -14303,21 +14315,21 @@ function renderImportDetail() {
   const n = imp.picked.size;
   const length = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
   box.innerHTML = `
-    <div class="imp-detail-head">
-      <h4>${esc(list.name)}</h4>
-      <span class="lossy-sub">${list.have} in your library, ${tracks.length - list.have} not</span>
-      <button type="button" class="btn btn-ghost" id="imp-detail-close">Close</button>
-    </div>
-    <div class="config-table imp-tracks">
-      <div class="config-row config-row-head imp-track">
-        <span></span><span>Song</span><span>Album</span><span>Length</span><span>Status</span>
-      </div>
-      ${tracks.map(track => {
+ <div class="imp-detail-head">
+ <h4>${esc(list.name)}</h4>
+ <span class="lossy-sub">${list.have} 在你的曲库，${tracks.length - list.have}不</span>
+<button type="button" class="btn btn-ghost" id="imp-detail-close">关闭</button>
+</div>
+<div class="config-table imp-tracks">
+ <div class="config-row config-row-head imp-track">
+ <span></span><span>歌曲</span><span>专辑</span><span>长度</span><span>状态</span>
+ </div>
+${tracks.map(track => {
         const can = ['missing', 'notFound', 'skipped'].includes(track.state);
         const pct = typeof track.progress === 'number' ? Math.round(track.progress * 100) : null;
         return `
           <label class="config-row imp-track${imp.picked.has(track.key) ? ' picked' : ''}">
-            <span>${can ? `<input type="checkbox" class="pick" data-imp-pick="${esc(track.key)}" ${imp.picked.has(track.key) ? 'checked' : ''} aria-label="Pick ${esc(track.title)}" />` : ''}</span>
+            <span>${can ? `<input type="checkbox" class="pick" data-imp-pick="${esc(track.key)}" ${imp.picked.has(track.key) ? 'checked' : ''} aria-label="挑选 ${esc(track.title)}" />` : ''}</span>
             <span class="key">${esc(track.title)}<span class="lossy-sub">${esc(track.artist)}</span></span>
             <span class="value">${esc(track.album ?? '')}</span>
             <span class="value">${esc(length(track.seconds))}</span>
@@ -14326,13 +14338,13 @@ function renderImportDetail() {
               ${pct !== null ? `<span class="lossy-meter"><span style="width:${pct}%"></span></span>` : ''}</span>
           </label>`;
       }).join('')}
-    </div>
-    <div class="cover-bar">
-      <span class="cover-count">${n ? `${n} ${n === 1 ? 'song' : 'songs'} picked` : 'Pick missing songs to get only those'}</span>
-      <span class="cover-hint"></span>
-      ${pickable.length ? `<button type="button" class="btn btn-ghost" id="imp-pick-all">Select all ${pickable.length}</button>` : ''}
-      <button type="button" class="btn btn-primary" id="imp-get" ${n ? '' : 'disabled'}>Get ${n || ''} ${n === 1 ? 'song' : 'songs'}</button>
-    </div>`;
+</div>
+<div class="cover-bar">
+ <span class="cover-count">${n ? `${n} ${n === 1 ? 'song' : 'songs'} 已选中` : "选择缺失的歌曲以仅获取那些"}</span>
+<span class="cover-hint"></span>
+${pickable.length ? `<button type="button" class="btn btn-ghost" id="imp-pick-all">全选${pickable.length}</button>` : ''}
+<button type="button" class="btn btn-primary" id="imp-get" ${n ? '' : 'disabled'}>获取${n || ''} ${n === 1 ? 'song' : 'songs'}</button>
+</div>`;
 }
 
 // While songs wait or are fetched and the server checks them with Octo's own AcoustID application
@@ -14350,31 +14362,31 @@ function renderImportKeyLine(key, t) {
 function renderTrickle() {
   const t = imp.view.trickle;
   const words = {
-    idle: 'Nothing to fetch',
-    running: t.downloading ? 'Fetching' : 'Waiting for the next turn',
+    idle: "没有什么可取的",
+    running: t.downloading ? 'Fetching' : "等待下一个转弯",
     paused: 'Paused',
     off: 'Off',
-    yielding: 'Waiting for other downloads',
-    waitingForSoulseek: 'Waiting for Soulseek',
-    waitingForMornye: 'Waiting for Mornye',
-    waitingForMornyeCheck: "Waiting for Mornye's check",
-    waitingForMusicDatabase: 'Waiting for MusicBrainz',
-    waitingForMusicFolder: 'Waiting for the music folder',
-    savesOff: 'Waiting for Stream and save',
+    yielding: "等待其他下载",
+    waitingForSoulseek: "等待Soulseek",
+    waitingForMornye: "等待Mornye",
+    waitingForMornyeCheck: "等待Mornye的检查",
+    waitingForMusicDatabase: "等待MusicBrainz",
+    waitingForMusicFolder: "等待音乐文件夹",
+    savesOff: "等待串流并保存",
   };
   impEl('imp-trickle-title').textContent = (t.state === 'savesOff' ? words.savesOff : t.label) || words[t.state] || t.state;
   const parts = [];
-  if (t.state === 'yielding') parts.push('Someone\'s own downloads come first; it goes on once they finish.');
-  if (t.state === 'waitingForSoulseek') parts.push("Soulseek isn't logged in; it goes on once it is back.");
-  if (t.state === 'waitingForMornye') parts.push('Mornye is the only FLAC source, and it is not answering or cannot download now (its card on the Mornye page says why); it goes on once it can.');
-  if (t.state === 'waitingForMornyeCheck') parts.push("Mornye could not pass its check and Soulseek cannot be used; it goes on when Mornye may try its check again, or once you pass it on the Mornye page.");
-  if (t.state === 'waitingForMusicDatabase') parts.push('MusicBrainz is not answering; songs it has to check go on once it is back.');
-  if (t.state === 'waitingForMusicFolder') parts.push('The music folder is not available right now; it goes on once it answers.');
+  if (t.state === 'yielding') parts.push("某人自己的下载优先；一旦他们完成，事情就会继续。");
+  if (t.state === 'waitingForSoulseek') parts.push("Soulseek 未登录；一旦它回来，它就会继续。");
+  if (t.state === 'waitingForMornye') parts.push("Mornye 是唯一的 FLAC 来源，并且它现在没有应答或无法下载（Mornye 页面上的卡片说明了原因）；一旦可以，它就会继续下去。");
+  if (t.state === 'waitingForMornyeCheck') parts.push("Mornye 无法通过检查，Soulseek 无法使用；当 Mornye 可能再次尝试检查时，或者一旦你在 Mornye 页面上通过它时，它就会继续。");
+  if (t.state === 'waitingForMusicDatabase') parts.push("MusicBrainz 没有接听；一旦它回来，它必须检查歌曲是否继续。");
+  if (t.state === 'waitingForMusicFolder') parts.push("音乐文件夹目前不可用；一旦回答，它就会继续。");
   if (t.state === 'off') parts.push(impOffLine());
   else if (t.state === 'savesOff') parts.push(impSavesOffLine());
-  else parts.push(`Up to ${t.perHour}\u00a0${t.perHour === 1 ? 'song' : 'songs'} an hour.`);
-  if (t.state === 'running' && t.nextUtc && !t.downloading) parts.push(`Next song at ${impWhen(t.nextUtc)}.`);
-  const tally = [[t.queued, 'waiting'], [t.downloading, 'fetching'], [t.done, 'kept'], [t.notFound, 'no copy found'], [t.skipped, 'skipped']]
+  else parts.push(`每小时最多 ${t.perHour} ${t.perHour === 1 ? 'song' : 'songs'}。`);
+  if (t.state === 'running' && t.nextUtc && !t.downloading) parts.push(`下一首歌曲位于 ${impWhen(t.nextUtc)}。`);
+  const tally = [[t.queued, 'waiting'], [t.downloading, 'fetching'], [t.done, 'kept'], [t.notFound, "没有找到副本"], [t.skipped, 'skipped']]
     .filter(([count]) => count > 0).map(([count, label]) => `${count}\u00a0${label}`);
   if (tally.length) parts.push(`${tally.join(', ')}.`);
   impEl('imp-trickle-line').replaceChildren(...parts.flatMap((part, i) => (i ? [' ', part] : [part])));
@@ -14382,7 +14394,7 @@ function renderTrickle() {
 
   const pause = impEl('imp-pause');
   pause.hidden = t.state === 'idle' && t.queued === 0;
-  pause.textContent = t.state === 'paused' ? 'Go on' : 'Pause';
+  pause.textContent = t.state === 'paused' ? "继续" : '暂停';
   impEl('imp-retry').hidden = !t.notFound || t.state === 'savesOff';
   impEl('imp-clear').hidden = !(t.done + t.notFound + t.skipped);
 
@@ -14398,15 +14410,15 @@ function renderTrickle() {
       </div>`;
   };
   const sections = [];
-  if (t.current) sections.push(`<h4 class="imp-subhead">Now</h4><div class="config-table">${row(t.current)}</div>`);
+  if (t.current) sections.push(`<h4 class="imp-subhead">现在</h4><div class="config-table">${row(t.current)}</div>`);
   if (t.next?.length) {
-    sections.push(`<h4 class="imp-subhead">Next</h4><div class="config-table">${t.next.map(track =>
-      row(track, `<button type="button" class="btn btn-ghost" data-imp-skip="${esc(track.key)}">Skip</button>`)).join('')}</div>`);
+    sections.push(`<h4 class="imp-subhead">下一个</h4><div class="config-table">${t.next.map(track =>
+      row(track, `<button type="button" class="btn btn-ghost" data-imp-skip="${esc(track.key)}">跳过</button>`)).join('')}</div>`);
   }
   if (t.recent?.length) {
-    sections.push(`<h4 class="imp-subhead">Lately</h4><div class="config-table">${t.recent.map(track =>
+    sections.push(`<h4 class="imp-subhead">最近</h4><div class="config-table">${t.recent.map(track =>
       row(track, ['notFound', 'skipped'].includes(track.state)
-        ? `<button type="button" class="btn btn-ghost" data-imp-retry="${esc(track.key)}">Try again</button>` : '')).join('')}</div>`);
+        ? `<button type="button" class="btn btn-ghost" data-imp-retry="${esc(track.key)}">再试一次</button>` : '')).join('')}</div>`);
   }
   impEl('imp-trickle-rows').innerHTML = sections.join('');
 }
@@ -14417,9 +14429,9 @@ function impOffLine() {
   button.type = 'button';
   button.className = 'link-button';
   button.setAttribute('data-imp-open-settings', '');
-  button.textContent = 'Import settings';
+  button.textContent = "导入设置";
   const line = document.createElement('span');
-  line.append('Songs an hour is 0, so nothing starts. Change it in ', button, ' below.');
+  line.append("每小时歌曲数为 0，所以什么也没有开始。将其更改为 ", button, ' below.');
   return line;
 }
 
@@ -14430,7 +14442,7 @@ function impSavesOffLine() {
   button.dataset.openTab = OUTSIDE_MUSIC_FIX.tab;
   button.textContent = OUTSIDE_MUSIC_FIX.label;
   const line = document.createElement('span');
-  line.append(`${outsideMusicSavesOff() || 'Outside music is not Stream and save'}, so this server doesn't save songs found online. The waiting songs are fetched once it is Stream and save. `, button);
+  line.append(`${outsideMusicSavesOff() || "外部音乐未设为“串流并保存”"}，因此该服务器不保存在线找到的歌曲。切换为“串流并保存”后，就会获取等待的歌曲。 `, button);
   return line;
 }
 
@@ -14445,12 +14457,12 @@ impEl('imp-trickle-line')?.addEventListener('click', event => {
 impEl('imp-link-add')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   const url = impEl('imp-link').value.trim();
-  if (!url) { note(button, 'Paste a link first.', 'error'); return; }
+  if (!url) { note(button, "先贴个链接。", 'error'); return; }
   button.disabled = true;
-  note(button, 'Reading the link… Large playlists can take a few minutes.', 'busy');
+  note(button, "阅读链接...大型播放列表可能需要几分钟的时间。", 'busy');
   const { ok, answer } = await impPost('/api/admin/imports/link', { url }, null);
   button.disabled = false;
-  note(button, ok ? '' : impRefusal(answer, 'Octo could not read that link.'), 'error');
+  note(button, ok ? '' : impRefusal(answer, "Octo 无法读取该链接。"), 'error');
   if (ok) {
     impEl('imp-link').value = '';
     await impFinished(answer);
@@ -14470,13 +14482,13 @@ impEl('imp-paste-text')?.addEventListener('input', impPasteCount);
 impEl('imp-paste-add')?.addEventListener('click', async event => {
   const button = event.currentTarget;
   const text = impEl('imp-paste-text').value;
-  if (!text.trim()) { note(button, 'Paste a list first.', 'error'); return; }
+  if (!text.trim()) { note(button, "先贴个清单。", 'error'); return; }
   const name = impEl('imp-paste-name').value.trim();
   button.disabled = true;
-  note(button, 'Reading the list and checking your library…', 'busy');
+  note(button, "阅读列表并检查你的曲库......", 'busy');
   const { ok, answer } = await impPost('/api/admin/imports/text', { name, text }, null);
   button.disabled = false;
-  note(button, ok ? '' : impRefusal(answer, 'Octo could not read that list.'), 'error');
+  note(button, ok ? '' : impRefusal(answer, "Octo 无法读取该列表。"), 'error');
   if (ok) {
     impEl('imp-paste-text').value = '';
     impEl('imp-paste-name').value = '';
@@ -14497,11 +14509,11 @@ impEl('imp-lists')?.addEventListener('click', async event => {
   const remove = event.target.closest('[data-imp-remove]');
   if (remove) {
     const list = imp.view.lists.find(l => l.id === remove.dataset.impRemove);
-    if (!(await askConfirm(`Remove ${list?.name ?? 'this list'}?`,
-      'Octo forgets the list and stops getting its missing songs. A playlist it made stays in Navidrome, and fetched songs stay in your library.', 'Remove', true))) return;
+    if (!(await askConfirm(`删除${list?.name ?? "这个清单"}？`,
+      "Octo 忘记了列表并停止获取丢失的歌曲。它制作的播放列表保留在 Navidrome 中，提取的歌曲保留在你的曲库中。", '移除', true))) return;
     const response = await impFetch(`/api/admin/imports/lists/${encodeURIComponent(remove.dataset.impRemove)}`, { method: 'DELETE' });
     const answer = await response.json().catch(() => ({}));
-    toast(response.ok ? answer.message || 'Removed.' : impRefusal(answer, "Couldn't remove the list. Try again in a moment."), response.ok ? 'ok' : 'error');
+    toast(response.ok ? answer.message || 'Removed.' : impRefusal(answer, "无法删除该列表。稍后再试一次。"), response.ok ? 'ok' : 'error');
     if (imp.open === remove.dataset.impRemove) { imp.open = null; imp.detail = null; impEl('imp-detail').hidden = true; }
     await loadImports();
   }
@@ -14528,7 +14540,7 @@ impEl('imp-lists')?.addEventListener('change', event => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ on }),
       });
-      if (!response.ok) throw await impFailure(response, "Couldn't change that list. Try again in a moment.");
+      if (!response.ok) throw await impFailure(response, "无法更改该列表。稍后再试一次。");
     },
     restore: on => { input.checked = on; noteFor(on); },
     row: cell,
@@ -14700,7 +14712,7 @@ async function loadHealth({ fresh = false } = {}) {
   healthLoading = true;
   const refresh = document.getElementById('health-refresh');
   if (refresh) refresh.disabled = true;
-  if (!healthReport || fresh) body.innerHTML = stateBlock('loading', fresh ? 'Reading your library from Navidrome again…' : 'Checking your library…');
+  if (!healthReport || fresh) body.innerHTML = stateBlock('loading', fresh ? "再次从 Navidrome 读取你的库......" : "检查你的曲库...");
   const scope = typeof healthScope !== 'undefined' ? (healthScope || 'shared') : 'shared';
   const buildUrl = target => {
     const params = [];
@@ -14723,7 +14735,7 @@ async function loadHealth({ fresh = false } = {}) {
   if (!ok) {
     healthReport = null;
     healthPendingSpot = null;
-    body.innerHTML = stateBlock('error', serverWords(data, "Couldn't load Library health. Try Refresh."));
+    body.innerHTML = stateBlock('error', serverWords(data, "无法加载库运行状况。尝试刷新。"));
     return;
   }
   healthReport = data;
@@ -14739,7 +14751,7 @@ function renderHealth() {
   const pendingSpot = healthPendingSpot;
   healthPendingSpot = null;
   if (pendingSpot) requestAnimationFrame(() => showSpot(pendingSpot));
-  const read = report.readUtc ? ` Read from Navidrome ${relTime(report.readUtc)}.` : '';
+  const read = report.readUtc ? ` 从 Navidrome ${relTime(report.readUtc)} 读取。` : '';
   document.getElementById('health-overview').textContent = report.overview + read;
 
   if (typeof renderHealthScopeBar === 'function') renderHealthScopeBar(report);
@@ -14751,7 +14763,7 @@ function renderHealth() {
     const why = String(report.can.why);
     gate.innerHTML = `<span>${esc(why)}</span>`
       + (why.includes('Library actions')
-        ? ' <button type="button" class="link-button" data-open-tab="libraryactions">Open Library actions</button>' : '');
+        ? " <button type=\"button\" class=\"link-button\" data-open-tab=\"libraryactions\">打开库操作</button>" : '');
   }
 
   if (report.clean) {
@@ -14761,7 +14773,7 @@ function renderHealth() {
       && Array.isArray(report.libraries)
       && report.libraries.some(lib => lib.id !== 'shared' && (lib.songs ?? 0) > 0);
     const clearText = otherHasSongs
-      ? `${report.allClear} Choose another library above to check a member's songs.`
+      ? `${report.allClear} 选择上面的另一个库来查看成员的歌曲。`
       : report.allClear;
     body.innerHTML = stateBlock('empty', clearText);
     return;
@@ -14775,7 +14787,7 @@ function renderHealth() {
     </button>`;
   }).join('');
   body.innerHTML = `<div class="health-layout">
-    <nav class="health-nav" role="tablist" aria-label="Findings" aria-orientation="vertical">${menu}</nav>
+    <nav class="health-nav" role="tablist" aria-label="检查结果" aria-orientation="vertical">${menu}</nav>
     <div class="health-main" id="health-panel" role="tabpanel" aria-labelledby="health-tab-${shown.check}">${healthSection(shown)}</div>
   </div>`;
   // A preview or a lookup's review open before stays open, on its own check's page.
@@ -14806,7 +14818,7 @@ function healthFixes(check) {
   const busy = healthReport.run?.state === 'running';
   const songs = check.songs || [];
   const lookUp = can.lookUp && songs.length && ['noTrackNumber', 'noYear', 'noGenre', 'noAlbumArtist'].includes(check.check)
-    ? (songs.length === 1 ? 'Look up 1 song' : `Look up all ${healthPlural(songs.length, 'song')}`) : null;
+    ? (songs.length === 1 ? "查找 1 首歌曲" : `查找所有 ${healthPlural(songs.length, 'song')}`) : null;
   let all = null;
   if (check.check === 'duplicates' && can.remove) all = check.fixAllLabel;
   if (check.check === 'splitAlbums' && can.joinAlbums) all = check.fixAllLabel;
@@ -14825,7 +14837,7 @@ function healthWhyNot(check, fixes) {
   if (check.whoCanFix) return check.whoCanFix;
   if (can.why) return '';
   if (['noYear', 'noGenre', 'noAlbumArtist'].includes(check.check) && can.edit && !check.fixAllLabel)
-    return 'No song here has an album that agrees on it, so they can only be looked up.';
+    return "这里没有歌曲与之一致的专辑，所以只能查找。";
   if (check.check === 'tags' && can.edit && check.noneSure) return check.noneSure;
   return '';
 }
@@ -14835,7 +14847,7 @@ function healthWhyNot(check, fixes) {
 function healthWords(check, fixable, whyNot) {
   const lead = fixable ? check.fixMeaning : (check.handLine ? '' : check.advice);
   const open = whyNot.includes('Library actions')
-    ? ' <button type="button" class="link-button" data-open-tab="libraryactions">Open Library actions</button>' : '';
+    ? " <button type=\"button\" class=\"link-button\" data-open-tab=\"libraryactions\">打开库操作</button>" : '';
   return [
     lead ? `<div class="set-info-d">${esc(lead)}</div>` : '',
     whyNot ? `<div class="set-info-d hw-who">${esc(whyNot)}${open}</div>` : '',
@@ -14861,14 +14873,14 @@ function healthSection(check) {
       <div class="set-card">
         <div class="set-row">
           <div class="set-info">
-            <div class="set-info-t">${fixable ? 'Fix them' : 'What to do'}</div>
+            <div class="set-info-t">${fixable ? "修复它们" : "该怎么办"}</div>
             ${healthWords(check, fixable, whyNot)}
-            ${fixable ? '<div class="set-info-more">Every fix below shows what it changes first. The buttons on each item fix that one alone.</div>' : ''}
-            ${fixes.lookUp ? '<div class="set-info-more">A lookup takes a few seconds a song and runs on the server, so you can leave this page. What it finds waits here for you to look over; nothing is written until you say.</div>' : ''}
+            ${fixable ? "<div class=\"set-info-more\">下面的每个修复都会首先显示它更改的内容。每个项目上的按钮单独修复该项目。</div>" : ''}
+            ${fixes.lookUp ? "<div class=\"set-info-more\">查找一首歌曲需要几秒钟并在服务器上运行，因此你可以离开此页面。它所发现的东西在这里等待着你去查看；在你说之前什么都不会写。</div>" : ''}
           </div>
           ${buttons ? `<div class="set-ctrl health-ctrl">${buttons}</div>` : ''}
         </div>
-        ${check.check === 'tags' ? '<div class="set-row"><div class="set-info-d">Change how many songs an hour Octo checks under <a class="link-button" href="#health/tag-check">Tag check</a> below.</div></div>' : ''}
+        ${check.check === 'tags' ? "<div class=\"set-row\"><div class=\"set-info-d\">更改每小时播放多少首歌曲Octo检查下面<a class=\"link-button\" href=\"#health/tag-check\">标签检查</a>。</div></div>" : ''}
         ${healthKeepRatedRow(check)}
         <div class="set-row stack health-preview" id="health-preview-${check.check}" hidden></div>
         ${fixable && check.handLine ? `<div class="set-row health-hand-row"><div class="set-info-d hw-hand">${esc(check.handLine)}</div></div>` : ''}
@@ -14898,7 +14910,7 @@ const healthKeepRated = () => !!healthReport?.checks.find(check => check.check =
 function healthMore(check, total) {
   const shown = healthShown[check] ?? healthPage(check);
   if (total <= shown) return '';
-  return `<div class="health-more"><button class="btn btn-ghost btn-sm" type="button" data-health-more="${check}">Show ${Math.min(healthPage(check), total - shown).toLocaleString()} more of ${(total - shown).toLocaleString()}</button></div>`;
+  return `<div class="health-more"><button class="btn btn-ghost btn-sm" type="button" data-health-more="${check}">显示 ${Math.min(healthPage(check), total - shown).toLocaleString()} 更多 ${(total - shown).toLocaleString()}</button></div>`;
 }
 
 function healthItems(check) {
@@ -14912,19 +14924,19 @@ function healthItems(check) {
         const song = healthSong(id);
         const kept = id === set.keep;
         const side = kept
-          ? '<span class="dl-badge good">Kept</span>'
-          : can.remove ? `<button class="btn btn-ghost btn-sm" type="button" data-health-keep="${esc(set.key)}" data-id="${esc(id)}"${off}>Keep this one</button>` : '';
+          ? "<span class=\"dl-badge good\">保留</span>"
+          : can.remove ? `<button class="btn btn-ghost btn-sm" type="button" data-health-keep="${esc(set.key)}" data-id="${esc(id)}"${off}>留着这个</button>` : '';
         return healthRow(song, `<div class="dl-sub">${esc(song.quality)}</div>`, side);
       }).join('');
-      const fix = can.remove ? `<div class="health-actions"><button class="btn btn-sm" type="button" data-health-fix-set="${esc(set.key)}"${off}>Fix these copies</button></div>` : '';
+      const fix = can.remove ? `<div class="health-actions"><button class="btn btn-sm" type="button" data-health-fix-set="${esc(set.key)}"${off}>修复这些副本</button></div>` : '';
       return `
-        <div class="health-group">
-          <div class="acq-head"><div class="dl-title">${esc(set.heading)}</div><span class="dl-badge state">${esc(set.basis)}</span></div>
-          <div class="dl-sub">${esc(set.summary)}</div>
-          <div class="health-copies">${copies}</div>
-          <div class="dl-sub">${esc(set.line)}${set.note ? ` ${esc(set.note)}` : ''}</div>
-          ${fix}
-        </div>`;
+<div class="health-group">
+<div class="acq-head"><div class="dl-title">${esc(set.heading)}</div><span class="dl-badge state">${esc(set.basis)}</span></div>
+ <div class="dl-sub">${esc(set.summary)}</div>
+<div class="health-copies">${copies}</div>
+ <div class="dl-sub">${esc(set.line)}${set.note ? ` ${esc(set.note)}` : ''}</div>
+${fix}
+</div>`;
     }).join('');
     return `<div class="health-groups">${cards}</div>${healthMore(check.check, check.sets.length)}`;
   }
@@ -14934,19 +14946,19 @@ function healthItems(check) {
         const first = healthSong(part.songs[0]);
         const titles = part.songs.map(id => healthSong(id).title).join(', ');
         return `<div class="health-part">
-          <div class="dl-by">${index === 0 && !album.crossLibrary ? 'Joined onto: ' : ''}${esc(healthPlural(part.songs.length, 'song'))}, album artist ${esc(first.albumArtist || 'none')}${first.year ? `, ${first.year}` : ''}</div>
-          <div class="dl-sub">${esc(titles)}</div>
-        </div>`;
+ <div class="dl-by">${index === 0 && !album.crossLibrary ? "加入到： " : ''}${esc(healthPlural(part.songs.length, 'song'))}，专辑艺人 ${esc(first.albumArtist || 'none')}${first.year ? `, ${first.year}` : ''}</div>
+ <div class="dl-sub">${esc(titles)}</div>
+</div>`;
       }).join('');
       const join = healthJoinButton(album, can, off);
       return `
-        <div class="health-group">
-          <div class="acq-head"><div class="dl-title">${esc(album.heading)}</div></div>
-          <div class="dl-sub">${esc(album.summary)}</div>
-          <div class="health-copies">${parts}</div>
-          ${album.crossLibrary ? '' : `<div class="dl-sub">${esc(album.join.words)}</div>`}
-          ${join}
-        </div>`;
+<div class="health-group">
+<div class="acq-head"><div class="dl-title">${esc(album.heading)}</div></div>
+ <div class="dl-sub">${esc(album.summary)}</div>
+<div class="health-copies">${parts}</div>
+${album.crossLibrary ? '' : `<div class="dl-sub">${esc(album.join.words)}</div>`}
+ ${join}
+</div>`;
     }).join('');
     return `<div class="health-groups">${cards}</div>${healthMore(check.check, check.albums.length)}`;
   }
@@ -14956,12 +14968,12 @@ function healthItems(check) {
     const song = healthSong(id);
     const fill = fills.get(id);
     const buttons = [
-      fill && can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-health-fill="${check.check}" data-id="${esc(id)}"${off}>Fill in</button>` : '',
-      can.lookUp && check.check !== 'noLength' && check.check !== 'noCover' ? `<button class="btn btn-ghost btn-sm" type="button" data-health-lookup="${check.check}" data-id="${esc(id)}"${off}>Look up</button>` : '',
-      check.check === 'noCover' && can.addCover ? `<button class="btn btn-ghost btn-sm" type="button" data-health-cover="${esc(id)}"${off}>Find a cover</button>` : '',
-      check.check === 'noLength' && can.upgrade ? `<button class="btn btn-ghost btn-sm" type="button" data-health-upgrade="${esc(id)}"${off}>Find higher quality</button>` : '',
+      fill && can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-health-fill="${check.check}" data-id="${esc(id)}"${off}>填写</button>` : '',
+      can.lookUp && check.check !== 'noLength' && check.check !== 'noCover' ? `<button class="btn btn-ghost btn-sm" type="button" data-health-lookup="${check.check}" data-id="${esc(id)}"${off}>向上看</button>` : '',
+      check.check === 'noCover' && can.addCover ? `<button class="btn btn-ghost btn-sm" type="button" data-health-cover="${esc(id)}"${off}>找封面</button>` : '',
+      check.check === 'noLength' && can.upgrade ? `<button class="btn btn-ghost btn-sm" type="button" data-health-upgrade="${esc(id)}"${off}>寻找更高品质</button>` : '',
     ].join('');
-    const extra = fill ? `<div class="dl-sub">From its album: ${esc(fill.words)}</div>` : '';
+    const extra = fill ? `<div class="dl-sub">来自专辑：${esc(fill.words)}</div>` : '';
     return healthRow(song, extra, buttons ? `<div class="health-actions">${buttons}</div>` : '');
   }).join('');
   return `<div class="dl-list health-songs">${rows}</div>${healthMore(check.check, check.songs.length)}`;
@@ -14996,25 +15008,25 @@ function healthVersionSection(check) {
   const picked = versionPicked.size;
   const allPicked = items.length > 0 && items.every(item => versionPicked.has(item.id));
   const anyRetag = items.some(item => versionPicked.has(item.id) && item.canRetag);
-  const bar = items.length ? `<div class="version-bar" role="group" aria-label="Picked songs">
-      <label class="lossy-check"><input type="checkbox" id="version-pick-all"${allPicked ? ' checked' : ''} /><span>Select all shown (${items.length.toLocaleString()})</span></label>
-      <span class="version-picked" aria-live="polite">${picked ? `${healthPlural(picked, 'song')} picked` : 'None picked'}</span>
-      <div class="health-actions">
-        ${can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-bulk="retag"${picked && anyRetag ? '' : ' disabled'}${off}>${esc(check.retagLabel)}</button>` : ''}
-        ${can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-bulk="replace"${picked ? '' : ' disabled'}${off}>${esc(check.replaceLabel)}</button>` : ''}
-        <button class="btn btn-ghost btn-sm" type="button" data-version-bulk="keep"${picked ? '' : ' disabled'}>${esc(check.keepLabel)}</button>
-      </div>
-    </div>` : '';
+  const bar = items.length ? `<div class="version-bar" role="group" aria-label="已选歌曲">
+ <label class="lossy-check"><input type="checkbox" id="version-pick-all"${allPicked ? ' checked' : ''} /><span>选择所有显示的（${items.length.toLocaleString()}）</span></label>
+ <span class="version-picked" aria-live="polite">${picked ? `${healthPlural(picked, 'song')} 已选中` : "没有被选中"}</span>
+<div class="health-actions">
+${can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-bulk="retag"${picked && anyRetag ? '' : ' disabled'}${off}>${esc(check.retagLabel)}</button>` : ''}
+${can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-bulk="replace"${picked ? '' : ' disabled'}${off}>${esc(check.replaceLabel)}</button>` : ''}
+ <button class="btn btn-ghost btn-sm" type="button" data-version-bulk="keep"${picked ? '' : ' disabled'}>${esc(check.keepLabel)}</button>
+</div>
+</div>` : '';
   const shown = healthShown.versions ?? healthPage('versions');
   const rows = items.slice(0, shown).map(item => {
     const song = healthSong(item.id);
     const lines = [
-      `<div class="dl-sub"><strong>${esc(item.problemLabel)}.</strong> ${esc(item.words)}</div>`,
-      item.is ? `<div class="dl-sub">It is <strong>${esc(item.is)}</strong>.</div>` : '',
-      item.cover ? '<div class="dl-sub">Replace cover puts in the album\'s own cover by its artist, or Octo\'s drawn cover when there is none. Undo puts this one back.</div>'
-        : item.retag?.length ? `<div class="dl-sub">Retag writes ${esc(item.retag.map(change => change.words).join('; '))}.</div>` : '<div class="dl-sub">Nothing says what it really is, so it can be replaced or kept.</div>',
+      `<div class="dl-sub"><strong>${esc(item.problemLabel)}。</strong>${esc(item.words)}</div>`,
+      item.is ? `<div class="dl-sub">是<strong>${esc(item.is)}</strong>。</div>` : '',
+      item.cover ? "<div class=\"dl-sub\">替换封面由其艺人放置专辑自己的封面，或者在没有封面时使用Octo绘制的封面。撤消会将其恢复。</div>"
+        : item.retag?.length ? `<div class="dl-sub">重新标记写入${esc(item.retag.map(change => change.words).join('; '))}。</div>` : "<div class=\"dl-sub\">没有什么说明它到底是什么，所以它可以被替换或保留。</div>",
     ].join('');
-    const pick = `<label class="lossy-check version-pick-label"><input type="checkbox" class="pick version-pick" data-id="${esc(item.id)}"${versionPicked.has(item.id) ? ' checked' : ''} aria-label="Pick ${esc(song.title)}" /><span>Pick</span></label>`;
+    const pick = `<label class="lossy-check version-pick-label"><input type="checkbox" class="pick version-pick" data-id="${esc(item.id)}"${versionPicked.has(item.id) ? ' checked' : ''} aria-label="挑选 ${esc(song.title)}" /><span>挑选</span></label>`;
     const badge = `<span class="dl-badge ${item.heard ? 'good' : 'warn'}">${esc(item.sureLabel)}</span>`;
     const buttons = item.cover ? [
       can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-cover="${esc(item.id)}"${off}>${esc(check.replaceCoverLabel)}</button>` : '',
@@ -15029,72 +15041,72 @@ function healthVersionSection(check) {
   }).join('');
   const importRows = imports.map(item => {
     const right = item.right
-      ? `<div class="dl-sub">The right version: <strong>${esc(item.right.title)}</strong>${item.right.album ? ` on ${esc(item.right.album)}` : ''}${item.right.where === 'removed' ? ', in Recently removed' : ', in the library'}.</div>`
-      : '<div class="dl-sub">The library has no file of that version, so matching again leaves it missing; turn on Get missing songs for the list to fetch it.</div>';
+      ? `<div class="dl-sub">正确版本：<strong>${esc(item.right.title)}</strong>${item.right.album ? ` 在 ${esc(item.right.album)}` : ''}${item.right.where === 'removed' ? ", 在最近删除的" : "，在曲库"}.</div>`
+      : "<div class=\"dl-sub\">该库没有该版本的文件，再次匹配会丢失；打开获取列表中缺少的歌曲以获取它。</div>";
     const buttons = [
       item.right?.where === 'removed' && can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-putback="${esc(item.right.id)}" data-owner="${esc(item.owner)}">${esc(check.putBackLabel)}</button>` : '',
       `<button class="btn btn-ghost btn-sm" type="button" data-version-rematch="${esc(item.owner)}">${esc(check.rematchLabel)}</button>`,
     ].join('');
-    const by = [item.artist, item.album].filter(Boolean).map(esc).join(' <span class="dl-dash">·</span> ');
+    const by = [item.artist, item.album].filter(Boolean).map(esc).join(" <span class=\"dl-dash\">·</span> ");
     return `<div class="dl-item health-item">
-      <div class="dl-main">
-        <div class="dl-title">${esc(item.title)}</div>
-        ${by ? `<div class="dl-by">${by}</div>` : ''}
-        <div class="dl-sub">In ${esc(item.listName)}${item.owner ? ` (${esc(item.owner)})` : ''}. ${esc(item.words)}</div>
-        ${right}
-      </div>
-      <div class="dl-side"><div class="health-actions">${buttons}</div></div>
-    </div>`;
+<div class="dl-main">
+<div class="dl-title">${esc(item.title)}</div>
+${by ? `<div class="dl-by">${by}</div>` : ''}
+ <div class="dl-sub">在${esc(item.listName)}${item.owner ? ` (${esc(item.owner)})` : ''}。 ${esc(item.words)}</div>
+${right}
+</div>
+ <div class="dl-side"><div class="health-actions">${buttons}</div></div>
+</div>`;
   }).join('');
   const importBlock = imports.length ? `<div class="version-imports">
-      <h4 class="set-info-t">${esc(check.importsTitle)}</h4>
-      <p class="set-info-d">${esc(check.importsMeaning)}</p>
-      <div class="dl-list health-songs">${importRows}</div>
-    </div>` : '';
+<h4 class="set-info-t">${esc(check.importsTitle)}</h4>
+<p class="set-info-d">${esc(check.importsMeaning)}</p>
+ <div class="dl-list health-songs">${importRows}</div>
+</div>` : '';
   return `
-    <div class="set-section health-check" data-check="versions">
-      <div class="set-head">
-        <h3 class="set-title">${esc(check.title)}</h3>
-        <p class="set-desc"><strong class="health-count">${esc(check.countLabel)}.</strong> ${esc(check.meaning)}</p>
-      </div>
-      <div class="set-card">
-        <div class="set-row">
-          <div class="set-info">
-            <div class="set-info-t">What to do</div>
-            <div class="set-info-d">${esc(check.advice)}</div>
-            <div class="set-info-more">Retag goes through the same undoable edits as the other fixes. Replace finds the version the tags name through the download checks; the old file waits in Recently removed.</div>
-          </div>
-        </div>
-        ${healthVersionFindRow()}
-        <div class="set-row stack health-preview" id="health-preview-versions" hidden></div>
-      </div>
-      <div class="version-filters" role="group" aria-label="Show">${filters}</div>
-      ${bar}
-      ${items.length ? `<div class="dl-list health-songs">${rows}</div>${healthMore('versions', items.length)}` : ''}
-      ${importBlock}
-    </div>`;
+<div class="set-section health-check" data-check="versions">
+<div class="set-head">
+<h3 class="set-title">${esc(check.title)}</h3>
+ <p class="set-desc"><strong class="health-count">${esc(check.countLabel)}.</strong>${esc(check.meaning)}</p>
+</div>
+<div class="set-card">
+ <div class="set-row">
+<div class="set-info">
+<div class="set-info-t">做什么</div>
+ <div class="set-info-d">${esc(check.advice)}</div>
+<div class="set-info-more">Retag 与其他修复程序进行相同的不可撤消编辑。 Replace 通过下载检查找到标签名称的版本；旧文件在最近删除中等待。</div>
+ </div>
+ </div>
+ ${healthVersionFindRow()}
+ <div class="set-row stack health-preview" id="health-preview-versions" hidden></div>
+</div>
+<div class="version-filters" role="group" aria-label="显示">${filters}</div>
+ ${bar}
+${items.length ? `<div class="dl-list health-songs">${rows}</div>${healthMore('versions', items.length)}` : ''}
+${importBlock}
+</div>`;
 }
 
 // Check one song now: find it by its title or artist, then check it.
 function healthVersionFindRow() {
   return `<div class="set-row stack version-find">
-    <div class="set-info">
-      <div class="set-info-t" id="version-find-label">Check one song now</div>
-      <div class="set-info-d">Its tags and its version, whatever the pace above. Takes a few seconds.</div>
-    </div>
-    <form class="version-find-form" data-version-find-form>
-      <input type="search" id="version-find-q" aria-labelledby="version-find-label" placeholder="Title or artist" autocomplete="off" />
-      <button class="btn btn-ghost" type="submit">${icon('i-magnifying-glass')}<span>Find</span></button>
-    </form>
-    <div id="version-find-results" aria-live="polite"></div>
-  </div>`;
+ <div class="set-info">
+<div class="set-info-t" id="version-find-label">立即检查一首歌曲</div>
+<div class="set-info-d">它的标签和版本，无论上面的节奏如何。需要几秒钟。</div>
+ </div>
+ <form class="version-find-form" data-version-find-form>
+ <input type="search" id="version-find-q" aria-labelledby="version-find-label" placeholder="标题或艺人" autocomplete="off" />
+ <button class="btn btn-ghost" type="submit">${icon('i-magnifying-glass')}<span>查找</span></button>
+</form>
+<div id="version-find-results" aria-live="polite"></div>
+ </div>`;
 }
 
 async function versionPost(path, body, where) {
   const { ok, data } = await healthCall(path, body);
   if (!ok) {
-    if (where) note(where, serverWords(data, "Couldn't do that. Try again in a moment."), 'error');
-    else showHealthResult(serverWords(data, "Couldn't do that. Try again in a moment."), false);
+    if (where) note(where, serverWords(data, "不能那样做。稍后再试一次。"), 'error');
+    else showHealthResult(serverWords(data, "不能那样做。稍后再试一次。"), false);
   }
   return { ok, data };
 }
@@ -15103,11 +15115,11 @@ async function versionFind(query) {
   const box = document.getElementById('version-find-results');
   if (!box) return;
   if (!query.trim()) { box.innerHTML = ''; return; }
-  box.innerHTML = stateBlock('loading', 'Looking in your library…');
+  box.innerHTML = stateBlock('loading', "在你的曲库中查找...");
   const { ok, data } = await healthCall('/api/admin/health/versions/find', { id: query.trim() });
-  if (!ok) { box.innerHTML = stateBlock('error', serverWords(data, "Couldn't do that. Try again in a moment.")); return; }
-  if (!data.songs?.length) { box.innerHTML = '<p class="set-info-d">No song in the library matches that.</p>'; return; }
-  box.innerHTML = `<div class="dl-list">${data.songs.map(song => healthRow(song, '', `<div class="health-actions"><button class="btn btn-ghost btn-sm" type="button" data-version-check="${esc(song.id)}">Check now</button></div>`)).join('')}</div>`;
+  if (!ok) { box.innerHTML = stateBlock('error', serverWords(data, "不能那样做。稍后再试一次。")); return; }
+  if (!data.songs?.length) { box.innerHTML = "<p class=\"set-info-d\">库中没有匹配的歌曲。</p>"; return; }
+  box.innerHTML = `<div class="dl-list">${data.songs.map(song => healthRow(song, '', `<div class="health-actions"><button class="btn btn-ghost btn-sm" type="button" data-version-check="${esc(song.id)}">立即查看</button></div>`)).join('')}</div>`;
 }
 
 async function versionCheckNow(id, button) {
@@ -15124,13 +15136,13 @@ function versionReplaceAsk(ids) {
   if (!holder) return;
   holder.hidden = false;
   holder.innerHTML = `<div class="set-info">
-      <div class="set-info-t">Replace ${esc(healthPlural(ids.length, 'song'))} with the version the tags name?</div>
-      <div class="set-info-d">Octo looks for each one through its download checks and refuses another take. The file there now goes to Recently removed, where Put back undoes it.</div>
-    </div>
-    <div class="form-actions health-preview-actions">
-      <button class="btn btn-ghost" type="button" data-health-cancel="versions">Cancel</button>
-      <button class="btn btn-primary" type="button" data-version-replace-go="${esc(ids.join(','))}">${icon('i-check')}<span>Replace ${esc(healthPlural(ids.length, 'song'))}</span></button>
-    </div>`;
+ <div class="set-info-t">将 ${esc(healthPlural(ids.length, 'song'))} 替换为标签名称的版本？</div>
+ <div class="set-info-d">Octo 通过下载检查查找每一个并拒绝另一次拍摄。那里的文件现在转到最近删除，在那里放回撤消它。</div>
+</div>
+<div class="form-actions health-preview-actions">
+ <button class="btn btn-ghost" type="button" data-health-cancel="versions">取消</button>
+<button class="btn btn-primary" type="button" data-version-replace-go="${esc(ids.join(','))}">${icon('i-check')}<span>更换${esc(healthPlural(ids.length, 'song'))}</span></button>
+</div>`;
   holder.scrollIntoView({ block: 'nearest' });
 }
 
@@ -15158,7 +15170,7 @@ async function versionKeep(ids) {
   if (!ok) return;
   data.kept += kept;
   ids.forEach(id => versionPicked.delete(id));
-  showHealthResult(`Kept ${healthPlural(data.kept, 'song')} as ${data.kept === 1 ? 'it is' : 'they are'}. ${data.kept === 1 ? 'It is' : 'They are'} asked about again only if the file changes.`, false);
+  showHealthResult(`将 ${healthPlural(data.kept, 'song')} 保留为 ${data.kept === 1 ? "是的" : "他们是"}。 ${data.kept === 1 ? "它是" : "他们是"} 仅当文件更改时才再次询问。`, false);
   loadHealth();
 }
 
@@ -15173,7 +15185,7 @@ function versionHandle(target, d) {
     target.disabled = true;
     target.textContent = 'Replacing…';
     versionPost('/api/admin/health/versions/cover', { ids: [d.versionCover] }, target.closest('.dl-item'))
-      .then(({ ok, data }) => { if (ok) { showHealthResult(data.words, false); loadHealth(); } else { target.disabled = false; target.textContent = 'Replace cover'; } });
+      .then(({ ok, data }) => { if (ok) { showHealthResult(data.words, false); loadHealth(); } else { target.disabled = false; target.textContent = "更换封面"; } });
     return true;
   }
   if (d.versionCheck) { versionCheckNow(d.versionCheck, target); return true; }
@@ -15210,12 +15222,12 @@ function healthTagItems(check) {
   const off = healthReport.run?.state === 'running' ? ' disabled' : '';
   const rows = check.items.slice(0, shown).map(item => {
     const song = healthSong(item.id);
-    const heard = item.heard ? `<div class="dl-sub">The audio is ${esc(item.heard)}.</div>` : '';
-    const rules = item.rules.map(rule => `<div class="dl-sub"><strong>${esc(rule.label)}.</strong> ${esc(rule.words)}</div>`).join('');
+    const heard = item.heard ? `<div class="dl-sub">音频为${esc(item.heard)}。</div>` : '';
+    const rules = item.rules.map(rule => `<div class="dl-sub"><strong>${esc(rule.label)}。</strong>${esc(rule.words)}</div>`).join('');
     const writes = item.changes.length
-      ? `<div class="dl-sub">Writes ${esc(item.changes.map(change => change.words).join('; '))}.</div>`
-      : '<div class="dl-sub">The audio does not say what to write, so this one waits for you.</div>';
-    const badge = item.sure ? '<span class="dl-badge good">Sure</span>' : '';
+      ? `<div class="dl-sub">写入${esc(item.changes.map(change => change.words).join('; '))}。</div>`
+      : "<div class=\"dl-sub\">音频没有说要写什么，所以这个等你。</div>";
+    const badge = item.sure ? "<span class=\"dl-badge good\">当然</span>" : '';
     const use = can.edit && item.changes.length
       ? `<button class="btn btn-ghost btn-sm" type="button" data-health-tags-use="${esc(item.id)}"${off}>${esc(check.useLabel)}</button>` : '';
     return healthRow(song, heard + rules + writes, `${badge}${use ? `<div class="health-actions">${use}</div>` : ''}`);
@@ -15225,17 +15237,17 @@ function healthTagItems(check) {
 
 // A song row, as Fetched songs draws one: its title, who and where, then what can be done.
 function healthRow(song, extra, side) {
-  const by = [song.artist, song.album].filter(Boolean).map(esc).join(' <span class="dl-dash">·</span> ');
+  const by = [song.artist, song.album].filter(Boolean).map(esc).join(" <span class=\"dl-dash\">·</span> ");
   const badge = song.quality ? `<span class="dl-badge ${song.lossless ? 'flac' : 'mp3'}">${esc(String(song.quality).split(',')[0])}</span>` : '';
   return `<div class="dl-item health-item">
-    <div class="dl-main">
-      <div class="dl-title">${esc(song.title)}</div>
-      ${by ? `<div class="dl-by">${by}</div>` : ''}
-      ${song.path ? `<div class="dl-path" title="${esc(song.path)}">${esc(song.path)}</div>` : ''}
-      ${extra}
-    </div>
-    <div class="dl-side">${badge ? `<div class="dl-tags">${badge}</div>` : ''}${side}</div>
-  </div>`;
+<div class="dl-main">
+<div class="dl-title">${esc(song.title)}</div>
+${by ? `<div class="dl-by">${by}</div>` : ''}
+ ${song.path ? `<div class="dl-path" title="${esc(song.path)}">${esc(song.path)}</div>` : ''}
+${extra}
+</div>
+<div class="dl-side">${badge ? `<div class="dl-tags">${badge}</div>` : ''}${side}</div>
+ </div>`;
 }
 
 // ── previews ─────────────────────────────────────────────────────
@@ -15268,12 +15280,12 @@ async function openHealthPreview(check, request) {
   const scopeSeq = healthScopeSeq;
   if (check === 'duplicates' && request.keepRated === undefined) request = { ...request, keepRated: healthKeepRated() };
   setHealthPreviewOpen(holder, true);
-  holder.innerHTML = stateBlock('loading', 'Working out what this would change…');
+  holder.innerHTML = stateBlock('loading', "弄清楚这会改变什么......");
   holder.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const { ok, data } = await healthCall('/api/admin/health/preview', { check, scope, ...request });
   if (scopeSeq !== healthScopeSeq) return;
   if (!ok) {
-    holder.innerHTML = `${stateBlock('error', serverWords(data, "Couldn't do that. Try again in a moment."))}${healthPreviewButtons(check, null)}`;
+    holder.innerHTML = `${stateBlock('error', serverWords(data, "不能那样做。稍后再试一次。"))}${healthPreviewButtons(check, null)}`;
     return;
   }
   healthPreviews[check] = { request, data };
@@ -15282,14 +15294,14 @@ async function openHealthPreview(check, request) {
 
 function healthPreviewButtons(check, go, enabled = true) {
   return `<div class="form-actions health-preview-actions">
-    <button class="btn btn-ghost" type="button" data-health-cancel="${check}">Cancel</button>
-    ${go ? `<button class="btn btn-primary" type="button" data-health-go="${check}"${enabled ? '' : ' disabled'}>${icon('i-check')}<span>${esc(go)}</span></button>` : ''}
-  </div>`;
+ <button class="btn btn-ghost" type="button" data-health-cancel="${check}">取消</button>
+ ${go ? `<button class="btn btn-primary" type="button" data-health-go="${check}"${enabled ? '' : ' disabled'}>${icon('i-check')}<span>${esc(go)}</span></button>` : ''}
+</div>`;
 }
 
 function healthLines(lines, limit = 120) {
   const shown = lines.slice(0, limit).join('');
-  return shown + (lines.length > limit ? `<p class="set-info-d">And ${(lines.length - limit).toLocaleString()} more.</p>` : '');
+  return shown + (lines.length > limit ? `<p class="set-info-d">还有${(lines.length - limit).toLocaleString()}更多。</p>` : '');
 }
 
 // The split albums' join plans. The server's line about a library server that groups albums by
@@ -15298,14 +15310,14 @@ function healthLines(lines, limit = 120) {
 function healthAlbumPlans(albums, request) {
   const one = !!(request && request.keys && request.keys.length);
   const plans = healthLines(albums.map(album => `<div class="health-plan">
-      <div class="set-info-t">${esc(album.heading)}</div>
-      <div class="set-info-d">${esc([...album.reasons, album.words].join(' '))}</div>
-      ${one && album.sheetLine ? `<div class="set-info-d hw-hand">${esc(album.sheetLine)}</div>` : ''}
-      ${album.diff.map(part => `<div class="config-table health-diff" style="--cols: 2">
-        <div class="config-row config-row-head"><span>${esc(healthPlural(part.songs, 'song'))} moving</span><span>Now</span><span>After</span></div>
-        ${part.fields.map(field => `<div class="config-row${field.now !== field.after ? ' changes' : ''}"><span class="key">${esc(field.label)}</span><span class="value${field.now ? '' : ' empty'}">${esc(field.now ?? 'none')}</span><span class="value${field.after ? '' : ' empty'}">${esc(field.after ?? 'none')}</span></div>`).join('')}
-      </div>`).join('')}
-    </div>`));
+<div class="set-info-t">${esc(album.heading)}</div>
+<div class="set-info-d">${esc([...album.reasons, album.words].join(' '))}</div>
+ ${one && album.sheetLine ? `<div class="set-info-d hw-hand">${esc(album.sheetLine)}</div>` : ''}
+${album.diff.map(part => `<div class="config-table health-diff" style="--cols: 2">
+<div class="config-row config-row-head"><span>${esc(healthPlural(part.songs, 'song'))}搬家</span><span>现在</span><span>之后</span></div>
+ ${part.fields.map(field => `<div class="config-row${field.now !== field.after ? ' changes' : ''}"><span class="key">${esc(field.label)}</span><span class="value${field.now ? '' : ' empty'}">${esc(field.now ?? 'none')}</span><span class="value${field.after ? '' : ' empty'}">${esc(field.after ?? 'none')}</span></div>`).join('')}
+</div>`).join('')}
+</div>`));
   const line = one ? null : albums.map(album => album.sheetLine).find(Boolean);
   return (line ? `<div class="set-info-d hw-hand">${esc(line)}</div>` : '') + plans;
 }
@@ -15314,7 +15326,7 @@ function healthAlbumPlans(albums, request) {
 // no join can make one.
 function healthJoinButton(album, can, off) {
   if (!can.joinAlbums || album.crossLibrary) return '';
-  return `<div class="health-actions"><button class="btn btn-sm" type="button" data-health-join="${esc(album.key)}"${off}>Join this album</button></div>`;
+  return `<div class="health-actions"><button class="btn btn-sm" type="button" data-health-join="${esc(album.key)}"${off}>加入此专辑</button></div>`;
 }
 
 function renderHealthPreview(check) {
@@ -15330,11 +15342,11 @@ function renderHealthPreview(check) {
     const one = data.sets.length === 1;
     const skipped = data.skippedLine ? `<div class="set-info-d"><strong>${esc(data.skippedLine)}</strong></div>` : '';
     detail = skipped + healthLines(data.sets.map(set => `<div class="health-plan">
-      <div class="set-info-t">${esc(set.heading)}</div>
-      <div class="set-info-d">${esc(one ? set.why : set.line)}${set.note ? ` ${esc(set.note)}` : ''}</div>
-      ${healthStaysAndGoes(set)}
-      ${one && !set.skipped ? healthDuplicateDetail(set) : ''}
-    </div>`));
+<div class="set-info-t">${esc(set.heading)}</div>
+<div class="set-info-d">${esc(one ? set.why : set.line)}${set.note ? ` ${esc(set.note)}` : ''}</div>
+ ${healthStaysAndGoes(set)}
+${one && !set.skipped ? healthDuplicateDetail(set) : ''}
+</div>`));
     if (one && !data.sets[0].skipped) choices = healthDuplicateChoices(data.sets[0], preview.request);
   } else if (data.albums) {
     detail = healthAlbumPlans(data.albums, preview.request);
@@ -15344,14 +15356,14 @@ function renderHealthPreview(check) {
   const why = data.canFix === false && data.why ? `<div class="notice notice-warn">${esc(data.why)}</div>` : '';
   const steps = (data.steps || []).length;
   holder.innerHTML = `
-    <div class="set-info">
-      <div class="set-info-t">${esc(data.title)}</div>
-      ${data.meaning ? `<div class="set-info-d">${esc(data.meaning)}</div>` : ''}
-    </div>
-    ${why}
-    ${detail ? `<div class="health-plans">${detail}</div>` : ''}
-    ${choices}
-    ${healthPreviewButtons(check, data.canFix === false ? null : data.go, steps > 0 || !!data.upgrade)}`;
+<div class="set-info">
+<div class="set-info-t">${esc(data.title)}</div>
+${data.meaning ? `<div class="set-info-d">${esc(data.meaning)}</div>` : ''}
+ </div>
+${why}
+${detail ? `<div class="health-plans">${detail}</div>` : ''}
+${choices}
+${healthPreviewButtons(check, data.canFix === false ? null : data.go, steps > 0 || !!data.upgrade)}`;
   const plans = holder.querySelector?.('.health-plans');
   if (plans) updateHealthPlansFade(plans);
   return true;
@@ -15361,9 +15373,9 @@ function renderHealthPreview(check) {
 // rated it.
 function healthStaysAndGoes(set) {
   if (!set.kept) return '';
-  const line = copy => `<li><span>${esc(copy.name)}</span>${copy.album ? ` <span class="dl-dash">·</span> ${esc(copy.album)}` : ''}${copy.marks ? ` <span class="dl-badge good">${esc(copy.marks)}</span>` : ''}${copy.soundMovesIn ? ' <span class="dl-badge state">its sound moves into the copy that stays</span>' : ''}</li>`;
+  const line = copy => `<li><span>${esc(copy.name)}</span>${copy.album ? ` <span class="dl-dash">·</span> ${esc(copy.album)}` : ''}${copy.marks ? ` <span class="dl-badge good">${esc(copy.marks)}</span>` : ''}${copy.soundMovesIn ? " <span class=\"dl-badge state\">其声音移入保留的副本中</span>" : ''}</li>`;
   const list = (title, copies) => `<div class="health-fate"><div class="set-info-d"><strong>${title}</strong></div><ul>${copies.map(line).join('')}</ul></div>`;
-  return list('Stays', set.kept) + (set.removed.length ? list('Goes to the trash', set.removed) : '');
+  return list('Stays', set.kept) + (set.removed.length ? list("去垃圾桶", set.removed) : '');
 }
 
 // One set of copies: every tag of every copy side by side, and what the kept copy ends with.
@@ -15371,16 +15383,16 @@ function healthDuplicateDetail(set) {
   const diff = set.diff;
   if (!diff) return '';
   const cols = diff.copies.length + 1;
-  const head = diff.copies.map(copy => `<span>${copy.kept ? 'Kept, ' : ''}${esc(copy.quality)}</span>`).join('');
+  const head = diff.copies.map(copy => `<span>${copy.kept ? "保留， " : ''}${esc(copy.quality)}</span>`).join('');
   const rows = diff.rows.map(row => `<div class="config-row${row.changes ? ' changes' : ''}">
     <span class="key">${esc(row.label)}</span>
     ${row.values.map(value => `<span class="value${value ? '' : ' empty'}">${esc(value ?? 'none')}</span>`).join('')}
     <span class="value${row.after ? '' : ' empty'}">${esc(row.after ?? 'none')}</span>
   </div>`).join('');
   return `<div class="config-table health-diff" style="--cols: ${cols}">
-      <div class="config-row config-row-head"><span>Tag</span>${head}<span>After</span></div>
-      ${rows}
-    </div>`;
+ <div class="config-row config-row-head"><span>标签</span>${head}<span>之后</span></div>
+${rows}
+ </div>`;
 }
 
 // The choices a set's preview carries: the blanks the kept copy can take from the others, and a
@@ -15390,16 +15402,16 @@ function healthDuplicateChoices(set, request) {
   if (!set.diff) return '';
   const picked = request.fills ?? set.fills.map(fill => fill.tag);
   const fills = set.fills.length ? `<div class="health-picks">
-    <div class="set-info-t">Fill in from the other copies</div>
-    ${set.fills.map(fill => `<label class="lossy-check"><input type="checkbox" class="pick" data-health-fill-tag="${esc(fill.tag)}" data-key="${esc(set.key)}"${picked.includes(fill.tag) ? ' checked' : ''} /><span>${esc(fill.words)}</span></label>`).join('')}
-  </div>` : '';
+ <div class="set-info-t">从其他副本中填写</div>
+${set.fills.map(fill => `<label class="lossy-check"><input type="checkbox" class="pick" data-health-fill-tag="${esc(fill.tag)}" data-key="${esc(set.key)}"${picked.includes(fill.tag) ? ' checked' : ''} /><span>${esc(fill.words)}</span></label>`).join('')}
+</div>` : '';
   const differs = set.differs.length ? `<div class="health-picks">
-    <div class="set-info-t">Where the copies disagree</div>
-    ${set.differs.map(choice => `<div class="health-choice" role="group" aria-label="${esc(choice.label)}">
+ <div class="set-info-t">副本不一致的情况</div>
+ ${set.differs.map(choice => `<div class="health-choice" role="group" aria-label="${esc(choice.label)}">
       <span class="set-info-d">${esc(choice.label)}</span>
       ${[...new Set(choice.values.map(v => v.value))].map(value => `<button class="btn btn-ghost btn-sm" type="button" data-health-choose="${esc(choice.tag)}" data-key="${esc(set.key)}" data-value="${esc(value)}" aria-pressed="${choice.picked === value}">${esc(value)}</button>`).join('')}
     </div>`).join('')}
-  </div>` : '';
+ </div>` : '';
   return fills || differs ? `<div class="health-choices">${fills}${differs}</div>` : '';
 }
 
@@ -15422,8 +15434,8 @@ async function runHealthPreview(check) {
     const { ok, data: answer } = await healthCall('/api/admin/upgrades', { songs: data.upgrade });
     closeHealthPreview(check);
     showHealthResult(ok
-      ? `Asked for a higher quality copy of ${healthPlural(answer.queued, 'song')}. Better quality shows how each one goes.`
-      : answer.error || 'Better quality did not take them.', false);
+      ? `要求提供更高质量的 ${healthPlural(answer.queued, 'song')} 副本。更好的质量显示了每一件作品的表现。`
+      : answer.error || "更好的质量并没有带走他们。", false);
     return;
   }
   await startHealthRun('/api/admin/health/apply', { label: data.label, check, scope: healthScope || 'shared', steps: data.steps }, check);
@@ -15435,8 +15447,8 @@ async function startHealthRun(path, body, check) {
   if (go) go.disabled = true;
   const { ok, data } = await healthCall(path, body);
   if (!ok) {
-    if (holder && !holder.hidden) note(holder.querySelector('.health-preview-actions') || holder, serverWords(data, "Couldn't do that. Try again in a moment."), 'error');
-    else showHealthResult(serverWords(data, "Couldn't do that. Try again in a moment."), false);
+    if (holder && !holder.hidden) note(holder.querySelector('.health-preview-actions') || holder, serverWords(data, "不能那样做。稍后再试一次。"), 'error');
+    else showHealthResult(serverWords(data, "不能那样做。稍后再试一次。"), false);
     if (go) go.disabled = false;
     return;
   }
@@ -15462,21 +15474,21 @@ function renderHealthRun(run) {
   // One full-width row: what runs and how far on the left, Stop on the right, so the button
   // never stacks against the bar.
   const where = [
-    run.current ? `Now: ${esc(run.current)}` : '',
-    lookup ? (found ? `changes found for ${esc(healthPlural(found, 'song'))} so far` : 'no changes found yet') : '',
-  ].filter(Boolean).join(' <span class="dl-dash">·</span> ');
+    run.current ? `现在：${esc(run.current)}` : '',
+    lookup ? (found ? `到目前为止发现 ${esc(healthPlural(found, 'song'))} 的更改` : "尚未发现任何变化") : '',
+  ].filter(Boolean).join(" <span class=\"dl-dash\">·</span> ");
   list.innerHTML = `<div class="acq-card health-run-card">
-    <div class="acq-art">${icon(lookup ? 'i-magnifying-glass' : 'i-wrench')}</div>
-    <div class="dl-main">
-      <div class="health-run-head">
-        <div class="dl-title">${esc(run.label)}</div>
-        <span class="dl-badge state">${run.done.toLocaleString()} of ${run.total.toLocaleString()} ${unit}</span>
-      </div>
-      <div class="acq-bar" role="progressbar" aria-label="${esc(run.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
-      ${where ? `<div class="dl-sub">${where}</div>` : ''}
-    </div>
-    <button class="btn btn-ghost health-run-stop" type="button" id="health-stop">${lookup ? 'Stop and review' : 'Stop after this song'}</button>
-  </div>`;
+<div class="acq-art">${icon(lookup ? 'i-magnifying-glass' : 'i-wrench')}</div>
+<div class="dl-main">
+<div class="health-run-head">
+ <div class="dl-title">${esc(run.label)}</div>
+<span class="dl-badge state">${run.done.toLocaleString()}共${run.total.toLocaleString()}${unit}</span>
+ </div>
+<div class="acq-bar" role="progressbar" aria-label="${esc(run.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+${where ? `<div class="dl-sub">${where}</div>` : ''}
+ </div>
+<button class="btn btn-ghost health-run-stop" type="button" id="health-stop">${lookup ? "停下来回顾一下" : "听完这首歌就停下来"}</button>
+</div>`;
 }
 
 function followHealthRun(run, undoCount) {
@@ -15510,7 +15522,7 @@ function followHealthRun(run, undoCount) {
   if (fresh && run.finishedUtc && Date.now() - Date.parse(run.finishedUtc) > 120000) return;
   // A fix or an undo moved files to the trash or back, so Recently removed reads again.
   loadTrash({ ask: false });
-  const text = run.state === 'failed' ? `${run.label} stopped: ${run.error || 'something went wrong'}.` : run.summary;
+  const text = run.state === 'failed' ? `${run.label} stopped: ${run.error || "出问题了"}.` : run.summary;
   showHealthResult(text, run.kind === 'fix' && undoCount > 0);
 }
 
@@ -15555,31 +15567,31 @@ function renderHealthLookups(run) {
   const misses = run.lookups.filter(lookup => lookup.state !== 'found');
   const changes = found.reduce((sum, lookup) => sum + lookup.changes.length, 0);
   const blocks = found.filter(lookup => lookup.changes.length).map(lookup => `<div class="health-plan">
-    <div class="set-info-t">${esc(lookup.title)}</div>
-    <div class="set-info-d">${esc(lookup.origin || '')}</div>
-    <div class="health-picks">${lookup.changes.map(change => `<label class="lossy-check"><input type="checkbox" class="pick" data-health-lookup-pick data-id="${esc(lookup.id)}" data-title="${esc(lookup.title)}" data-tag="${esc(change.tag)}" data-value="${esc(change.value)}"${change.pick ? ' checked' : ''} /><span>${esc(change.words)}</span></label>`).join('')}</div>
-  </div>`).join('');
+<div class="set-info-t">${esc(lookup.title)}</div>
+<div class="set-info-d">${esc(lookup.origin || '')}</div>
+ <div class="health-picks">${lookup.changes.map(change => `<label class="lossy-check"><input type="checkbox" class="pick" data-health-lookup-pick data-id="${esc(lookup.id)}" data-title="${esc(lookup.title)}" data-tag="${esc(change.tag)}" data-value="${esc(change.value)}"${change.pick ? ' checked' : ''} /><span>${esc(change.words)}</span></label>`).join('')}</div>
+</div>`).join('');
   const summary = !found.length
-    ? (misses[0]?.detail || 'Nothing was found.')
-    : !changes ? 'The tags already say what was found. Nothing to change.'
-      : `Found tags for ${healthPlural(found.length, 'song')}${run.state === 'stopped' ? `, stopped after ${healthPlural(run.done, 'song')} of ${run.total.toLocaleString()}` : ''}. Sure matches and blanks are picked; look over the rest.`;
+    ? (misses[0]?.detail || "什么也没找到。")
+    : !changes ? "标签已经说明了发现的内容。没什么可改变的。"
+      : `找到 ${healthPlural(found.length, 'song')}${run.state === 'stopped' ? `，在${run.total.toLocaleString()}的${healthPlural(run.done, 'song')}之后停止` : ''} 的标签。一定会选择匹配项和空白项；看看剩下的。`;
   const many = found.filter(lookup => lookup.changes.length).length > 1;
   setHealthPreviewOpen(holder, true);
   healthPreviews[holder.id.replace('health-preview-', '')] = { lookupRun: run };
   holder.innerHTML = `
-    <div class="set-info">
-      <div class="set-info-t">${esc(run.label)}</div>
-      <div class="set-info-d">${esc(summary)}${misses.length && found.length ? ` ${esc(healthPlural(misses.length, 'song'))} found nothing.` : ''}</div>
-    </div>
-    ${many ? `<div class="health-actions health-pick-all">
-      <button class="btn btn-ghost btn-sm" type="button" data-health-pick-all="1">Pick all</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-health-pick-all="0">Pick none</button>
-    </div>` : ''}
-    <div class="health-plans">${blocks}</div>
-    <div class="form-actions health-preview-actions">
-      <button class="btn btn-ghost" type="button" data-health-cancel="${holder.id.replace('health-preview-', '')}" data-run="${esc(run.id)}">Close</button>
-      ${changes ? `<button class="btn btn-primary" type="button" data-health-write="${esc(run.check || '')}">${icon('i-check')}<span>Write the picked changes</span></button>` : ''}
-    </div>`;
+<div class="set-info">
+<div class="set-info-t">${esc(run.label)}</div>
+ <div class="set-info-d">${esc(summary)}${misses.length && found.length ? ` ${esc(healthPlural(misses.length, 'song'))}什么也没找到。` : ''}</div>
+</div>
+${many ? `<div class="health-actions health-pick-all">
+ <button class="btn btn-ghost btn-sm" type="button" data-health-pick-all="1">全选</button>
+ <button class="btn btn-ghost btn-sm" type="button" data-health-pick-all="0">全选</button>
+</div>` : ''}
+ <div class="health-plans">${blocks}</div>
+<div class="form-actions health-preview-actions">
+<button class="btn btn-ghost" type="button" data-health-cancel="${holder.id.replace('health-preview-', '')}" data-run="${esc(run.id)}">关闭</button>
+ ${changes ? `<button class="btn btn-primary" type="button" data-health-write="${esc(run.check || '')}">${icon('i-check')}<span>写入所选的更改</span></button>` : ''}
+</div>`;
   const plans = holder.querySelector?.('.health-plans');
   if (plans) updateHealthPlansFade(plans);
   return true;
@@ -15611,8 +15623,8 @@ function healthWriteLookups(check, holder) {
     byId.set(box.dataset.id, step);
   });
   const steps = [...byId.values()];
-  if (!steps.length) { note(holder.querySelector('.health-preview-actions'), 'Nothing is picked.', 'info'); return; }
-  startHealthRun('/api/admin/health/apply', { label: 'Writing tags', check: check || null, scope: healthScope || 'shared', steps }, holder.id.replace('health-preview-', ''));
+  if (!steps.length) { note(holder.querySelector('.health-preview-actions'), "没有任何东西被挑选。", 'info'); return; }
+  startHealthRun('/api/admin/health/apply', { label: "书写标签", check: check || null, scope: healthScope || 'shared', steps }, holder.id.replace('health-preview-', ''));
 }
 
 // ── wiring ───────────────────────────────────────────────────────
@@ -15626,7 +15638,7 @@ document.getElementById('health-undo')?.addEventListener('click', async event =>
   button.disabled = true;
   const { ok, data } = await healthCall('/api/admin/health/undo', {});
   button.disabled = false;
-  if (!ok) { showHealthResult(serverWords(data, "Couldn't do that. Try again in a moment."), false); return; }
+  if (!ok) { showHealthResult(serverWords(data, "不能那样做。稍后再试一次。"), false); return; }
   document.getElementById('health-result').hidden = true;
   if (healthReport) healthReport.run = data.run;
   followHealthRun(data.run, 0);
@@ -15726,7 +15738,7 @@ document.getElementById('health-body')?.addEventListener('change', event => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ LibraryActions: { KeepRatedCopies: state } }),
       });
-      if (!response.ok) throw await failure(response, "Couldn't do that. Try again in a moment.");
+      if (!response.ok) throw await failure(response, "不能那样做。稍后再试一次。");
       const duplicates = healthReport?.checks.find(check => check.check === 'duplicates');
       if (duplicates) duplicates.keepRated = state;
       if (currentSettings?.LibraryActions) currentSettings.LibraryActions.KeepRatedCopies = state;
@@ -15816,8 +15828,8 @@ function familyEl(tag, props, ...children) {
 
 const familyRoles = { CoAdmin: 'Co-admin', Member: 'Member', Listener: 'Listener', Kid: 'Kid' };
 
-const FAMILY_READ_FAILED = "Couldn't read the family settings. Reload the page to try again.";
-const FAMILY_CHANGE_FAILED = "Couldn't change Family. Try again in a moment.";
+const FAMILY_READ_FAILED = "无法读取家庭设置。重新加载页面以重试。";
+const FAMILY_CHANGE_FAILED = "无法改变家庭。稍后再试一次。";
 
 // Family on or off, kept where the Notifications rows read it. The settings answer lists `Family`
 // only once it is in use, so it is made here when it is missing.
@@ -15859,9 +15871,9 @@ async function loadFamily() {
     if (!on) {
       const names = data.members.map(m => m.displayName);
       const who = names.length
-        ? `${names.join(', ')} can't sign in or listen until Family is on again.`
-        : 'No one is in the family yet.';
-      if (!await askConfirm('Turn Family off?', who, 'Turn off Family', true)) return;
+        ? `在家庭功能再次开启之前，${names.join(', ')} 无法登录或收听。`
+        : "家里还没有人。";
+      if (!await askConfirm("关闭家庭功能？", who, "关闭家庭功能", true)) return;
     }
     const request = { enabled: on };
     if (on && place) {
@@ -15869,7 +15881,7 @@ async function loadFamily() {
         const path = customPath.value.trim();
         if (!path.startsWith('/')) {
           result.className = 'notice notice-error';
-          result.textContent = 'Type the folder’s full path, starting with /.';
+          result.textContent = "键入文件夹的完整路径，以 / 开头。";
           customPath.focus();
           return;
         }
@@ -15933,39 +15945,39 @@ async function loadFamily() {
 
   // Section 1: Family on or off.
   const rows = [familyEl('div', { class: 'set-row' },
-    familyEl('div', { class: 'set-info' }, familyEl('div', { class: 'set-info-t' }, data.enabled ? 'Family is on' : 'Family is off')),
+    familyEl('div', { class: 'set-info' }, familyEl('div', { class: 'set-info-t' }, data.enabled ? "家庭已开启" : "家人都休息了")),
     familyEl('div', { class: 'family-head-actions' },
       data.enabled
-        ? familyEl('a', { class: 'btn btn-primary', href: data.familyPage || '/family/', target: '_blank', rel: 'noopener', onclick: openFamily }, 'Open Family')
-        : familyEl('button', { class: 'btn btn-primary', type: 'button', onclick: () => turn(true) }, 'Turn on Family'),
-      data.enabled ? familyEl('button', { class: 'btn btn-ghost', type: 'button', onclick: () => turn(false) }, 'Turn off') : null))];
+        ? familyEl('a', { class: 'btn btn-primary', href: data.familyPage || '/family/', target: '_blank', rel: 'noopener', onclick: openFamily }, "开放家庭")
+        : familyEl('button', { class: 'btn btn-primary', type: 'button', onclick: () => turn(true) }, "打开家庭"),
+      data.enabled ? familyEl('button', { class: 'btn btn-ghost', type: 'button', onclick: () => turn(false) }, "关闭") : null))];
   const cards = [];
   if (data.enabled) {
     rows.push(familyEl('div', { class: 'set-row stack' }, familyEl('div', { class: 'family-stats' },
       stat(data.members.length, 'Members'), stat(data.devices, 'Devices'),
-      stat(data.pendingRequests, 'Requests waiting'), stat(data.liveStreams, 'Playing now'))));
+      stat(data.pendingRequests, "请求等待"), stat(data.liveStreams, "正在播放"))));
     rows.push(line(data.owner
-      ? `Owner: ${data.owner}.`
-      : 'Owner: none yet. An admin becomes the owner by turning Family on from this page.'));
+      ? `所有者：${data.owner}。`
+      : "楼主：还没有。管理员通过从此页面打开家庭即可成为所有者。"));
     if (place) {
       // Where members' music is, and whether each song is one copy (linked) or copied.
       const copies = (place.linkMode || data.links) === 'Copy';
       const fix = familyEl('p', { class: 'notice notice-warn', hidden: true }, place.message || data.linksMessage || '');
       rows.push(familyEl('div', { class: 'set-row stack' },
         familyEl('div', { class: 'set-info' }, familyEl('div', { class: 'set-info-d' },
-          "Members' music: ", familyEl('code', null, place.path),
-          copies ? '. Each song is copied for each member, which uses extra space. ' : '. One copy per song.',
-          copies ? familyEl('button', { type: 'button', class: 'link-button', onclick: () => { fix.hidden = !fix.hidden; } }, 'How to fix') : null)),
+          "会员音乐： ", familyEl('code', null, place.path),
+          copies ? "。每首歌曲都会为每个成员复制，这会占用额外的空间。 " : "。每首歌一份。",
+          copies ? familyEl('button', { type: 'button', class: 'link-button', onclick: () => { fix.hidden = !fix.hidden; } }, "如何修复") : null)),
         copies ? fix : null));
     } else if (data.linksMessage) {
       rows.push(familyEl('div', { class: 'notice notice-warn' }, data.linksMessage));
     }
-    rows.push(line('Members, requests and devices are managed on the Family page, which also works away from home.'));
+    rows.push(line("成员、请求和设备在“家庭”页面上进行管理，该页面也可以在外出时使用。"));
   } else if (place) {
     const customRow = familyEl('div', { class: 'set-row stack', hidden: where !== 'Custom' },
       familyEl('label', { class: 'set-info', for: 'family-members-path' },
-        familyEl('span', { class: 'set-info-t' }, 'Folder for members’ music'),
-        familyEl('span', { class: 'set-info-d' }, 'Mount this folder at the same path in both Octo and Navidrome.')),
+        familyEl('span', { class: 'set-info-t' }, "会员音乐文件夹"),
+        familyEl('span', { class: 'set-info-d' }, "将此文件夹安装在 Octo 和 Navidrome 中的同一路径中。")),
       customPath);
     const option = (value, title, desc) => {
       const input = familyEl('input', { type: 'radio', name: 'family-place', value, checked: where === value });
@@ -15974,19 +15986,19 @@ async function loadFamily() {
         familyEl('span', { class: 'set-info' }, familyEl('span', { class: 'set-info-t' }, title), familyEl('span', { class: 'set-info-d' }, desc)),
         input);
     };
-    const nextToMusic = place.mode === 'NextToMusic' ? place.path : 'A .octo-family folder in your music folder';
-    rows.push(line('Where members’ music goes. Each member gets their own folder there.'));
-    cards.push(familyEl('div', { class: 'set-card', role: 'radiogroup', 'aria-label': 'Where members’ music goes' },
-      option('NextToMusic', 'Next to your music (recommended)', familyEl('code', null, nextToMusic)),
-      option('Custom', 'Somewhere else', 'A folder you mount yourself.'),
+    const nextToMusic = place.mode === 'NextToMusic' ? place.path : "音乐文件夹中的 .octo-family 文件夹";
+    rows.push(line("成员的音乐去往何处。每个成员都有自己的文件夹。"));
+    cards.push(familyEl('div', { class: 'set-card', role: 'radiogroup', 'aria-label': "成员的音乐去向何方" },
+      option('NextToMusic', "在你的音乐旁边（推荐）", familyEl('code', null, nextToMusic)),
+      option('Custom', "其他地方", "你自己安装的文件夹。"),
       customRow));
     if (data.navidromeSkipsDotFolders === false) {
       rows.push(familyEl('div', { class: 'notice notice-warn' },
-        'This Navidrome reads folders whose names start with a dot, so members’ music next to yours could show up twice. Choose Somewhere else, or update Navidrome.'));
+        "此 Navidrome 读取名称以点开头的文件夹，因此你旁边的成员的音乐可能会显示两次。选择其他地方，或更新 Navidrome。"));
     }
   } else {
-    rows.push(line('Turning Family on makes a folder for each member at ', familyEl('code', null, data.membersPath),
-      '. Octo checks it can write there first. Navidrome needs the same folder at the same path, which the first member you add checks.'));
+    rows.push(line("打开家庭功能会为每个成员创建一个文件夹，地址为 ", familyEl('code', null, data.membersPath),
+      "。 Octo 检查它是否可以先写入那里。 Navidrome 需要同一路径下的同一文件夹，你添加的第一个成员会检查该文件夹。"));
   }
   if (data.loadWarning) rows.push(familyEl('div', { class: 'notice notice-warn' }, data.loadWarning));
   rows.push(result);
@@ -16001,7 +16013,7 @@ async function loadFamily() {
           familyEl('div', { class: 'family-chips' },
             familyEl('span', { class: 'family-chip' }, familyRoles[m.role] || m.role),
             m.suspended ? familyEl('span', { class: 'family-chip warn' }, 'Paused') : null,
-            m.joined ? null : familyEl('span', { class: 'family-chip warn' }, "Hasn't joined yet"))),
+            m.joined ? null : familyEl('span', { class: 'family-chip warn' }, "还没有加入"))),
         familyEl('span', { class: 'family-devices' }, `${m.devices} ${m.devices === 1 ? 'device' : 'devices'}`))))));
   }
 
@@ -16010,16 +16022,16 @@ async function loadFamily() {
     const away = [];
     if ('publicUrl' in data) {
       away.push(data.publicUrl
-        ? line('Invite links and device codes work away from home at ', familyEl('code', null, data.publicUrl), '.')
+        ? line("邀请链接和设备代码可以在外出时使用 ", familyEl('code', null, data.publicUrl), '.')
         : familyEl('div', { class: 'notice notice-warn' },
-          familyEl('strong', null, 'Set your outside address. '),
-          'Without it, invite links and device codes only work on your home network. ',
-          openTabButton('subsonic/public-address', 'Set it on Music server'),
-          data.suggestedPublicUrl ? [' (your reverse proxy uses ', familyEl('code', null, data.suggestedPublicUrl), ')'] : null,
+          familyEl('strong', null, "设置你的外部地址。 "),
+          "如果没有它，邀请链接和设备代码只能在你的家庭网络上使用。 ",
+          openTabButton('subsonic/public-address', "在音乐服务器上设置"),
+          data.suggestedPublicUrl ? [" （你的反向代理使用 ", familyEl('code', null, data.suggestedPublicUrl), ')'] : null,
           '.'));
     }
-    away.push(line('Family alerts are set in Notifications. ', openTabButton('notifications/family-alerts', 'Notifications')));
-    sections.push(section('Away from home and alerts', familyEl('div', { class: 'set-card' }, ...away)));
+    away.push(line("家庭警报在通知中设置。 ", openTabButton('notifications/family-alerts', 'Notifications')));
+    sections.push(section("离家和警报", familyEl('div', { class: 'set-card' }, ...away)));
   }
   box.replaceChildren(...sections);
 }
@@ -16089,7 +16101,7 @@ function ensureBackupController() {
       }).catch(() => null);
       if (!r?.ok) {
         const data = r ? await r.json().catch(() => ({})) : {};
-        toast(serverWords(data, 'Could not confirm your sign-in.'), 'error');
+        toast(serverWords(data, "无法确认你的登录。"), 'error');
         return false;
       }
       const data = await r.json().catch(() => ({}));
@@ -16259,14 +16271,14 @@ let artShown = 0;
 const ART_PAGE = 60;
 
 function artTile(album) {
-  const name = `${album.album} by ${album.artist}`;
+  const name = `${album.album} 由 ${album.artist}`;
   const art = album.still ? `<img loading="lazy" alt="" src="${esc(album.still)}" onerror="this.remove()">` : '';
   // One badge: Hidden says the most, and a full-screen loop is worth knowing otherwise.
   const badges = album.hidden
-    ? '<span class="cover-badge warn">Hidden</span>'
-    : album.tall ? '<span class="cover-badge">Full screen</span>' : '';
+    ? "<span class=\"cover-badge warn\">隐藏</span>"
+    : album.tall ? "<span class=\"cover-badge\">全屏</span>" : '';
   return `<button type="button" class="cover-tile art-tile" role="switch" aria-checked="${!album.hidden}" data-art-key="${esc(album.key)}"
-      aria-label="${esc(name)}" title="${esc(album.hidden ? 'Hidden in every app. Pick to show it again.' : 'Shown in the Octo apps. Pick to hide it.')}">
+      aria-label="${esc(name)}" title="${esc(album.hidden ? "隐藏在每个应用程序中。选择再次显示。" : "显示在Octo应用程序中。选择隐藏它。")}">
     <span class="cover-art">${art}${badges}</span>
     <span class="cover-title">${esc(album.album)}</span>
     <span class="cover-artist">${esc(album.artist)}</span>
@@ -16284,12 +16296,12 @@ async function loadAnimatedArt() {
   const sweep = summary.sweep || {};
   const found = Number(summary.found || 0);
   document.getElementById('art-count').textContent = found === 1
-    ? '1 album has animated art'
-    : `${found.toLocaleString()} albums have animated art`;
+    ? "1 张专辑有动画艺人"
+    : `${found.toLocaleString()} 专辑有动画艺人`;
   let line;
-  if (sweep.running) line = `Looking up your library: ${Number(sweep.checked).toLocaleString()} of ${Number(sweep.total).toLocaleString()} albums.`;
-  else if (sweep.finishedUtc) line = `Library looked up ${new Date(sweep.finishedUtc).toLocaleString()}. New albums are looked up daily.`;
-  else line = 'Your library is looked up a couple of minutes after Octo starts, then daily.';
+  if (sweep.running) line = `查找你的曲库：${Number(sweep.checked).toLocaleString()} 专辑，共 ${Number(sweep.total).toLocaleString()} 个专辑。`;
+  else if (sweep.finishedUtc) line = `曲库查找了${new Date(sweep.finishedUtc).toLocaleString()}。每天都会查找新专辑。`;
+  else line = "Octo 启动后几分钟就会查找你的库，然后每天查找。";
   if (summary.hidden) line += ` ${Number(summary.hidden).toLocaleString()} hidden.`;
   document.getElementById('art-sweep').textContent = line;
   const progress = document.getElementById('art-progress');
@@ -16342,35 +16354,35 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
   const DISMISS_SETUP_GUIDE_KEY = 'octo.admin.dismissSetupGuide';
 
   const TAB_KEYWORDS = {
-    status: 'overview dashboard health services address connect apps server status setup',
-    fetched: 'downloaded songs recent history queue failed heart acquisitions',
-    listening: 'history plays stats charts scrobble activity',
-    subsonic: 'server mode octo navidrome url proxy trusted opensubsonic connection',
-    migration: 'navidrome plex jellyfin emby spotify apple tidal qobuz pcloud import move migrate transfer',
-    library: 'music folder download path scan layout organize folders storage',
-    users: 'accounts passwords admin roles api keys subsonic permissions',
-    family: 'members household sharing invitations requests devices',
-    notifications: 'ntfy discord webhook alerts push failed',
-    downloads: 'bitrate quality stream flac heart prefetch youtube transcode sources',
-    soulseek: 'soulseek p2p sharing acoustid fingerprint downloads',
-    spotiflac: 'mornye spotiflac flac check pass fallback',
-    lidarr: 'albums artist root folder quality profile arr',
-    imports: 'playlists spotify m3u csv import sync',
-    lastfm: 'scrobble radio discovery similar artists stations sonic music graph catalog',
-    mixes: 'daily mix playlist radio discovery personalized',
-    listenbrainz: 'scrobble stats recommendations discovery',
-    smartplaylists: 'rules dynamic auto playlists caps limits',
-    health: 'duplicates broken split albums missing tags audit check',
-    lossy: 'upgrade flac mp3 bitrate quality replace better copy',
-    tags: 'genres mappings blocklist explicit tidy metadata musicbrainz own language script chinese japanese korean',
-    covers: 'artwork album art animated canvas upgrade images',
-    lyrics: 'lrc lrclib synced kugou netease text',
-    libraryactions: 'trash removed review duplicates delete retention cleanup',
-    backup: 'restore snapshot export passphrase archive disaster recovery',
-    crashes: 'logs diagnostics errors reports bug github',
-    about: 'version update release notes changelog github',
-    raw: 'settings json config file editor manual',
-    sources: 'env environment variables precedence effective config',
+    status: "概览仪表板运行状况服务地址连接应用程序服务器状态设置",
+    fetched: "下载的歌曲最近的历史队列失败的红心采集",
+    listening: "历史 播放 统计 榜单 记录播放 活动",
+    subsonic: "服务器模式 octo navidrome url 代理可信 opensubsonic 连接",
+    migration: "navidrome plex jellyfin emby Spotify 苹果潮汐 qobuz pcloud 导入 移动 迁移 传输",
+    library: "音乐文件夹下载路径扫描布局组织文件夹存储",
+    users: "账户 密码 管理角色 API 密钥 亚音速权限",
+    family: "成员家庭共享邀请请求设备",
+    notifications: "ntfy 不和谐 webhook 警报推送失败",
+    downloads: "比特率质量流 flac heart 预取 youtube 转码源",
+    soulseek: "Soulseek P2P共享acoustid指纹下载",
+    spotiflac: "Mornye Spotiflac Flac 检查通行证后备",
+    lidarr: "专辑艺人根文件夹质量配置文件arr",
+    imports: "播放列表 Spotify m3u csv 导入 同步",
+    lastfm: "记录播放 电台 发现 相似艺人 电台 声音 音乐 榜单 目录",
+    mixes: "每日混音播放列表 电台发现 个性化",
+    listenbrainz: "scrobble 统计推荐发现",
+    smartplaylists: "规则动态自动播放列表上限",
+    health: "重复、损坏、分割专辑、缺少标签、审核检查",
+    lossy: "升级 flac mp3 比特率质量替换更好的副本",
+    tags: "流派映射 黑名单 明确整洁的元数据 musicbrainz 自己的语言脚本 中文 日语 韩语",
+    covers: "艺人品专辑艺人动画画布升级图像",
+    lyrics: "lrc lrclib 同步酷狗网易文字",
+    libraryactions: "垃圾已删除评论重复删除保留清理",
+    backup: "恢复快照导出密码存档灾难恢复",
+    crashes: "日志 诊断 错误 报告 bug github",
+    about: "版本更新 发行说明 变更日志 github",
+    raw: "设置 json 配置文件编辑器手册",
+    sources: "env 环境变量优先有效配置",
   };
 
   const ACTIVE_WORK_STATES = new Set(['running', 'active', 'scanning', 'downloading', 'checking']);
@@ -16541,7 +16553,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
           tabLabel: meta.tabLabel,
           group: meta.group,
           title: headingText,
-          description: descText || `${meta.tabLabel} section`,
+          description: descText || `${meta.tabLabel} 部分`,
           keywords: meta.keywords,
           iconHref: meta.iconHref,
           element: container,
@@ -16690,7 +16702,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     }
     const detail = String(item?.detail || item?.error || '').trim();
     if (detail) parts.push(detail);
-    return parts.join(' · ') || 'In progress';
+    return parts.join(' · ') || "进行中";
   }
 
   function summarizeBackgroundWork(statusData, activityItems) {
@@ -16711,23 +16723,23 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     if (isScanning) {
       let scanDetail = '';
       if (scanTotal !== null && scanTotal > 0) {
-        scanLabel = `Scanning · ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)}`;
+        scanLabel = `扫描 · ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)}`;
         scanDetail = scanPhase
           ? `${scanPhase} · ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)}`
-          : `${fmtNum(scanRead ?? 0)} of ${fmtNum(scanTotal)} songs`;
+          : `${fmtNum(scanRead ?? 0)} 首歌曲，共 ${fmtNum(scanTotal)} 首`;
       } else if (scanListed !== null && scanListed > 0) {
-        scanLabel = `Scanning · ${fmtNum(scanListed)} files`;
-        scanDetail = scanPhase || `${fmtNum(scanListed)} files found`;
+        scanLabel = `扫描·${fmtNum(scanListed)}文件`;
+        scanDetail = scanPhase || `找到 ${fmtNum(scanListed)} 文件`;
       } else if (songCount !== null && songCount > 0) {
-        scanLabel = `Scanning · ${fmtNum(songCount)} ${songCount === 1 ? 'song' : 'songs'}`;
-        scanDetail = scanPhase || `${fmtNum(songCount)} ${songCount === 1 ? 'song' : 'songs'} indexed`;
+        scanLabel = `扫描中·${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}`;
+        scanDetail = scanPhase || `${fmtNum(songCount)} ${songCount === 1 ? 'song' : 'songs'} 已索引`;
       } else {
-        scanLabel = 'Scanning library';
-        scanDetail = scanPhase || 'Indexing music library';
+        scanLabel = "扫描库";
+        scanDetail = scanPhase || "索引曲库";
       }
       const ownLibrary = String(statusData?.startupMode || '').toLowerCase() === 'octo';
       activeEntries.push({
-        title: 'Library scan',
+        title: "曲库扫描",
         detail: scanDetail,
         tab: ownLibrary ? 'libscan' : 'status',
         state: 'active',
@@ -16746,7 +16758,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         continue;
       }
 
-      const title = String(item.title || item.kind || 'Background task').trim();
+      const title = String(item.title || item.kind || "后台任务").trim();
       const detail = formatActivityDetail(item);
       const tab = resolveActivityTab(item);
 
@@ -16764,10 +16776,10 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
     if (activeEntries.length > 0) {
       const label = warnEntries.length > 0
-        ? `${activeEntries.length} running, ${warnEntries.length} ${warnEntries.length === 1 ? 'needs attention' : 'need attention'}`
+        ? `${activeEntries.length} 正在运行，${warnEntries.length} ${warnEntries.length === 1 ? "需要注意" : "需要注意"}`
         : activeEntries.length === 1
           ? (activeEntries[0].pillLabel || activeEntries[0].title)
-          : `${activeEntries.length} tasks running`;
+          : `${activeEntries.length} 任务正在运行`;
       return {
         state: 'active',
         label,
@@ -16780,7 +16792,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     if (warnEntries.length > 0) {
       const label = warnEntries.length === 1
         ? warnEntries[0].title
-        : `${warnEntries.length} tasks need attention`;
+        : `${warnEntries.length}任务需要注意`;
       return {
         state: 'warn',
         label,
@@ -16792,7 +16804,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
     return {
       state: 'idle',
-      label: 'All quiet',
+      label: "一切安静",
       count: 0,
       items: [],
       recentItems: recentItems.slice(0, 4),
@@ -16835,24 +16847,24 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     const libraryDone = hasSongs || navLibraryReady;
     const libraryState = scanning ? 'active' : libraryDone ? 'done' : 'todo';
     let libraryDetail = isOcto
-      ? 'Choose your music folder so Octo can scan and index your songs.'
+      ? "选择你的音乐文件夹，以便 Octo 可以扫描并索引你的歌曲。"
       : serverDone
-        ? 'Navidrome has no songs indexed yet. Add music in Navidrome or check your library folder.'
-        : 'Connect Navidrome to read its library, or switch to Octo mode to scan a local music folder.';
+        ? "Navidrome 尚未索引歌曲。在 Navidrome 中添加音乐或检查你的库文件夹。"
+        : "连接Navidrome读取其库，或切换到Octo模式扫描本地音乐文件夹。";
     if (scanning) {
       if (scanTotal !== null && scanTotal > 0) {
-        libraryDetail = `Scanning · ${fmtNum(scanRead ?? 0)} / ${fmtNum(scanTotal)} songs`;
+        libraryDetail = `扫描·${fmtNum(scanRead ?? 0)}/${fmtNum(scanTotal)}歌曲`;
       } else if (hasSongs) {
-        libraryDetail = `Scanning · ${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} indexed so far`;
+        libraryDetail = `正在扫描 · ${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} 已索引`;
       } else {
-        libraryDetail = 'Scanning your music library...';
+        libraryDetail = "正在扫描你的曲库...";
       }
     } else if (hasSongs) {
       libraryDetail = isOcto
-        ? `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} indexed and ready.`
-        : `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} ready${navWarning ? '' : ' in Navidrome'}.`;
+        ? `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} 已索引并准备就绪。`
+        : `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} ready${navWarning ? '' : " 在Navidrome"}.`;
     } else if (navLibraryReady) {
-      libraryDetail = 'Navidrome is serving your music library. Set your download folder if you fetch new songs.';
+      libraryDetail = "Navidrome 正在为你的曲库提供服务。如果你获取新歌曲，请设置你的下载文件夹。";
     }
 
     const playerDone = libraryDone || dismissed;
@@ -16867,49 +16879,49 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     const steps = [
       {
         id: 'server',
-        title: navWarning ? 'Music server needs attention' : 'Music server ready',
+        title: navWarning ? "音乐服务器需要注意" : "音乐服务器准备就绪",
         detail: isOcto
-          ? (serverDone ? 'Octo is serving your library directly over OpenSubsonic.' : (navProbe?.detail || 'Review Music server settings to finish setup.'))
-          : (serverDone ? 'Navidrome is connected. Move to Octo mode anytime.' : (navProbe?.detail || mb?.detail || 'Connect Navidrome or switch to built-in Octo mode.')),
+          ? (serverDone ? "Octo 直接通过 OpenSubsonic 为你的曲库提供服务。" : (navProbe?.detail || "查看音乐服务器设置以完成设置。"))
+          : (serverDone ? "Navidrome 已连接。随时切换至 Octo 模式。" : (navProbe?.detail || mb?.detail || "连接Navidrome或切换到内置Octo模式。")),
         state: serverDone ? 'done' : 'todo',
         optional: false,
         tab: !isOcto && serverDone ? 'migration' : 'subsonic',
         href: null,
-        actionLabel: !isOcto && serverDone ? 'Move to Octo' : (serverDone ? 'Music server' : (navWarning ? 'Fix' : 'Set up server')),
+        actionLabel: !isOcto && serverDone ? "移至Octo" : (serverDone ? "音乐服务器" : (navWarning ? 'Fix' : "设置服务器")),
       },
       {
         id: 'library',
-        title: isOcto ? 'Library indexed' : 'Music library',
+        title: isOcto ? "曲库索引" : "曲库",
         detail: libraryDetail,
         state: libraryState,
         optional: false,
         tab: scanning && isOcto ? 'libscan' : 'library',
         href: null,
-        actionLabel: scanning ? (isOcto ? 'Watch progress' : 'View folder') : (libraryDone ? 'Library folder' : (isOcto ? 'Set folder' : 'Library folder')),
+        actionLabel: scanning ? (isOcto ? "查看进度" : "查看文件夹") : (libraryDone ? "库文件夹" : (isOcto ? "设置文件夹" : "库文件夹")),
       },
       {
         id: 'player',
-        title: 'Open player or apps',
+        title: "打开播放器或应用程序",
         detail: playerDone
-          ? 'Open the web player now, or connect Octo Desktop, Android, or any OpenSubsonic app.'
-          : 'Launch the web player or connect your music apps once songs appear.',
+          ? "立即打开网络播放器，或连接 Octo 桌面、Android 或任何 OpenSubsonic 应用程序。"
+          : "歌曲出现后启动网络播放器或连接你的音乐应用程序。",
         state: playerDone ? 'done' : 'todo',
         optional: false,
         tab: null,
         href: playerHref,
-        actionLabel: 'Open player',
+        actionLabel: "打开播放器",
       },
       {
         id: 'downloads',
-        title: 'Download sources (optional)',
+        title: "下载源（可选）",
         detail: downloadsDone
-          ? `${readySources.join(', ')} connected for downloads on heart.`
-          : 'Connect Soulseek, Lidarr, or Mornye to download hearted songs.',
+          ? `${readySources.join(', ')}已连接以在heart上下载。`
+          : "连接 Soulseek、Lidarr 或 Mornye 下载动人心弦的歌曲。",
         state: downloadsDone ? 'done' : 'optional',
         optional: true,
         tab: 'soulseek',
         href: null,
-        actionLabel: downloadsDone ? 'Manage' : 'Set up Soulseek',
+        actionLabel: downloadsDone ? 'Manage' : "设置Soulseek",
       },
     ];
 
@@ -16983,7 +16995,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
   function renderPaletteIcon(href) {
     if (href === '__octo__') {
-      return '<img src="/Assets/octo_logo.png" alt="" class="icon brand octo-mode-icon" />';
+      return "<img src=\"/Assets/octo_logo.png\" alt=\"\" class=\"icon brand octo-mode-icon\" />";
     }
     const safe = /^#[ib]-[a-z0-9-]+$/i.test(String(href || '')) ? href : '#i-sliders-horizontal';
     const cls = safe.startsWith('#b-') ? 'icon brand' : 'icon';
@@ -16995,7 +17007,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     const listEl = mountedDoc.getElementById('admin-cmd-list');
     if (!listEl) return;
     if (!currentMatches.length) {
-      listEl.innerHTML = '<div class="admin-cmd-empty">No matching settings or pages.</div>';
+      listEl.innerHTML = "<div class=\"admin-cmd-empty\">没有匹配的设置或页面。</div>";
       syncActiveDescendant();
       return;
     }
@@ -17131,7 +17143,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     if (popMeta) {
       popMeta.textContent = summary.count > 0
         ? `${summary.count} ${summary.count === 1 ? 'task' : 'tasks'}`
-        : 'All quiet';
+        : "一切安静";
     }
 
     if (summary.items.length > 0) {
@@ -17155,12 +17167,12 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
           <svg class="icon" aria-hidden="true"><use href="#i-caret-right"/></svg>
         </button>`).join('');
     } else {
-      popList.innerHTML = `<div class="admin-work-empty">No background scans or downloads running right now.</div>
-        <div class="admin-work-shortcuts">
-          <button type="button" class="btn btn-ghost btn-sm" data-work-tab="status">Status</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-work-tab="fetched">Fetched songs</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-work-tab="health">Library health</button>
-        </div>`;
+      popList.innerHTML = `<div class="admin-work-empty">当前没有运行后台扫描或下载。</div>
+ <div class="admin-work-shortcuts">
+<button type="button" class="btn btn-ghost btn-sm" data-work-tab="status">状态</button>
+<button type="button" class="btn btn-ghost btn-sm" data-work-tab="fetched">已获取歌曲</button>
+ <button type="button" class="btn btn-ghost btn-sm" data-work-tab="health">曲库健康</button>
+ </div>`;
     }
   }
 
@@ -17185,10 +17197,10 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
     const scanningStep = guide.steps.find(step => step.state === 'active');
     if (titleEl) {
-      titleEl.textContent = scanningStep ? 'Indexing your music library' : 'Finish setting up Octo';
+      titleEl.textContent = scanningStep ? "为你的曲库建立索引" : "完成设置 Octo";
     }
     if (progressEl) {
-      progressEl.textContent = `${guide.completedCount} of ${guide.totalCount} done`;
+      progressEl.textContent = `${guide.totalCount} 的 ${guide.completedCount} 已完成`;
     }
     if (barFill) {
       barFill.style.width = `${Math.round((100 * guide.completedCount) / Math.max(1, guide.totalCount))}%`;
@@ -17199,9 +17211,9 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
       const isNextCore = !highlightedNext && !step.optional && step.state !== 'done';
       if (isNextCore) highlightedNext = true;
       const markIcon = step.state === 'done'
-        ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>'
+        ? "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-check\"/></svg>"
         : step.state === 'active'
-          ? '<svg class="icon" aria-hidden="true"><use href="#i-circle-notch"/></svg>'
+          ? "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-circle-notch\"/></svg>"
           : '';
       const btnCls = isNextCore ? 'btn btn-primary btn-sm setup-guide-step-action' : 'btn btn-ghost btn-sm setup-guide-step-action';
       const actionHtml = step.href

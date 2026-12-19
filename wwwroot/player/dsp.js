@@ -120,7 +120,7 @@
     replayGain = null,
     userPrefs = {},
     outputSampleRate = 0,
-    outputLabel = 'System Default',
+    outputLabel = "系统默认值",
     albumGaplessBypassed = false,
     landed = false,
   } = {}) {
@@ -153,14 +153,14 @@
       statusLabel = 'Enhanced';
     } else if ((!isTranscoded && (Number(track.bitRate) || 0) >= 192) || (Number(streamSpec?.maxBitRate) || 0) >= 192) {
       status = 'high';
-      statusLabel = 'High Quality';
+      statusLabel = "高品质";
     }
 
     // Node 1: Source
     const srcParts = [];
     if (track.suffix) srcParts.push(String(track.suffix).toUpperCase());
     if (track.bitDepth && track.samplingRate) {
-      srcParts.push(`${track.bitDepth}-bit / ${(track.samplingRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`);
+      srcParts.push(`${track.bitDepth} 位 / ${(track.samplingRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`);
     } else if (track.samplingRate) {
       srcParts.push(`${(track.samplingRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`);
     }
@@ -168,63 +168,63 @@
     if (track.bitRate) srcParts.push(`${track.bitRate} kbps`);
     const sizeMb = formatBytesMb(track.size);
     if (sizeMb) srcParts.push(sizeMb);
-    if (isExternal) srcParts.push(isLanded ? 'Online stream · Saved to library' : 'Online stream');
+    if (isExternal) srcParts.push(isLanded ? "在线流·保存到库" : "在线直播");
 
     // Node 2: Transport
     const transportTitle = isTranscoded
-      ? `Server Transcode (${streamSpec?.label || String(streamSpec?.format || 'Transcode').toUpperCase()})`
-      : (isExternal ? 'Octo Zero-Wait Stream' : 'Direct Play (HTTP 206 Byte-Range)');
+      ? `服务器转码 (${streamSpec?.label || String(streamSpec?.format || 'Transcode').toUpperCase()})`
+      : (isExternal ? "Octo 零等待流" : "直接播放（HTTP 206 字节范围）");
     const transportDetail = isTranscoded
       ? (isExternal
           ? (isLanded
-              ? 'Live online stream transcoded for browser playback; saved to your library (future plays use your local copy)'
-              : 'Live online stream transcoded for browser playback')
+              ? "实时在线流转码以供浏览器播放；保存到你的库（以后的播放使用你的本地副本）"
+              : "实时在线流转码以供浏览器播放")
           : (quality?.key === 'original'
-              ? 'Automatic browser codec compatibility transcode'
-              : `Streaming quality preset: ${quality?.label || quality?.shortLabel || 'Custom'}`))
+              ? "自动浏览器编解码器兼容性转码"
+              : `流媒体质量预设：${quality?.label || quality?.shortLabel || 'Custom'}`))
       : (isExternal
           ? (isLanded
-              ? 'Streamed live through Octo; saved to your library (future plays use your local copy)'
-              : 'Streamed live through Octo; add to your library to keep a permanent copy')
-          : 'Unmodified audio bytes directly from your Octo library');
+              ? "通过 Octo 进行直播；保存到你的库（以后的播放使用你的本地副本）"
+              : "通过 Octo 进行直播；添加到你的曲库以保留永久副本")
+          : "直接来自你的 Octo 库的未经修改的音频字节");
 
     // Node 3: Processing
     const dspSteps = [];
     if (replayGain && replayGain.source !== 'off') {
-      const dbStr = `${replayGain.appliedDb >= 0 ? '+' : ''}${replayGain.appliedDb.toFixed(1)} dB`;
-      dspSteps.push(`ReplayGain (${replayGain.source}): ${dbStr}${replayGain.clipped ? ' · peak guarded' : ''}`);
+      const dbStr = `${replayGain.appliedDb >= 0 ? '+' : ''}${replayGain.appliedDb.toFixed(1)} 分贝`;
+      dspSteps.push(`回放增益 (${replayGain.source}): ${dbStr}${replayGain.clipped ? " · 高峰守护" : ''}`);
     }
     if (userPrefs.eqEnabled) {
-      dspSteps.push(`10-Band EQ (${userPrefs.eqPreset || 'Custom'})`);
+      dspSteps.push(`10 频段均衡器 (${userPrefs.eqPreset || 'Custom'})`);
     }
-    if (userPrefs.mono) dspSteps.push('Mono Downmix');
+    if (userPrefs.mono) dspSteps.push("单声道缩混");
     if (Math.abs(Number(userPrefs.balance) || 0) > 0.005) {
       const b = Number(userPrefs.balance);
-      dspSteps.push(`Balance ${b > 0 ? 'R' : 'L'} ${Math.round(Math.abs(b) * 100)}%`);
+      dspSteps.push(`余额 ${b > 0 ? 'R' : 'L'} ${Math.round(Math.abs(b) * 100)}%`);
     }
     if ((Number(userPrefs.playbackRate) || 1) !== 1) {
-      dspSteps.push(`Speed ${Number(userPrefs.playbackRate).toFixed(2).replace(/\.00$/, '')}x (pitch kept)`);
+      dspSteps.push(`速度 ${Number(userPrefs.playbackRate).toFixed(2).replace(/\.00$/, '')}x（保持俯仰）`);
     }
     if (albumGaplessBypassed) {
-      dspSteps.push('Crossfade bypassed (Album Gapless)');
+      dspSteps.push("绕过淡入淡出（专辑无缝）");
     } else if ((Number(userPrefs.crossfadeSec) || 0) > 0) {
-      dspSteps.push(`Equal-Power Crossfade (${userPrefs.crossfadeSec}s)`);
+      dspSteps.push(`等功率交叉淡入淡出（${userPrefs.crossfadeSec}s）`);
     }
-    if (dspActive) dspSteps.push('True-Peak Safety Limiter (-0.5 dBFS)');
+    if (dspActive) dspSteps.push("真峰值安全限制器 (-0.5 dBFS)");
 
-    const procTitle = dspActive ? 'Web Audio DSP Active' : 'Bit-Perfect Native Bypass';
+    const procTitle = dspActive ? "网络音频 DSP 活动" : "位完美本机绕过";
     const procDetail = dspSteps.length
       ? dspSteps.join(' · ')
-      : 'No browser DSP attached; audio passes directly to OS output';
+      : "未附加浏览器 DSP；音频直接传递到操作系统输出";
 
     // Node 4: Output
     const srcRate = Number(track.samplingRate) || 0;
-    let outDetail = outputLabel || 'System Default';
+    let outDetail = outputLabel || "系统默认值";
     if (outputSampleRate > 0) {
       const outKhz = `${(outputSampleRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`;
       if (srcRate > 0 && srcRate !== outputSampleRate) {
         const srcKhz = `${(srcRate / 1000).toFixed(1).replace(/\.0$/, '')} kHz`;
-        outDetail = `${outDetail} · OS mixer ${outKhz} (resampled from ${srcKhz})`;
+        outDetail = `${outDetail} · OS 混音器 ${outKhz}（从 ${srcKhz} 重新采样）`;
       } else {
         outDetail = `${outDetail} · ${outKhz}`;
       }
@@ -236,10 +236,10 @@
       isExternal,
       landed: isLanded,
       nodes: [
-        { stage: 'Source', title: track.title || 'Track', detail: srcParts.join(' · ') || 'Audio file' },
+        { stage: 'Source', title: track.title || 'Track', detail: srcParts.join(' · ') || "音频文件" },
         { stage: 'Transport', title: transportTitle, detail: transportDetail },
         { stage: 'Processing', title: procTitle, detail: procDetail },
-        { stage: 'Output', title: 'Browser Audio Engine', detail: outDetail },
+        { stage: 'Output', title: "浏览器音频引擎", detail: outDetail },
       ],
     };
   }

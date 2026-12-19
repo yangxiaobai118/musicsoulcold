@@ -25,7 +25,7 @@
   function joinNames(names) {
     const list = (names || []).map(String);
     if (list.length <= 1) return list.join('');
-    return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+    return `${list.slice(0, -1).join(', ')} 和 ${list[list.length - 1]}`;
   }
 
   function groupPasswordOutcomes(outcomes) {
@@ -59,55 +59,55 @@
     const others = groups.carried.length > 0;
     if (groups.notCarried.length === 0) {
       if (groups.carried.length === groups.all.length) {
-        return 'Everyone keeps their Navidrome password: they sign in to Octo with the same name and password they use now.';
+        return "每个人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Octo。";
       }
       if (!others) {
-        return 'Octo can\'t carry these Navidrome passwords, so each person keeps the password their Octo account already has.';
+        return "Octo 无法携带这些 Navidrome 密码，因此每个人都保留其 Octo 账户已有的密码。";
       }
-      return 'Everyone else keeps their Navidrome password: they sign in to Octo with the same name and password they use now.';
+      return "其他人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Octo。";
     }
     const names = joinNames(groups.notCarried.map((o) => o.username));
     const tail = others
-      ? ' Everyone else keeps their Navidrome password and signs in to Octo with the same name and password they use now.'
-      : ' Or enter Navidrome\'s password key above and check again.';
-    const setOne = groups.notCarried.length === 1 ? 'Set one for them' : 'Set one for each of them';
-    return `Octo can't carry the Navidrome password for ${names}. ${setOne} here before switching, so nobody is locked out.${tail}`;
+      ? " 其他人都保留他们的 Navidrome 密码，并使用他们现在使用的相同名称和密码登录 Octo。"
+      : " 或者在上面输入Navidrome的密码键并再次检查。";
+    const setOne = groups.notCarried.length === 1 ? "为他们设置一个" : "为每人设置一个";
+    return `Octo 不能携带 ${names} 的 Navidrome 密码。 ${setOne} 在切换之前，所以没有人被锁定。${tail}`;
   }
 
   function renderPasswordFieldMarkup(row, label, placeholder) {
     return `<div class="mig-field">
-          <label class="mig-label" for="${esc(row.inputId)}">${esc(label)}</label>
-          <div class="mig-secret-wrap">
-            <input class="set-input" id="${esc(row.inputId)}" type="password" autocomplete="new-password" spellcheck="false" data-username="${esc(row.username)}" placeholder="${esc(placeholder)}" />
-            <button type="button" class="mig-secret-toggle" data-target="${esc(row.inputId)}" aria-pressed="false">Show</button>
-          </div>
-        </div>`;
+ <label class="mig-label" for="${esc(row.inputId)}">${esc(label)}</label>
+ <div class="mig-secret-wrap">
+<input class="set-input" id="${esc(row.inputId)}" type="password" autocomplete="new-password" spellcheck="false" data-username="${esc(row.username)}" placeholder="${esc(placeholder)}" />
+ <button type="button" class="mig-secret-toggle" data-target="${esc(row.inputId)}" aria-pressed="false">显示</button>
+</div>
+</div>`;
   }
 
   function renderPasswordRowMarkup(row) {
     const name = esc(row.username);
     if (row.kind === 'needed') {
       return `<li class="mig-pw-row is-needed">
-        <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge warn">Needs a password</span></div>
-        <p class="mig-pw-why">${esc(row.reason)}</p>
-        ${renderPasswordFieldMarkup(row, `Set a password for ${row.username}`, `At least ${MIN_NEW_PASSWORD} characters`)}
-      </li>`;
+ <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge warn">需要密码</span></div>
+ <p class="mig-pw-why">${esc(row.reason)}</p>
+${renderPasswordFieldMarkup(row, `为${row.username}设置密码`, `至少${MIN_NEW_PASSWORD}个字符`)}
+</li>`;
     }
     if (row.kind === 'keeps') {
       return `<li class="mig-pw-row">
-        <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">Keeps their Octo password</span></div>
-        <p class="mig-pw-why">${esc(row.reason)}</p>
-        ${renderPasswordFieldMarkup(row, `New password for ${row.username} (optional)`, 'Leave empty to keep their Octo password')}
-      </li>`;
+ <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">保留其 Octo 密码</span></div>
+ <p class="mig-pw-why">${esc(row.reason)}</p>
+${renderPasswordFieldMarkup(row, `${row.username}的新密码（可选）`, "留空以保留其Octo密码")}
+</li>`;
     }
     return `<li class="mig-pw-row">
-        <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">Octo password changes</span></div>
-        <p class="mig-pw-why">${name} already has an Octo password. The move changes it to their Navidrome password, so they sign in with the one they use in Navidrome now.</p>
-        <label class="mig-pw-keep" for="${esc(row.keepId)}">
-          <input type="checkbox" id="${esc(row.keepId)}" data-username="${name}" />
-          <span>Keep their Octo password instead</span>
-        </label>
-      </li>`;
+ <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">Octo密码更改</span></div>
+ <p class="mig-pw-why">${name}已有Octo密码。这一举动将其更改为他们的 Navidrome 密码，因此他们现在使用 Navidrome 中使用的密码登录。</p>
+ <label class="mig-pw-keep" for="${esc(row.keepId)}">
+ <input type="checkbox" id="${esc(row.keepId)}" data-username="${name}" />
+ <span>保留Octo密码</span>
+</label>
+</li>`;
   }
 
   function renderPasswordOutcomesMarkup(outcomes) {
@@ -115,15 +115,15 @@
     if (groups.all.length === 0) return '';
     const rows = passwordRowsFor(outcomes);
     const shortNote = groups.short.length
-      ? `<p class="mig-pw-note">Kept exactly as chosen in Navidrome, even though it is shorter than the ${MIN_NEW_PASSWORD} characters Octo asks for new passwords: ${esc(joinNames(groups.short.map((o) => o.username)))}.</p>`
+      ? `<p class="mig-pw-note">完全按照 Navidrome 中的选择，即使它比 ${MIN_NEW_PASSWORD} 字符短 Octo 要求新密码：${esc(joinNames(groups.short.map((o) => o.username)))}.</p>`
       : '';
     const list = rows.length ? `<ul class="mig-pw-list">${rows.map(renderPasswordRowMarkup).join('')}</ul>` : '';
     return `<div class="mig-pw-head">
-        <div class="mig-pw-title">Passwords</div>
-        <p class="mig-pw-lead">${esc(passwordLead(groups))}</p>
-      </div>
-      ${shortNote}
-      ${list}`;
+ <div class="mig-pw-title">密码</div>
+<p class="mig-pw-lead">${esc(passwordLead(groups))}</p>
+ </div>
+${shortNote}
+${list}`;
   }
 
   function findPasswordGaps(outcomes, passwords, switching) {
@@ -172,29 +172,29 @@
         sub: `${countOf(c.libraries, 'library', 'libraries')} · ${countOf(c.userLibraryGrants, 'per-user library grant', 'per-user library grants')}`,
       },
       {
-        label: 'Stars & plays',
+        label: "收藏与播放",
         value: fmtNum(c.annotations),
-        sub: `across ${countOf(c.songs, 'song', 'songs')} · ${countOf(c.albums, 'album', 'albums')}`,
+        sub: `跨越 ${countOf(c.songs, 'song', 'songs')} · ${countOf(c.albums, 'album', 'albums')}`,
       },
       {
         label: 'Playlists',
         value: fmtNum(totalPlaylists),
-        sub: `${fmtNum(c.playlists)} manual · ${fmtNum(c.smartPlaylists)} smart`,
+        sub: `${fmtNum(c.playlists)}手动·${fmtNum(c.smartPlaylists)}智能`,
       },
       {
-        label: 'Queues & shares',
+        label: "队列和共享",
         value: fmtNum(queuesAndShares),
-        sub: `${countOf(c.playQueues, 'play queue', 'play queues')} · ${countOf(c.bookmarks, 'bookmark', 'bookmarks')} · ${countOf(c.shares, 'share', 'shares')}`,
+        sub: `${countOf(c.playQueues, "播放队列", "播放队列")} · ${countOf(c.bookmarks, 'bookmark', 'bookmarks')} · ${countOf(c.shares, 'share', 'shares')}`,
       },
       {
-        label: 'Radio & caps',
+        label: "电台和帽子",
         value: fmtNum(radioAndCaps),
-        sub: `${countOf(c.internetRadios, 'radio station', 'radio stations')} · ${countOf(c.playerCaps, 'player bitrate cap', 'player bitrate caps')}`,
+        sub: `${countOf(c.internetRadios, "电台", "电台")} · ${countOf(c.playerCaps, "播放器比特率上限", "播放器比特率上限")}`,
       },
       {
         label: 'Scrobblers',
         value: fmtNum(scrobblers),
-        sub: `${countOf(c.listenBrainzTokens, 'ListenBrainz token', 'ListenBrainz tokens')} · ${countOf(c.lastFmSessions, 'Last.fm session', 'Last.fm sessions')}`,
+        sub: `${countOf(c.listenBrainzTokens, "ListenBrainz代币", "ListenBrainz 代币")} · ${countOf(c.lastFmSessions, "Last.fm 场次", "Last.fm 场次")}`,
       },
     ];
   }
@@ -215,35 +215,35 @@
       {
         label: 'Accounts',
         value: fmtNum(totalAccounts),
-        sub: `${fmtNum(r.usersCreated)} created · ${fmtNum(r.usersUpdated)} updated`,
+        sub: `${fmtNum(r.usersCreated)} 已创建 · ${fmtNum(r.usersUpdated)} 已更新`,
       },
       {
-        label: 'Libraries & IDs',
+        label: "曲库和 ID",
         value: fmtNum(r.librariesImported),
-        sub: `${countOf(r.aliasesRecorded, 'Navidrome ID kept as an alias', 'Navidrome IDs kept as aliases')}, so old links resolve`,
+        sub: `${countOf(r.aliasesRecorded, "Navidrome ID 保留为别名", "Navidrome ID 保留为别名")}，所以旧链接解析`,
       },
       {
-        label: 'Stars & plays',
+        label: "收藏与播放",
         value: fmtNum(r.annotationsImported),
         sub:
           Number(r.songsDated || 0) > 0
-            ? `Ratings, hearts, and play counts · ${countOf(r.songsDated, 'song kept the date you added it', 'songs kept the date you added them')}`
-            : 'Ratings, hearts, and play counts',
+            ? `评分、红心数量和播放次数 · ${countOf(r.songsDated, "歌曲保留了你添加的日期", "歌曲保留了你添加它们的日期")}`
+            : "评分、红心数量和播放次数",
       },
       {
         label: 'Playlists',
         value: fmtNum(totalPlaylists),
-        sub: `${fmtNum(r.playlistsImported)} manual · ${fmtNum(r.smartPlaylistsImported)} smart`,
+        sub: `${fmtNum(r.playlistsImported)}手动·${fmtNum(r.smartPlaylistsImported)}智能`,
       },
       {
-        label: 'Queues & shares',
+        label: "队列和共享",
         value: fmtNum(totalExtras),
-        sub: `${countOf(r.playQueuesImported, 'play queue', 'play queues')} · ${countOf(r.bookmarksImported, 'bookmark', 'bookmarks')} · ${countOf(r.sharesImported, 'share', 'shares')}`,
+        sub: `${countOf(r.playQueuesImported, "播放队列", "播放队列")} · ${countOf(r.bookmarksImported, 'bookmark', 'bookmarks')} · ${countOf(r.sharesImported, 'share', 'shares')}`,
       },
       {
-        label: 'Scrobblers & caps',
+        label: "斯克罗布斯和帽子",
         value: fmtNum(totalScrobblers + totalRadioCaps),
-        sub: `${fmtNum(r.listenBrainzTokensImported)} ListenBrainz · ${fmtNum(r.lastFmSessionsImported)} Last.fm · ${countOf(r.internetRadiosImported, 'radio station', 'radio stations')}`,
+        sub: `${fmtNum(r.listenBrainzTokensImported)} ListenBrainz · ${fmtNum(r.lastFmSessionsImported)} Last.fm · ${countOf(r.internetRadiosImported, "电台", "电台")}`,
       },
     ];
   }
@@ -278,7 +278,7 @@
   function peopleChoiceNote(people, choices, sourceName) {
     const chosen = (people || []).filter((person) => choices[person.name]);
     if (chosen.length === 0) {
-      return { warn: true, text: 'Nobody is chosen yet. Pick an Octo account for at least one person.' };
+      return { warn: true, text: "还没有人被选中。为至少一个人选择一个 Octo 账户。" };
     }
     const byAccount = new Map();
     for (const person of chosen) {
@@ -287,12 +287,12 @@
     }
     const shared = [...byAccount]
       .filter(([, names]) => names.length > 1)
-      .map(([account, names]) => `${joinNames(names)} ${names.length === 2 ? 'both' : 'all'} go to ${account}, so their music joins there.`);
+      .map(([account, names]) => `${joinNames(names)} ${names.length === 2 ? 'both' : 'all'} 转到 ${account}，所以他们的音乐在那里加入。`);
     const left = people.filter((person) => !choices[person.name]);
-    const rest = left.length === 1 ? left[0].name : 'The rest';
+    const rest = left.length === 1 ? left[0].name : "其余的";
     const count = left.length === 0
-      ? `${people.length === 2 ? 'Both' : `All ${fmtNum(people.length)}`} people come over.`
-      : `${fmtNum(chosen.length)} of ${fmtNum(people.length)} people ${chosen.length === 1 ? 'comes' : 'come'} over. ${rest} ${left.length === 1 ? 'stays' : 'stay'} only in ${sourceName}.`;
+      ? `${people.length === 2 ? 'Both' : `All ${fmtNum(people.length)}`}人过来了。`
+      : `${fmtNum(chosen.length)} ${fmtNum(people.length)} 人 ${chosen.length === 1 ? 'comes' : 'come'} 结束。 ${rest} ${left.length === 1 ? 'stays' : 'stay'} 仅在 ${sourceName} 中。`;
     return { warn: false, text: [count, ...shared].join(' ') };
   }
 
@@ -309,35 +309,35 @@
         const counts = [
           countOf(person.playlists, 'playlist', 'playlists'),
           countOf(person.favorites, 'favorite', 'favorites'),
-          `${countOf(person.played, 'song', 'songs')} played`,
+          `${countOf(person.played, 'song', 'songs')} 已播放`,
         ].join(', ');
         return `<li class="mig-person${chosen ? '' : ' is-off'}" data-umig-person-row="${esc(person.name)}">
-            <div class="mig-person-who">
-              <span class="mig-person-name" id="umig-person-${at}">${esc(person.name)}</span>
-              <span class="mig-person-counts">${esc(counts)}</span>
-            </div>
-            <svg class="icon mig-person-arrow" aria-hidden="true"><use href="#i-caret-right"/></svg>
-            <span class="mig-person-to" aria-hidden="true">Octo account</span>
-            <select class="set-input mig-person-account" data-umig-person="${esc(person.name)}" aria-label="Octo account for ${esc(person.name)}" aria-describedby="umig-people-note">
-              <option value="">Don't bring over</option>
-              ${accounts.map((name) => `<option value="${esc(name)}"${name === chosen ? ' selected' : ''}>${esc(name)}</option>`).join('')}
-            </select>
-          </li>`;
+<div class="mig-person-who">
+<span class="mig-person-name" id="umig-person-${at}">${esc(person.name)}</span>
+ <span class="mig-person-counts">${esc(counts)}</span>
+</div>
+<svg class="icon mig-person-arrow" aria-hidden="true"><use href="#i-caret-right"/></svg>
+ <span class="mig-person-to" aria-hidden="true">Octo账号</span>
+<select class="set-input mig-person-account" data-umig-person="${esc(person.name)}" aria-label="奥克托账户 ${esc(person.name)}" aria-describedby="umig-people-note">
+<option value="">不要带过来</option>
+ ${accounts.map((name) => `<option value="${esc(name)}"${name === chosen ? ' selected' : ''}>${esc(name)}</option>`).join('')}
+</select>
+</li>`;
       })
       .join('');
     const note = peopleChoiceNote(people, choices, sourceName);
     return `<div class="mig-group mig-people" id="umig-people">
-        <div class="mig-group-title">Who gets whose music</div>
-        <div class="mig-people-card">
-          <div class="mig-people-sides" aria-hidden="true">
-            <span><svg class="mig-people-logo"><use href="#${esc(iconId)}"/></svg>In ${esc(sourceName)}</span>
-            <span>Octo account</span>
-          </div>
-          <ul class="mig-people-list">${rows}</ul>
-        </div>
-        <p class="mig-people-note${note.warn ? ' is-warn' : ''}" id="umig-people-note" role="status">${esc(note.text)}</p>
-        <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>Someone has no Octo account yet? <button type="button" class="link-button" data-open-tab="users">Add one on the Users page</button>, then come back here.</p>
-      </div>`;
+ <div class="mig-group-title">谁得到谁的音乐</div>
+<div class="mig-people-card">
+<div class="mig-people-sides" aria-hidden="true">
+ <span><svg class="mig-people-logo"><use href="#${esc(iconId)}"/></svg>${esc(sourceName)}</span>
+<span>Octo帐号</span>
+ </div>
+<ul class="mig-people-list">${rows}</ul>
+</div>
+ <p class="mig-people-note${note.warn ? ' is-warn' : ''}" id="umig-people-note" role="status">${esc(note.text)}</p>
+ <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>有人还没有Octo账户吗？ <button type="button" class="link-button" data-open-tab="users">在用户页面添加一个</button>，然后回到这里。</p>
+</div>`;
   }
 
   function reportFollowUps(report) {
@@ -346,13 +346,13 @@
     const kept = named(report?.playlistsKept);
     if (kept.length > 0) {
       notes.push(
-        `${countOf(kept.length, 'playlist was', 'playlists were')} changed or deleted in Octo since the last import, so ${kept.length === 1 ? 'it stays' : 'they stay'} as ${kept.length === 1 ? 'it is' : 'they are'} in Octo: ${kept.join(', ')}.`
+        `自上次导入以来，${countOf(kept.length, "播放列表是", "播放列表是")} 在 Octo 中发生更改或删除，因此 ${kept.length === 1 ? "它留下来" : "他们留下来"} 在 Octo 中变为 ${kept.length === 1 ? "是的" : "他们是"}：${kept.join(', ')}。`
       );
     }
     const admins = named(report?.adminsToCheck);
     if (admins.length > 0) {
       notes.push(
-        `${joinNames(admins)} ${admins.length === 1 ? 'is an admin' : 'are admins'} in Navidrome but not in Octo. Change that on the Users page if you want it.`
+        `${joinNames(admins)} ${admins.length === 1 ? "是管理员" : "是管理员"} 在 Navidrome 中，但不在 Octo 中。如果需要，请在“用户”页面上进行更改。`
       );
     }
     return notes.concat(named(report?.notCarried));
@@ -366,18 +366,18 @@
     const missing = Number(unmatched.missingThereCount || 0);
     const lines = [];
     if (missing >= count) {
-      lines.push(one ? 'Navidrome had lost its file too.' : 'Navidrome had lost their files too.');
+      lines.push(one ? "Navidrome 也丢失了文件。" : "Navidrome 也丢失了他们的文件。");
     } else if (missing > 0) {
-      lines.push(`Navidrome had lost the files of ${fmtNum(missing)} of them too.`);
+      lines.push(`Navidrome也丢失了其中${fmtNum(missing)}的文件。`);
     }
     lines.push(
-      `${one ? 'It' : 'Each one'} joins your library, with its stars and playlists, when its file turns up in a library folder.`
+      `当 ${one ? 'It' : "每一个"} 的文件出现在库文件夹中时，它会加入你的库及其星级和播放列表。`
     );
     if (wanted > 0) {
       lines.push(
         one
-          ? 'Someone starred, rated or played it, or has it in a playlist.'
-          : `${fmtNum(wanted)} ${wanted === 1 ? 'is' : 'are'} starred, rated, played or in a playlist.`
+          ? "有人对它进行了加注星标、评级或播放，或者将其添加到了播放列表中。"
+          : `${fmtNum(wanted)} ${wanted === 1 ? 'is' : 'are'} 已加星标、评级、播放或在播放列表中。`
       );
     }
     const songs = Array.isArray(unmatched.songs) ? unmatched.songs : [];
@@ -389,15 +389,15 @@
       .join('');
     const more = count - songs.length;
     return `<div class="mig-warn-head">
-        <svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg>
-        <span>${fmtNum(count)} Navidrome ${one ? 'song has' : 'songs have'} no match in Octo</span>
-        <a class="btn btn-ghost btn-sm mig-warn-head-action" href="/api/admin/migration/unmatched.csv" download>Download list</a>
-      </div>
-      <p class="mig-done-text">${esc(lines.join(' '))}</p>
-      <details class="mig-disclosure">
-        <summary>Show ${one ? 'the song' : 'the songs'}</summary>
-        <div class="mig-disclosure-body"><ul class="mig-bullet-list">${rows}${more > 0 ? `<li>${fmtNum(more)} more in the list you can download.</li>` : ''}</ul></div>
-      </details>`;
+ <svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg>
+ <span>${fmtNum(count)} Navidrome ${one ? "歌曲有" : "歌曲有"} 中没有匹配项Octo</span>
+ <a class="btn btn-ghost btn-sm mig-warn-head-action" href="/api/admin/migration/unmatched.csv" download>下载列表</a>
+</div>
+ <p class="mig-done-text">${esc(lines.join(' '))}</p>
+ <details class="mig-disclosure">
+ <summary>显示${one ? "这首歌" : "歌曲"}</summary>
+ <div class="mig-disclosure-body"><ul class="mig-bullet-list">${rows}${more > 0 ? `<li>${fmtNum(more)} 列表中还有更多内容可供下载。</li>` : ''}</ul></div>
+</details>`;
   }
 
   function placeUnmatched(doc, beside, unmatched) {
@@ -438,35 +438,35 @@
   }
 
   function renderPauseServerHelpMarkup(sourceName, serviceSlug) {
-    const name = esc(sourceName || 'your server');
+    const name = esc(sourceName || "你的服务器");
     const slug = esc(serviceSlug || 'server');
-    const dockerStop = `docker compose stop ${slug}`;
+    const dockerStop = `docker compose 停止 ${slug}`;
     const systemdStop = `sudo systemctl stop ${slug}`;
     return `
-      <details class="mig-disclosure mig-wal-help">
-        <summary>How to pause ${name} (optional)</summary>
-        <div class="mig-disclosure-body mig-wal-help-body">
-          <div class="mig-wal-option">
-            <div class="mig-wal-option-title">Docker Compose</div>
-            <div class="mig-cmd-row">
-              <code class="mig-cmd">${dockerStop}</code>
-              <button type="button" class="btn btn-ghost btn-sm mig-copy-btn" data-mig-copy="${dockerStop}">Copy</button>
-            </div>
-            <div class="mig-wal-option-hint">Start it again later with <code>docker compose start ${slug}</code>.</div>
-          </div>
-          <div class="mig-wal-option">
-            <div class="mig-wal-option-title">Portainer, Unraid, Docker Desktop, Synology, or CasaOS</div>
-            <div class="mig-wal-option-desc">Open your Containers list, find ${slug}, and click Stop.</div>
-          </div>
-          <div class="mig-wal-option">
-            <div class="mig-wal-option-title">Linux service (systemd)</div>
-            <div class="mig-cmd-row">
-              <code class="mig-cmd">${systemdStop}</code>
-              <button type="button" class="btn btn-ghost btn-sm mig-copy-btn" data-mig-copy="${systemdStop}">Copy</button>
-            </div>
-          </div>
-        </div>
-      </details>`;
+ <details class="mig-disclosure mig-wal-help">
+ <summary>如何暂停${name}（可选）</summary>
+<div class="mig-disclosure-body mig-wal-help-body">
+ <div class="mig-wal-option">
+<div class="mig-wal-option-title">Docker 组合</div>
+<div class="mig-cmd-row">
+<code class="mig-cmd">${dockerStop}</code>
+ <button type="button" class="btn btn-ghost btn-sm mig-copy-btn" data-mig-copy="${dockerStop}">复制</button>
+</div>
+<div class="mig-wal-option-hint">稍后再用<code>docker compose start ${slug}</code>.</div>
+重新开始</div>
+ <div class="mig-wal-option">
+ <div class="mig-wal-option-title">Portainer、Unraid、Docker Desktop、Synology 或 CasaOS</div>
+ <div class="mig-wal-option-desc">打开容器列表，找到${slug}，然后点击停止。</div>
+ </div>
+ <div class="mig-wal-option">
+ <div class="mig-wal-option-title">Linux服务（系统）</div>
+<div class="mig-cmd-row">
+<code class="mig-cmd">${systemdStop}</code>
+<button type="button" class="btn btn-ghost btn-sm mig-copy-btn" data-mig-copy="${systemdStop}">复制</button>
+ </div>
+</div>
+</div>
+</details>`;
   }
 
   function renderMusicFilesPreflightMarkup(musicFiles, opts) {
@@ -487,42 +487,42 @@
 
     let modClass = 'is-warn';
     let iconId = 'i-warning';
-    let title = 'Music folder check';
+    let title = "音乐文件夹检查";
     let counterBadgeClass = 'warn';
     if (status === 'verified') {
       modClass = 'is-verified';
       iconId = 'i-check-circle';
-      title = 'Music files verified in place';
+      title = "音乐文件已到位验证";
       counterBadgeClass = 'ok';
     } else if (status === 'remap_suggested') {
       modClass = 'is-remap';
       iconId = 'i-folder';
-      title = 'Music files found under a different folder path';
+      title = "在不同文件夹路径下找到的音乐文件";
       counterBadgeClass = 'info';
     } else if (status === 'partial') {
       modClass = 'is-warn';
       iconId = 'i-warning';
-      title = 'Some music libraries are not visible to Octo yet';
+      title = "某些曲库对 Octo 尚不可见";
       counterBadgeClass = 'warn';
     } else if (status === 'not_visible') {
       modClass = hasDanger ? 'is-alert is-danger' : 'is-alert';
       iconId = 'i-warning';
-      title = 'Octo cannot see your music files yet';
+      title = "Octo 还无法看到你的音乐文件";
       counterBadgeClass = hasDanger ? 'bad' : 'warn';
     } else if (status === 'folder_missing') {
       modClass = hasDanger ? 'is-alert is-danger' : 'is-alert';
       iconId = 'i-warning';
-      title = "Octo's music folder is not mounted";
+      title = "Octo的音乐文件夹未安装";
       counterBadgeClass = hasDanger ? 'bad' : 'warn';
     }
 
     const metaPills = [];
     if (sampledCount > 0) {
-      let counterText = `${fmtNum(foundCount)} / ${fmtNum(sampledCount)} found`;
+      let counterText = `找到 ${fmtNum(foundCount)} / ${fmtNum(sampledCount)}`;
       if (status === 'verified') {
-        counterText = `${fmtNum(foundCount)} / ${fmtNum(sampledCount)} verified`;
+        counterText = `${fmtNum(foundCount)} / ${fmtNum(sampledCount)} 已验证`;
       } else if (status === 'remap_suggested' && foundViaRemapCount > 0) {
-        counterText = `${fmtNum(foundViaRemapCount)} / ${fmtNum(sampledCount)} matched via remap`;
+        counterText = `${fmtNum(foundViaRemapCount)} / ${fmtNum(sampledCount)} 通过重映射匹配`;
       }
       metaPills.push(`<span class="mig-badge ${counterBadgeClass} mig-files-counter">${esc(counterText)}</span>`);
     }
@@ -530,16 +530,16 @@
       metaPills.push(`<span class="mig-badge mig-files-folder-pill"><code>${esc(octoFolder)}</code></span>`);
     }
     if (readOnly) {
-      metaPills.push('<span class="mig-badge mig-files-ro-badge">Read-only mount</span>');
+      metaPills.push("<span class=\"mig-badge mig-files-ro-badge\">只读挂载</span>");
     }
 
-    const recheckBtnHtml = `<button type="button" class="btn btn-ghost btn-sm mig-files-recheck"${recheckBtnId ? ` id="${esc(recheckBtnId)}"` : ''}>Re-check folder</button>`;
+    const recheckBtnHtml = `<button type="button" class="btn btn-ghost btn-sm mig-files-recheck"${recheckBtnId ? ` id="${esc(recheckBtnId)}"` : ''}>重新检查文件夹</button>`;
 
     const safetyHtml = hasDanger
       ? `<div class="mig-files-safety-note" role="alert">
-          <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
-          <span><strong>Do not delete your old server or container yet.</strong> Migration imports your database (playlists, favorites, history, and accounts), not your audio files.</span>
-        </div>`
+ <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
+ <span><strong>请勿删除旧服务器或容器。</strong> 迁移会导入你的数据库（播放列表、收藏、历史记录和账户），而不是你的音频文件.</span>
+</div>`
       : '';
 
     const suggestedFrom = String(musicFiles.suggestedPrefixFrom || '').trim();
@@ -548,56 +548,56 @@
     const showRemapStrip = Boolean(suggestedFrom) && (status === 'remap_suggested' || Boolean(applyRemapBtnId));
     const remapHtml = showRemapStrip
       ? `<div class="mig-files-remap-bar">
-          <span class="mig-files-remap-paths">
-            <code>${esc(suggestedFrom)}</code> -> <code>${esc(suggestedToDisplay)}</code>
-          </span>
-          ${applyRemapBtnId ? `<button type="button" class="btn btn-primary btn-sm" id="${esc(applyRemapBtnId)}" data-prefix-from="${esc(suggestedFrom)}" data-prefix-to="${esc(suggestedTo)}">Apply path mapping &amp; re-check</button>` : ''}
-        </div>`
+<span class="mig-files-remap-paths">
+<code>${esc(suggestedFrom)}</code> -> <code>${esc(suggestedToDisplay)}</code>
+ </span>
+${applyRemapBtnId ? `<button type="button" class="btn btn-primary btn-sm" id="${esc(applyRemapBtnId)}" data-prefix-from="${esc(suggestedFrom)}" data-prefix-to="${esc(suggestedTo)}">应用路径映射&amp;重新检查</button>` : ''}
+</div>`
       : '';
 
     const libs = Array.isArray(musicFiles.libraries) ? musicFiles.libraries : [];
     const showLibs = libs.length > 1 || libs.some((lib) => lib && (lib.status === 'not_visible' || lib.status === 'partial'));
     const libsHtml = showLibs
       ? `<div class="mig-files-libs">
-          ${libs.map((lib) => {
+${libs.map((lib) => {
             const libStatus = String(lib?.status || 'not_visible');
             const libFound = Number(lib?.found || 0);
             const libSampled = Number(lib?.sampled || 0);
             let badgeCls = 'bad';
-            let badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} not visible`;
+            let badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} 不可见`;
             if (libStatus === 'verified') {
               badgeCls = 'ok';
-              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} verified`;
+              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} 已验证`;
             } else if (libStatus === 'partial') {
               badgeCls = 'warn';
-              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} partial`;
+              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} 部分`;
             } else if (libStatus === 'remap_suggested') {
               badgeCls = 'info';
-              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} via remap`;
+              badgeText = `${fmtNum(libFound)} / ${fmtNum(libSampled)} 通过重映射`;
             } else if (libStatus === 'folder_missing') {
               badgeCls = 'bad';
-              badgeText = libSampled > 0 ? `${fmtNum(libFound)} / ${fmtNum(libSampled)} folder missing` : 'folder missing';
+              badgeText = libSampled > 0 ? `${fmtNum(libFound)} / ${fmtNum(libSampled)} 文件夹丢失` : "文件夹丢失";
             } else if (libStatus === 'not_applicable' && libSampled === 0) {
               badgeCls = '';
-              badgeText = 'no tracks sampled';
+              badgeText = "没有采样曲目";
             }
             const libPath = String(lib?.sourcePath || '').trim();
             return `<div class="mig-files-lib-row" data-lib-status="${esc(libStatus)}">
               <div class="mig-files-lib-info">
-                <span class="mig-files-lib-name">${esc(lib?.name || 'Music library')}</span>
+                <span class="mig-files-lib-name">${esc(lib?.name || "曲库")}</span>
                 ${libPath ? `<code class="mig-files-lib-path">${esc(libPath)}</code>` : ''}
               </div>
               <span class="mig-badge${badgeCls ? ` ${badgeCls}` : ''} mig-files-lib-badge">${esc(badgeText)}</span>
             </div>`;
           }).join('')}
-        </div>`
+</div>`
       : '';
 
     const guidance = Array.isArray(musicFiles.guidance)
       ? musicFiles.guidance.map((g) => String(g ?? '').trim()).filter(Boolean)
       : [];
     const openGuide = status === 'not_visible' || status === 'folder_missing';
-    const guideSummary = status === 'verified' ? 'Storage notes' : 'How to make your music files visible to Octo';
+    const guideSummary = status === 'verified' ? "储存注意事项" : "如何使你的音乐文件对 Octo 可见";
     const guideHtml = guidance.length > 0
       ? `<details class="mig-files-guide"${openGuide ? ' open' : ''}>
           <summary>${esc(guideSummary)}</summary>
@@ -655,7 +655,7 @@
       const accounts = Number(r.usersCreated || 0) + Number(r.usersUpdated || 0);
       const annotations = Number(r.annotationsImported || 0);
       const playlists = Number(r.playlistsImported || 0) + Number(r.smartPlaylistsImported || 0);
-      return `${fmtNum(accounts)} ${accounts === 1 ? 'account' : 'accounts'}, ${fmtNum(annotations)} stars & plays, ${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`;
+      return `${fmtNum(accounts)} ${accounts === 1 ? 'account' : 'accounts'}、${fmtNum(annotations)} 星级和播放次数、${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`;
     }
     const parts = [];
     const playable = Number(r.ownedMatched || 0) + Number(r.streamingHybridTracks || 0);
@@ -663,23 +663,23 @@
     const playlists = Number(r.playlistsImported || 0) + Number(r.playlistsMerged || 0) + Number(r.smartPlaylistsImported || 0);
     if (playlists > 0) parts.push(`${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`);
     const favs = Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0);
-    if (favs > 0) parts.push(`${fmtNum(favs)} stars & favorites`);
+    if (favs > 0) parts.push(`${fmtNum(favs)} 星级和最爱`);
     const plays = Number(r.playEventsImported || 0);
-    if (plays > 0) parts.push(`${fmtNum(plays)} listens`);
-    return parts.length ? parts.join(', ') : 'Migration data saved';
+    if (plays > 0) parts.push(`${fmtNum(plays)} 听`);
+    return parts.length ? parts.join(', ') : "迁移数据已保存";
   }
 
   function buildMigrationMilestones(includeModeSwitch) {
     const stages = [
       {
         id: 'snapshot',
-        label: 'Taking pre-migration safety backup snapshot',
-        detail: 'Saving rollback snapshot before writing...',
+        label: "拍摄迁移前安全备份快照",
+        detail: "在写入之前保存回滚快照...",
         state: 'active',
       },
       {
         id: 'import',
-        label: 'Importing accounts, playlists, favorites & listening history',
+        label: "导入账户、播放列表、收藏和收听历史记录",
         detail: 'Waiting...',
         state: 'pending',
       },
@@ -687,7 +687,7 @@
     if (includeModeSwitch) {
       stages.push({
         id: 'mode',
-        label: 'Saving Octo built-in server mode',
+        label: "保存Octo内置服务器模式",
         detail: 'Waiting...',
         state: 'pending',
       });
@@ -736,18 +736,18 @@
     const toneCls = view.complete ? ' is-complete' : view.warn ? ' is-warn' : '';
     const indeterminate = view.pct === null || view.pct === undefined;
     const fillStyle = indeterminate ? '' : ` style="width:${Math.max(0, Math.min(100, Number(view.pct)))}%"`;
-    const badgeText = view.badge || (indeterminate ? 'In progress' : `${Math.round(Number(view.pct))}%`);
+    const badgeText = view.badge || (indeterminate ? "进行中" : `${Math.round(Number(view.pct))}%`);
     let footHtml = '';
     if (view.earlyPlayerHref && view.earlySongs > 0) {
       footHtml = `<div class="mig-handoff-foot">
-        <span class="mig-hint">You can start browsing while the rest of your folder finishes scanning.</span>
-        <a class="btn btn-ghost btn-sm" href="${esc(view.earlyPlayerHref)}" target="_blank" rel="noopener">Open Web Player (${fmtNum(view.earlySongs)} ready)</a>
-      </div>`;
+ <span class="mig-hint">你可以在文件夹的其余部分完成扫描时开始浏览。</span>
+<a class="btn btn-ghost btn-sm" href="${esc(view.earlyPlayerHref)}" target="_blank" rel="noopener">打开网络播放器（${fmtNum(view.earlySongs)}准备就绪）</a>
+ </div>`;
     } else if (view.showRetry) {
       footHtml = `<div class="mig-handoff-foot">
-        <span class="mig-hint">${esc(view.retryNote || 'Octo did not answer yet. You can check again once the server finishes restarting.')}</span>
-        <button type="button" class="btn btn-ghost btn-sm" id="${esc(view.retryBtnId)}">Retry check</button>
-      </div>`;
+ <span class="mig-hint">${esc(view.retryNote || "Octo还没有回答。服务器完成重新启动后，你可以再次检查。")}</span>
+ <button type="button" class="btn btn-ghost btn-sm" id="${esc(view.retryBtnId)}">重试检查</button>
+</div>`;
     }
     return `
       <div class="mig-handoff-card${toneCls}" data-handoff-phase="${esc(view.phase || 'restarting')}">
@@ -763,34 +763,34 @@
       </div>`;
   }
 
-  const SWITCH_STEPS = ['Import', 'Restart', 'Index your music', 'Play'];
-  const SWITCH_ROW_DESC = 'Octo then serves your library, accounts and playlists itself over OpenSubsonic, with no other music server needed. After Import: one restart (5 to 10 seconds) applies it, then Octo indexes every song with live progress on its own page. Saves Server.Mode = "Octo" to settings.json.';
-  const SWITCH_HEADLINE = 'Imported. One step left';
-  const SWITCH_BADGE = 'Restart to switch to Octo';
+  const SWITCH_STEPS = ['导入', '重启', "索引你的音乐", '播放'];
+  const SWITCH_ROW_DESC = "Octo 然后通过 OpenSubsonic 为你的库、账户和播放列表提供服务，无需其他音乐服务器。导入后：重新启动一次（5 到 10 秒）即可应用它，然后 Octo 在其自己的页面上索引每首歌曲的实时进度。将 Server.Mode = \"Octo\" 保存到 settings.json。";
+  const SWITCH_HEADLINE = "导入完成，还剩一步";
+  const SWITCH_BADGE = "重启切换到Octo";
 
   function switchSummaryTail() {
-    return 'Restart Octo now to switch over to its own library. It is back in 5 to 10 seconds, then indexes your music with progress on its own page.';
+    return "现在重新启动 Octo 以切换到它自己的库。它会在 5 到 10 秒内返回，然后在自己的页面上索引你的音乐和进度。";
   }
 
   function renderSwitchNextStepHtml(btnId, moreHtml) {
     const track = SWITCH_STEPS.map((label, i) => {
       const cls = i === 0 ? 'is-done' : i === 1 ? 'is-next' : '';
       const mark = i === 0
-        ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>'
+        ? "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-check\"/></svg>"
         : String(i + 1);
       return `<li class="${cls}"${i === 1 ? ' aria-current="step"' : ''}><span class="mig-next-num">${mark}</span><span>${esc(label)}</span></li>`;
     }).join('');
     return `<div class="mig-next-step">
-      <ol class="mig-next-track" aria-label="Moving to Octo">${track}</ol>
-      <div class="mig-next-row">
-        <button type="button" class="btn btn-primary mig-next-cta" id="${esc(btnId)}">
-          <svg class="icon" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg>
-          <span>Restart Octo now</span>
-        </button>
-        <span class="mig-next-note">Switches to Octo's own library. Indexing follows on its own page.</span>
-      </div>
-      ${moreHtml ? `<div class="mig-next-more">${moreHtml}</div>` : ''}
-    </div>`;
+ <ol class="mig-next-track" aria-label="正在迁移到内置服务器">${track}</ol>
+ <div class="mig-next-row">
+<button type="button" class="btn btn-primary mig-next-cta" id="${esc(btnId)}">
+ <svg class="icon" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg>
+<span>立即重启Octo</span>
+</button>
+ <span class="mig-next-note">切换到Octo自己的库。索引位于其自己的页面上。</span>
+ </div>
+ ${moreHtml ? `<div class="mig-next-more">${moreHtml}</div>` : ''}
+ </div>`;
   }
 
   async function readErrorMessage(response, fallback) {
@@ -946,7 +946,7 @@
       const stages = buildMigrationMilestones(includeModeSwitch);
       if (containerEl) {
         containerEl.hidden = false;
-        containerEl.innerHTML = renderLiveProgressMarkup('Importing into Octo', stages, 0, true);
+        containerEl.innerHTML = renderLiveProgressMarkup("导入到 Octo", stages, 0, true);
       }
       return {
         session,
@@ -956,9 +956,9 @@
           const animate = shouldAnimateSteps();
           const total = stages.length;
           const details = {
-            snapshot: report?.preSnapshotTaken ? 'Safety snapshot saved' : 'Snapshot skipped',
+            snapshot: report?.preSnapshotTaken ? "已保存安全快照" : "快照已跳过",
             import: summarizeImportProgressDetail(report, isUniversal),
-            mode: report?.switchedToOctoMode ? 'Octo mode saved (ready to restart)' : 'Server mode unchanged',
+            mode: report?.switchedToOctoMode ? "Octo 模式已保存（准备重新启动）" : "服务器模式不变",
           };
           for (let i = 0; i < total; i += 1) {
             if (session.cancelled) return;
@@ -970,7 +970,7 @@
             }
             const pct = Math.round(((i + 1) / total) * 100);
             containerEl.innerHTML = renderLiveProgressMarkup(
-              i + 1 === total ? 'Migration saved' : 'Importing into Octo',
+              i + 1 === total ? "迁移已保存" : "导入到 Octo",
               stages,
               pct,
               false,
@@ -1081,11 +1081,11 @@
       if (focusBarEl) focusBarEl.hidden = !focused;
       if (focusCrumbEl) {
         if (navVisible) {
-          focusCrumbEl.textContent = 'Move from Navidrome';
+          focusCrumbEl.textContent = "从 Navidrome 移动";
         } else if (hubActive && hubState.selectedSource?.name) {
-          focusCrumbEl.textContent = `Move from ${hubState.selectedSource.name}`;
+          focusCrumbEl.textContent = `从 ${hubState.selectedSource.name} 移动`;
         } else {
-          focusCrumbEl.textContent = 'Move to Octo';
+          focusCrumbEl.textContent = "移至Octo";
         }
       }
       onFocusChange(focused);
@@ -1119,13 +1119,13 @@
         return;
       }
       if (typeof onFail === 'function') onFail();
-      toast('Copy failed. Select and copy the command manually.');
+      toast("复制失败。手动选择并复制命令。");
     }
 
     function copyCommandText(text, btn) {
       const setLabel = (label) => {
         if (!btn) return;
-        const prev = btn.dataset?.migCopyLabel || btn.textContent || 'Copy';
+        const prev = btn.dataset?.migCopyLabel || btn.textContent || '复制';
         if (btn.dataset) btn.dataset.migCopyLabel = prev;
         btn.textContent = label;
         clearTimeout(btn._migCopyTimer);
@@ -1134,7 +1134,7 @@
         }, 1600);
       };
       const done = () => setLabel('Copied');
-      const fail = () => setLabel('Copy failed');
+      const fail = () => setLabel("复制失败");
       const nav = root.navigator || (typeof navigator !== 'undefined' ? navigator : null);
       if (nav?.clipboard && typeof nav.clipboard.writeText === 'function') {
         Promise.resolve(nav.clipboard.writeText(text)).then(done).catch(() => {
@@ -1219,28 +1219,28 @@
       if (reviewPathEl) reviewPathEl.textContent = preview.dbPath || '';
       if (reviewBadgesEl) {
         const badges = [
-          `<span class="mig-badge ok">navidrome.db schema ${esc(preview.schemaVersion)}</span>`,
+          `<span class="mig-badge ok">navidrome.db 架构 ${esc(preview.schemaVersion)}</span>`,
         ];
         if (preview.customPasswordKeyRequired) {
-          badges.push('<span class="mig-badge warn">Password key needed</span>');
+          badges.push("<span class=\"mig-badge warn\">需要密码密钥</span>");
         } else if (preview.passwordKeyVerified) {
-          badges.push('<span class="mig-badge ok">Passwords verified</span>');
+          badges.push("<span class=\"mig-badge ok\">密码已验证</span>");
         }
         if (mfStatus === 'verified') {
-          badges.push('<span class="mig-badge ok">Sample files found</span>');
+          badges.push("<span class=\"mig-badge ok\">找到示例文件</span>");
         } else if (preview.musicFiles?.doNotDeleteSourceWarning) {
-          badges.push('<span class="mig-badge warn">Music folder check</span>');
+          badges.push("<span class=\"mig-badge warn\">音乐文件夹检查</span>");
         }
         if (walResolved) {
-          badges.push('<span class="mig-badge ok">Flushed and ready</span>');
+          badges.push("<span class=\"mig-badge ok\">已冲洗并准备就绪</span>");
         }
         reviewBadgesEl.innerHTML = badges.join('');
       }
       if (walResolved) {
-        toast('Navidrome is paused and flushed. Ready for a clean import.', 'ok');
+        toast("Navidrome 暂停并刷新。准备干净导入。", 'ok');
       }
       if (filesJustVerified) {
-        toast('Music files verified in place. Ready to import.', 'ok');
+        toast("音乐文件已到位验证。准备导入。", 'ok');
       }
       if (reviewKpisEl) {
         reviewKpisEl.innerHTML = renderKpiTiles(summarizePreviewKpis(preview));
@@ -1266,14 +1266,14 @@
       }
       const warnIconEl = reviewWarnIcon || reviewWarnBox?.querySelector?.('.mig-warn-head use');
       if (isCalmOnly) {
-        if (reviewWarnTitle) reviewWarnTitle.textContent = 'Navidrome is still running (safe to continue)';
+        if (reviewWarnTitle) reviewWarnTitle.textContent = "Navidrome 仍在运行（可以安全继续）";
         if (warnIconEl) warnIconEl.setAttribute?.('href', '#i-info-fill');
         if (reviewWarnList) {
           reviewWarnList.innerHTML = '';
           reviewWarnList.hidden = true;
         }
       } else {
-        if (reviewWarnTitle) reviewWarnTitle.textContent = 'Action recommended before importing';
+        if (reviewWarnTitle) reviewWarnTitle.textContent = "导入前建议采取的措施";
         if (warnIconEl) warnIconEl.setAttribute?.('href', '#i-warning');
         if (reviewWarnList) {
           reviewWarnList.innerHTML = otherWarnings.map((w) => `<li>${esc(w)}</li>`).join('');
@@ -1286,8 +1286,8 @@
         if (hasWal) {
           reviewWalHelp.hidden = false;
           reviewWalHelp.innerHTML = `
-            <p class="mig-wal-note">Your live database is safe. Octo already read a private copy including its active <code>-wal</code> journal and never modifies Navidrome's folder. Pausing Navidrome first is optional and only flushes plays or stars from the last minute. If nobody is listening right now, you can import safely as-is.</p>
-            ${renderPauseServerHelpMarkup('Navidrome', 'navidrome')}`;
+ <p class="mig-wal-note">你的实时数据库是安全的。 Octo 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 Navidrome 的文件夹。首先暂停 Navidrome 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
+ ${renderPauseServerHelpMarkup('Navidrome', 'navidrome')}`;
         } else {
           reviewWalHelp.hidden = true;
           reviewWalHelp.innerHTML = '';
@@ -1314,13 +1314,13 @@
       if (switchedToOcto) {
         doneCtaRowEl.innerHTML = renderSwitchNextStepHtml(
           'mig-restart-now-btn',
-          '<button type="button" class="btn btn-ghost btn-sm" data-open-tab="users">Open Users</button>'
+          "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-open-tab=\"users\">开放用户</button>"
         );
       } else {
         doneCtaRowEl.innerHTML = `<div class="mig-actions-group">
-          <a class="btn btn-primary" href="${esc(playerHref || resolvePlayerUrl())}" target="_blank" rel="noopener">Open Web Player</a>
-          <button type="button" class="btn btn-ghost" data-open-tab="users">Open Users</button>
-        </div>`;
+ <a class="btn btn-primary" href="${esc(playerHref || resolvePlayerUrl())}" target="_blank" rel="noopener">打开网络播放器</a>
+ <button type="button" class="btn btn-ghost" data-open-tab="users">打开用户</button>
+</div>`;
       }
     }
 
@@ -1328,7 +1328,7 @@
       cancelHandoff();
       state.report = report;
       if (doneHeadlineEl) {
-        doneHeadlineEl.textContent = report.switchedToOctoMode ? SWITCH_HEADLINE : 'Migration complete';
+        doneHeadlineEl.textContent = report.switchedToOctoMode ? SWITCH_HEADLINE : "迁移完成";
       }
       doneBannerEl?.classList?.toggle?.('is-next', Boolean(report.switchedToOctoMode));
       doneBannerEl?.querySelector?.('.mig-done-medallion use')
@@ -1336,22 +1336,22 @@
       if (doneBadgesEl) {
         const badges = [];
         if (report.preSnapshotTaken) {
-          badges.push('<span class="mig-badge ok">Safety snapshot saved</span>');
+          badges.push("<span class=\"mig-badge ok\">已保存安全快照</span>");
         }
         if (report.switchedToOctoMode) {
           badges.push(`<span class="mig-badge is-next">${SWITCH_BADGE}</span>`);
         } else {
-          badges.push('<span class="mig-badge">Server mode unchanged</span>');
+          badges.push("<span class=\"mig-badge\">服务器模式不变</span>");
         }
         doneBadgesEl.innerHTML = badges.join('');
       }
       if (doneSummaryEl) {
         if (report.switchedToOctoMode) {
           const importedLine = summarizeImportProgressDetail(report, false);
-          const snapLine = report.preSnapshotTaken ? ' A safety snapshot was saved first.' : '';
-          doneSummaryEl.textContent = `Imported ${importedLine} into Octo.${snapLine} ${switchSummaryTail()}`;
+          const snapLine = report.preSnapshotTaken ? "首先保存了安全快照。" : '';
+          doneSummaryEl.textContent = `将 ${importedLine} 导入到 Octo.${snapLine} ${switchSummaryTail()}`;
         } else {
-          doneSummaryEl.textContent = 'Your Navidrome accounts, stars, playlists, queues, and shares have been imported into Octo. Switch Library backend to Octo (built-in) above whenever you are ready.';
+          doneSummaryEl.textContent = "你的 Navidrome 账户、星级、播放列表、队列和共享已导入到 Octo 中。准备好后，将库后端切换到上面的Octo（内置）。";
         }
       }
       renderNavDoneCta(Boolean(report.switchedToOctoMode), resolvePlayerUrl());
@@ -1366,27 +1366,27 @@
       const notes = [];
       if (Array.isArray(report.usersNeedingPasswordReset) && report.usersNeedingPasswordReset.length > 0) {
         notes.push(
-          `Octo has no password ${joinNames(report.usersNeedingPasswordReset)} would know yet, because their Navidrome password couldn't be carried. Set one for each on the Users page before switching to Octo.`
+          `Octo 还没有密码 ${joinNames(report.usersNeedingPasswordReset)} 会知道，因为他们的 Navidrome 密码无法携带。在切换到 Octo 之前，在“用户”页面上为每个用户设置一个。`
         );
       }
       const setHere = (Array.isArray(report.passwordOutcomes) ? report.passwordOutcomes : [])
         .filter((o) => o?.status === 'setHere')
         .map((o) => o.username);
       if (setHere.length > 0) {
-        notes.push(`Tell ${joinNames(setHere)} the new password you set, since it differs from the one they used in Navidrome.`);
+        notes.push(`告诉${joinNames(setHere)}你设置的新密码，因为它与他们在Navidrome中使用的密码不同。`);
       }
       if (Array.isArray(report.lastFmUsersToRelink) && report.lastFmUsersToRelink.length > 0) {
         notes.push(
-          `A Last.fm link works only with the Last.fm keys Navidrome used, so ${joinNames(report.lastFmUsersToRelink)} can link again on the Last.fm page.`
+          `Last.fm 链接仅在使用 Last.fm 键 Navidrome 时有效，因此 ${joinNames(report.lastFmUsersToRelink)} 可以在 Last.fm 页面上再次链接。`
         );
       }
       if (Array.isArray(report.smartPlaylistsAsManual) && report.smartPlaylistsAsManual.length > 0) {
         notes.push(
-          `These smart playlists use rules Octo can't read, so they came in as regular playlists of the songs Navidrome had in them: ${report.smartPlaylistsAsManual.join(', ')}.`
+          `这些智能播放列表使用 Octo 无法读取的规则，因此它们作为歌曲 Navidrome 的常规播放列表出现：${report.smartPlaylistsAsManual.join(', ')}。`
         );
       }
       if (Array.isArray(report.smartPlaylistsCapped) && report.smartPlaylistsCapped.length > 0) {
-        notes.push(`A smart playlist plays up to 2,000 songs. ${report.smartPlaylistsCapped.join(' ')}`);
+        notes.push(`智能播放列表可播放多达 2,000 首歌曲。 ${report.smartPlaylistsCapped.join(' ')}`);
       }
       notes.push(...reportFollowUps(report));
       if (doneNotesBox && doneNotesList) {
@@ -1409,7 +1409,7 @@
           if (!unmatched?.looking) return;
         } while (await waitForSession(session, scanPollMs));
       } catch (_) {
-        toast('Could not check which Navidrome songs have no match. Open Move to Octo again to see them.');
+        toast("无法检查哪些 Navidrome 歌曲不匹配。再次打开“移至 Octo”即可查看它们。");
       }
     }
 
@@ -1443,15 +1443,15 @@
       if (activeMode && doneBadgesEl && state.report) {
         const badges = [];
         if (state.report.preSnapshotTaken) {
-          badges.push('<span class="mig-badge ok">Safety snapshot saved</span>');
+          badges.push("<span class=\"mig-badge ok\">已保存安全快照</span>");
         }
-        badges.push('<span class="mig-badge ok">Octo mode active</span>');
+        badges.push("<span class=\"mig-badge ok\">Octo模式激活</span>");
         doneBadgesEl.innerHTML = badges.join('');
       }
       if (ready) {
         doneBannerEl?.classList?.remove?.('is-next');
         doneBannerEl?.querySelector?.('.mig-done-medallion use')?.setAttribute?.('href', '#i-check-circle');
-        if (doneHeadlineEl) doneHeadlineEl.textContent = 'Octo is live';
+        if (doneHeadlineEl) doneHeadlineEl.textContent = "Octo 正在直播";
         if (doneSummaryEl && readySummary) doneSummaryEl.textContent = readySummary;
         renderNavDoneCta(false, playerHref);
         showUnmatched(doneNotesBox);
@@ -1469,18 +1469,18 @@
       const stages = [
         {
           id: 'restart',
-          label: 'Restarting Octo server',
-          detail: skipRestartPost ? 'Checking if Octo is back online...' : 'Sending restart request...',
+          label: "正在重新启动 Octo 服务器",
+          detail: skipRestartPost ? "正在检查 Octo 是否重新上线..." : "正在发送重启请求...",
           state: 'active',
         },
-        { id: 'active', label: 'Octo built-in server active', detail: 'Waiting for server restart...', state: 'pending' },
-        { id: 'scan', label: 'Scanning your music library', detail: 'Starts automatically once Octo is back', state: 'pending' },
+        { id: 'active', label: "Octo 内置服务器处于活动状态", detail: "等待服务器重启...", state: 'pending' },
+        { id: 'scan', label: "扫描你的曲库", detail: "Octo回来后自动开始", state: 'pending' },
       ];
 
       applyHandoffRender(flow, {
         phase: 'restarting',
-        title: 'Switching to Octo built-in server',
-        badge: 'Step 1 of 3',
+        title: "切换到Octo内置服务器",
+        badge: "第 1 步（共 3 步）",
         pct: null,
         stages,
       });
@@ -1497,10 +1497,10 @@
         }
         if (session.cancelled) return null;
 
-        stages[0].detail = 'Waiting for Octo to come back online (usually 5 to 10 seconds)...';
+        stages[0].detail = "等待 Octo 重新上线（通常需要 5 到 10 秒）...";
         applyHandoffRender(flow, {
           phase: 'restarting',
-          title: 'Switching to Octo built-in server',
+          title: "切换到Octo内置服务器",
           badge: 'Restarting...',
           pct: null,
           stages,
@@ -1535,31 +1535,31 @@
 
       if (!initialStatus) {
         stages[0].state = 'warn';
-        stages[0].detail = 'Octo did not answer within 60 seconds.';
+        stages[0].detail = "Octo 60 秒内没有回复。";
         applyHandoffRender(flow, {
           phase: 'timeout',
-          title: 'Still waiting for Octo to restart',
-          badge: 'Timed out',
+          title: "仍在等待Octo重新启动",
+          badge: "超时",
           pct: 0,
           warn: true,
           showRetry: true,
           retryBtnId,
-          retryNote: 'Check your container or service status, then retry checking.',
+          retryNote: "检查你的容器或服务状态，然后重试检查。",
           stages,
         });
-        toast('Octo did not answer within 60 seconds.', 'error');
+        toast("Octo 60 秒内没有回复。", 'error');
         if (activeHandoff === session) activeHandoff = null;
         return null;
       }
 
       stages[0].state = 'done';
-      stages[0].detail = 'Octo server restarted';
+      stages[0].detail = "Octo服务器已重新启动";
       stages[1].state = 'active';
-      stages[1].detail = 'Refreshing admin UI into Octo mode...';
+      stages[1].detail = "正在将管理 UI 刷新为 Octo 模式...";
       applyHandoffRender(flow, {
         phase: 'active',
-        title: 'Activating Octo built-in server',
-        badge: 'Step 2 of 3',
+        title: "激活Octo内置服务器",
+        badge: "第 2 步（共 3 步）",
         pct: 38,
         stages,
       }, { activeMode: true, status: initialStatus });
@@ -1568,7 +1568,7 @@
       if (session.cancelled) return null;
 
       stages[1].state = 'done';
-      stages[1].detail = 'Running built-in OpenSubsonic server';
+      stages[1].detail = "运行内置 OpenSubsonic 服务器";
 
       let latestStatus = initialStatus;
       let sawScanning = false;
@@ -1580,7 +1580,7 @@
 
         if (prog.scanning) {
           sawScanning = true;
-          let scanDetail = 'Finding music files...';
+          let scanDetail = "正在查找音乐文件...";
           let pct = null;
           let badge = 'Scanning...';
           if (prog.scanTotal !== null && prog.scanTotal > 0) {
@@ -1588,17 +1588,17 @@
             const rawPct = Math.round((readCount / prog.scanTotal) * 100);
             pct = Math.max(4, Math.min(99, rawPct));
             badge = `${pct}%`;
-            scanDetail = `Indexing ${fmtNum(readCount)} of ${fmtNum(prog.scanTotal)} songs...`;
+            scanDetail = `正在索引 ${fmtNum(prog.scanTotal)} 歌曲的 ${fmtNum(readCount)}...`;
           } else if (prog.scanListed !== null && prog.scanListed > 0) {
-            scanDetail = `Finding music files (${fmtNum(prog.scanListed)} found)...`;
+            scanDetail = `正在查找音乐文件（已找到${fmtNum(prog.scanListed)}）...`;
           } else if (prog.songs !== null && prog.songs > 0) {
-            scanDetail = `Scanning library (${fmtNum(prog.songs)} ${prog.songs === 1 ? 'song' : 'songs'} indexed)...`;
+            scanDetail = `扫描库（${fmtNum(prog.songs)} ${prog.songs === 1 ? 'song' : 'songs'} 已索引）...`;
           }
           stages[2].state = 'active';
           stages[2].detail = scanDetail;
           applyHandoffRender(flow, {
             phase: 'scanning',
-            title: 'Scanning your music library',
+            title: "扫描你的曲库",
             badge,
             pct,
             earlyPlayerHref: prog.songs && prog.songs > 0 ? playerHref : '',
@@ -1609,34 +1609,34 @@
         } else if (!sawScanning && (prog.songs === null || prog.songs === 0) && zeroGracePolls < 1) {
           zeroGracePolls += 1;
           stages[2].state = 'active';
-          stages[2].detail = 'Checking initial library scan...';
+          stages[2].detail = "正在检查初始库扫描...";
           applyHandoffRender(flow, {
             phase: 'scanning',
-            title: 'Checking your music library',
-            badge: 'Step 3 of 3',
+            title: "检查你的曲库",
+            badge: "第 3 步（共 3 步）",
             pct: null,
             stages,
           }, { activeMode: true, status: latestStatus, playerHref });
         } else {
           const songCount = prog.songs ?? 0;
           const readyDetail = songCount > 0
-            ? `${fmtNum(songCount)} ${songCount === 1 ? 'song' : 'songs'} ready in Octo!`
-            : 'Library ready. Add music on the Library folder page anytime.';
+            ? `${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}在Octo准备好！`
+            : "曲库准备好了。随时在库文件夹页面添加音乐。";
           stages[2].state = 'done';
           stages[2].detail = readyDetail;
           const readySummary = songCount > 0
-            ? `${readyDetail} Your migrated accounts, playlists, and listening history are ready in the Web Player.`
-            : 'Octo built-in server is live. Point your Library folder at your music and open the Web Player whenever you are ready.';
+            ? `${readyDetail} 你迁移的账户、播放列表和收听历史记录已在网络播放器中准备就绪。`
+            : "Octo内置服务器已上线。将你的库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
           applyHandoffRender(flow, {
             phase: 'ready',
-            title: 'Octo is live and ready',
+            title: "Octo 已上线并准备就绪",
             badge: 'Ready',
             pct: 100,
             complete: true,
             stages,
           }, { ready: true, activeMode: true, status: latestStatus, playerHref, readySummary });
           await notifyRestartHook({ phase: 'ready', status: latestStatus, progress: prog });
-          toast('Octo built-in server is live and ready.', 'ok');
+          toast("Octo 内置服务器已上线并准备就绪。", 'ok');
           if (activeHandoff === session) activeHandoff = null;
           return latestStatus;
         }
@@ -1663,13 +1663,13 @@
       }
       const payload = buildPayload(collectFields());
       if (!payload.dbPath) {
-        setError('Enter the path to your navidrome.db file first.');
+        setError("首先输入 navidrome.db 文件的路径。");
         dbPathInput?.focus();
         return null;
       }
       state.lastDbPath = payload.dbPath;
       setError('');
-      setBusy(true, 'Inspecting navidrome.db read-only...');
+      setBusy(true, "正在检查 navidrome.db 只读...");
       try {
         const res = await api('/api/admin/migration/inspect', {
           method: 'POST',
@@ -1677,7 +1677,7 @@
           body: JSON.stringify(payload),
         });
         if (!res.ok) {
-          const msg = await readErrorMessage(res, `Inspection failed (${res.status}).`);
+          const msg = await readErrorMessage(res, `检查失败（${res.status}）。`);
           setError(msg);
           return null;
         }
@@ -1686,7 +1686,7 @@
         setStep(2);
         return preview;
       } catch (err) {
-        setError(err?.message || 'Could not reach Octo to inspect the database.');
+        setError(err?.message || "无法到达 Octo 来检查数据库。");
         return null;
       } finally {
         setBusy(false, '');
@@ -1696,25 +1696,25 @@
     async function runImport() {
       const payload = buildPayload(collectFields());
       if (!payload.dbPath) {
-        setError('Database path is missing.');
+        setError("数据库路径丢失。");
         return null;
       }
       const unusable = Array.isArray(state.preview?.unusableUsernames) ? state.preview.unusableUsernames : [];
       if (unusable.length) {
         setError(
-          `Octo can't make an account for ${joinNames(unusable.map((u) => `"${u.username}"`))}. Rename them on Navidrome's Users page, then check again. The reasons are listed above.`
+          `Octo 无法为 ${joinNames(unusable.map((u) => `"${u.username}"`))} 创建账户。在 Navidrome 的用户页面上重命名它们，然后再次检查。原因已在上面列出。`
         );
         return null;
       }
       const choices = collectPasswordChoices();
       const gaps = findPasswordGaps(state.preview?.passwordOutcomes, choices.passwords, payload.switchToOctoMode);
       if (gaps.tooShort.length) {
-        setError(`A new password needs at least ${MIN_NEW_PASSWORD} characters. Check the one for ${joinNames(gaps.tooShort)}.`);
+        setError(`新密码至少需要 ${MIN_NEW_PASSWORD} 个字符。检查${joinNames(gaps.tooShort)}。`);
         return null;
       }
       if (gaps.missing.length) {
         setError(
-          `Set a password for ${joinNames(gaps.missing)} before switching. Octo can't carry their Navidrome password, and switching without one would lock them out. To import now and set passwords later, turn off the switch below.`
+          `切换前为${joinNames(gaps.missing)}设置密码。 Octo 无法携带他们的 Navidrome 密码，如果没有密码进行切换会将他们锁定。要立即导入并稍后设置密码，请关闭下面的开关。`
         );
         return null;
       }
@@ -1722,7 +1722,7 @@
       if (choices.keepOctoPasswords.length) payload.keepOctoPasswords = choices.keepOctoPasswords;
       cancelHandoff();
       setError('');
-      setBusy(true, 'Taking safety snapshot and importing...');
+      setBusy(true, "拍摄安全快照并导入...");
       const progress = beginLiveMigrationProgress(runProgressEl, Boolean(payload.switchToOctoMode));
       try {
         const res = await api('/api/admin/migration/run', {
@@ -1732,7 +1732,7 @@
         });
         if (!res.ok) {
           progress.hide();
-          const msg = await readErrorMessage(res, `Migration failed (${res.status}).`);
+          const msg = await readErrorMessage(res, `迁移失败 (${res.status})。`);
           setError(msg);
           return null;
         }
@@ -1744,11 +1744,11 @@
         if (report.switchedToOctoMode) {
           onModeSwitched('Octo');
         }
-        toast('Navidrome data imported into Octo.', { source: 'navidrome', iconSymbol: 'b-navidrome' });
+        toast("Navidrome 数据导入到 Octo。", { source: 'navidrome', iconSymbol: 'b-navidrome' });
         return report;
       } catch (err) {
         progress.hide();
-        setError(err?.message || 'Could not reach Octo to run the migration.');
+        setError(err?.message || "无法到达 Octo 来运行迁移。");
         return null;
       } finally {
         setBusy(false, '');
@@ -1762,7 +1762,7 @@
           if (!target) return;
           const showing = target.type === 'text';
           target.type = showing ? 'password' : 'text';
-          btn.textContent = showing ? 'Show' : 'Hide';
+          btn.textContent = showing ? '显示' : '隐藏';
           btn.setAttribute('aria-pressed', String(!showing));
         });
       });
@@ -1840,7 +1840,7 @@
         if (!target) return;
         const showing = target.type === 'text';
         target.type = showing ? 'password' : 'text';
-        pwToggle.textContent = showing ? 'Show' : 'Hide';
+        pwToggle.textContent = showing ? '显示' : '隐藏';
         pwToggle.setAttribute('aria-pressed', String(!showing));
         return;
       }
@@ -1927,7 +1927,7 @@
 
     function markSwitched() {
       cancelHandoff();
-      const liveSummary = 'Octo now serves your library itself. Your accounts, playlists and listening history are in the Web Player.';
+      const liveSummary = "Octo 现在为你的曲库本身提供服务。你的账户、播放列表和收听历史记录都在网络播放器中。";
       if (state.report?.switchedToOctoMode) {
         applyHandoffRender('navidrome', { phase: 'ready', title: '', stages: [] }, { ready: true, activeMode: true, readySummary: liveSummary });
         if (doneHandoffEl) {
@@ -1956,89 +1956,89 @@
   // ── Universal "Move to Octo" 13-Source Migration Hub ───────────────────────
 
   const DEFAULT_SOURCES = [
-    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['Users', 'Playlists', 'Ratings & plays'], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'plex', id: 'plex', name: 'Plex / Plexamp', group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ['Each person', 'Playlists', 'Ratings & plays'], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ['Each person', 'Playlists', 'Favorites & plays'], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ['Each person', 'Playlists', 'Favorites & plays'], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['Users', 'Playlists', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", 'Playlists', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", 'Playlists', "最爱和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", 'Playlists', "最爱和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
     { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['Playlists', 'Favorites', 'Radios'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'youtube-music', id: 'youtube-music', name: 'YouTube Music', group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ['Playlist URL', 'Takeout', 'Zero-Wait Stream'], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
-    { kind: 'apple-music', id: 'apple-music', name: 'Apple Music / iTunes', group: 'streaming', iconId: 'b-svc-apple-music', brandAccent: '#FF4D63', pills: ['Library.xml', 'Ratings & plays', 'TuneMyMusic'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
-    { kind: 'spotify', id: 'spotify', name: 'Spotify', group: 'streaming', iconId: 'b-svc-spotify', brandAccent: '#2EE66E', pills: ['Privacy ZIP', 'CSV / URL', 'Zero-Wait Stream'], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
-    { kind: 'tidal', id: 'tidal', name: 'TIDAL', group: 'streaming', iconId: 'b-svc-tidal', brandAccent: '#E2E8F0', pills: ['TuneMyMusic CSV', 'ISRC match', 'Zero-Wait Stream'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
-    { kind: 'qobuz', id: 'qobuz', name: 'Qobuz', group: 'streaming', iconId: 'b-svc-qobuz', brandAccent: '#E2E8F0', pills: ['TuneMyMusic CSV', 'ISRC match', 'Zero-Wait Stream'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
-    { kind: 'last-fm', id: 'last-fm', name: 'Last.fm', group: 'history', iconId: 'b-lastfm', brandAccent: '#F03A31', pills: ['Play history', 'Loved tracks', 'Offline CSV / JSON'], inputModes: ['file'], isServer: false, supportsHybridStreaming: false },
-    { kind: 'listen-brainz', id: 'listen-brainz', name: 'ListenBrainz', group: 'history', iconId: 'b-listenbrainz', brandAccent: '#F58F5B', pills: ['Play history', 'Loved tracks', 'Keyless API'], inputModes: ['api', 'file'], isServer: false, supportsHybridStreaming: false },
-    { kind: 'playlist-files', id: 'playlist-files', name: 'Playlist Files', group: 'history', iconId: 'b-mig-playlist-files', brandAccent: '#5DE4DB', pills: ['M3U / M3U8', 'PLS / XSPF', 'CSV / TXT'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'youtube-music', id: 'youtube-music', name: "YouTube Music", group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ["播放列表 URL", 'Takeout', "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'apple-music', id: 'apple-music', name: "Apple Music / iTunes", group: 'streaming', iconId: 'b-svc-apple-music', brandAccent: '#FF4D63', pills: ['Library.xml', "评分和播放量", 'TuneMyMusic'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'spotify', id: 'spotify', name: 'Spotify', group: 'streaming', iconId: 'b-svc-spotify', brandAccent: '#2EE66E', pills: ["隐私邮编", "CSV / URL", "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'tidal', id: 'tidal', name: 'TIDAL', group: 'streaming', iconId: 'b-svc-tidal', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'qobuz', id: 'qobuz', name: 'Qobuz', group: 'streaming', iconId: 'b-svc-qobuz', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'last-fm', id: 'last-fm', name: 'Last.fm', group: 'history', iconId: 'b-lastfm', brandAccent: '#F03A31', pills: ["播放历史", "喜欢的曲目", "离线 CSV / JSON"], inputModes: ['file'], isServer: false, supportsHybridStreaming: false },
+    { kind: 'listen-brainz', id: 'listen-brainz', name: 'ListenBrainz', group: 'history', iconId: 'b-listenbrainz', brandAccent: '#F58F5B', pills: ["播放历史", "喜欢的曲目", "无钥匙API"], inputModes: ['api', 'file'], isServer: false, supportsHybridStreaming: false },
+    { kind: 'playlist-files', id: 'playlist-files', name: "播放列表文件", group: 'history', iconId: 'b-mig-playlist-files', brandAccent: '#5DE4DB', pills: ['M3U / M3U8', "PLS/XSPF", "CSV / TXT"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
   ];
 
   const SOURCE_GUIDES = {
     plex: [
-      'API mode: Enter your Plex URL (e.g. your LAN IP on port 32400) and X-Plex-Token.',
-      'Plex tells an address and token only what belongs to that account. For everyone in your Plex Home, switch to Read database file and point to com.plexapp.plugins.library.db (read-only).',
-      'Smart playlists come over only by address, as regular playlists.',
-      '10-point Plex ratings automatically convert to Octo 1-5 stars.',
+      "API 模式：输入你的 Plex URL（例如端口 32400 上的 LAN IP）和 X-Plex-Token。",
+      "Plex 仅告诉地址和令牌属于该账户的内容。对于 Plex Home 中的每个人，切换到读取数据库文件并指向 com.plexapp.plugins.library.db（只读）。",
+      "与常规播放列表一样，智能播放列表仅通过地址进行传送。",
+      "10 点 Plex 评级自动转换为 Octo 1-5 星。",
     ],
     jellyfin: [
-      'In Jellyfin Dashboard > API Keys, create a key for Octo and paste your server URL + key.',
-      "Octo reads every person's playlists, favorites, ratings and plays, and changes nothing in Jellyfin.",
-      'Already shut down Jellyfin? Switch to Read database file and point to jellyfin.db (10.11 or later) or library.db (earlier, with jellyfin.db next to it).',
+      "在 Jellyfin Dashboard > API 密钥中，为 Octo 创建密钥并粘贴你的服务器 URL + 密钥。",
+      "Octo 读取每个人的播放列表、收藏、评分和播放，并且不会改变 Jellyfin 中的任何内容。",
+      "已经关闭 Jellyfin 了吗？切换到读取数据库文件并指向 jellyfin.db（10.11 或更高版本）或library.db（早期版本，旁边有 jellyfin.db）。",
     ],
     emby: [
-      'In Emby Settings > API Keys, create a read key and enter your server URL on the left.',
-      'Octo imports playlists, favorites, and play counts cleanly across all users.',
-      'Already shut down Emby? Switch to Read database file and point to library.db, with users.db next to it.',
+      "在 Emby 设置 > API 密钥中，创建一个读取密钥并在左侧输入你的服务器 URL。",
+      "Octo 清晰地导入所有用户的播放列表、收藏和播放计数。",
+      "已经关闭 Emby 了吗？切换到“读取数据库文件”并指向“library.db”，其旁边是“users.db”。",
     ],
     'open-subsonic': [
-      'Works with Subsonic, Airsonic-Advanced, Gonic, Ampache, and LMS.',
-      'Enter your server URL, username, and password to pull playlists, starred music, and radio stations.',
-      'Octo uses standard salted Subsonic token authentication and never changes anything on the remote server.',
+      "适用于 Subsonic、Airsonic-Advanced、Gonic、Ampache 和 LMS。",
+      "输入你的服务器 URL、用户名和密码以提取播放列表、加星标的音乐和电台。",
+      "Octo 使用标准加盐 Subsonic 令牌身份验证，并且不会更改远程服务器上的任何内容。",
     ],
     'youtube-music': [
-      'Fastest: Paste any public or unlisted YouTube or YouTube Music playlist URL on the left.',
-      'Private playlists or likes: Use TuneMyMusic Export below or drop a Google Takeout ZIP / music-library-songs.csv.',
-      'Missing tracks stream immediately via YouTube and can optionally upgrade to owned FLAC in the background.',
+      "最快：将任何公开或未列出的 YouTube 或 YouTube Music 播放列表 URL 粘贴到左侧。",
+      "私人播放列表或喜欢：使用下面的 TuneMyMusic 导出或拖放 Google Takeout ZIP / music-library-songs.csv。",
+      "丢失的曲目立即通过 YouTube 进行流式传输，并且可以选择在后台升级到拥有的 FLAC。",
     ],
     'apple-music': [
-      'In Apple Music or iTunes desktop, choose File > Library > Export Library... to save Library.xml.',
-      'Drop Library.xml on the left to keep playlists, 5-star ratings, Loved tracks, and play counts.',
-      'On phone only? Click Export via TuneMyMusic below or drop your Apple Data & Privacy ZIP.',
+      "在 Apple Music 或 iTunes 桌面中，选择“文件”>“资源库”>“导出资源库...”以保存 Library.xml。",
+      "将 Library.xml 放在左侧以保留播放列表、5 星级评分、喜爱的曲目和播放次数。",
+      "仅通过电话？单击下面的“通过 TuneMyMusic 导出”或拖放你的 Apple 数据和隐私 ZIP。",
     ],
     spotify: [
-      'One public playlist: paste its Spotify link. Octo reads every song on it, with no sign-in.',
-      'Private playlists and liked songs: Click Export via TuneMyMusic below and drop the downloaded CSV here.',
-      'Full account archive: Drop your Spotify Privacy Export ZIP (YourLibrary.json, Playlist1.json, StreamingHistory).',
+      "一个公共播放列表：粘贴其 Spotify 链接。 Octo 无需登录即可读取其中的每首歌曲。",
+      "私人播放列表和喜欢的歌曲：单击下面的“通过 TuneMyMusic 导出”，然后将下载的 CSV 拖放到此处。",
+      "完整账户存档：删除你的 Spotify 隐私导出 ZIP（YourLibrary.json、Playlist1.json、StreamingHistory）。",
     ],
     tidal: [
-      'Click Export via TuneMyMusic below (or export from Soundiiz) to save your playlists and favorites as CSV.',
-      'Drop the CSV or JSON file on the left; ISRC tags match your local FLACs instantly.',
-      'Tracks not on disk stay playable via YouTube and can queue for lossless acquisition in one click.',
+      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的播放列表和收藏保存为 CSV。",
+      "拖放左侧的CSV或JSON文件； ISRC 标签立即匹配你本地的 FLAC。",
+      "不在磁盘上的曲目仍可通过 YouTube 播放，并且可以一键排队进行无损采集。",
     ],
     qobuz: [
-      'Click Export via TuneMyMusic below (or export from Soundiiz) to save your Qobuz playlists as CSV.',
-      'Drop the CSV or JSON file on the left; ISRC tags match your local FLACs with near-100% precision.',
-      'Missing songs stay streamable immediately with zero empty playlist holes.',
+      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的 Qobuz 播放列表保存为 CSV。",
+      "拖放左侧的CSV或JSON文件； ISRC 标签与你的本地 FLAC 匹配，精度接近 100%。",
+      "丢失的歌曲可立即保持流式传输，播放列表空洞为零。",
     ],
     'last-fm': [
-      'Drop an offline Last.fm CSV or JSON export (for example from lastfmstats or scrobble-export).',
-      'Octo deduplicates timestamps automatically so re-running an import never double-counts plays.',
-      'Matched listens update your Octo play history and loved tracks cleanly.',
+      "删除离线 Last.fm CSV 或 JSON 导出（例如来自 lastfmstats 或 scrobble-export）。",
+      "Octo 自动删除重复的时间戳，因此重新运行导入不会重复计数。",
+      "匹配的聆听会干净地更新你的 Octo 播放历史记录和喜爱的曲目。",
     ],
     'listen-brainz': [
-      'Enter your ListenBrainz username on the left to pull your recent listens and loved tracks with no API key.',
-      'Have 100,000+ historical listens? Drop your ListenBrainz export ZIP/JSONL for an instant offline import.',
-      'MusicBrainz Recording IDs match directly against your local Octo library.',
+      "在左侧输入你的 ListenBrainz 用户名即可提取你最近收听的歌曲和喜欢的曲目，无需 API 密钥。",
+      "拥有超过 100,000 次历史收听次数？删除你的 ListenBrainz 导出 ZIP/JSONL 以进行即时离线导入。",
+      "MusicBrainz 录制 ID 直接与你的本地 Octo 库匹配。",
     ],
     'playlist-files': [
-      'Drop one or more M3U, M3U8, PLS, XSPF, CSV, or TXT playlist files at once.',
-      'Octo matches file paths first (even across Windows/Linux folders), then falls back to title and artist.',
-      'Unmatched entries can stream immediately or queue for background download.',
+      "一次删除一个或多个 M3U、M3U8、PLS、XSPF、CSV 或 TXT 播放列表文件。",
+      "Octo 首先匹配文件路径（甚至跨 Windows/Linux 文件夹），然后回退到标题和艺人。",
+      "不匹配的条目可以立即流式传输或排队等待后台下载。",
     ],
   };
 
   function fmtBytes(n) {
     const b = Number(n || 0);
     if (b < 1024) return `${b} B`;
-    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+    if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} 知识库`;
     return `${(b / (1024 * 1024)).toFixed(1)} MB`;
   }
 
@@ -2058,15 +2058,15 @@
     const preScanVerified = Boolean(opts?.preScanVerified);
     return [
       preScanVerified
-        ? { label: 'Ready to bind', value: fmtNum(ms.total), sub: 'Verified on disk, binds after first scan' }
-        : { label: 'Matched in library', value: fmtNum(ms.matchedTotal), sub: `${Number(ms.matchPct || 0).toFixed(1)}% of ${fmtNum(ms.total)} tracks` },
+        ? { label: "准备绑定", value: fmtNum(ms.total), sub: "在磁盘上验证，首次扫描后绑定" }
+        : { label: "库中匹配", value: fmtNum(ms.matchedTotal), sub: `${Number(ms.matchPct || 0).toFixed(1)}%（共 ${fmtNum(ms.total)} 首曲目）` },
       preScanVerified
-        ? { label: 'Not on disk yet', value: '0', sub: 'Verified in Octo music folder' }
-        : { label: 'Not on disk yet', value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? 'Playable immediately via YouTube' : 'Every track already owned' },
-      { label: 'Close matches', value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? 'Flagged for quick review' : 'Zero ambiguous tracks' },
-      { label: 'Playlists', value: fmtNum(plCount), sub: plCount === 1 ? '1 playlist ready' : `${fmtNum(plCount)} playlists ready` },
-      { label: 'Favorites & ratings', value: fmtNum(preview?.annotationsCount), sub: 'Hearts, stars, and play counts' },
-      { label: 'Play history', value: fmtNum(preview?.playEventsCount), sub: `${fmtNum(preview?.radiosCount)} radio stations` },
+        ? { label: "尚未存入磁盘", value: '0', sub: "在 Octo 音乐文件夹中验证" }
+        : { label: "尚未存入磁盘", value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? "可通过 YouTube 立即播放" : "每条已拥有的曲目" },
+      { label: "近似匹配", value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? "标记为快速审查" : "零歧义曲目" },
+      { label: 'Playlists', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
+      { label: "收藏和评分", value: fmtNum(preview?.annotationsCount), sub: "红心、星级和播放都很重要" },
+      { label: "播放历史", value: fmtNum(preview?.playEventsCount), sub: `${fmtNum(preview?.radiosCount)} 电台` },
     ];
   }
 
@@ -2074,19 +2074,19 @@
     const r = report || {};
     const totalPl = Number(r.playlistsImported || 0) + Number(r.playlistsMerged || 0) + Number(r.smartPlaylistsImported || 0);
     return [
-      { label: 'Owned matched', value: fmtNum(r.ownedMatched), sub: 'Bound straight to local files' },
-      { label: 'Streaming now', value: fmtNum(r.streamingHybridTracks), sub: 'Playable today with zero holes' },
-      { label: 'Queued to acquire', value: fmtNum(r.queuedToAcquire), sub: 'Upgrades to local FLAC in place' },
-      { label: 'Playlists', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} created · ${fmtNum(r.playlistsMerged)} merged` },
-      { label: 'Favorites & ratings', value: fmtNum(Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0)), sub: `${fmtNum(r.pendingFavoritesSaved)} durable pending hearts` },
-      { label: 'History & radios', value: fmtNum(Number(r.playEventsImported || 0) + Number(r.radiosImported || 0)), sub: `${fmtNum(r.playEventsImported)} listens · ${fmtNum(r.radiosImported)} radios` },
+      { label: "拥有匹配的", value: fmtNum(r.ownedMatched), sub: "直接绑定到本地文件" },
+      { label: "正在播放", value: fmtNum(r.streamingHybridTracks), sub: "今天即可播放，没有空缺" },
+      { label: "排队等待获取", value: fmtNum(r.queuedToAcquire), sub: "就地升级到本地 FLAC" },
+      { label: 'Playlists', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} 已创建 · ${fmtNum(r.playlistsMerged)} 已合并` },
+      { label: "收藏和评分", value: fmtNum(Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0)), sub: `${fmtNum(r.pendingFavoritesSaved)} 持久待处理的心` },
+      { label: "历史与电台", value: fmtNum(Number(r.playEventsImported || 0) + Number(r.radiosImported || 0)), sub: `${fmtNum(r.playEventsImported)} 收听 · ${fmtNum(r.radiosImported)} 电台` },
     ];
   }
 
   function alsoCameAcross(report) {
     const parts = [
       [report?.bookmarksImported, 'bookmark', 'bookmarks'],
-      [report?.playQueuesImported, 'play queue', 'play queues'],
+      [report?.playQueuesImported, "播放队列", "播放队列"],
     ]
       .filter(([count]) => Number(count || 0) > 0)
       .map(([count, one, many]) => countOf(count, one, many));
@@ -2096,8 +2096,8 @@
     ]
       .filter(([count]) => Number(count || 0) > 0)
       .map(([count, one, many]) => countOf(count, one, many));
-    if (dated.length) parts.push(`the dates you added ${joinNames(dated)}`);
-    return parts.length ? `Also came across: ${joinNames(parts)}.` : '';
+    if (dated.length) parts.push(`你添加的日期 ${joinNames(dated)}`);
+    return parts.length ? `还遇到了：${joinNames(parts)}。` : '';
   }
 
   function mountUniversalHub({
@@ -2219,7 +2219,7 @@
       syncHybridStripVisibility();
       const ownedPct = Math.round((owned / total) * 100);
       if (hybridMetaEl) {
-        hybridMetaEl.textContent = `${fmtNum(owned)} of ${fmtNum(total)} streaming tracks upgraded to local files · ${fmtNum(streaming)} still streaming`;
+        hybridMetaEl.textContent = `${fmtNum(total)} 串流的 ${fmtNum(owned)} 已升级为本地文件 · ${fmtNum(streaming)} 仍在串流`;
       }
       if (hybridOwnedBar) hybridOwnedBar.style.width = `${ownedPct}%`;
       if (hybridStreamBar) hybridStreamBar.style.width = `${100 - ownedPct}%`;
@@ -2228,9 +2228,9 @@
     function renderSourcePicker() {
       if (!groupsEl) return;
       const groups = [
-        { key: 'servers', title: 'Self-hosted music servers' },
-        { key: 'streaming', title: 'Streaming platforms' },
-        { key: 'history', title: 'Listening history & playlist files' },
+        { key: 'servers', title: "自托管音乐服务器" },
+        { key: 'streaming', title: "流媒体平台" },
+        { key: 'history', title: "收听历史记录和播放列表文件" },
       ];
       groupsEl.innerHTML = groups.map((g) => {
         const groupSources = hState.sources.filter((s) => s.group === g.key);
@@ -2290,123 +2290,123 @@
       const guideSteps = SOURCE_GUIDES[s.kind] || [];
 
       step2El.innerHTML = `
-        <div class="mig-review-head">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="mig-source-logo"><svg aria-hidden="true"><use href="#${esc(s.iconId)}"/></svg></span>
-            <div>
-              <div style="font-size:15px;font-weight:650;color:var(--ink)">Move from ${esc(s.name)}</div>
-              <div style="font-size:12px;color:var(--ink-2)">Read-only on ${esc(s.name)} · automatic safety snapshot before saving</div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="umig-back-1">All sources</button>
-        </div>
+<div class="mig-review-head">
+<div style="display:flex;align-items:center;gap:12px">
+ <span class="mig-source-logo"><svg aria-hidden="true"><use href="#${esc(s.iconId)}"/></svg></span>
+<div>
+<div style="font-size:15px;font-weight:650;color:var(--ink)">移自${esc(s.name)}</div>
+ <div style="font-size:12px;color:var(--ink-2)">${esc(s.name)}只读 · 保存前自动安全快照</div>
+ </div>
+ </div>
+<button type="button" class="btn btn-ghost btn-sm" id="umig-back-1">所有来源</button>
+</div>
 
-        <div class="mig-connect-grid">
-          <div class="mig-connect-main">
-            ${hasDual ? `
-              <div class="mig-mode-seg" role="tablist">
-                <button type="button" class="mig-mode-btn${hState.inputMode === 'api' ? ' is-active' : ''}" data-umig-mode="api">Connect to server</button>
-                <button type="button" class="mig-mode-btn${hState.inputMode === 'db' ? ' is-active' : ''}" data-umig-mode="db">Read database file</button>
-              </div>` : ''}
+ <div class="mig-connect-grid">
+<div class="mig-connect-main">
+${hasDual ? `
+ <div class="mig-mode-seg" role="tablist">
+ <button type="button" class="mig-mode-btn${hState.inputMode === 'api' ? ' is-active' : ''}" data-umig-mode="api">连接服务器</button>
+ <button type="button" class="mig-mode-btn${hState.inputMode === 'db' ? ' is-active' : ''}" data-umig-mode="db">读取数据库文件</button>
+</div>` : ''}
 
-            ${showDb ? `
-              ${detected.length ? `
+ ${showDb ? `
+ ${detected.length ? `
                 <div class="mig-detected-chips">
-                  ${detected.map((d) => `<button type="button" class="mig-detected-chip" data-fill-db="${esc(d.path)}">Detected: ${esc(d.label)} (Use)</button>`).join('')}
+                  ${detected.map((d) => `<button type="button" class="mig-detected-chip" data-fill-db="${esc(d.path)}">检测到：${esc(d.label)}（使用）</button>`).join('')}
                 </div>` : ''}
-              <div class="mig-field">
-                <label class="mig-label" for="umig-db-path">Path to ${esc(s.name)} database</label>
-                <input class="set-input" id="umig-db-path" type="text" autocomplete="off" spellcheck="false" placeholder="${s.kind === 'plex' ? '/plex/Plug-in Support/Databases/com.plexapp.plugins.library.db' : '/jellyfin/data/jellyfin.db'}" />
-              </div>` : ''}
+ <div class="mig-field">
+ <label class="mig-label" for="umig-db-path">${esc(s.name)}数据库路径</label>
+ <input class="set-input" id="umig-db-path" type="text" autocomplete="off" spellcheck="false" placeholder="${s.kind === 'plex' ? "/plex/插件支持/Databases/com.plexapp.plugins.library.db" : '/jellyfin/data/jellyfin.db'}" />
+</div>` : ''}
 
-            ${showApi ? `
-              ${s.kind !== 'listen-brainz' ? `
-                <div class="mig-field">
-                  <label class="mig-label" for="umig-server-url">Server URL</label>
-                  <input class="set-input" id="umig-server-url" type="text" autocomplete="off" placeholder="${s.kind === 'plex' ? 'http://192.168.1.10:32400' : 'http://192.168.1.10:8096'}" />
-                </div>` : ''}
-              ${s.kind === 'plex' || s.kind === 'jellyfin' || s.kind === 'emby' ? `
-                <div class="mig-field">
-                  <label class="mig-label" for="umig-api-token">${s.kind === 'plex' ? 'X-Plex-Token' : 'API Key'}</label>
-                  <div class="mig-secret-wrap">
-                    <input class="set-input" id="umig-api-token" type="password" autocomplete="off" placeholder="Paste your token or API key" />
-                    <button type="button" class="mig-secret-toggle" data-target="umig-api-token" aria-pressed="false">Show</button>
-                  </div>
-                </div>` : ''}
-              ${s.kind === 'open-subsonic' || s.kind === 'listen-brainz' ? `
-                <div class="mig-field-grid">
-                  <div class="mig-field">
-                    <label class="mig-label" for="umig-username">Username</label>
-                    <input class="set-input" id="umig-username" type="text" autocomplete="off" placeholder="Your ${esc(s.name)} username" />
-                  </div>
-                  ${s.kind === 'open-subsonic' ? `
-                    <div class="mig-field">
-                      <label class="mig-label" for="umig-password">Password</label>
-                      <div class="mig-secret-wrap">
-                        <input class="set-input" id="umig-password" type="password" autocomplete="off" placeholder="Password" />
-                        <button type="button" class="mig-secret-toggle" data-target="umig-password" aria-pressed="false">Show</button>
-                      </div>
-                    </div>` : ''}
-                </div>` : ''}
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                <button type="button" class="btn btn-ghost btn-sm" id="umig-test-conn">Test connection</button>
-                <div id="umig-probe-result" hidden></div>
-              </div>` : ''}
+${showApi ? `
+ ${s.kind !== 'listen-brainz' ? `
+ <div class="mig-field">
+ <label class="mig-label" for="umig-server-url">服务器 URL</label>
+ <input class="set-input" id="umig-server-url" type="text" autocomplete="off" placeholder="${s.kind === 'plex' ? 'http://192.168.1.10:32400' : 'http://192.168.1.10:8096'}" />
+</div>` : ''}
+ ${s.kind === 'plex' || s.kind === 'jellyfin' || s.kind === 'emby' ? `
+<div class="mig-field">
+<label class="mig-label" for="umig-api-token">${s.kind === 'plex' ? 'X-Plex-Token' : "API密钥"}</label>
+<div class="mig-secret-wrap">
+ <input class="set-input" id="umig-api-token" type="password" autocomplete="off" placeholder="粘贴令牌或 API 密钥" />
+ <button type="button" class="mig-secret-toggle" data-target="umig-api-token" aria-pressed="false">演出</button>
+</div>
+</div>` : ''}
+ ${s.kind === 'open-subsonic' || s.kind === 'listen-brainz' ? `
+ <div class="mig-field-grid">
+ <div class="mig-field">
+ <label class="mig-label" for="umig-username">用户名</label>
+ <input class="set-input" id="umig-username" type="text" autocomplete="off" placeholder="你的 ${esc(s.name)} 用户名" />
+</div>
+${s.kind === 'open-subsonic' ? `
+ <div class="mig-field">
+ <label class="mig-label" for="umig-password">密码</label>
+ <div class="mig-secret-wrap">
+<input class="set-input" id="umig-password" type="password" autocomplete="off" placeholder="密码" />
+ <button type="button" class="mig-secret-toggle" data-target="umig-password" aria-pressed="false">演出</button>
+</div>
+</div>` : ''}
+</div>` : ''}
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<button type="button" class="btn btn-ghost btn-sm" id="umig-test-conn">测试连接</button>
+<div id="umig-probe-result" hidden></div>
+</div>` : ''}
 
-            ${showUrl ? `
-              <div class="mig-field">
-                <label class="mig-label" for="umig-playlist-url">Paste a public or unlisted playlist link</label>
-                <input class="set-input" id="umig-playlist-url" type="text" autocomplete="off" placeholder="${s.kind === 'youtube-music' ? 'Paste YouTube or YouTube Music playlist URL (?list=...)' : 'Paste public Spotify playlist link'}" />
-              </div>` : ''}
+ ${showUrl ? `
+ <div class="mig-field">
+ <label class="mig-label" for="umig-playlist-url">粘贴公开或不公开的播放列表链接</label>
+ <input class="set-input" id="umig-playlist-url" type="text" autocomplete="off" placeholder="${s.kind === 'youtube-music' ? 'Paste YouTube or YouTube Music playlist URL (?list=...)' : "粘贴公开 Spotify 播放列表链接"}" />
+ </div>` : ''}
 
-            ${showFile ? `
-              <label class="mig-dropzone" id="umig-dropzone">
-                <input type="file" id="umig-file-input" multiple hidden accept=".zip,.xml,.plist,.json,.jsonl,.csv,.m3u,.m3u8,.pls,.xspf,.txt" />
-                <span class="mig-dropzone-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </span>
-                <div class="mig-dropzone-title">Drop exported files here or click to browse</div>
-                <div class="mig-dropzone-sub">Supports ZIP, Library.xml, TuneMyMusic / Soundiiz CSV, JSON, M3U8, PLS, XSPF, and TXT (up to 64 MB)</div>
-              </label>
-              <div class="mig-file-chips" id="umig-file-chips"></div>` : ''}
+${showFile ? `
+ <label class="mig-dropzone" id="umig-dropzone">
+ <input type="file" id="umig-file-input" multiple hidden accept=".zip,.xml,.plist,.json,.jsonl,.csv,.m3u,.m3u8,.pls,.xspf,.txt" />
+ <span class="mig-dropzone-icon" aria-hidden="true">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+</span>
+<div class="mig-dropzone-title">将导出的文件拖放到此处或单击浏览</div>
+<div class="mig-dropzone-sub">支持ZIP、Library.xml、TuneMyMusic/SoundiizCSV、JSON、M3U8、PLS、XSPF和TXT（最多64个） MB)</div>
+</label>
+<div class="mig-file-chips" id="umig-file-chips"></div>` : ''}
 
-            ${s.kind === 'plex' ? `
-              <div class="mig-switch-row">
-                <div class="mig-switch-text">
-                  <div class="mig-switch-title">Treat 4.5-5 star Plex ratings as Loved favorites</div>
-                  <div class="mig-switch-desc">Maps Plexamp top ratings straight to Octo hearts alongside 5-star ratings.</div>
-                </div>
-                <label class="switch"><input type="checkbox" id="umig-plex-love" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-              </div>` : ''}
+ ${s.kind === 'plex' ? `
+ <div class="mig-switch-row">
+ <div class="mig-switch-text">
+ <div class="mig-switch-title">将 4.5-5 星 Plex 评分视为最爱</div>
+ <div class="mig-switch-desc">将 Plexamp 最高评级直接映射到 Octo 心以及 5 星级评级。</div>
+ </div>
+ <label class="switch"><input type="checkbox" id="umig-plex-love" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>` : ''}
 
-            ${hState.users.length > 1 ? `
-              <div class="mig-field">
-                <label class="mig-label" for="umig-step2-target-user">Import into Octo account</label>
-                <select class="set-input" id="umig-step2-target-user">
-                  ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
-                </select>
-              </div>` : ''}
-          </div>
+${hState.users.length > 1 ? `
+ <div class="mig-field">
+ <label class="mig-label" for="umig-step2-target-user">导入Octo账户</label>
+<select class="set-input" id="umig-step2-target-user">
+ ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
+</select>
+</div>` : ''}
+</div>
 
-          <aside class="mig-guide-card">
-            <h4>Where do I get this?</h4>
-            <ol class="mig-guide-list">
-              ${guideSteps.map((line) => `<li>${esc(line)}</li>`).join('')}
-            </ol>
-            ${s.tunemymusicUrl ? `
-              <div style="padding-top:6px;border-top:1px solid var(--hairline)">
-                <a class="btn btn-ghost btn-sm" href="${esc(s.tunemymusicUrl)}" target="_blank" rel="noopener">Export ${esc(s.name)} via TuneMyMusic</a>
-              </div>` : ''}
-          </aside>
-        </div>
+ <aside class="mig-guide-card">
+<h4>哪里可以买到？</h4>
+<ol class="mig-guide-list">
+${guideSteps.map((line) => `<li>${esc(line)}</li>`).join('')}
+ </ol>
+${s.tunemymusicUrl ? `
+ <div style="padding-top:6px;border-top:1px solid var(--hairline)">
+ <a class="btn btn-ghost btn-sm" href="${esc(s.tunemymusicUrl)}" target="_blank" rel="noopener">通过TuneMyMusic</a>
+ </div>导出${esc(s.name)}` : ''}
+</aside>
+ </div>
 
-        <div class="mig-actions">
-          <span class="mig-status-note" id="umig-step2-status" aria-live="polite"></span>
-          <div class="mig-actions-group">
-            <button type="button" class="btn btn-ghost" id="umig-cancel-2">Back</button>
-            <button type="button" class="btn btn-primary" id="umig-scan-btn">Scan &amp; preview</button>
-          </div>
-        </div>`;
+<div class="mig-actions">
+<span class="mig-status-note" id="umig-step2-status" aria-live="polite"></span>
+ <div class="mig-actions-group">
+<button type="button" class="btn btn-ghost" id="umig-cancel-2">返回</button>
+<button type="button" class="btn btn-primary" id="umig-scan-btn">扫描&amp;预览</button>
+ </div>
+</div>`;
 
       renderFileChips();
     }
@@ -2415,7 +2415,7 @@
       const box = doc.getElementById('umig-file-chips');
       if (!box) return;
       box.innerHTML = hState.uploadedFiles
-        .map((f, i) => `<span class="mig-file-chip"><span class="mig-file-dot" aria-hidden="true"></span><span>${esc(f.name)} (${esc(fmtBytes(f.size))})</span><button type="button" data-rm-file="${i}" aria-label="Remove file">&times;</button></span>`)
+        .map((f, i) => `<span class="mig-file-chip"><span class="mig-file-dot" aria-hidden="true"></span><span>${esc(f.name)} (${esc(fmtBytes(f.size))})</span><button type="button" data-rm-file="${i}" aria-label="移除文件">&times;</button></span>`)
         .join('');
     }
 
@@ -2431,7 +2431,7 @@
       let totalSize = hState.uploadedFiles.reduce((acc, f) => acc + Number(f.size || 0), 0);
       for (const file of arr) {
         if (totalSize + Number(file.size || 0) > MAX_CLIENT_UPLOAD_BYTES) {
-          setHubError(`'${file.name}' pushes the upload past the 64 MB safety limit. Split into smaller exports.`);
+          setHubError(`“${file.name}”使上传超过 64 MB 安全限制。分成较小的出口。`);
           continue;
         }
         try {
@@ -2443,7 +2443,7 @@
             contentBase64: arrayBufferToBase64(buf),
           });
         } catch (_) {
-          toast(`Could not read ${file.name}.`);
+          toast(`无法读取 ${file.name}。`);
         }
       }
       renderFileChips();
@@ -2455,7 +2455,7 @@
     }
 
     function peopleSourceName() {
-      return String(hState.selectedSource?.name || 'the old server').split(' / ')[0];
+      return String(hState.selectedSource?.name || "旧服务器").split(' / ')[0];
     }
 
     function octoAccounts() {
@@ -2476,7 +2476,7 @@
       for (const row of rows) row.hidden = !playlistComesOver(row.dataset.umigPlOwner);
       const coming = rows.filter((row) => !row.hidden).length;
       const title = doc.getElementById('umig-pl-title');
-      if (title) title.textContent = `Playlists to import (${coming})`;
+      if (title) title.textContent = `要导入的播放列表 (${coming})`;
       const group = doc.getElementById('umig-pl-group');
       if (group) group.hidden = coming === 0;
       showPeopleNote();
@@ -2541,7 +2541,7 @@
         mfStatus === 'verified';
       hState.lastMusicFilesStatus = mfStatus;
       if (filesJustVerified) {
-        toast('Music files verified in place. Ready to import.', 'ok');
+        toast("音乐文件已到位验证。准备导入。", 'ok');
       }
 
       const musicFilesHtml = renderMusicFilesPreflightMarkup(p.musicFiles, {
@@ -2556,74 +2556,74 @@
 
       const onboardingHtml = isPreScanVerified
         ? `
-            <div class="mig-reassurance is-verified-prescan">
-              <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-              <span id="umig-reassure-text">Your music files are verified on disk and will bind automatically as soon as Octo finishes its first scan after restart.</span>
-            </div>`
+ <div class="mig-reassurance is-verified-prescan">
+ <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+ <span id="umig-reassure-text">你的音乐文件已在磁盘上验证，并且在 Octo 完成第一次扫描后将自动绑定重新启动。</span>
+</div>`
         : !hasNotOwned
           ? ''
           : p.onboardingMode === 'streaming_zero_local'
           ? `
-            <div class="mig-group">
-              <div class="mig-group-title">Zero-Wait Onboarding (0 local files needed)</div>
-              <div class="mig-onboard-grid">
-                <button type="button" class="mig-onboard-card${!hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="stream">
-                  <span class="mig-onboard-radio" aria-hidden="true"></span>
-                  <div class="mig-onboard-head">
-                    <div class="mig-onboard-title">Stream Immediately</div>
-                    <span class="mig-onboard-tag">Instant · 0 disk</span>
-                  </div>
-                  <div class="mig-onboard-desc">Every playlist and Liked Song plays right away via Octo's YouTube streaming layer. Nothing downloads until you heart a track.</div>
-                </button>
-                <button type="button" class="mig-onboard-card${hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="hybrid-acquire">
-                  <span class="mig-onboard-radio" aria-hidden="true"></span>
-                  <div class="mig-onboard-head">
-                    <div class="mig-onboard-title">Stream Now + Gradually Build My Owned Library</div>
-                    <span class="mig-onboard-tag">Recommended</span>
-                  </div>
-                  <div class="mig-onboard-desc" id="umig-onboard-acquire-desc">Play everything today via YouTube while Octo gently acquires all ${fmtNum(notOwnedCount)} tracks (~${estHours}h at ${p.tricklePerHour}/hr) and upgrades each entry to local FLAC in place.</div>
-                </button>
-              </div>
-            </div>`
+ <div class="mig-group">
+ <div class="mig-group-title">零等待入职（需要 0 个本地文件）</div>
+ <div class="mig-onboard-grid">
+ <button type="button" class="mig-onboard-card${!hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="stream">
+<span class="mig-onboard-radio" aria-hidden="true"></span>
+<div class="mig-onboard-head">
+<div class="mig-onboard-title">流立即</div>
+<span class="mig-onboard-tag">即时·0盘</span>
+</div>
+<div class="mig-onboard-desc">每个播放列表和喜欢的歌曲立即播放Octo的YouTube流层。在你喜欢曲目之前，不会下载任何内容。</div>
+ </button>
+ <button type="button" class="mig-onboard-card${hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="hybrid-acquire">
+ <span class="mig-onboard-radio" aria-hidden="true"></span>
+ <div class="mig-onboard-head">
+<div class="mig-onboard-title">立即直播+逐步建立自己的曲库</div>
+<span class="mig-onboard-tag">推荐</span>
+ </div>
+<div class="mig-onboard-desc" id="umig-onboard-acquire-desc">通过YouTube播放今天的所有内容，而Octo轻轻地获取所有${fmtNum(notOwnedCount)}曲目（〜${estHours}小时在${p.tricklePerHour}/小时）并将每个条目升级到本地FLAC地点.</div>
+</button>
+</div>
+</div>`
           : `
-            <div class="mig-reassurance">
-              <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-              <span id="umig-reassure-text">All ${fmtNum(ms.matchedTotal)} local songs bind straight to your owned files. The remaining ${fmtNum(notOwnedCount)} tracks stay playable via YouTube so your playlists have zero empty holes.</span>
-            </div>
-            <div class="mig-switch-row">
-              <div class="mig-switch-text">
-                <div class="mig-switch-title" id="umig-acquire-title">Curate &amp; acquire the missing diff (${fmtNum(notOwnedCount)} tracks)</div>
-                <div class="mig-switch-desc">Queues only missing tracks via your Soulseek / Lidarr pipeline (~${estHours}h at ${p.tricklePerHour}/hr) and upgrades each playlist entry to local FLAC automatically as files land.</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="umig-acquire-toggle"${hState.acquireMissing ? ' checked' : ''} /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-            </div>
-            <div class="mig-switch-row">
-              <div class="mig-switch-text">
-                <div class="mig-switch-title">Keep missing tracks streamable via YouTube until downloaded</div>
-                <div class="mig-switch-desc">Keeps every imported playlist 100% playable immediately with zero dead gaps.</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="umig-hybrid-toggle" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-            </div>`;
+ <div class="mig-reassurance">
+ <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
+ <span id="umig-reassure-text">所有${fmtNum(ms.matchedTotal)}本地歌曲直接绑定到你拥有的文件。剩余的 ${fmtNum(notOwnedCount)} 曲目仍可通过 YouTube 播放，因此你的播放列表的空洞为零。</span>
+ </div>
+ <div class="mig-switch-row">
+ <div class="mig-switch-text">
+ <div class="mig-switch-title" id="umig-acquire-title">策展人 &amp; 获取缺失的差异（${fmtNum(notOwnedCount)} 首曲目）</div>
+ <div class="mig-switch-desc"> 通过 Soulseek / Lidarr 管道仅将缺失的曲目加入队列（~${estHours}小时，${p.tricklePerHour}/小时）并在文件下载完成时自动将每个播放列表条目升级为本地 FLAC。</div>
+</div>
+ <label class="switch"><input type="checkbox" id="umig-acquire-toggle"${hState.acquireMissing ? ' checked' : ''} /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>
+ <div class="mig-switch-row">
+ <div class="mig-switch-text">
+ <div class="mig-switch-title">通过 YouTube 保持丢失的曲目可流式传输，直至下载</div>
+ <div class="mig-switch-desc">保留每个导入的播放列表100%立即播放，零死角。</div>
+</div>
+ <label class="switch"><input type="checkbox" id="umig-hybrid-toggle" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>`;
 
       const ambigReviewHtml = ambigSamples.length
         ? `
-          <details class="mig-review-disclosure">
-            <summary>Review ${fmtNum(ambigSamples.length)} close matches (optional)</summary>
-            <div class="mig-ambig-list">
-              ${ambigSamples.map((row) => `
-                <div class="mig-ambig-row">
-                  <div class="mig-ambig-src">
-                    <div class="mig-ambig-title">${esc(row.importedTitle)}</div>
-                    <div class="mig-ambig-artist">${esc(row.importedArtist)}</div>
-                  </div>
-                  <select class="set-input mig-ambig-select" data-umig-override="${esc(row.trackIdx)}">
-                    <option value="">Leave unmatched (stream via YouTube)</option>
-                    ${(row.candidates || []).map((c) => `
+ <details class="mig-review-disclosure">
+ <summary>查看 ${fmtNum(ambigSamples.length)} 近似匹配（可选）</summary>
+ <div class="mig-ambig-list">
+ ${ambigSamples.map((row) => `
+ <div class="mig-ambig-row">
+ <div class="mig-ambig-src">
+ <div class="mig-ambig-title">${esc(row.importedTitle)}</div>
+ <div class="mig-ambig-artist">${esc(row.importedArtist)}</div>
+ </div>
+ <select class="set-input mig-ambig-select" data-umig-override="${esc(row.trackIdx)}">
+<option value="">保持不匹配（通过流YouTube)</option>
+${(row.candidates || []).map((c) => `
                       <option value="${esc(c.songId)}">${esc(c.artist)} - ${esc(c.title)} (${esc((c.suffix || '').toUpperCase())}, ${Math.round((c.score || 0) * 100)}%)</option>`).join('')}
-                  </select>
-                </div>`).join('')}
-            </div>
-          </details>`
+</select>
+</div>`).join('')}
+</div>
+</details>`
         : '';
 
       const people = peopleToPlace();
@@ -2647,28 +2647,28 @@
 
       const switchModeHtml = !hState.ownServerMode && s.isServer
         ? `
-          <div class="mig-switch-row">
-            <div class="mig-switch-text">
-              <div class="mig-switch-title">Switch Octo to its own music server after the import</div>
-              <div class="mig-switch-desc">${esc(SWITCH_ROW_DESC)}</div>
-            </div>
-            <label class="switch"><input type="checkbox" id="umig-switch-octo" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-          </div>`
+ <div class="mig-switch-row">
+ <div class="mig-switch-text">
+ <div class="mig-switch-title">导入后将Octo切换到自己的音乐服务器</div>
+ <div class="mig-switch-desc">${esc(SWITCH_ROW_DESC)}</div>
+</div>
+ <label class="switch"><input type="checkbox" id="umig-switch-octo" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>`
         : '';
 
       const matchedCount = Number(ms.matchedTotal || 0);
       const matchedBadgeHtml = isPreScanVerified
-        ? `<span class="mig-badge ok" id="umig-matched-badge">Files verified on disk · ${fmtNum(ms.total)} tracks</span>`
+        ? `<span class="mig-badge ok" id="umig-matched-badge">磁盘上验证的文件·${fmtNum(ms.total)}磁道</span>`
         : p.onboardingMode === 'streaming_zero_local' && matchedCount === 0
-          ? `<span class="mig-badge" id="umig-matched-badge">Zero-Wait ready · ${fmtNum(ms.total)} tracks</span>`
-          : `<span class="mig-badge${matchedCount > 0 ? ' ok' : ''}" id="umig-matched-badge">Matched ${fmtNum(matchedCount)} / ${fmtNum(ms.total)} in ${fmtNum(ms.elapsedMs)} ms</span>`;
+          ? `<span class="mig-badge" id="umig-matched-badge">零等待就绪·${fmtNum(ms.total)}曲目</span>`
+          : `<span class="mig-badge${matchedCount > 0 ? ' ok' : ''}" id="umig-matched-badge">在${fmtNum(ms.elapsedMs)}毫秒</span>内匹配了${fmtNum(matchedCount)} / ${fmtNum(ms.total)}`;
 
       const filesHeaderBadgeHtml = isPreScanVerified
-        ? '<span class="mig-badge">Binds on first scan</span>'
+        ? "<span class=\"mig-badge\">首次扫描时绑定</span>"
         : mfStatus === 'verified'
-          ? '<span class="mig-badge ok">Files verified</span>'
+          ? "<span class=\"mig-badge ok\">文件已验证</span>"
           : p.musicFiles?.doNotDeleteSourceWarning
-            ? '<span class="mig-badge warn">Music folder check</span>'
+            ? "<span class=\"mig-badge warn\">音乐文件夹检查</span>"
             : '';
 
       const { walWarnings, otherWarnings } = classifyMigrationWarnings(p.warnings);
@@ -2676,22 +2676,22 @@
       const walResolved = hState.hadWalWarning && !hasWal;
       hState.hadWalWarning = hasWal;
       if (walResolved) {
-        toast(`${s.name} is paused and flushed. Ready for a clean import.`, 'ok');
+        toast(`${s.name} 暂停并刷新。准备干净导入。`, 'ok');
       }
       const isCalmWalOnly = hasWal && otherWarnings.length === 0;
       const serviceSlug = SERVICE_SLUGS[s.kind] || s.kind;
       const walHelpHtml = hasWal
         ? `
-          <p class="mig-wal-note">Your live database is safe. Octo already read a private copy including its active <code>-wal</code> journal and never modifies ${esc(s.name)}'s folder. Pausing ${esc(s.name)} first is optional and only flushes plays or stars from the last minute. If nobody is listening right now, you can import safely as-is.</p>
-          ${renderPauseServerHelpMarkup(s.name, serviceSlug)}`
+ <p class="mig-wal-note">你的实时数据库是安全的。 Octo 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 ${esc(s.name)} 的文件夹。首先暂停 ${esc(s.name)} 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
+ ${renderPauseServerHelpMarkup(s.name, serviceSlug)}`
         : '';
       const warningsHtml = hasWal || otherWarnings.length
         ? `
           <div class="mig-warn-box${isCalmWalOnly ? ' is-calm' : ''}">
             <div class="mig-warn-head">
               <svg class="icon" aria-hidden="true"><use href="#${isCalmWalOnly ? 'i-info-fill' : 'i-warning'}"/></svg>
-              <span>${isCalmWalOnly ? `${esc(s.name)} is still running (safe to continue)` : 'Notes before importing'}</span>
-              ${hasWal ? '<button type="button" class="btn btn-ghost btn-sm mig-warn-head-action" id="umig-wal-reinspect-btn">Re-inspect now</button>' : ''}
+              <span>${isCalmWalOnly ? `${esc(s.name)} 仍在运行（可以安全继续）` : "导入前注意事项"}</span>
+              ${hasWal ? "<button type=\"button\" class=\"btn btn-ghost btn-sm mig-warn-head-action\" id=\"umig-wal-reinspect-btn\">立即重新检查</button>" : ''}
             </div>
             ${otherWarnings.length ? `<ul class="mig-bullet-list">${otherWarnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
             ${walHelpHtml}
@@ -2699,136 +2699,136 @@
         : '';
 
       step3El.innerHTML = `
-        <div class="mig-review-head">
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="mig-source-logo"><svg aria-hidden="true"><use href="#${esc(s.iconId)}"/></svg></span>
-            <div>
-              <div style="font-size:15px;font-weight:650;color:var(--ink)">${esc(p.sourceLabel)}</div>
-              <div class="mig-review-badges" style="margin-top:4px">
-                ${matchedBadgeHtml}
-                ${!isPreScanVerified && notOwnedCount > 0 ? `<span class="mig-badge" id="umig-not-owned-badge">${fmtNum(notOwnedCount)} streaming / missing</span>` : ''}
-                ${filesHeaderBadgeHtml}
-                ${walResolved ? '<span class="mig-badge ok">Flushed and ready</span>' : ''}
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="umig-change-input">Change input</button>
-        </div>
+<div class="mig-review-head">
+<div style="display:flex;align-items:center;gap:12px">
+ <span class="mig-source-logo"><svg aria-hidden="true"><use href="#${esc(s.iconId)}"/></svg></span>
+<div>
+ <div style="font-size:15px;font-weight:650;color:var(--ink)">${esc(p.sourceLabel)}</div>
+<div class="mig-review-badges" style="margin-top:4px">
+${matchedBadgeHtml}
+${!isPreScanVerified && notOwnedCount > 0 ? `<span class="mig-badge" id="umig-not-owned-badge">${fmtNum(notOwnedCount)} 正在播放/缺失</span>` : ''}
+ ${filesHeaderBadgeHtml}
+${walResolved ? "<span class=\"mig-badge ok\">冲水并准备好</span>" : ''}
+</div>
+</div>
+ </div>
+<button type="button" class="btn btn-ghost btn-sm" id="umig-change-input">更改输入</button>
+</div>
 
-        <div class="mig-hybrid-bar-card">
-          ${isPreScanVerified ? `
-            <div class="mig-hybrid-head">
-              <span class="mig-hybrid-title">Music library ready for first scan</span>
-              <span class="mig-hybrid-meta">Files verified on disk · binds automatically after restart</span>
-            </div>
-            <div class="mig-seg-bar">
-              <div class="mig-seg-good" style="width:100%"></div>
-            </div>` : `
-            <div class="mig-hybrid-head">
-              <span class="mig-hybrid-title">Library match accuracy</span>
-              <span class="mig-hybrid-meta">${matchedPct}% owned · ${ambigPct}% close · ${unmPct}% not on disk</span>
-            </div>
-            <div class="mig-seg-bar">
-              <div class="mig-seg-good" style="width:${matchedPct}%"></div>
-              <div class="mig-seg-warn" style="width:${ambigPct}%"></div>
-              <div class="mig-seg-accent" style="width:${unmPct}%"></div>
-            </div>`}
-        </div>
+ <div class="mig-hybrid-bar-card">
+${isPreScanVerified ? `
+ <div class="mig-hybrid-head">
+ <span class="mig-hybrid-title">曲库准备好首次扫描</span>
+<span class="mig-hybrid-meta">磁盘上验证的文件 · 之后自动绑定重启</span>
+</div>
+<div class="mig-seg-bar">
+<div class="mig-seg-good" style="width:100%"></div>
+</div>` : `
+ <div class="mig-hybrid-head">
+ <span class="mig-hybrid-title">库匹配准确率</span>
+ <span class="mig-hybrid-meta">${matchedPct}% 已拥有 · ${ambigPct}% 已关闭 · ${unmPct}% 未开启磁盘</span>
+</div>
+<div class="mig-seg-bar">
+<div class="mig-seg-good" style="width:${matchedPct}%"></div>
+ <div class="mig-seg-warn" style="width:${ambigPct}%"></div>
+<div class="mig-seg-accent" style="width:${unmPct}%"></div>
+</div>`}
+</div>
 
-        ${musicFilesHtml}
-        ${onboardingHtml}
-        ${ambigReviewHtml}
+${musicFilesHtml}
+ ${onboardingHtml}
+${ambigReviewHtml}
 
-        <div class="mig-kpi-grid">${renderKpiTiles(summarizeUniversalPreviewKpis(p, { preScanVerified: isPreScanVerified }))}</div>
+ <div class="mig-kpi-grid">${renderKpiTiles(summarizeUniversalPreviewKpis(p, { preScanVerified: isPreScanVerified }))}</div>
 
-        ${warningsHtml}
+${warningsHtml}
 
-        ${peopleHtml}
+ ${peopleHtml}
 
-        ${(p.playlists || []).length ? `
-          <div class="mig-group" id="umig-pl-group"${p.playlists.some((pl) => playlistComesOver(pl.owner)) ? '' : ' hidden'}>
-            <div class="mig-group-title" id="umig-pl-title">Playlists to import (${p.playlists.filter((pl) => playlistComesOver(pl.owner)).length})</div>
-            <div class="mig-pl-list">
-              ${p.playlists.map((pl) => `
+${(p.playlists || []).length ? `
+ <div class="mig-group" id="umig-pl-group"${p.playlists.some((pl) => playlistComesOver(pl.owner)) ? '' : ' hidden'}>
+ <div class="mig-group-title" id="umig-pl-title">要导入的播放列表 (${p.playlists.filter((pl) => playlistComesOver(pl.owner)).length})</div>
+ <div class="mig-pl-list">
+ ${p.playlists.map((pl) => `
                 <label class="mig-pl-row" data-umig-pl-owner="${esc(pl.owner || '')}"${playlistComesOver(pl.owner) ? '' : ' hidden'}>
                   <span class="mig-pl-left">
                     <input type="checkbox" data-umig-pl="${esc(pl.id)}" checked />
                     <span class="mig-pl-name">${esc(pl.name)}${pl.owner ? ` <span class="mig-pl-owner">(${esc(pl.owner)})</span>` : ''}</span>
                   </span>
-                  <span class="mig-pl-counts">${isPreScanVerified ? `${fmtNum(pl.trackCount)} ${Number(pl.trackCount) === 1 ? 'track' : 'tracks'} · binds on scan` : `${fmtNum(pl.matchedCount)} / ${fmtNum(pl.trackCount)} owned`}</span>
+                  <span class="mig-pl-counts">${isPreScanVerified ? `${fmtNum(pl.trackCount)} ${Number(pl.trackCount) === 1 ? 'track' : 'tracks'} · 扫描时绑定` : `${fmtNum(pl.matchedCount)} / ${fmtNum(pl.trackCount)} 拥有`}</span>
                 </label>`).join('')}
-            </div>
-          </div>` : ''}
+</div>
+</div>` : ''}
 
-        ${hState.users.length > 1 && !people.length ? `
-          <div class="mig-field">
-            <label class="mig-label" for="umig-target-user">Import into Octo account</label>
-            <select class="set-input" id="umig-target-user">
-              ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
-            </select>
-          </div>` : ''}
+ ${hState.users.length > 1 && !people.length ? `
+ <div class="mig-field">
+ <label class="mig-label" for="umig-target-user">导入Octo账户</label>
+<select class="set-input" id="umig-target-user">
+ ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
+</select>
+</div>` : ''}
 
-        <details class="mig-disclosure">
-          <summary>Merge &amp; safety options (defaults: merge playlists, keep highest plays)</summary>
-          <div class="mig-disclosure-body">
-            <div class="mig-switch-row">
-              <div class="mig-switch-text">
-                <div class="mig-switch-title">Merge into existing playlists</div>
-                <div class="mig-switch-desc">Appends newly matched tracks to same-name playlists instead of creating duplicates.</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="umig-merge-pl" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-            </div>
-            <div class="mig-switch-row">
-              <div class="mig-switch-text">
-                <div class="mig-switch-title">Keep highest play count &amp; preserve existing ratings</div>
-                <div class="mig-switch-desc">Safely merges listening history without overwriting ratings you already set in Octo.</div>
-              </div>
-              <label class="switch"><input type="checkbox" id="umig-keep-best" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
-            </div>
-          </div>
-        </details>
-        ${switchModeHtml}
+ <details class="mig-disclosure">
+ <summary>合并&amp;安全选项（默认：合并播放列表，保持最高播放)</summary>
+<div class="mig-disclosure-body">
+<div class="mig-switch-row">
+<div class="mig-switch-text">
+<div class="mig-switch-title">合并到现有播放列表</div>
+ <div class="mig-switch-desc">将新匹配的曲目附加到同名播放列表，而不是创建重复项。</div>
+</div>
+ <label class="switch"><input type="checkbox" id="umig-merge-pl" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>
+ <div class="mig-switch-row">
+<div class="mig-switch-text">
+<div class="mig-switch-title">保持最高播放次数&amp;保留现有评分</div>
+ <div class="mig-switch-desc">安全合并收听历史记录，而不会覆盖你在Octo中设置的评分。</div>
+</div>
+ <label class="switch"><input type="checkbox" id="umig-keep-best" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
+</div>
+ </div>
+</details>
+${switchModeHtml}
 
-        <div class="mig-live-progress" id="umig-run-progress" hidden aria-live="polite"></div>
+ <div class="mig-live-progress" id="umig-run-progress" hidden aria-live="polite"></div>
 
-        <div class="mig-actions">
-          <span class="mig-status-note" id="umig-step3-status" aria-live="polite">Automatic safety snapshot saved before writing.</span>
-          <div class="mig-actions-group">
-            <button type="button" class="btn btn-ghost" id="umig-back-2">Back</button>
-            <button type="button" class="btn btn-primary" id="umig-run-btn">Start migration</button>
-          </div>
-        </div>`;
+<div class="mig-actions">
+<span class="mig-status-note" id="umig-step3-status" aria-live="polite">自动安全快照保存写作。</span>
+<div class="mig-actions-group">
+<button type="button" class="btn btn-ghost" id="umig-back-2">返回</button>
+<button type="button" class="btn btn-primary" id="umig-run-btn">开始迁移</button>
+</div>
+</div>`;
     }
 
     function buildUniversalDoneBadgesHtml(r, activeMode) {
       const modeBadge = r.switchedToOctoMode
         ? (activeMode
-          ? '<span class="mig-badge ok">Octo mode active</span>'
+          ? "<span class=\"mig-badge ok\">Octo模式激活</span>"
           : `<span class="mig-badge is-next">${SWITCH_BADGE}</span>`)
         : '';
       return `
-        ${r.preSnapshotTaken ? '<span class="mig-badge ok">Safety snapshot saved</span>' : ''}
+        ${r.preSnapshotTaken ? "<span class=\"mig-badge ok\">已保存安全快照</span>" : ''}
         ${modeBadge}
-        ${r.streamingHybridTracks > 0 ? `<span class="mig-badge ok">${fmtNum(r.ownedMatched + r.streamingHybridTracks)} playable now</span>` : ''}
-        ${r.queuedToAcquire > 0 ? `<span class="mig-badge">${fmtNum(r.queuedToAcquire)} queued to acquire</span>` : ''}`;
+        ${r.streamingHybridTracks > 0 ? `<span class="mig-badge ok">${fmtNum(r.ownedMatched + r.streamingHybridTracks)} 现在可以播放</span>` : ''}
+        ${r.queuedToAcquire > 0 ? `<span class="mig-badge">${fmtNum(r.queuedToAcquire)} 排队等待获取</span>` : ''}`;
     }
 
     function buildUniversalDoneCtaHtml(r, needsRestart, playerHref) {
       const csvBtn = r.unmatchedCount > 0
-        ? `<button type="button" class="btn btn-ghost btn-sm" id="umig-download-csv" data-umig-csv-job="${esc(r.jobId)}">Download unmatched.csv</button>`
+        ? `<button type="button" class="btn btn-ghost btn-sm" id="umig-download-csv" data-umig-csv-job="${esc(r.jobId)}">下载不匹配.csv</button>`
         : '';
       if (needsRestart) {
         return renderSwitchNextStepHtml('umig-restart-now-btn', `
-          <button type="button" class="btn btn-ghost btn-sm" data-open-tab="users">Open Users</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="umig-import-another">Import another source</button>
-          ${csvBtn}`);
+ <button type="button" class="btn btn-ghost btn-sm" data-open-tab="users">开放用户</button>
+ <button type="button" class="btn btn-ghost btn-sm" id="umig-import-another">导入另一个源</button>
+${csvBtn}`);
       }
       return `<div class="mig-actions-group">
-        <a class="btn btn-primary" href="${esc(playerHref || resolvePlayerUrl())}" target="_blank" rel="noopener">Open Web Player</a>
-        ${r.switchedToOctoMode ? '<button type="button" class="btn btn-ghost btn-sm" data-open-tab="users">Open Users</button>' : ''}
-        <button type="button" class="btn btn-ghost btn-sm" id="umig-import-another">Import another source</button>
-        ${csvBtn}
-      </div>`;
+ <a class="btn btn-primary" href="${esc(playerHref || resolvePlayerUrl())}" target="_blank" rel="noopener">打开网络播放器</a>
+ ${r.switchedToOctoMode ? "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-open-tab=\"users\">开放用户</button>" : ''}
+ <button type="button" class="btn btn-ghost btn-sm" id="umig-import-another">导入另一个源</button>
+ ${csvBtn}
+</div>`;
     }
 
     function renderStep4() {
@@ -2839,22 +2839,22 @@
       const needsRestart = Boolean(r.switchedToOctoMode) && !hState.handoffReady;
       const handoffRunning = Boolean(hState.handoffView) && !hState.handoffReady;
       const headline = hState.handoffReady
-        ? 'Octo is live'
+        ? "Octo 正在直播"
         : hasErrors
-          ? `Migration finished with ${(r.itemErrors || []).length || 'some'} items skipped`
+          ? `迁移已完成，已跳过 ${(r.itemErrors || []).length || 'some'} 项目`
           : needsRestart
             ? SWITCH_HEADLINE
-            : `All set! Your ${s.name} music is now in Octo.`;
+            : `一切就绪！你的 ${s.name} 音乐现在位于 Octo 中。`;
       const also = alsoCameAcross(r);
       const notes = r.notes || [];
       const forWhom = `${String(r.targetUsername || '').includes(',') ? 'accounts' : 'account'} <strong>${esc(r.targetUsername)}</strong>`;
-      let summaryHtml = `Imported for ${forWhom}.${also ? ` ${esc(also)}` : ''}`;
+      let summaryHtml = `为 ${forWhom}.${also ? ` ${esc(also)}` : ''} 导入`;
       if (hState.handoffReady && hState.handoffReadySummary) {
         summaryHtml = esc(hState.handoffReadySummary);
       } else if (needsRestart) {
         const detailText = summarizeImportProgressDetail(r, true);
-        const snapText = r.preSnapshotTaken ? ' A safety snapshot was saved first.' : '';
-        summaryHtml = `Imported ${esc(detailText)} for ${forWhom}.${also ? ` ${esc(also)}` : ''}${snapText} ${esc(switchSummaryTail())}`;
+        const snapText = r.preSnapshotTaken ? "首先保存了安全快照。" : '';
+        summaryHtml = `已导入 ${forWhom} 的 ${esc(detailText)}。${also ? ` ${esc(also)}` : ''}${snapText} ${esc(switchSummaryTail())}`;
       }
       const handoffHtml = hState.handoffView ? renderHandoffMarkup(hState.handoffView) : '';
 
@@ -2881,16 +2881,16 @@
         <div class="mig-kpi-grid">${renderKpiTiles(summarizeUniversalReportKpis(r))}</div>
 
         ${notes.length ? `
-          <div class="mig-warn-box is-calm" id="umig-done-notes">
-            <div class="mig-warn-head"><svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg><span>Follow-up notes</span></div>
-            <ul class="mig-bullet-list">${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>
-          </div>` : ''}
+ <div class="mig-warn-box is-calm" id="umig-done-notes">
+ <div class="mig-warn-head"><svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg><span>后续笔记</span></div>
+ <ul class="mig-bullet-list">${notes.map((note) => `<li>${esc(note)}</li>`).join('')}</ul>
+</div>` : ''}
 
         ${hasErrors ? `
-          <div class="mig-warn-box">
-            <div class="mig-warn-head"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>Skipped items</span></div>
-            <ul class="mig-bullet-list">${(r.itemErrors || []).map((e) => `<li><strong>${esc(e.itemLabel)}</strong> (${esc(e.phase)}): ${esc(e.errorMessage)}</li>`).join('')}</ul>
-          </div>` : ''}`;
+ <div class="mig-warn-box">
+ <div class="mig-warn-head"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg><span>跳过的项目</span></div>
+ <ul class="mig-bullet-list">${(r.itemErrors || []).map((e) => `<li><strong>${esc(e.itemLabel)}</strong> (${esc(e.phase)}): ${esc(e.errorMessage)}</li>`).join('')}</ul>
+</div>` : ''}`;
     }
 
     function applyHandoffState(view, options = {}) {
@@ -2911,7 +2911,7 @@
         const ctaEl = doc.getElementById('umig-done-cta-row');
         if (options.ready) {
           const headlineEl = doc.getElementById('umig-done-headline');
-          if (headlineEl) headlineEl.textContent = 'Octo is live';
+          if (headlineEl) headlineEl.textContent = "Octo 正在直播";
           const summaryEl = doc.getElementById('umig-done-summary');
           if (summaryEl && hState.handoffReadySummary) summaryEl.textContent = hState.handoffReadySummary;
           if (ctaEl && hState.report) {
@@ -2961,7 +2961,7 @@
       const s = hState.selectedSource;
       if (!s) return;
       const out = doc.getElementById('umig-probe-result');
-      if (out) { out.hidden = false; out.className = 'mig-probe-pill'; out.textContent = 'Checking connection…'; }
+      if (out) { out.hidden = false; out.className = 'mig-probe-pill'; out.textContent = "正在检查连接..."; }
       try {
         const res = await api('/api/admin/migration/test-connection', {
           method: 'POST',
@@ -2976,17 +2976,17 @@
           }),
         });
         if (!res.ok) {
-          const msg = await readErrorMessage(res, 'Connection test failed.');
+          const msg = await readErrorMessage(res, "连接测试失败。");
           if (out) { out.className = 'mig-probe-pill err'; out.textContent = msg; }
           return;
         }
         const data = await res.json();
         if (out) {
           out.className = `mig-probe-pill ${data.ok ? 'ok' : 'err'}`;
-          out.textContent = data.summary || (data.ok ? 'Connected.' : 'Connection failed.');
+          out.textContent = data.summary || (data.ok ? 'Connected.' : "连接失败。");
         }
       } catch (err) {
-        if (out) { out.className = 'mig-probe-pill err'; out.textContent = err?.message || 'Connection test failed.'; }
+        if (out) { out.className = 'mig-probe-pill err'; out.textContent = err?.message || "连接测试失败。"; }
       }
     }
 
@@ -3008,8 +3008,8 @@
       if (filesRecheckBtn) filesRecheckBtn.disabled = true;
       if (filesRemapBtn) filesRemapBtn.disabled = true;
       if (runBtn) runBtn.disabled = true;
-      if (statusEl) statusEl.textContent = `Scanning ${s.name} and matching against your library…`;
-      if (step3StatusEl) step3StatusEl.textContent = `Re-inspecting ${s.name}…`;
+      if (statusEl) statusEl.textContent = `正在扫描 ${s.name} 并与你的曲库进行匹配...`;
+      if (step3StatusEl) step3StatusEl.textContent = `重新检查 ${s.name}...`;
       try {
         const targetUsername =
           (fromStep3 ? doc.getElementById('umig-target-user')?.value : null)
@@ -3039,7 +3039,7 @@
           body: JSON.stringify(payload),
         });
         if (!res.ok) {
-          setHubError(await readErrorMessage(res, `Could not inspect ${s.name}.`));
+          setHubError(await readErrorMessage(res, `无法检查 ${s.name}。`));
           return null;
         }
         hState.preview = await res.json();
@@ -3047,7 +3047,7 @@
         setHubStep(3);
         return hState.preview;
       } catch (err) {
-        setHubError(err?.message || 'Could not reach Octo.');
+        setHubError(err?.message || "无法到达 Octo。");
         return null;
       } finally {
         if (btn) btn.disabled = false;
@@ -3078,7 +3078,7 @@
       const statusEl = doc.getElementById('umig-step3-status');
       const progressEl = doc.getElementById('umig-run-progress');
       if (btn) btn.disabled = true;
-      if (statusEl) statusEl.textContent = 'Saving safety snapshot and importing into Octo…';
+      if (statusEl) statusEl.textContent = "正在保存安全快照并导入到 Octo…";
       let progress = null;
       try {
         const plBoxes = Array.from(step3El.querySelectorAll('[data-umig-pl]'));
@@ -3116,7 +3116,7 @@
         });
         if (!res.ok) {
           progress.hide();
-          setHubError(await readErrorMessage(res, 'Migration could not complete.'));
+          setHubError(await readErrorMessage(res, "迁移无法完成。"));
           return null;
         }
         hState.report = await res.json();
@@ -3129,12 +3129,12 @@
         renderStep4();
         setHubStep(4);
         if (hState.report.status === 'completed_with_errors') {
-          toast(`Imported from ${hState.selectedSource?.name || 'source'} with some skipped items.`, {
+          toast(`从 ${hState.selectedSource?.name || 'source'} 导入，并跳过一些项目。`, {
             source: hState.selectedSource?.kind,
             iconSymbol: hState.selectedSource?.iconId,
           });
         } else {
-          toast(`Imported from ${hState.selectedSource?.name || 'source'}.`, {
+          toast(`从 ${hState.selectedSource?.name || 'source'} 导入。`, {
             source: hState.selectedSource?.kind,
             iconSymbol: hState.selectedSource?.iconId,
           });
@@ -3144,7 +3144,7 @@
         return hState.report;
       } catch (err) {
         progress?.hide();
-        setHubError(err?.message || 'Could not reach Octo.');
+        setHubError(err?.message || "无法到达 Octo。");
         return null;
       } finally {
         if (btn) btn.disabled = false;
@@ -3159,7 +3159,7 @@
         if (target) {
           const showing = target.type === 'text';
           target.type = showing ? 'password' : 'text';
-          secretToggle.textContent = showing ? 'Show' : 'Hide';
+          secretToggle.textContent = showing ? '显示' : '隐藏';
           secretToggle.setAttribute('aria-pressed', String(!showing));
         }
         return;
@@ -3268,7 +3268,7 @@
       try {
         const res = await api(`/api/admin/migration/jobs/${encodeURIComponent(jobId)}/unmatched.csv`);
         if (!res.ok) {
-          toast(await readErrorMessage(res, 'Unmatched CSV expired or was not found.'));
+          toast(await readErrorMessage(res, "不匹配的 CSV 已过期或未找到。"));
           return;
         }
         const csvText = await res.text();
@@ -3284,7 +3284,7 @@
           URL.revokeObjectURL(url);
         }
       } catch (err) {
-        toast(err?.message || 'Could not download unmatched.csv.');
+        toast(err?.message || "无法下载unmatched.csv。");
       } finally {
         if (btn) btn.disabled = false;
       }
@@ -3308,27 +3308,27 @@
       if (matchedBadge) {
         matchedBadge.classList?.toggle?.('ok', matched > 0);
         matchedBadge.textContent = p.onboardingMode === 'streaming_zero_local' && matched === 0
-          ? `Zero-Wait ready · ${fmtNum(ms.total)} tracks`
-          : `Matched ${fmtNum(matched)} / ${fmtNum(ms.total)} in ${fmtNum(ms.elapsedMs)} ms`;
+          ? `零等待就绪 · ${fmtNum(ms.total)} 曲目`
+          : `在 ${fmtNum(ms.elapsedMs)} 毫秒内匹配 ${fmtNum(matched)} / ${fmtNum(ms.total)}`;
       }
       const notOwnedBadge = doc.getElementById('umig-not-owned-badge');
       if (notOwnedBadge) {
         notOwnedBadge.hidden = remaining === 0;
-        notOwnedBadge.textContent = `${fmtNum(remaining)} streaming / missing`;
+        notOwnedBadge.textContent = `${fmtNum(remaining)} 流媒体/缺失`;
       }
       const acquireTitle = doc.getElementById('umig-acquire-title');
       if (acquireTitle) {
-        acquireTitle.textContent = `Curate & acquire the missing diff (${fmtNum(remaining)} tracks)`;
+        acquireTitle.textContent = `策划并获取缺失的差异（${fmtNum(remaining)} 曲目）`;
       }
       const reassureText = doc.getElementById('umig-reassure-text');
       if (reassureText) {
         reassureText.textContent = remaining === 0
-          ? `All ${fmtNum(matched)} tracks now bind straight to your owned files.`
-          : `All ${fmtNum(matched)} local songs bind straight to your owned files. The remaining ${fmtNum(remaining)} tracks stay playable via YouTube so your playlists have zero empty holes.`;
+          ? `所有 ${fmtNum(matched)} 曲目现在直接绑定到你拥有的文件。`
+          : `所有 ${fmtNum(matched)} 本地歌曲直接绑定到你拥有的文件。其余的 ${fmtNum(remaining)} 曲目仍可通过 YouTube 播放，因此你的播放列表的空洞为零。`;
       }
       const onboardDesc = doc.getElementById('umig-onboard-acquire-desc');
       if (onboardDesc) {
-        onboardDesc.textContent = `Play everything today via YouTube while Octo gently acquires all ${fmtNum(remaining)} tracks (~${estHours}h at ${p.tricklePerHour}/hr) and upgrades each entry to local FLAC in place.`;
+        onboardDesc.textContent = `通过 YouTube 播放今天的所有内容，同时 Octo 轻轻地获取所有 ${fmtNum(remaining)} 曲目（~${estHours}h 在 ${p.tricklePerHour}/小时）并将每个条目升级到本地 FLAC 到位。`;
       }
     }
 
@@ -3401,24 +3401,24 @@
       try {
         const res = await api('/api/admin/migration/reconcile', { method: 'POST' });
         if (!res.ok) {
-          toast(await readErrorMessage(res, 'Could not check library for upgraded files.'));
+          toast(await readErrorMessage(res, "无法检查库中的升级文件。"));
           return;
         }
         const data = await res.json();
         renderHybridStrip(data.hybrid);
         const upgraded = Number(data.upgraded || 0);
         const aliasesBound = Number(data.aliasesBound || 0);
-        let msg = 'Checked library: all landed files are already up to date.';
+        let msg = "检查库：所有已下载的文件都已是最新。";
         if (upgraded > 0 && aliasesBound > 0) {
-          msg = `Upgraded ${fmtNum(upgraded)} streaming ${upgraded === 1 ? 'track' : 'tracks'} to owned local files and bound ${fmtNum(aliasesBound)} migrated library ${aliasesBound === 1 ? 'item' : 'items'}.`;
+          msg = `将 ${fmtNum(upgraded)} 流式传输 ${upgraded === 1 ? 'track' : 'tracks'} 升级到拥有的本地文件并绑定 ${fmtNum(aliasesBound)} 迁移的库 ${aliasesBound === 1 ? 'item' : 'items'}。`;
         } else if (upgraded > 0) {
-          msg = `Upgraded ${fmtNum(upgraded)} streaming ${upgraded === 1 ? 'track' : 'tracks'} to owned local files.`;
+          msg = `将 ${fmtNum(upgraded)} 流 ${upgraded === 1 ? 'track' : 'tracks'} 升级到拥有的本地文件。`;
         } else if (aliasesBound > 0) {
-          msg = `Bound ${fmtNum(aliasesBound)} migrated library ${aliasesBound === 1 ? 'item' : 'items'} to local files.`;
+          msg = `绑定 ${fmtNum(aliasesBound)} 将库 ${aliasesBound === 1 ? 'item' : 'items'} 迁移到本地文件。`;
         }
         toast(msg, { source: 'octo' });
       } catch (err) {
-        toast(err?.message || 'Could not reach Octo to check library.');
+        toast(err?.message || "无法到达 Octo 来检查库。");
       } finally {
         reconcileBtn.disabled = false;
       }

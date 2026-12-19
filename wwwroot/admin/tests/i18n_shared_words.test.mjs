@@ -17,6 +17,7 @@ const SHARED_FILES = ['../../apps.js', '../listening.js', '../../brand/signin.js
 const LOADER_KEYS = ['shared.language.browser', 'shared.language.label'];
 const EN = JSON.parse(read('../../i18n/shared/en.json'));
 const RU = JSON.parse(read('../../i18n/shared/ru.json'));
+const ZH = JSON.parse(read('../../i18n/shared/zh.json'));
 
 function wordsOf(source) {
   const lines = source.split('\n');
@@ -32,8 +33,8 @@ const BLOCKS = Object.fromEntries(SHARED_FILES.map(file => [file, wordsOf(read(f
 test('each shared file\'s inline English is the shared catalog\'s, key for key and form for form', () => {
   for (const [file, words] of Object.entries(BLOCKS)) {
     assert.deepEqual(Object.keys(words).sort(), ['plurals', 'strings'], file);
-    for (const [key, value] of Object.entries(words.strings)) assert.equal(value, EN.strings[key], `${file}: ${key}`);
-    for (const [key, forms] of Object.entries(words.plurals)) assert.deepEqual(forms, EN.plurals[key], `${file}: ${key}`);
+    for (const [key, value] of Object.entries(words.strings)) assert.equal(value, ZH.strings[key], `${file}: ${key}`);
+    for (const [key, forms] of Object.entries(words.plurals)) assert.deepEqual(forms, ZH.plurals[key], `${file}: ${key}`);
     assert.ok(Object.keys(words.strings).length > 0, `${file} holds words`);
   }
 });
@@ -77,6 +78,6 @@ test('the sign-in eye says its English with no loader and the shared Russian wit
     return [...shown, ...eyes.map(eye => eye.getAttribute('aria-label'))];
   };
   const keys = ['shared.signin.hide_password', 'shared.signin.hide_api_key', 'shared.signin.show_password', 'shared.signin.show_api_key'];
-  assert.deepEqual(run(null), keys.map(key => EN.strings[key]));
+  assert.deepEqual(run(null), keys.map(key => ZH.strings[key]));
   assert.deepEqual(run({ t: key => RU.strings[key] }), keys.map(key => RU.strings[key]));
 });

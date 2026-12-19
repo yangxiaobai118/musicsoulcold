@@ -19,6 +19,7 @@ pub enum Lang {
     #[default]
     En,
     Ru,
+    Zh,
     /// The test-only pseudo-language (`qps`): English wrapped in ⟦ ⟧, so a test finds any word
     /// that did not come through [`words`].
     #[cfg(feature = "pseudo-lang")]
@@ -27,7 +28,7 @@ pub enum Lang {
 
 impl Lang {
     /// The languages with catalogs, English first.
-    pub const CATALOGS: [Lang; 2] = [Lang::En, Lang::Ru];
+    pub const CATALOGS: [Lang; 3] = [Lang::En, Lang::Ru, Lang::Zh];
 
     /// The language a header value names, matched on its primary subtag ignoring case (`ru`,
     /// `RU`, `ru-RU`, `ru_RU`); None for an empty value or a language Octo does not speak.
@@ -36,6 +37,7 @@ impl Lang {
         match primary.to_ascii_lowercase().as_str() {
             "en" => Some(Lang::En),
             "ru" => Some(Lang::Ru),
+            "zh" => Some(Lang::Zh),
             #[cfg(feature = "pseudo-lang")]
             "qps" => Some(Lang::Pseudo),
             _ => None,
@@ -47,6 +49,7 @@ impl Lang {
         match self {
             Lang::En => "en",
             Lang::Ru => "ru",
+            Lang::Zh => "zh",
             #[cfg(feature = "pseudo-lang")]
             Lang::Pseudo => "qps",
         }

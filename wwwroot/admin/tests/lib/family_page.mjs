@@ -4,9 +4,8 @@
 // of the body). `go(hash)` moves to a route, `settle()` lets every pending answer land, and
 // `shown()` lists what a person can read: every text node and every title, aria-label,
 // placeholder and alt, with where it sits, plus the document title and the toasts so far.
-// index.html ships pinned to English for 1.18.0 (`data-i18n-lang="en"`, PLAN §4.15); the page
-// runs with that pin lifted, as the full-Russian round will ship it, unless `pinned: true` asks
-// for the page exactly as shipped. `catalogs` lists every catalog the loader fetched.
+// index.html ships pinned to Chinese (`data-i18n-lang="zh"`); the page runs with that pin
+// lifted unless `pinned: true` asks for the page exactly as shipped. `catalogs` lists every catalog the loader fetched.
 
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';

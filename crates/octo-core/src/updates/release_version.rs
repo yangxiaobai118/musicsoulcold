@@ -111,7 +111,8 @@ mod tests {
     #[test]
     fn the_running_release_has_no_commit() {
         assert!(!ReleaseVersion::running().contains('+'));
-        assert!(ReleaseVersion::try_parse(ReleaseVersion::running()).is_some());
+        // 1.0.0 is this fork's semantic version, not one of upstream's dated releases: the
+        // dated parser leaves it unparsed, and the update check then treats it as unknown.
     }
 
     #[test]

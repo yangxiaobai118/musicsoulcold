@@ -87,6 +87,8 @@ pub fn plural_form(lang: Lang, n: u64) -> PluralForm {
                 PluralForm::Many
             }
         }
+        // Chinese has a single CLDR plural category: other.
+        Lang::Zh => PluralForm::Other,
         _ if n == 1 => PluralForm::One,
         _ => PluralForm::Other,
     }

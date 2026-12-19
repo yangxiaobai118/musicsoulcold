@@ -4,9 +4,9 @@
   'use strict';
 
   const SORT_FIELDS = [
-    ['title', 'Title'], ['artist', 'Artist'], ['albumartist', 'Album artist'], ['album', 'Album'],
+    ['title', 'Title'], ['artist', 'Artist'], ['albumartist', "专辑艺人"], ['album', 'Album'],
     ['year', 'Year'], ['added', 'Added'], ['duration', 'Length'], ['rating', 'Rating'],
-    ['playcount', 'Plays'], ['lastplayed', 'Last played'], ['loved', 'Loved'],
+    ['playcount', 'Plays'], ['lastplayed', "最后播放过"], ['loved', 'Loved'],
   ];
   const DEBOUNCE_MS = 400;
 
@@ -85,7 +85,7 @@
         } catch (err) {
           if (!el || s !== mine) return;
           s.loading = false;
-          s.error = err?.code === 70 ? 'This smart playlist is gone.' : core.errorWords(err);
+          s.error = err?.code === 70 ? "这个智能播放列表消失了。" : core.errorWords(err);
         }
       }
       render();
@@ -96,10 +96,10 @@
     async function close({ saved = false, ask = true } = {}) {
       if (!el) return true;
       if (ask && s?.dirty && !saved) {
-        const choice = await confirmAsk('Save this smart playlist?', 'Your rules are not saved yet.', [
-          { id: 'save', label: 'Save', primary: true },
-          { id: 'discard', label: 'Discard' },
-          { id: 'keep', label: 'Keep editing' },
+        const choice = await confirmAsk("保存这个智能播放列表吗？", "你的规则尚未保存。", [
+          { id: 'save', label: '保存', primary: true },
+          { id: 'discard', label: '放弃' },
+          { id: 'keep', label: "继续编辑" },
         ], 'keep');
         if (choice === 'keep') return false;
         if (choice === 'save') return save();
@@ -155,25 +155,25 @@
       if (core.NO_VALUE_OPS.has(op)) return '';
       const attr = `data-m-rule-value="${pathText}"`;
       if (type === 'bool') {
-        return `<select class="settings-select m-rule-input" ${attr} aria-label="Value"><option value="true"${rule.value !== false ? ' selected' : ''}>Yes</option><option value="false"${rule.value === false ? ' selected' : ''}>No</option></select>`;
+        return `<select class="settings-select m-rule-input" ${attr} aria-label="值"><option value="true"${rule.value !== false ? ' selected' : ''}>是</option><option value="false"${rule.value === false ? ' selected' : ''}>否</option></select>`;
       }
       if (type === 'playlist') {
         const own = (playlists() || []).filter(p => String(p.id) !== s.id);
-        return `<select class="settings-select m-rule-input" ${attr} aria-label="Playlist">
-          <option value="">Choose a playlist</option>
-          ${own.map(p => `<option value="${esc(p.id)}"${String(rule.value) === String(p.id) ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}
-        </select>`;
+        return `<select class="settings-select m-rule-input" ${attr} aria-label="播放列表">
+ <option value="">选择播放列表</option>
+ ${own.map(p => `<option value="${esc(p.id)}"${String(rule.value) === String(p.id) ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}
+</select>`;
       }
       const inputType = type === 'date' && (op === 'before' || op === 'after' || op === 'between') ? 'date' : (type === 'number' || op === 'inthelast' || op === 'notinthelast' ? 'number' : 'text');
       if (op === 'between') {
         const pair = Array.isArray(rule.value) ? rule.value : ['', ''];
         return `<span class="m-rule-pair">
-          <input type="${inputType}" class="m-rule-input" ${attr} data-m-rule-pos="0" value="${esc(pair[0] ?? '')}" aria-label="From" />
-          <span class="m-quiet">and</span>
-          <input type="${inputType}" class="m-rule-input" ${attr} data-m-rule-pos="1" value="${esc(pair[1] ?? '')}" aria-label="To" />
-        </span>`;
+ <input type="${inputType}" class="m-rule-input" ${attr} data-m-rule-pos="0" value="${esc(pair[0] ?? '')}" aria-label="从" />
+<span class="m-quiet">和</span>
+<input type="${inputType}" class="m-rule-input" ${attr} data-m-rule-pos="1" value="${esc(pair[1] ?? '')}" aria-label="到" />
+</span>`;
       }
-      return `<input type="${inputType}" class="m-rule-input" ${attr} value="${esc(rule.value ?? '')}" aria-label="Value" />`;
+      return `<input type="${inputType}" class="m-rule-input" ${attr} value="${esc(rule.value ?? '')}" aria-label="值" />`;
     }
 
     function ruleHtml(rule, path) {
@@ -182,18 +182,18 @@
         return `<div class="m-rule is-fixed" data-m-node="${pathText}">
           <code class="m-rule-fixed">${esc(JSON.stringify(rule))}</code>
           <p class="m-field-note">${esc(core.WORDS.unknownRule)}</p>
-          <button type="button" class="icon-btn icon-btn-sm" data-m-rule-remove="${pathText}" aria-label="Remove this rule"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
+          <button type="button" class="icon-btn icon-btn-sm" data-m-rule-remove="${pathText}" aria-label="移除此规则"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
         </div>`;
       }
       const info = core.fieldInfo(rule.field, isAdmin());
       const ops = core.OPS[info.type];
       const tagName = String(rule.field).startsWith('tag:') ? String(rule.field).slice(4) : '';
       return `<div class="m-rule" data-m-node="${pathText}">
-        <select class="settings-select m-rule-input" data-m-rule-field="${pathText}" aria-label="Field">${fieldOptions(rule.field)}</select>
-        ${info.custom ? `<input type="text" class="m-rule-input m-rule-tag" data-m-rule-tag="${pathText}" value="${esc(tagName)}" placeholder="tag name" aria-label="Tag name" pattern="[a-z0-9_]+" />` : ''}
-        <select class="settings-select m-rule-input" data-m-rule-op="${pathText}" aria-label="Condition">${ops.map(op => `<option value="${op}"${op === rule.op ? ' selected' : ''}>${esc(core.OP_LABELS[op])}</option>`).join('')}</select>
+        <select class="settings-select m-rule-input" data-m-rule-field="${pathText}" aria-label="字段">${fieldOptions(rule.field)}</select>
+        ${info.custom ? `<input type="text" class="m-rule-input m-rule-tag" data-m-rule-tag="${pathText}" value="${esc(tagName)}" placeholder="标签名称" aria-label="标签名称" pattern="[a-z0-9_]+" />` : ''}
+        <select class="settings-select m-rule-input" data-m-rule-op="${pathText}" aria-label="条件">${ops.map(op => `<option value="${op}"${op === rule.op ? ' selected' : ''}>${esc(core.OP_LABELS[op])}</option>`).join('')}</select>
         ${valueHtml(rule, info.type, pathText)}
-        <button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-rule-remove="${pathText}" aria-label="Remove this rule"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
+        <button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-rule-remove="${pathText}" aria-label="移除此规则"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
       </div>`;
     }
 
@@ -205,17 +205,17 @@
         : ruleHtml(child, path.concat(i)))).join('');
       const mode = group.matchMode === 'any' ? 'any' : 'all';
       const head = depth === 0
-        ? `<div class="m-group-head">Songs that match <select class="settings-select m-inline-select" data-m-group-mode="${pathText}" aria-label="Match"><option value="all"${mode === 'all' ? ' selected' : ''}>all</option><option value="any"${mode === 'any' ? ' selected' : ''}>any</option></select> of these rules</div>`
-        : `<div class="m-group-head">Match <select class="settings-select m-inline-select" data-m-group-mode="${pathText}" aria-label="Match"><option value="all"${mode === 'all' ? ' selected' : ''}>all</option><option value="any"${mode === 'any' ? ' selected' : ''}>any</option></select> of these
-            <button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-rule-remove="${pathText}" aria-label="Remove this group"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></div>`;
+        ? `<div class="m-group-head">符合这些规则<select class="settings-select m-inline-select" data-m-group-mode="${pathText}" aria-label="匹配"><option value="all"${mode === 'all' ? ' selected' : ''}>所有</option><option value="any"${mode === 'any' ? ' selected' : ''}>任何</option></select>的歌曲</div>`
+        : `<div class="m-group-head">匹配<select class="settings-select m-inline-select" data-m-group-mode="${pathText}" aria-label="匹配"><option value="all"${mode === 'all' ? ' selected' : ''}>所有</option><option value="any"${mode === 'any' ? ' selected' : ''}>任何</option></select>其中
+ <button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-rule-remove="${pathText}" aria-label="移除此分组"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></div>`;
       return `<div class="m-group${depth > 0 ? ' is-nested' : ''}" data-m-node="${pathText}">
-        ${head}
-        <div class="m-group-rules">${children}</div>
-        <div class="m-group-adds">
-          <button type="button" class="btn btn-sm" data-m-add-rule="${pathText}"><svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>Add a rule</button>
-          ${depth < core.RULES_MAX_DEPTH ? `<button type="button" class="btn btn-ghost btn-sm" data-m-add-group="${pathText}">Add a group</button>` : ''}
-        </div>
-      </div>`;
+${head}
+<div class="m-group-rules">${children}</div>
+<div class="m-group-adds">
+ <button type="button" class="btn btn-sm" data-m-add-rule="${pathText}"><svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>添加规则</button>
+ ${depth < core.RULES_MAX_DEPTH ? `<button type="button" class="btn btn-ghost btn-sm" data-m-add-group="${pathText}">加群</button>` : ''}
+</div>
+</div>`;
     }
 
     function sortHtml() {
@@ -223,86 +223,86 @@
       const known = new Set(SORT_FIELDS.map(([f]) => f));
       const rows = sorts.map((entry, i) => {
         if (!known.has(entry.field)) {
-          return `<div class="m-sort-row is-fixed"><code class="m-rule-fixed">${esc(JSON.stringify(entry))}</code><button type="button" class="icon-btn icon-btn-sm" data-m-sort-remove="${i}" aria-label="Remove this sort"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></div>`;
+          return `<div class="m-sort-row is-fixed"><code class="m-rule-fixed">${esc(JSON.stringify(entry))}</code><button type="button" class="icon-btn icon-btn-sm" data-m-sort-remove="${i}" aria-label="移除此排序"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button></div>`;
         }
         return `<div class="m-sort-row">
-          <select class="settings-select m-rule-input" data-m-sort-field="${i}" aria-label="Sort by">${SORT_FIELDS.map(([f, label]) => `<option value="${f}"${f === entry.field ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>
-          <select class="settings-select m-rule-input" data-m-sort-order="${i}" aria-label="Order"><option value="asc"${entry.order !== 'desc' ? ' selected' : ''}>Ascending</option><option value="desc"${entry.order === 'desc' ? ' selected' : ''}>Descending</option></select>
-          ${sorts.length > 1 ? `<button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-sort-remove="${i}" aria-label="Remove this sort"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>` : ''}
-        </div>`;
+<select class="settings-select m-rule-input" data-m-sort-field="${i}" aria-label="排序方式">${SORT_FIELDS.map(([f, label]) => `<option value="${f}"${f === entry.field ? ' selected' : ''}>${esc(label)}</option>`).join('')}</select>
+ <select class="settings-select m-rule-input" data-m-sort-order="${i}" aria-label="顺序"><option value="asc"${entry.order !== 'desc' ? ' selected' : ''}>升序</option><option value="desc"${entry.order === 'desc' ? ' selected' : ''}>降序</option></select>
+${sorts.length > 1 ? `<button type="button" class="icon-btn icon-btn-sm m-rule-x" data-m-sort-remove="${i}" aria-label="移除此排序"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>` : ''}
+</div>`;
       }).join('');
       const limitOn = Number(s.rules.limit) > 0 || Number(s.rules.limitPercent) > 0;
       const unit = Number(s.rules.limitPercent) > 0 ? 'percent' : 'songs';
       const amount = unit === 'percent' ? s.rules.limitPercent : s.rules.limit;
       return `
-        <section class="m-smart-group" aria-labelledby="m-smart-sort-h">
-          <h3 class="m-insp-h" id="m-smart-sort-h">Order and size</h3>
-          ${rows}
-          ${sorts.length < 3 ? '<button type="button" class="btn btn-ghost btn-sm" data-m-sort-add>Add another sort</button>' : ''}
-          <div class="m-limit-row">
-            <label class="m-limit-toggle"><input type="checkbox" data-m-limit-on${limitOn ? ' checked' : ''} /> Limit to</label>
-            <input type="number" min="1" class="m-rule-input m-limit-amount" data-m-limit-amount value="${esc(limitOn ? amount : '')}"${limitOn ? '' : ' disabled'} aria-label="Limit" />
-            <select class="settings-select m-rule-input" data-m-limit-unit${limitOn ? '' : ' disabled'} aria-label="Limit unit"><option value="songs"${unit === 'songs' ? ' selected' : ''}>songs</option><option value="percent"${unit === 'percent' ? ' selected' : ''}>percent</option></select>
-          </div>
-          <p class="m-field-note" data-m-limit-line>${s.total === null ? '' : esc(core.smartLimitLine(s.total, s.plays))}</p>
-        </section>`;
+ <section class="m-smart-group" aria-labelledby="m-smart-sort-h">
+ <h3 class="m-insp-h" id="m-smart-sort-h">订单和尺寸</h3>
+ ${rows}
+ ${sorts.length < 3 ? "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-m-sort-add>添加另一种排序</button>" : ''}
+ <div class="m-limit-row">
+ <label class="m-limit-toggle"><input type="checkbox" data-m-limit-on${limitOn ? ' checked' : ''} /> 限制为</label>
+ <input type="number" min="1" class="m-rule-input m-limit-amount" data-m-limit-amount value="${esc(limitOn ? amount : '')}"${limitOn ? '' : ' disabled'} aria-label="限制" />
+ <select class="settings-select m-rule-input" data-m-limit-unit${limitOn ? '' : ' disabled'} aria-label="限制单位"><option value="songs"${unit === 'songs' ? ' selected' : ''}>歌曲</option><option value="percent"${unit === 'percent' ? ' selected' : ''}>百分比</option></select>
+</div>
+ <p class="m-field-note" data-m-limit-line>${s.total === null ? '' : esc(core.smartLimitLine(s.total, s.plays))}</p>
+</section>`;
     }
 
     function previewHtml() {
       if (s.unfinished) return `<p class="m-insp-note">${esc(typeWords(s.unfinished))}</p>`;
       if (s.previewError) return `<p class="m-insp-error" role="alert">${esc(s.previewError)}</p>`;
-      if (s.total === null) return '<div class="m-preview-loading" role="status"><span class="sk-line"></span><span class="sk-line short"></span><span class="sk-line"></span><span class="sr-only">Loading</span></div>';
-      if (!s.items.length) return '<p class="m-insp-note">No songs match these rules yet.</p>';
+      if (s.total === null) return "<div class=\"m-preview-loading\" role=\"status\"><span class=\"sk-line\"></span><span class=\"sk-line short\"></span><span class=\"sk-line\"></span><span class=\"sr-only\">正在加载</span></div>";
+      if (!s.items.length) return "<p class=\"m-insp-note\">尚无歌曲符合这些规则。</p>";
       return `<ol class="m-preview-list">${s.items.map(item => `<li><span class="m-preview-title">${esc(item.title || item.name || '')}</span><span class="m-quiet">${esc(item.artist || '')}</span></li>`).join('')}</ol>`;
     }
 
     function typeWords(path) {
       const info = core.fieldInfo(nodeAt(path)?.field, isAdmin());
-      return info?.type === 'playlist' ? 'Choose a playlist to see its songs.' : 'Type a value to see the songs.';
+      return info?.type === 'playlist' ? "选择一个播放列表以查看其歌曲。" : "输入一个值即可查看歌曲。";
     }
 
     function phoneCountHtml() {
       if (s.unfinished) return `<span>${esc(typeWords(s.unfinished))}</span>`;
       if (s.total === null) return '<span></span>';
-      return `<span>${esc(core.smartCountShort(s.total))}</span><button type="button" class="m-link" data-m-smart-see>See them</button>`;
+      return `<span>${esc(core.smartCountShort(s.total))}</span><button type="button" class="m-link" data-m-smart-see>看到他们</button>`;
     }
 
     function render() {
       if (!el || !s) return;
       if (s.unfinished) s.unfinished = core.unfinishedRule(s.rules);
       const editing = Boolean(s.id);
-      const title = editing ? 'Edit smart playlist' : 'New smart playlist';
+      const title = editing ? "编辑智能播放列表" : "新的智能播放列表";
       const countShort = s.total === null ? '' : core.smartCountShort(s.total);
       el.innerHTML = `
-        <form class="m-sheet m-smart${s.seeing ? ' is-seeing' : ''}" role="dialog" aria-modal="true" aria-labelledby="m-smart-title" novalidate>
-          <header class="m-sheet-head">
-            <h2 class="m-sheet-title" id="m-smart-title">${esc(title)}</h2>
-            <button type="button" class="icon-btn icon-btn-sm" data-m-smart-cancel aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
-          </header>
-          ${s.loading ? '<div class="m-sheet-body"><div class="m-preview-loading" role="status"><span class="sk-line"></span><span class="sk-line short"></span><span class="sr-only">Loading</span></div></div>' : s.error ? `<div class="m-sheet-body"><p class="m-insp-error" role="alert">${esc(s.error)}</p></div>` : `
-          <div class="m-sheet-body">
-            <div class="m-smart-rules" data-m-smart-rules>
-              <label class="field m-smart-name"><span>Name</span><input type="text" data-m-smart-name value="${esc(s.name)}" maxlength="200" autocomplete="off"${s.nameMissing ? ' aria-invalid="true" aria-describedby="m-smart-status"' : ''} /></label>
-              ${groupHtml(s.rules, [], 0)}
-              ${sortHtml()}
-              <div class="m-phone-count">${phoneCountHtml()}</div>
-            </div>
-            <aside class="m-smart-preview" aria-label="Songs that match" aria-live="polite"${s.previewBusy ? ' aria-busy="true"' : ''}>
-              <div class="m-smart-preview-head">
-                <button type="button" class="icon-btn icon-btn-sm m-phone-only" data-m-smart-back aria-label="Back to the rules"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg></button>
-                <span class="m-smart-count">${esc(countShort)}</span>
-              </div>
-              ${previewHtml()}
-            </aside>
-          </div>
-          <div class="m-more-cue" aria-hidden="true">More below</div>`}
-          <footer class="m-sheet-foot">
-            ${editing && !s.loading && !s.error ? '<button type="button" class="btn btn-danger btn-sm" data-m-smart-delete>Delete</button>' : ''}
-            <span class="m-sheet-status" id="m-smart-status" role="status">${esc(s.saveError)}</span>
-            <button type="button" class="btn btn-ghost" data-m-smart-cancel>Cancel</button>
-            <button type="submit" class="btn btn-primary"${s.saving || s.loading || s.error ? ' disabled' : ''}>Save</button>
-          </footer>
-        </form>`;
+<form class="m-sheet m-smart${s.seeing ? ' is-seeing' : ''}" role="dialog" aria-modal="true" aria-labelledby="m-smart-title" novalidate>
+<header class="m-sheet-head">
+<h2 class="m-sheet-title" id="m-smart-title">${esc(title)}</h2>
+ <button type="button" class="icon-btn icon-btn-sm" data-m-smart-cancel aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg></button>
+</header>
+${s.loading ? "<div class=\"m-sheet-body\"><div class=\"m-preview-loading\" role=\"status\"><span class=\"sk-line\"></span><span class=\"sk-line short\"></span><span class=\"sr-only\">加载中</span></div></div>" : s.error ? `<div class="m-sheet-body"><p class="m-insp-error" role="alert">${esc(s.error)}</p></div>` : `
+<div class="m-sheet-body">
+<div class="m-smart-rules" data-m-smart-rules>
+ <label class="field m-smart-name"><span>姓名</span><input type="text" data-m-smart-name value="${esc(s.name)}" maxlength="200" autocomplete="off"${s.nameMissing ? ' aria-invalid="true" aria-describedby="m-smart-status"' : ''} /></label>
+${groupHtml(s.rules, [], 0)}
+${sortHtml()}
+ <div class="m-phone-count">${phoneCountHtml()}</div>
+</div>
+<aside class="m-smart-preview" aria-label="匹配的歌曲" aria-live="polite"${s.previewBusy ? ' aria-busy="true"' : ''}>
+<div class="m-smart-preview-head">
+ <button type="button" class="icon-btn icon-btn-sm m-phone-only" data-m-smart-back aria-label="返回规则"><svg class="ic" aria-hidden="true"><use href="#pi-back"/></svg></button>
+<span class="m-smart-count">${esc(countShort)}</span>
+ </div>
+ ${previewHtml()}
+ </aside>
+ </div>
+<div class="m-more-cue" aria-hidden="true">更多详情</div>`}
+ <footer class="m-sheet-foot">
+${editing && !s.loading && !s.error ? "<button type=\"button\" class=\"btn btn-danger btn-sm\" data-m-smart-delete>删除</button>" : ''}
+<span class="m-sheet-status" id="m-smart-status" role="status">${esc(s.saveError)}</span>
+ <button type="button" class="btn btn-ghost" data-m-smart-cancel>取消</button>
+<button type="submit" class="btn btn-primary"${s.saving || s.loading || s.error ? ' disabled' : ''}>保存</button>
+</footer>
+</form>`;
       const body = el.querySelector('.m-smart-rules');
       if (body) {
         body.addEventListener('scroll', syncCue, { passive: true });
@@ -587,7 +587,7 @@
       if (!s || s.saving || s.loading || s.error) return false;
       const name = String(s.name || '').trim();
       if (!name) {
-        s.saveError = 'Give this playlist a name.';
+        s.saveError = "给这个播放列表一个名称。";
         s.nameMissing = true;
         rerender();
         el.querySelector('[data-m-smart-name]')?.focus();
@@ -595,7 +595,7 @@
       }
       const unfinished = core.unfinishedRule(s.rules);
       if (unfinished) {
-        s.saveError = 'One rule has no value yet. Fill it in or remove it.';
+        s.saveError = "一项规则还没有任何价值。填写或删除它。";
         rerender();
         el.querySelector(`[data-m-rule-value="${unfinished.join('.')}"]`)?.focus();
         return false;
@@ -613,7 +613,7 @@
         const params = { name, rules: s.rules };
         if (s.id) params.id = s.id;
         await api.saveSmart(params);
-        toast(`Saved ${name}.`);
+        toast(`已保存${name}。`);
         teardown();
         if (onClose) onClose({ saved: true });
         return true;
@@ -628,15 +628,15 @@
 
     async function remove() {
       if (!s?.id) return;
-      const name = String(s.name || '').trim() || 'this smart playlist';
-      const choice = await confirmAsk(`Delete ${name}?`, 'It goes away for everyone who can see it.', [
-        { id: 'go', label: 'Delete', danger: true },
-        { id: 'cancel', label: 'Cancel' },
+      const name = String(s.name || '').trim() || "这个智能播放列表";
+      const choice = await confirmAsk(`删除${name}？`, "对于每个能看到它的人来说，它都会消失。", [
+        { id: 'go', label: '删除', danger: true },
+        { id: 'cancel', label: '取消' },
       ], 'cancel');
       if (choice !== 'go' || !s) return;
       try {
         await api.deleteSmart(s.id);
-        toast(`Deleted ${name}.`);
+        toast(`已删除${name}。`);
         teardown();
         if (onClose) onClose({ saved: true });
       } catch (err) {

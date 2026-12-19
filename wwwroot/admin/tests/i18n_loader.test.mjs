@@ -14,7 +14,7 @@ import { Event, parseHtml } from './lib/mini_dom.mjs';
 const read = rel => readFileSync(new URL(rel, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const LOADER = read('../../i18n/i18n.js');
 const NBSP = ' ';
-const FAILED_LINE = 'Could not load this page. / Не удалось загрузить страницу.';
+const FAILED_LINE = '无法加载此页面。请检查网络后重试。';
 const plain = value => JSON.parse(JSON.stringify(value));
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
@@ -200,7 +200,7 @@ test('the fetch helper and headers carry the page language and replace one alrea
   assert.deepEqual(plain(p.i18n.headers(new Map([['b', '2']]))), { b: '2', 'X-Octo-Language': 'ru' });
 });
 
-test('the Globe offers Browser language, English and Русский, and a switch re-renders in place', async () => {
+test('the Globe offers Browser language, English, Русский and 简体中文, and a switch re-renders in place', async () => {
   const p = page({ catalogs: { ...SAMPLE, ...REAL } });
   await p.start();
   const globe = p.i18n.globe();
@@ -208,9 +208,9 @@ test('the Globe offers Browser language, English and Русский, and a switc
   const loose = p.i18n.globe().querySelector('select');
   const select = globe.querySelector('select');
   const options = select.options;
-  assert.deepEqual(options.map(option => option.getAttribute('value')), ['system', 'en', 'ru']);
-  assert.deepEqual(options.map(option => option.textContent), ['Browser language', 'English', 'Русский']);
-  assert.deepEqual(options.map(option => option.getAttribute('lang')), [null, 'en', 'ru']);
+  assert.deepEqual(options.map(option => option.getAttribute('value')), ['system', 'en', 'ru', 'zh']);
+  assert.deepEqual(options.map(option => option.textContent), ['Browser language', 'English', 'Русский', '简体中文']);
+  assert.deepEqual(options.map(option => option.getAttribute('lang')), [null, 'en', 'ru', 'zh']);
   assert.equal(select.getAttribute('aria-label'), 'Language');
   assert.equal(select.value, 'system');
   assert.equal(globe.querySelector('svg').getAttribute('aria-hidden'), 'true');

@@ -1,15 +1,18 @@
-# Octo without Docker, as a systemd service. An example: copy it to /etc/systemd/system/,
-# change what differs on your machine, then: systemctl daemon-reload && systemctl enable --now octo
+# 不使用 Docker、直接以 systemd 服务运行 Octo 的示例。
+# 复制到 /etc/systemd/system/，按你的机器修改，然后执行：
+#   systemctl daemon-reload && systemctl enable --now octo
 #
-# It expects the release folder at /opt/octo (the octo binary with wwwroot/, Assets/ and data/
-# beside it), a user "octo" that may read and write the music folder, the yt-dlp shim on
-# 127.0.0.1:8080 (octo-yt-dlp-shim.service) and Navidrome on 127.0.0.1:4533. Every setting
-# docker-compose.yml passes can go in /etc/octo/octo.env the same way (Section__Key=value):
-# slskd's Soulseek__BaseUrl, Soulseek__Username and Soulseek__Password, or Soulseek__Enabled=false
-# without slskd.
+# 默认约定：
+#   - 发行目录在 /opt/octo（二进制 octo 与 wwwroot/、Assets/、data/ 同级）
+#   - 运行用户为 octo，需要能读写音乐目录
+#   - yt-dlp shim 在 127.0.0.1:8080（octo-yt-dlp-shim.service）
+#   - 若使用 Navidrome，它在 127.0.0.1:4533
+# docker-compose.yml 传给容器的设置，可以按 Section__Key=value 的写法放进
+# /etc/octo/octo.env，例如 Soulseek__BaseUrl、Soulseek__Username、
+# Soulseek__Password；不用 slskd 时写 Soulseek__Enabled=false。
 
 [Unit]
-Description=Octo music server
+Description=Octo 音乐服务器
 Wants=network-online.target octo-yt-dlp-shim.service
 After=network-online.target octo-yt-dlp-shim.service
 
@@ -19,25 +22,24 @@ User=octo
 Group=octo
 WorkingDirectory=/opt/octo
 ExecStart=/opt/octo/octo
-# The address and port Octo listens on (the dashboard and the Subsonic API).
+# 控制台和 Subsonic API 监听的地址与端口。
 Environment=ASPNETCORE_URLS=http://0.0.0.0:5274
-# settings.json, and everything else Octo keeps (caches, stores, holds), go in this folder.
+# settings.json 以及 Octo 的其余状态（缓存、数据库、暂存文件）都放这个目录。
 Environment=OCTO_SETTINGS_PATH=/var/lib/octo/settings.json
 StateDirectory=octo
-# Where downloads land: the folder Navidrome scans.
+# 下载落盘目录：Navidrome（或 Octo 自带曲库）读取的音乐目录。
 Environment=Library__DownloadPath=/srv/music
 Environment=Subsonic__Url=http://127.0.0.1:4533
 Environment=YouTube__ShimUrl=http://127.0.0.1:8080
-# glibc's large-allocation threshold stays at its 128 KiB default instead of climbing after the
-# first large free, so memory Octo frees (covers, cover cuts) goes back to the system at once.
+# 把 glibc 的大块内存阈值保持在 128 KiB，避免 Octo 释放的内存（封面等）长期占着不回系统。
 Environment=GLIBC_TUNABLES=glibc.malloc.mmap_threshold=131072
 EnvironmentFile=-/etc/octo/octo.env
-# always: Restart on the dashboard, and a setting that needs a restart, end Octo cleanly and
-# count on being started again. systemctl stop still stops it.
+# always：在仪表盘点重启、或修改需要重启的设置时，Octo 会正常退出并依赖 systemd 拉起。
+# `systemctl stop` 仍会真正停掉它。
 Restart=always
 RestartSec=5
-# 78: this system lacks something only you can install (its log line says what, such as
-# ca-certificates), so starting again would fail the same way.
+# 78：系统缺少只有你能安装的东西（日志会写明，例如 ca-certificates）；
+# 此时重启也是同样的失败，故不再拉起。
 RestartPreventExitStatus=78
 
 [Install]

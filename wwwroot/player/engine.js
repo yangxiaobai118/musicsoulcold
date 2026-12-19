@@ -172,11 +172,11 @@
       const secs = parseInt(String(retryAfter || '').trim(), 10);
       if (Number.isFinite(secs) && secs > 0) {
         const wait = secs >= 120
-          ? `about ${Math.ceil(secs / 60)} minutes`
-          : (secs >= 60 ? 'about a minute' : `${secs} seconds`);
-        return `YouTube is temporarily rate-limiting streams. Try again in ${wait}.`;
+          ? `约 ${Math.ceil(secs / 60)} 分钟`
+          : (secs >= 60 ? "大约一分钟" : `${secs} 秒`);
+        return `YouTube 是暂时限速的流。在${wait}中重试。`;
       }
-      return 'YouTube is temporarily rate-limiting streams. Try again in a moment.';
+      return "YouTube 是临时限速流。稍后再试一次。";
     };
     let radioAttempt = 0;
     let radioHeard = false;
@@ -260,7 +260,7 @@
       dspActive: false,
       replayGain: { linear: 1.0, appliedDb: 0, source: 'off', clipped: false },
       outputSampleRate: 0,
-      outputLabel: 'System Default',
+      outputLabel: "系统默认值",
       albumGaplessBypassed: false,
       stagedNextIndex: -1,
       stagedTrackId: '',
@@ -643,8 +643,8 @@
         });
       } else if (state.activeRadio && typeof MediaMetadata === 'function') {
         ms.metadata = new MediaMetadata({
-          title: state.activeRadio.name || 'Internet Radio',
-          artist: 'Live Radio',
+          title: state.activeRadio.name || "网络电台",
+          artist: "直播电台",
           album: 'Octo',
         });
       }
@@ -752,7 +752,7 @@
         p.catch(err => {
           if (nonce !== state.playNonce) return;
           if (err && err.name !== 'AbortError') {
-            reportErr('Could not transition to next track.');
+            reportErr("无法转换到下一首曲目。");
           }
         });
       }
@@ -1003,7 +1003,7 @@
             state.playing = false;
             const deferExternalUnsupported = isExternalTrack(track) && err?.name === 'NotSupportedError';
             if (err && err.name !== 'AbortError' && !deferExternalUnsupported && !reportBlocked(err)) {
-              reportErr('Could not start playback. Check your connection or audio format.');
+              reportErr("无法开始播放。检查你的连接或音频格式。");
             }
             notify();
           });
@@ -1148,7 +1148,7 @@
         ? (mix ? mix.clampDiscoveryPercent(overridePercent) : Number(overridePercent))
         : null;
       const effective = radioShare(mix, defPct, clampedOverride);
-      const title = sourceName || `${seed.title || 'Song'} radio`;
+      const title = sourceName || `${seed.title || 'Song'} 电台`;
       const querySeedId = similarSeedId || seed.id;
 
       clearRadioSession();
@@ -1621,7 +1621,7 @@
           state.loading = false;
           state.playing = false;
           if (err && err.name !== 'AbortError' && !reportBlocked(err)) {
-            reportErr('Could not resume playback.');
+            reportErr("无法恢复播放。");
           }
           notify();
         });
@@ -1779,9 +1779,9 @@
       notify();
     }
 
-    async function setOutputDevice(deviceId, label = 'System Default') {
+    async function setOutputDevice(deviceId, label = "系统默认值") {
       const id = deviceId || 'default';
-      state.outputLabel = label || 'System Default';
+      state.outputLabel = label || "系统默认值";
       for (const el of decks) {
         if (el && typeof el.setSinkId === 'function') {
           try { await el.setSinkId(id === 'default' ? '' : id); } catch { /* ignore */ }
@@ -1851,8 +1851,8 @@
       state.playing = false;
       if (!radioEl.paused) radioEl.pause();
       reportErr(radioHeard
-        ? `${station.name} stopped sending music. Try again in a moment.`
-        : `Could not tune in to ${station.name}.${timedOut ? " It isn't answering." : ''}`);
+        ? `${station.name} 停止发送音乐。稍后再试一次。`
+        : `无法收听 ${station.name}。${timedOut ? " 它没有回答。" : ''}`);
       syncMediaSession();
       notify();
     }
@@ -2037,7 +2037,7 @@
           if (message) {
             reportErr(message);
           } else if (track) {
-            reportErr(`Could not play "${track.title || 'track'}". Check your connection or try another quality.`);
+            reportErr(`无法播放“${track.title || 'track'}”。检查你的连接或尝试其他质量。`);
           }
           notify();
         };
