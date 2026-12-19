@@ -88,9 +88,9 @@ jobs:
           test -f /etc/octo/octo.env
           test -f /etc/systemd/system/octo.service
           test -f /etc/systemd/system/octo-yt-dlp-shim.service
-          grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
-          grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
-          grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
+          sudo grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
+          sudo grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
           file /opt/octo/octo
           ldd /opt/octo/octo >/dev/null
           echo 'Installer smoke test passed.'
