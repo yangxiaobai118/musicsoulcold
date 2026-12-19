@@ -160,5 +160,6 @@ jobs:
       - name: Bash syntax
         run: |
           bash -n install.sh
+          bash -n install-docker.sh
           bash -n deploy/native/build-soulcold.sh
           bash -n deploy/native/install-soulcold.sh

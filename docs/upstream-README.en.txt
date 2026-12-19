@@ -19,6 +19,8 @@ Search any song and play it right away. Keep the ones you love as files on your 
 
 ---
 
+> **Soulcold fork note:** `install.sh` in this repository is now the native Linux one-line installer. The original Docker Compose installer is kept as `install-docker.sh`. The Docker instructions below are upstream documentation and are not the recommended path for this fork.
+
 Octo gives a home server what a streaming app has: search that reaches past your own library, songs that play the moment you pick them, and radio that learns what you like. When a song is worth keeping, Octo downloads the best copy it can find, tags it and files it in your library, where it stays with no subscription.
 
 **New: Octo is now its own music server, with its own web player.** Library, accounts, playlists, favorites and sharing run in one container, with no other music server to set up. New installs start this way.

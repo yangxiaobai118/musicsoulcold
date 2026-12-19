@@ -10,7 +10,17 @@
 
 > 本仓库是个人改造版。上游英文说明保留在 [docs/upstream-README.en.txt](docs/upstream-README.en.txt)，其中关于 Docker、云端部署等内容不适用于本改造版。
 >
-> 根目录的 `install.sh` 仅为旧版 Docker Compose 安装器，保留用于兼容；Soulcold 的原生 Linux 安装请使用 `deploy/native/install-soulcold.sh` 或 Release 中的 `soulcold-1.0.0-linux-amd64-install.tar.gz`。
+> 根目录的 `install.sh` 是原生 Linux 一键安装脚本；旧版 Docker Compose 安装器保留在 `install-docker.sh`，不推荐使用。
+
+## 一键安装（原生 Linux）
+
+在 Linux 上执行：
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
+```
+
+脚本会自动识别 amd64/arm64，下载最新 Release 的完整安装包，校验 SHA256，然后在需要时调用 `sudo` 安装。无需 Docker。
 
 ## 当前改造内容
 

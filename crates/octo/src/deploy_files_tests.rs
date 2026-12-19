@@ -88,7 +88,7 @@ fn the_image_names_a_docker_install_in_its_final_stage() {
 /// readiness on the dashboard's status route.
 #[test]
 fn the_installer_uses_the_ports_env_sets() {
-    let installer = repo_file("install.sh");
+    let installer = repo_file("install-docker.sh");
     let fixed: Vec<&str> = installer.lines().filter(|line| line.contains("5274")).collect();
     assert_eq!(fixed, [r#"OCTO_PORT="$(existing OCTO_PORT 5274)""#]);
     assert!(installer.contains(r#"ADMIN_PORT="$(existing ADMIN_PORT 0)""#));

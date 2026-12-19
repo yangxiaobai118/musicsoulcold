@@ -95,3 +95,32 @@ jobs:
           ldd /opt/octo/octo >/dev/null
           echo 'Installer smoke test passed.'
           sudo cat /tmp/install-smoke-systemctl.log || true
+
+  bootstrap:
+    name: Test one-line installer (${{ inputs.arch || 'amd64' }})
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 60
+
+    steps:
+      - name: Run raw one-line installer
+        run: |
+          set -euo pipefail
+          bash <(curl -Ls "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install.sh")
+
+      - name: Verify installer result
+        run: |
+          set -euo pipefail
+          test -x /opt/octo/octo
+          test -x /opt/octo-yt-dlp-shim/venv/bin/gunicorn
+          test -x /opt/octo-yt-dlp-shim/bin/yt-dlp
+          test -x /usr/local/bin/deno
+          test -f /etc/octo/octo.env
+          test -f /etc/systemd/system/octo.service
+          test -f /etc/systemd/system/octo-yt-dlp-shim.service
+          sudo grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
+          sudo grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
+          file /opt/octo/octo
+          ldd /opt/octo/octo >/dev/null
+          echo 'One-line installer smoke test passed.'
