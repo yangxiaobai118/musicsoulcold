@@ -1989,12 +1989,7 @@ fn the_sign_in_page_hands_over_through_intent_and_octo_links() {
     // Back from an intent that found no app: the page stays, with the same link to press.
     assert_eq!(back["navigated"], json!([]), "{back}");
     assert!(back["links"].as_array().expect("links").contains(&json!(intent)));
-    assert!(
-        back["text"]
-            .as_str()
-            .expect("text")
-            .contains("可能无法安装")
-    );
+    assert!(back["text"].as_str().expect("text").contains("可能无法安装"));
     // Without the key, nothing is handed over.
     let partial = run(
         "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 Chrome/129 Mobile",
