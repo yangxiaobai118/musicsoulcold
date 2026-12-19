@@ -45,11 +45,7 @@ fn is_release(version: &str) -> bool {
         [_, _, _] => all_digits(&parts),
         // upstream's dated 2026.10.03.1
         [y, m, d, n] => {
-            all_digits(&parts)
-                && y.len() == 4
-                && m.len() == 2
-                && d.len() == 2
-                && (1..=4).contains(&n.len())
+            all_digits(&parts) && y.len() == 4 && m.len() == 2 && d.len() == 2 && (1..=4).contains(&n.len())
         }
         _ => false,
     }

@@ -100,7 +100,7 @@ require_docker() {
   if ! docker compose version >/dev/null 2>&1; then
     red "Docker Compose v2 不可用。"
     if command -v docker-compose >/dev/null 2>&1; then
-      yellow "  你有旧的“docker-compose”（v1）。 Soulcold 需要集成的“docker compose”（v2）。"
+      yellow "  你有旧的「docker-compose」（v1）。 Soulcold 需要集成的「docker compose」（v2）。"
       echo  "  更新 Docker 引擎 — v2 内置：https://docs.docker.com/compose/install/"
     else
       echo "  安装说明：https://docs.docker.com/compose/install/"
@@ -258,7 +258,7 @@ else
       SUBSONIC_URL=$(ask "Navidrome URL" "$(existing SUBSONIC_URL "http://192.168.1.10:4533")")
       #  localhost 陷阱：容器默认无法到达主机的环回
       if [[ "$SUBSONIC_URL" =~ ^https?://(localhost|127\.0\.0\.1) ]]; then
-        yellow "  ⚠ Soulcold 容器内的“localhost”将无法到达主机上的 Navidrome。"
+        yellow "  ⚠ Soulcold 容器内的「localhost」将无法到达主机上的 Navidrome。"
         echo  "    使用你机器的 LAN IP（例如 http://192.168.1.10:4533）或特殊主机："
         echo  "      • Mac/Windows：http://host.docker.internal:4533"
         echo  "      • Linux：使用 LAN IP，或添加 'extra_hosts' 组成"
@@ -460,8 +460,8 @@ if [ -z "$SOURCE_DEFAULT" ] || { [ "$SLSKD_ENABLED" = false ] && needs_soulseek 
 fi
 if dashboard_has HeartDownloadSources; then
   DOWNLOAD_SOURCE="$(existing DOWNLOAD_SOURCE "$SOURCE_DEFAULT")"
-  dim "  红心下载优先级在仪表板的“播放源与红心”中管理；请在那里修改。"
-  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek 已关闭：请确保“播放源与红心”中已启用 YouTube。"
+  dim "  红心下载优先级在仪表板的「播放源与红心」中管理；请在那里修改。"
+  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek 已关闭：请确保「播放源与红心」中已启用 YouTube。"
 else
   if [ "$SLSKD_ENABLED" = true ] && [ "$MORNYE_ON" = true ]; then
     first="Soulseek，配合你的 Mornye"
@@ -476,7 +476,7 @@ else
   echo "  2 YouTube：YouTube自己的音频，无需帐户"
   echo "  3 Soulseek 然后 YouTube：先用 Soulseek，它没有时再用 YouTube"
   echo "  4 Lidarr：你现有的Lidarr服务器；总是获取完整专辑"
-  echo "  稍后可在仪表板的“播放源与红心”中修改顺序。"
+  echo "  稍后可在仪表板的「播放源与红心」中修改顺序。"
   while true; do
     DOWNLOAD_SOURCE="$(normalize_source "$(ask "红心下载来源（1-4）" "$SOURCE_DEFAULT")")"
     if [ -z "$DOWNLOAD_SOURCE" ]; then
@@ -888,7 +888,7 @@ fi
 # ─────────────────────────────────────────────────────────────────
 #  更新助手（可选）
 # ─────────────────────────────────────────────────────────────────
-#  让仪表板的“关于”页面一键安装新版本。 Linux
+#  让仪表板的「关于」页面一键安装新版本。 Linux
 #  仅使用 systemd；在其他地方，仪表板显示要运行的命令。
 if [ -d /run/systemd/system ]; then
   echo
@@ -914,7 +914,7 @@ if [ "$SERVER_MODE" = "Octo" ]; then
   echo
   echo "  2. 直接在浏览器中收听或将任何 OpenSubsonic 应用程序指向："
   bold  "       http://<this-host>:${OCTO_PORT}"
-  echo "     在管理仪表板的“用户”下管理帐户和 API 密钥。"
+  echo "     在管理仪表板的「用户」下管理帐户和 API 密钥。"
 else
   if [ "$STARTER" = true ]; then
     echo "  你的音乐服务器是Navidrome，在Soulcold旁边启动。它的管理员登录，"
