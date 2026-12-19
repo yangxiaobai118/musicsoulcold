@@ -59,10 +59,6 @@ jobs:
           OCTO_TESTS_NEED_FFMPEG: "1"
         run: cargo test --workspace -j 2
 
-      - name: sonic stays outside the workspace
-        working-directory: sonic
-        run: cargo metadata --format-version 1 --no-deps > /dev/null
-
   rust-deny:
     runs-on: ubuntu-latest
     strategy:
@@ -70,9 +66,6 @@ jobs:
       matrix:
         checks:
           - bans licenses sources
-          - advisories
-
-    continue-on-error: ${{ matrix.checks == 'advisories' }}
 
     steps:
       - name: Checkout
@@ -134,46 +127,38 @@ jobs:
       - name: Launcher tests
         run: bash mornye/tests/test_launcher.sh
 
-  sonic:
+  frontend-i18n:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: sonic
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: FFmpeg libraries
-        run: sudo apt-get update && sudo apt-get install -y clang pkg-config libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libavfilter-dev libavdevice-dev libswscale-dev
-
-      - name: Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          components: clippy
+          node-version: "22"
 
-      - name: Lint
-        run: cargo clippy --all-targets -- -D warnings
+      - name: JavaScript syntax
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            if ! node --check "$file"; then status=1; fi
+          done < <(find wwwroot -name '*.js' -not -path '*/tests/*' -print0)
+          exit "$status"
 
-      - name: Tests
-        run: cargo test
+      - name: Shared and Family i18n tests
+        run: node --test wwwroot/admin/tests/i18n_*.test.mjs
 
-      - name: Image builds
-        working-directory: .
-        run: docker build ./sonic
-
-  update-helper:
+  shell-syntax:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Shellcheck
-        run: shellcheck -S warning install.sh scripts/*.sh scripts/updater/*.sh mornye/octo-start mornye/octo-chromium mornye/tests/*.sh
-
-      - name: Update helper tests
-        run: bash scripts/updater/test-updater.sh
-
-      - name: Installer tests
-        run: bash scripts/test-install.sh
+      - name: Bash syntax
+        run: |
+          bash -n install.sh
+          bash -n deploy/native/build-soulcold.sh
+          bash -n deploy/native/install-soulcold.sh

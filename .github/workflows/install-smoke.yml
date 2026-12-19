@@ -1,0 +1,97 @@
+name: Native installer smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag with Linux assets (for example v1.0.0)'
+        default: 'v1.0.0'
+      arch:
+        description: 'Release architecture to test'
+        type: choice
+        options:
+          - amd64
+          - arm64
+        default: amd64
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install release package on Ubuntu (${{ inputs.arch || 'amd64' }})
+    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 60
+
+    steps:
+      - name: Resolve release
+        id: release
+        run: |
+          tag="${{ inputs.release_tag || github.event.release.tag_name || 'v1.0.0' }}"
+          version="${tag#v}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download release bundle
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          ARCH: ${{ inputs.arch || 'amd64' }}
+        run: |
+          set -euo pipefail
+          mkdir -p pkg
+          name="soulcold-${VERSION}-linux-${ARCH}-install.tar.gz"
+          curl -fsSL --retry 5 --retry-all-errors \
+            -o "pkg/$name" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${name}"
+          ls -lh pkg
+
+      - name: Extract and verify checksums
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          ARCH: ${{ inputs.arch || 'amd64' }}
+        run: |
+          set -euo pipefail
+          cd pkg
+          tar -xzf "soulcold-${VERSION}-linux-${ARCH}-install.tar.gz"
+          cd "soulcold-${VERSION}-linux-${ARCH}-install"
+          sha256sum -c SHA256SUMS
+
+      - name: Install with a fake systemctl
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          ARCH: ${{ inputs.arch || 'amd64' }}
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /tmp/fakebin
+          cat > /tmp/fake-systemctl <<'EOF'
+          #!/usr/bin/env bash
+          echo "fake systemctl: $*" | tee -a /tmp/install-smoke-systemctl.log
+          exit 0
+          EOF
+          sudo install -m 755 /tmp/fake-systemctl /tmp/fakebin/systemctl
+          cd "pkg/soulcold-${VERSION}-linux-${ARCH}-install"
+          main="octo-${VERSION}-linux-${ARCH}.tar.gz"
+          shim_tar="$(ls octo-yt-dlp-shim-*.tar.gz | head -n 1)"
+          sudo env PATH="/tmp/fakebin:$PATH" \
+            bash install-soulcold.sh "$main" "$shim_tar"
+
+      - name: Verify installer result
+        run: |
+          set -euo pipefail
+          test -x /opt/octo/octo
+          test -x /opt/octo-yt-dlp-shim/venv/bin/gunicorn
+          test -x /opt/octo-yt-dlp-shim/bin/yt-dlp
+          test -x /usr/local/bin/deno
+          test -f /etc/octo/octo.env
+          test -f /etc/systemd/system/octo.service
+          test -f /etc/systemd/system/octo-yt-dlp-shim.service
+          grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
+          grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
+          grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
+          file /opt/octo/octo
+          ldd /opt/octo/octo >/dev/null
+          echo 'Installer smoke test passed.'
+          sudo cat /tmp/install-smoke-systemctl.log || true

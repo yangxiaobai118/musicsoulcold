@@ -9,6 +9,8 @@
 - 原生安装：直接运行在 Linux + systemd 下，**不需要 Docker**。
 
 > 本仓库是个人改造版。上游英文说明保留在 [docs/upstream-README.en.txt](docs/upstream-README.en.txt)，其中关于 Docker、云端部署等内容不适用于本改造版。
+>
+> 根目录的 `install.sh` 仅为旧版 Docker Compose 安装器，保留用于兼容；Soulcold 的原生 Linux 安装请使用 `deploy/native/install-soulcold.sh` 或 Release 中的 `soulcold-1.0.0-linux-amd64-install.tar.gz`。
 
 ## 当前改造内容
 

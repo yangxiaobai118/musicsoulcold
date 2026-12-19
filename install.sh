@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Soulcold安装程序。
-#  提示所需的配置，验证输入，写入 .env，并带来
-#  堆栈起来。幂等——重新运行报价以保留现有值。
+# Soulcold 旧版 Docker 安装程序（不推荐使用）。
+#  本脚本只用于 Docker Compose 部署；原生 Linux 安装请使用：
+#  deploy/native/install-soulcold.sh
+#  本脚本提示所需配置，校验输入，写入 .env，并启动 Docker Compose 堆栈。
+#  幂等：重新运行会保留已有值。
 set -euo pipefail
 
 cd "$(dirname "$0")"
+echo "警告：install.sh 是旧版 Docker 安装器；原生 Linux 推荐使用 deploy/native/install-soulcold.sh。" >&2
 
 # ─────────────────────────────────────────────────────────────────
 # Helpers
