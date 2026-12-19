@@ -103,6 +103,16 @@ jobs:
     timeout-minutes: 60
 
     steps:
+      - name: Fake systemctl for installer
+        run: |
+          set -euo pipefail
+          sudo tee /usr/local/sbin/systemctl >/dev/null <<'EOF'
+          #!/usr/bin/env bash
+          echo "fake systemctl: $*" | tee -a /tmp/install-smoke-bootstrap-systemctl.log
+          exit 0
+          EOF
+          sudo chmod +x /usr/local/sbin/systemctl
+
       - name: Run raw one-line installer
         run: |
           set -euo pipefail
