@@ -756,7 +756,7 @@ async fn a_check_line_carries_what_acoust_id_heard_and_the_page_reads_it() {
     );
 
     let js = admin_js();
-    for read in ["line.heard", "h.artist", "h.title", "h.score", "Also heard: "] {
+    for read in ["line.heard", "h.artist", "h.title", "h.score", "还听过："] {
         assert!(js.contains(read), "admin.js reads {read}");
     }
 }

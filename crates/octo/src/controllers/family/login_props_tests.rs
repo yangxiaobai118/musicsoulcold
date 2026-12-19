@@ -1993,7 +1993,7 @@ fn the_sign_in_page_hands_over_through_intent_and_octo_links() {
         back["text"]
             .as_str()
             .expect("text")
-            .contains("may not be installed")
+            .contains("可能无法安装")
     );
     // Without the key, nothing is handed over.
     let partial = run(

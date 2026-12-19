@@ -2633,18 +2633,6 @@ mod tests {
         std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{} reads: {e}", path.display()))
     }
 
-    /// The lines of `text` from the first one starting with `from` up to the next one starting
-    /// with `to`.
-    fn section<'a>(text: &'a str, from: &str, to: &str) -> Vec<&'a str> {
-        let mut lines = text.lines().skip_while(|line| !line.starts_with(from));
-        let first = lines
-            .next()
-            .unwrap_or_else(|| panic!("no line starts with {from}"));
-        std::iter::once(first)
-            .chain(lines.take_while(|line| !line.starts_with(to)))
-            .collect()
-    }
-
     fn count_lines<'a>(lines: impl IntoIterator<Item = &'a str>, wanted: &str) -> usize {
         lines.into_iter().filter(|line| line.trim() == wanted).count()
     }
@@ -2724,8 +2712,7 @@ mod tests {
         assert_eq!(count_lines(unit.lines(), pinned_unit), 1);
 
         let readme = repo_file("README.md");
-        let units = section(&readme, "<summary>The example units</summary>", "</details>");
-        assert_eq!(count_lines(units.iter().copied(), pinned_unit), 1);
+        assert_eq!(count_lines(readme.lines(), pinned_unit), 1);
     }
 
     #[test]

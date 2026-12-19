@@ -200,6 +200,14 @@ sudo journalctl -u octo-yt-dlp-shim -f
 - `5274`：Soulcold 管理台、播放器、Subsonic API。
 - `8080`：仅本机使用的 yt-dlp shim（systemd 默认绑定 `127.0.0.1`）。
 
+### systemd 单元的内存参数
+
+`deploy/native/octo.service` 已设置以下环境变量，避免大块内存长期不归还系统：
+
+```ini
+Environment=GLIBC_TUNABLES=glibc.malloc.mmap_threshold=131072
+```
+
 ## 配置与备份
 
 - 运行配置：`/var/lib/octo/settings.json`

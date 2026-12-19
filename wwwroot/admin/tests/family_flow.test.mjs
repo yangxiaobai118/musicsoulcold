@@ -741,14 +741,14 @@ test('white marks take the page ink on the Family tiles and the brand ink token 
 test('the dashboard says Not on this server yet, No copy found and Kept for imported songs', () => {
   const admin = read('../admin.js');
   const states = vm.runInNewContext(`(${/const impStateWords = (\{[^}]*\});/.exec(admin)[1]})`);
-  assert.deepEqual(plain(states), { have: 'In your library', missing: 'Not on this server yet', queued: 'Waiting', downloading: 'Fetching', done: 'Kept', notFound: 'No copy found', skipped: 'Skipped' });
-  assert.ok(admin.includes("missing ? 'not on this server yet' : 'not on this server, so nothing to keep'"), 'the result card');
-  assert.ok(admin.includes('`${list.missing} not on this server yet`') && admin.includes('`${list.notFound} no copy found`'), 'each list row');
-  assert.ok(admin.includes("[t.done, 'kept'], [t.notFound, 'no copy found']"), 'the trickle tally');
+  assert.deepEqual(plain(states), { have: '在你的曲库里', missing: '尚未在此服务器上', queued: 'Waiting', downloading: 'Fetching', done: 'Kept', notFound: '未找到副本', skipped: 'Skipped' });
+  assert.ok(admin.includes('missing ? "尚未在此服务器上" : "不在该服务器上，所以没有什么可保留的"'), 'the result card');
+  assert.ok(admin.includes('`${list.missing} 尚未在此服务器上`') && admin.includes('`${list.notFound} 未找到副本`'), 'each list row');
+  assert.ok(admin.includes("[t.done, 'kept'], [t.notFound, \"没有找到副本\"]"), 'the trickle tally');
   for (const old of ["[t.done, 'fetched']", "[t.notFound, 'not found']", '`${list.missing} missing`', '`${list.notFound} not found`', "'missing, so nothing to fetch'"]) {
     assert.ok(!admin.includes(old), `${old} is gone`);
   }
-  assert.match(read('../index.html'), /id="imp-retry" hidden>Look for copies again</);
+  assert.match(read('../index.html'), /id="imp-retry" hidden>再次寻找副本</);
 });
 
 test('Yandex Music has its mark in the sprite and on the dashboard, and the same four steps on the Family page', async () => {

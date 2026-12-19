@@ -1537,8 +1537,8 @@ async fn the_dashboard_says_how_far_the_profiles_are_updated() {
     }
     match status_line(script, &status) {
         Some(line) => {
-            let says = "Up to date. 2 of 2 songs analyzed (pass 1). 2 have a transition profile. \
-                        Updating song profiles, 1 of 2. New or changed songs are read first.";
+            let says = "已完成. 已分析 2 / 2 首歌曲（第 1 轮）。 2 首已有过渡配置文件。 \
+                        正在更新歌曲配置文件：1 / 2。 新增或有改动的歌曲会优先读取。";
             if line != says {
                 wrong.push(format!("the page says {line:?}"));
             }

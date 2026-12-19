@@ -6074,20 +6074,30 @@ document.getElementById('f-music-graph-schedule')?.addEventListener('change', sy
 syncMusicGraphQuietHours();
 
 // octo-sonic's analysis of every song (how it sounds, and its transition profile), on the radio page.
-const sonicStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Analyzing', Done: "最新" };
+const sonicStates = { Off: '已关闭', Paused: '已暂停', Waiting: '等待中', Running: '分析中', Done: "已完成" };
+const sonicReasonZh = {
+  "Sounds alike is off in .env (RADIO_SOUNDS_ALIKE=false), so octo-sonic reads nothing.": "环境变量已关闭 Sounds alike（RADIO_SOUNDS_ALIKE=false），因此 octo-sonic 不会读取任何内容。",
+  "Sounds alike is off on the Radio page.": "电台页面已关闭 Sounds alike。",
+  "Sounds alike is off on the Radio page, so only transition profiles are made.": "电台页面已关闭 Sounds alike，因此只生成过渡配置文件。",
+  "Sounds alike is off in .env (RADIO_SOUNDS_ALIKE=false), so only transition profiles are made.": "环境变量已关闭 Sounds alike（RADIO_SOUNDS_ALIKE=false），因此只生成过渡配置文件。",
+  "octo-sonic cannot see the music folder. Check that it mounts the same folder as Octo (DOWNLOAD_PATH) and can read it (SONIC_USER).": "octo-sonic 无法看到音乐文件夹。请检查它是否挂载了与 Octo 相同的文件夹（DOWNLOAD_PATH），并且拥有读取权限（SONIC_USER）。",
+  "Every song has been analyzed. New or changed ones are looked for later.": "所有歌曲都已分析；之后会检查新增或有改动的歌曲。",
+  "Every song has its transition profile. New or changed ones are looked for later.": "所有歌曲都已有过渡配置文件；之后会检查新增或有改动的歌曲。",
+  "New or changed songs are read first.": "新增或有改动的歌曲会优先读取。",
+};
 
 // The analysis's status line. While songs are read again for a newer revision of their transition
 // profiles, the state stays as Sounds alike has it and a line says how far the update is.
 function sonicStatusText(s) {
   const parts = [`${sonicStates[s.state] || s.state}.`];
-  if (s.total > 0 && s.readsSound === false) parts.push(`${s.total} 首歌曲的 ${s.profiled} 具有过渡配置文件（通过 ${s.pass}）。`);
-  else if (s.total > 0) parts.push(`分析 ${s.total} 首歌曲的 ${s.analysed}（通过 ${s.pass}）。`);
-  if (s.readsSound !== false && s.profiled > 0) parts.push(`${s.profiled} 有一个过渡轮廓。`);
+  if (s.total > 0 && s.readsSound === false) parts.push(`${s.total} 首歌曲中有 ${s.profiled} 首已有过渡配置文件（第 ${s.pass} 轮）。`);
+  else if (s.total > 0) parts.push(`已分析 ${s.analysed} / ${s.total} 首歌曲（第 ${s.pass} 轮）。`);
+  if (s.readsSound !== false && s.profiled > 0) parts.push(`${s.profiled} 首已有过渡配置文件。`);
   const updating = s.updatingProfiles;
-  if (updating) parts.push(`正在更新歌曲配置文件，${updating.total} 的 ${updating.done}。`);
-  if (s.failed > 0) parts.push(`${s.failed} 无法读取。`);
-  if (s.skipped > 0) parts.push(`${s.skipped} 遗漏：Octo 找不到文件，或者歌曲没有长度或长度超过 45 分钟。`);
-  if (s.reason) parts.push(s.reason);
+  if (updating) parts.push(`正在更新歌曲配置文件：${updating.done} / ${updating.total}。`);
+  if (s.failed > 0) parts.push(`${s.failed} 首无法读取。`);
+  if (s.skipped > 0) parts.push(`${s.skipped} 首已跳过：Octo 找不到文件，或歌曲没有时长，或超过 45 分钟。`);
+  if (s.reason) parts.push(sonicReasonZh[s.reason] || s.reason);
   return parts.join(' ');
 }
 
