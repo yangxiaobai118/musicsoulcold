@@ -27,10 +27,79 @@ concurrency:
 env:
   UPSTREAM_TAG: ${{ inputs.upstream_tag || '2026.12.18' }}
   SOUL_ARCH: ${{ inputs.arch || 'amd64' }}
+  CARGO_BUILD_JOBS: '2'
+  CARGO_PROFILE_RELEASE_LTO: 'off'
+  CARGO_PROFILE_RELEASE_DEBUG: '0'
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: '2'
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '256'
+  RUSTFLAGS: '-C link-arg=-fuse-ld=lld'
 
 jobs:
+  deps:
+    name: Compile Rust dependencies
+    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Rust 1.99
+        run: rustup toolchain install
+
+      - name: Install system libraries for the build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config libssl-dev lld \
+            ffmpeg libchromaprint-tools ca-certificates curl
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/az /usr/local/share/boost /usr/local/share/chromium \
+            /usr/local/lib/node_modules || true
+          sudo apt-get clean
+          df -h / || true
+
+      - name: More swap
+        run: bash .github/scripts/more_swap.sh
+
+      - name: Add extra build swap
+        run: |
+          set -euo pipefail
+          free_mb="$(df --output=avail -BM / | tail -n 1 | tr -dc '0-9')"
+          free_mb="${free_mb:-0}"
+          want_mb=$((free_mb - 3072))
+          if [ "$want_mb" -gt 8192 ]; then want_mb=8192; fi
+          if [ "$want_mb" -lt 1024 ]; then
+            echo "Not enough free disk for extra swap; continuing with existing swap."
+            free -h || true
+            exit 0
+          fi
+          swap_mb=$((want_mb / 1024 * 1024))
+          echo "Adding ${swap_mb} MB of extra swap, keeping about 3 GB free."
+          sudo fallocate -l "${swap_mb}M" /octo-extra.swap \
+            || sudo dd if=/dev/zero of=/octo-extra.swap bs=1M count="$swap_mb" status=none
+          sudo chmod 600 /octo-extra.swap
+          sudo mkswap /octo-extra.swap
+          sudo swapon /octo-extra.swap
+          free -h
+
+      - name: Cache cargo and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: soulcold
+          key: ${{ env.SOUL_ARCH }}
+          add-job-id-key: false
+          cache-workspace-crates: true
+
+      - name: Build the dependency crates
+        run: cargo build --release --locked --workspace --exclude octo
+
   build:
     name: Build and package Linux (${{ inputs.arch || 'amd64' }})
+    needs: deps
     runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 180
 
@@ -54,21 +123,53 @@ jobs:
       - name: Rust 1.99
         run: rustup toolchain install
 
-      - name: Cache cargo and target
-        uses: Swatinem/rust-cache@v2
-        with:
-          key: soulcold-${{ env.SOUL_ARCH }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-
-      - name: More swap
-        run: bash .github/scripts/more_swap.sh
-
       - name: Install system libraries for the build
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential pkg-config libssl-dev \
+            build-essential pkg-config libssl-dev lld \
             ffmpeg libchromaprint-tools ca-certificates curl
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/az /usr/local/share/boost /usr/local/share/chromium \
+            /usr/local/lib/node_modules || true
+          sudo apt-get clean
+          df -h / || true
+
+      - name: More swap
+        run: bash .github/scripts/more_swap.sh
+
+      - name: Add extra build swap
+        run: |
+          set -euo pipefail
+          free_mb="$(df --output=avail -BM / | tail -n 1 | tr -dc '0-9')"
+          free_mb="${free_mb:-0}"
+          want_mb=$((free_mb - 3072))
+          if [ "$want_mb" -gt 8192 ]; then want_mb=8192; fi
+          if [ "$want_mb" -lt 1024 ]; then
+            echo "Not enough free disk for extra swap; continuing with existing swap."
+            free -h || true
+            exit 0
+          fi
+          swap_mb=$((want_mb / 1024 * 1024))
+          echo "Adding ${swap_mb} MB of extra swap, keeping about 3 GB free."
+          sudo fallocate -l "${swap_mb}M" /octo-extra.swap \
+            || sudo dd if=/dev/zero of=/octo-extra.swap bs=1M count="$swap_mb" status=none
+          sudo chmod 600 /octo-extra.swap
+          sudo mkswap /octo-extra.swap
+          sudo swapon /octo-extra.swap
+          free -h
+
+      - name: Restore cargo and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: soulcold
+          key: ${{ env.SOUL_ARCH }}
+          add-job-id-key: false
+          cache-workspace-crates: true
+          save-if: false
 
       - name: Download upstream Octo native package and shim
         env:
@@ -84,10 +185,6 @@ jobs:
             "https://github.com/winters27/octo/releases/download/${TAG}/octo-yt-dlp-shim-${TAG}.tar.gz"
 
       - name: Build Soulcold
-        env:
-          CARGO_BUILD_JOBS: '2'
-          CARGO_PROFILE_RELEASE_LTO: 'off'
-          CARGO_PROFILE_RELEASE_DEBUG: '0'
         run: |
           bash deploy/native/build-soulcold.sh \
             ".build/upstream/octo-${UPSTREAM_TAG}-linux-${SOUL_ARCH}.tar.gz"
