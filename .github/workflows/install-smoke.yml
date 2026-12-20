@@ -71,6 +71,7 @@ jobs:
           YouTube__ShimUrl=http://127.0.0.1:8080
           Soulseek__Enabled=false
           RadioSources__SoundsAlike=false
+          Updates__Repo=winters27/octo
           Updates__Check=false
           EOF
           sudo chmod 640 /etc/octo/octo.env
@@ -88,6 +89,10 @@ jobs:
                 {"Source": "YouTube", "SongEnabled": true, "AlbumEnabled": true},
                 {"Source": "Soulseek", "SongEnabled": false, "AlbumEnabled": false}
               ]
+            },
+            "Updates": {
+              "Check": false,
+              "Repo": "winters27/octo"
             }
           }
           EOF
@@ -136,6 +141,7 @@ jobs:
           sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
           sudo grep -qx 'Soulseek__OutageHoldHours=0' /etc/octo/octo.env
           sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
+          sudo grep -qx 'Updates__Repo=yangxiaobai118/musicsoulcold' /etc/octo/octo.env
           sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '    username: "slskd"' /var/lib/slskd/slskd.yml
@@ -160,6 +166,8 @@ jobs:
           assert rows[1]['Source'] == 'YouTube'
           assert rows[1]['SongEnabled'] is True
           assert rows[1]['AlbumEnabled'] is True
+          assert data['Updates']['Repo'] == 'yangxiaobai118/musicsoulcold'
+          assert data['Updates']['Check'] is False
           print('settings.json upgrade patch ok')
           PY
           sudo grep -q 'enable .*slskd.service' /tmp/install-smoke-systemctl.log || sudo grep -q 'enable slskd.service' /tmp/install-smoke-systemctl.log
@@ -220,6 +228,7 @@ jobs:
           sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
           sudo grep -qx 'Soulseek__OutageHoldHours=0' /etc/octo/octo.env
           sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
+          sudo grep -qx 'Updates__Repo=yangxiaobai118/musicsoulcold' /etc/octo/octo.env
           sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '    username: "slskd"' /var/lib/slskd/slskd.yml

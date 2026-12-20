@@ -29,7 +29,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 - 中文界面里的喜欢相关文案已统一；安装结束时直接输出本机 IPv4 对应的管理台、播放器和 slskd 地址。
 - 中文语言包接入：前端与 Rust 服务端均增加 `zh` 语言。
 - 安装脚本、原生 Linux 安装脚本、systemd 单元、环境变量示例、本 README 汉化。
-- 默认面向原生 Linux 安装，并关闭了会覆盖改动的上游更新检查。
+- 默认面向原生 Linux 安装。更新检查读取 Soulcold 自己的 GitHub Release（`vX.Y.Z`），不再查询上游 Octo；自动检查默认关闭（`Updates__Check=false`），可在“关于 & 更新”手动检查。
 - 默认 `Server__Mode=Octo`（自带音乐服务）；始终把 slskd 作为附加下载源：`Subsonic__DownloadSource=SoulseekThenYouTube`，Soulseek 失败或未登录时回退 YouTube。
 - 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并自动写入 Octo 的 slskd API 连接、下载来源和 `OutageHoldHours=0`（失败不等维护窗口，直接回退 YouTube）。安装过程不询问 Soulseek 网络账号。
 - “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
@@ -180,7 +180,8 @@ Soulseek__SharedFolders=[Music]/srv/music
 Soulseek__ShareLibrary=false
 # 原生安装没有 octo-sonic
 RadioSources__SoundsAlike=false
-# 不要向上游 Octo 的发布仓库检查更新，避免覆盖 Soulcold 的改动
+# 更新检查读取 Soulcold 自己的 Release；自动检查默认关闭，可在管理台手动检查
+Updates__Repo=yangxiaobai118/musicsoulcold
 Updates__Check=false
 ```
 
@@ -274,17 +275,28 @@ Environment=GLIBC_TUNABLES=glibc.malloc.mmap_threshold=131072
 - 环境配置：`/etc/octo/octo.env`
 - slskd 配置：`/var/lib/slskd/slskd.yml`（包含 Soulseek 账号和 slskd 网页/API 登录，权限 600）
 - 音乐和下载：`/srv/music`
+- 更新检查默认仓库：`yangxiaobai118/musicsoulcold`（`Updates__Repo`，或 `settings.json` 中的 `Updates.Repo`）
 - 备份：停止服务后备份上述目录和文件即可。建议包含 `/var/lib/slskd`。
 
 ## 更新
 
-因为是个人改造版，默认不检查上游更新（`Updates__Check=false`），也不建议直接使用上游的自动更新器。
+更新检查读取 Soulcold 自己的发布仓库 `yangxiaobai118/musicsoulcold`，并用 `vX.Y.Z` 标签与当前 `VERSION` 比较，不再把上游 Octo 的 `2026.x` 日期版本当成新版本。安装器默认关闭自动检查（`Updates__Check=false`），不会在后台联网；在管理台“关于 & 更新”点击“检查更新”即可查看结果。
 
-更新步骤：
+原生安装无法在页面内直接替换二进制。检测到新版本后，页面会给出以 root 执行的升级命令，下载对应 Release 的完整安装包（`soulcold-<版本>-linux-<架构>-install.tar.gz`），校验包内文件并运行其中的安装脚本。
+
+也可以直接重新执行一键安装，脚本会安装当前最新的 Release：
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
+```
+
+升级会保留现有设置和曲库，并把旧的 `/opt/octo`、`/opt/slskd` 改名为 `.previous.<时间>`，然后重启服务。确认搜索、播放、下载正常后，再清理旧备份。
+
+从源码构建升级时：
 
 1. 拉取新源码，重新执行 `deploy/native/build-soulcold.sh`。
-2. 用新的 `octo-1.1.0-linux-<arch>.tar.gz` 再跑一次 `install-soulcold.sh`；脚本会把旧的 `/opt/octo` 和 `/opt/slskd` 改名为 `.previous.<时间>`，更新 slskd 和配置，并重启三个服务。
-3. 观察日志和服务状态，确认搜索、播放、下载正常后再删除旧备份。
+2. 用新的 `octo-1.1.0-linux-<arch>.tar.gz` 和对应的 shim 包再跑一次 `install-soulcold.sh`。
+3. 观察日志和服务状态，确认正常后再删除旧备份。
 
 ## 已知限制
 

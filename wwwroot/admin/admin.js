@@ -12929,9 +12929,9 @@ let updateOutageSince = null;
 const UPDATE_RUNNING = ['accepted', 'fetching', 'building', 'restarting'];
 const UPDATE_STEPS = [
   ['accepted', "交给更新助手"],
-  ['fetching', "获取版本"],
-  ['building', "拉出新的Octo"],
-  ['restarting', "重新启动 Octo"],
+  ['fetching', "获取新版本"],
+  ['building', "准备新版本"],
+  ['restarting', "重启 Soulcold"],
 ];
 const UPDATE_LATER_KEY = 'octo.update.later';
 
@@ -12989,10 +12989,10 @@ function showReleaseNotes() {
   if (!releases.length) return;
   const modal = document.getElementById('notes-modal');
   document.getElementById('notes-title').textContent = releases.length > 1
-    ? `最新 ${releases.length} 版本中的新增内容` : `${releases[0].tag} 中的新内容`;
+    ? `最近 ${releases.length} 个版本的更新内容` : `${releases[0].tag} 的更新内容`;
   document.getElementById('notes-body').innerHTML = releases.map(release => {
     const when = release.publishedUtc ? new Date(release.publishedUtc).toLocaleDateString() : '';
-    const notes = renderNotes(release.notes) || "<p>此版本没有注释。</p>";
+    const notes = renderNotes(release.notes) || "<p>此版本没有更新说明。</p>";
     return `<section class="notes-release"><h3>${escapeHtml(release.name || release.tag)}${when ? ` <span class="notes-date">${escapeHtml(when)}</span>` : ''}</h3>${notes}</section>`;
   }).join('');
   const link = document.getElementById('notes-link');
@@ -13075,36 +13075,50 @@ function codeBreaks(text) {
     .map(part => `<span class="nobr">${part}</span>`).join('<wbr>')).join(' ');
 }
 
-// The update card's words for Octo run from a release's Linux files: where it runs and the steps
-// (download this CPU's files, check SHA256SUMS, replace the files, add the memory drop-in, restart
-// the units), as escaped HTML, the same steps as one command, and what stays.
+// The update card's words for Soulcold run from a release's Linux files: Soulcold's full install
+// bundle (vX.Y.Z releases) or upstream Octo's dated files. Escaped HTML, the steps, the same
+// steps as one command, and what stays.
 function nativeUpdateSteps(native, latest) {
   const tag = escapeHtml(latest?.tag || "新版本");
   const code = text => `<code>${codeBreaks(text)}</code>`;
+  const release = latest?.url
+    ? `<a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener">发布页</a>`
+    : "发布页";
+  const heading = `这个 Soulcold 以原生方式运行（未使用 Docker），位置是${code(native.dir)}。`;
   if (!native.command) {
     return {
-      where: `这个Octo在没有Docker的情况下运行，来自${code(native.dir)}。版本不包含其 CPU 的构建 (${escapeHtml(native.cpu)})，因此请按照构建方式进行更新。`,
+      where: `${heading}当前版本没有适用于 ${escapeHtml(native.cpu)} 的发布包，请按当初安装它的方式升级。`,
       items: [],
       command: null,
       fine: '',
     };
   }
-  const [octoFile, shimFile, sums] = native.files;
   const cpu = { amd64: 'x86-64', arm64: 'ARM64' }[native.arch] || native.arch;
-  const release = latest?.url
-    ? `<a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener">发布</a>`
-    : "释放";
+  if (native.bundle) {
+    const [bundle] = native.files || [];
+    return {
+      where: `${heading}要升级到 ${tag}，请在这台服务器上以 root 身份执行：`,
+      items: [
+        `从${release}下载适用于 ${escapeHtml(cpu)} 的完整安装包 ${code(bundle || '')}。`,
+        `解压安装包，然后在包内执行 ${code('sha256sum -c SHA256SUMS')} 校验文件。`,
+        `执行包内的 ${code('bash ./install-soulcold.sh <主程序包>')}；安装脚本会保留现有设置和曲库，并更新 Soulcold、yt-dlp shim 与 slskd。`,
+      ],
+      command: native.command,
+      fine: `${native.keeps ? `设置和曲库保留在 ${code(native.keeps)} 等原位置。 ` : ''}升级成功后脚本会自动重启服务。`,
+    };
+  }
+  const [octoFile, shimFile, sums] = native.files;
   return {
-    where: `这个Octo在没有Docker的情况下运行，来自${code(native.dir)}。要将其更新为 ${tag}，在此服务器上以 root 身份运行：`,
+    where: `${heading}要升级到 ${tag}，请在这台服务器上以 root 身份执行：`,
     items: [
-      `从 ${release} 下载 ${code(octoFile)}（此 ${escapeHtml(cpu)} 服务器的 Octo、${code(shimFile)} 和 ${code(sums)}。`,
-      `检查它们：${code(`sha256sum -c --ignore-missing ${sums}`)}。`,
-      `将 ${code(native.dir)} 替换为新的 Octo 文件夹（旧文件夹保留为 ${code(`${native.dir}.previous`)}），以及 ${code(native.shimDir)} 中的 shim 的 Python 文件和 ${code('requirements.txt')}，然后再次安装其要求。`,
-      `添加 Octo 的内存设置，以便其释放的内存返回到系统：小 systemd 文件 ${code('/etc/systemd/system/octo.service.d/memory.conf')}，然后是 ${code('systemctl daemon-reload')}。`,
-      `重新启动两者：${code('systemctl restart octo-yt-dlp-shim octo')}。`,
+      `从${release}下载适用于 ${escapeHtml(cpu)} 的 ${code(octoFile)}、${code(shimFile)} 和 ${code(sums)}。`,
+      `校验这些文件：${code(`sha256sum -c --ignore-missing ${sums}`)}。`,
+      `用新的程序目录替换 ${code(native.dir)}（旧目录会保留为 ${code(`${native.dir}.previous`)}），并把 shim 的 Python 文件与 ${code('requirements.txt')} 更新到 ${code(native.shimDir)}，然后重新安装依赖。`,
+      `写入 Soulcold 的内存设置文件 ${code('/etc/systemd/system/octo.service.d/memory.conf')}，然后执行 ${code('systemctl daemon-reload')}。`,
+      `重启两个服务：${code('systemctl restart octo-yt-dlp-shim octo')}。`,
     ],
     command: native.command,
-    fine: `${native.keeps ? `设置和 Octo 保留在 ${code(native.keeps)} 中的内容保持原样。 ` : ''}命令使用自述文件的填充文件夹，${code(native.shimDir)}；如果你的在其他地方，请在其中更改它。`,
+    fine: `${native.keeps ? `设置和曲库保留在 ${code(native.keeps)} 等原位置。 ` : ''}命令假定 shim 位于 ${code(native.shimDir)}；如果实际路径不同，请在命令中修改。`,
   };
 }
 
@@ -13125,23 +13139,28 @@ function renderUpdate() {
 
   // The last check's failure in words a person can act on, or '' when it worked.
   const checkProblem = info.error ? serverWords(info, "无法检查更新。稍后再试一次。") : ''; // error-words: a presence test; the words come from serverWords
+  const joinWords = (left, right) => {
+    if (!left) return right;
+    if (!right) return left;
+    return /[。！？.!?]$/.test(left) ? `${left}${right}` : `${left} ${right}`;
+  };
   let line;
-  if (!info.enabled && !info.askedByHand) line = "自动检查已关闭。检查更新一次。";
+  if (!info.enabled && !info.askedByHand) line = "自动检查已关闭。点“检查更新”可手动查询一次。";
   else if (active) line = `正在更新至 ${run?.tag || latest?.tag || "最新版本"}...`;
   else if (info.updateAvailable) {
     // The version this server runs is the panel's heading, so the line names only the new one.
-    const behind = info.newer.length > 1 ? `，${info.newer.length} 发布的版本比你的版本更新` : '';
-    line = `Octo ${latest.tag} 已出 ${behind}。`;
+    const behind = info.newer.length > 1 ? `，共有 ${info.newer.length} 个版本比当前版本新` : '';
+    line = `Soulcold ${latest.tag} 已发布${behind}。`;
   } else if (latest) {
-    const checked = info.checkedUtc ? `，检查${relTime(info.checkedUtc)}` : '';
+    const checked = info.checkedUtc ? `（上次检查：${relTime(info.checkedUtc)}）` : '';
     line = info.standing === 'ahead'
-      ? `最新：此版本比最新版本 ${latest.tag}${checked} 更新。`
-      : info.standing === 'current' ? `最新${checked}。`
-        : `最新版本是${latest.tag}${checked}。此版本未命名任何版本，因此 Octo 无法进行比较。`;
-  } else line = checkProblem ? '' : "尚未检查。";
-  if (checkProblem && (info.enabled || info.askedByHand)) line = `${line} ${checkProblem}`.trim();
+      ? `已是最新：当前版本比最新发布 ${latest.tag} 还新${checked}。`
+      : info.standing === 'current' ? `已是最新${checked}。`
+        : `最新发布是 ${latest.tag}${checked}。当前版本号 ${info.running || "未知"} 无法比较，因此不会提示更新。`;
+  } else line = checkProblem ? '' : "尚未检查更新。";
+  if (checkProblem && (info.enabled || info.askedByHand)) line = joinWords(line, checkProblem).trim();
   // With checks off the line says what Check for updates found, then that checks are off.
-  if (!info.enabled && info.askedByHand) line = `${line} 自动检查已关闭。`.trim();
+  if (!info.enabled && info.askedByHand) line = joinWords(line, "自动检查仍为关闭状态。").trim();
   byId('update-line').textContent = line;
   // The dot beside it: green when current, the accent when a release waits, amber when the check
   // failed, a pulse while updating, and hollow when checks are off and nobody has checked by hand,
@@ -13161,7 +13180,7 @@ function renderUpdate() {
   const old = byId('update-helper-old');
   old.hidden = !helperOld || active || !!native;
   if (!old.hidden) {
-    byId('update-helper-old-where').textContent = info.helper?.dir ? `在${info.helper.dir}` : "在你的 Octo 文件夹中";
+    byId('update-helper-old-where').textContent = info.helper?.dir || "你的 Soulcold 文件夹";
     byId('update-reinstall-command').innerHTML = codeBreaks(info.reinstallCommand || 'scripts/updater/install-updater.sh');
   }
   byId('update-notes').hidden = !latest;
@@ -13182,7 +13201,7 @@ function renderUpdate() {
       steps.innerHTML = `<li class="is-failed">${escapeHtml(run.error || "更新失败。")}</li>`;
       if (run.log?.length) { log.textContent = run.log.join('\n'); log.hidden = false; }
     } else if (state === 'done') {
-      steps.innerHTML = `<li class="is-done">${escapeHtml(run.step || `Octo 现在运行 ${run.tag}`)}</li>`;
+      steps.innerHTML = `<li class="is-done">${escapeHtml(run.step || `Soulcold 现在运行 ${run.tag}`)}</li>`;
     } else {
       steps.innerHTML = UPDATE_STEPS.map(([key, label], i) => {
         const cls = at < 0 ? '' : i < at ? 'is-done' : i === at ? 'is-current' : '';
@@ -13193,7 +13212,7 @@ function renderUpdate() {
   } else if (run && run.state === 'failed') {
     // A failed run is worth seeing, even on a page that did not start it.
     steps.hidden = false;
-    steps.innerHTML = `<li class="is-failed">上次更新至 ${escapeHtml(run.tag || "释放")}，失败：${escapeHtml(run.error || "没有给出理由")}</li>`;
+    steps.innerHTML = `<li class="is-failed">上次升级到 ${escapeHtml(run.tag || "新版本")} 失败：${escapeHtml(run.error || "未给出原因")}</li>`;
     if (run.log?.length) { log.textContent = run.log.join('\n'); log.hidden = false; }
   }
 
@@ -13224,13 +13243,13 @@ function renderUpdate() {
     byId('update-native-fine').hidden = true;
     byId('update-command-row').hidden = false;
     command.classList.remove('is-script');
-    const where = info.helper?.dir ? `在${info.helper.dir}` : "在你的 Octo 文件夹中";
+    const where = info.helper?.dir ? `在${info.helper.dir}` : "在你的 Soulcold 文件夹中";
     const image = info.helper?.mode === 'image';
     byId('update-manual-where').textContent = unanswered
-      ? `该服务器主机上的更新助手没有响应，因此没有任何变化。要手动更新，请运行此 ${where}：`
-      : helperOld ? `或者手动更新：运行此${where}：`
-        : image ? `要更新，请在 .env 中设置 OCTO_IMAGE_TAG=latest（如果未设置），然后运行此 ${where}：`
-          : `要更新，请运行此${where}：`;
+      ? `主机上的更新助手没有响应，当前没有做任何改动。要手动更新，请在${where}运行：`
+      : helperOld ? `也可以手动更新，请在${where}运行：`
+        : image ? `要更新，请先在 .env 中设置 OCTO_IMAGE_TAG=latest（如果尚未设置），然后在${where}运行：`
+          : `要更新，请在${where}运行：`;
     command.innerHTML = codeBreaks(image ? info.imageCommand : info.command);
     byId('update-image-line').hidden = image;
     byId('update-image-command').innerHTML = codeBreaks(info.imageCommand);
@@ -13241,7 +13260,7 @@ function renderUpdate() {
   const banner = byId('update-banner');
   banner.hidden = !(info.updateAvailable && !active && updateLater() !== latest?.tag);
   if (!banner.hidden) {
-    byId('update-banner-text').textContent = `Octo ${latest.tag} 已出。你运行${info.running}。`;
+    byId('update-banner-text').textContent = `Soulcold ${latest.tag} 已发布，你正在运行 ${info.running}。`;
     // Without a helper that takes the update, the About page shows a command to run instead.
     byId('update-banner-go').textContent = updateHelperReady(info) ? '更新' : "如何更新";
   }
@@ -13266,7 +13285,7 @@ async function loadUpdate({ check = false } = {}) {
     updateInfo = await response.json();
   } catch {
     if (!updateInfo) {
-      document.getElementById('update-line').textContent = "无法询问 Octo 有关新版本的信息。";
+      document.getElementById('update-line').textContent = "无法向 Soulcold 查询新版本信息。";
       setUpdateDot('warn');
     }
     return;
@@ -13291,7 +13310,7 @@ function welcomeFinishedUpdate() {
   } catch { /* nothing to welcome */ }
   if (!finished || finished.tag !== updateInfo?.running) return;
   updateRequestId = finished.id ?? null;
-  toast(`Octo 现在运行 ${updateInfo.running}。`, 'ok');
+  toast(`Soulcold 现在运行 ${updateInfo.running}。`, 'ok');
   // The helper reinstalls itself just after Octo is back, so its version is read again.
   setTimeout(() => loadUpdate(), 15_000);
 }
@@ -13318,7 +13337,7 @@ async function pollUpdateNow() {
     if (Date.now() - updateOutageSince > 15 * 60_000) {
       updatePollTimer = null;
       updateOutageSince = null;
-      document.getElementById('update-line').textContent = "Octo更新后还没有回来。主机上的“docker compose logs octo”说明了原因。";
+      document.getElementById('update-line').textContent = "Soulcold 更新后尚未恢复运行。主机上的“docker compose logs octo”会说明原因。";
       setUpdateDot('bad');
       return;
     }
@@ -13339,9 +13358,9 @@ async function pollUpdateNow() {
   renderUpdate();
   if (updateRunActive()) { pollUpdate(); return; }
   if (run?.state === 'failed' && run.id === updateRequestId) {
-    toast("更新失败。 Octo 仍然运行旧版本。", 'error');
+    toast("更新失败，Soulcold 仍在运行旧版本。", 'error');
   } else if (updateRequestId && updateInfo.unanswered === updateRequestId) {
-    toast("更新助手没有回答。要运行的命令位于“关于”页面上。", 'error');
+    toast("更新助手没有响应；所需命令在“关于”页面。", 'error');
   }
 }
 
@@ -13364,10 +13383,10 @@ async function startUpdate() {
   const unsavedNote = unsavedCards
     ? `
 
-你在${unsavedCards}卡${unsavedCards === 1 ? '' : 's'}上有未保存的更改；重新启动会丢弃它们。`
+有 ${unsavedCards} 处未保存的更改；重启后会丢失。`
     : '';
-  if (!(await askConfirm(`更新到${tag}？`,
-    `Octo 获取 ${tag}，构建它，然后重新启动。通过 Octo 播放会停止一两分钟。如果构建失败，则不会发生任何变化。${unsavedNote}`,
+  if (!(await askConfirm(`更新到 ${tag}？`,
+    `Soulcold 将获取 ${tag}、准备新版本并重启。通过 Soulcold 播放会中断一两分钟；如果准备失败，当前版本不会改变。${unsavedNote}`,
     "立即更新"))) return;
   let response;
   try {
@@ -13376,9 +13395,9 @@ async function startUpdate() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tag }),
     });
-    if (!response.ok) throw await failure(response, "Octo 无法开始更新。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法开始更新。请重试。");
   } catch (error) {
-    const words = failureWords(error, "Octo 无法开始更新。再试一次。");
+    const words = failureWords(error, "Soulcold 无法开始更新。请重试。");
     if (words) toast(words, 'error');
     await loadUpdate();
     return;

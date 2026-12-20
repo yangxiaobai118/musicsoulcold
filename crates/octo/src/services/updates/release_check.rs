@@ -75,10 +75,11 @@ pub struct ReleaseCheckView {
     pub asked_by_hand: bool,
 }
 
-/// Asks GitHub whether a newer Octo release is out: every 6 hours, and when someone presses
-/// Check now. Reads the release list rather than "latest", because the repo also publishes the
-/// apps' releases and "latest" is a flag a person sets by hand; only dated tags count. A failed
-/// check keeps the last good answer and says why, and never throws.
+/// Asks GitHub whether a newer Soulcold release is out: every 6 hours, and when someone presses
+/// Check now. Reads the release list rather than "latest", because a repository can also carry
+/// app releases and "latest" is a flag a person sets by hand; only tags in this build's own
+/// numbering scheme count. A failed check keeps the last good answer and says why, and never
+/// throws.
 pub struct ReleaseCheck {
     path: PathBuf,
     http: reqwest::Client,
@@ -187,7 +188,7 @@ impl ReleaseCheck {
         }
     }
 
-    /// The release this server runs, e.g. "2026.10.02".
+    /// The release this server runs, e.g. "1.1.0".
     pub fn running(&self) -> &str {
         &self.running
     }
@@ -203,12 +204,26 @@ impl ReleaseCheck {
         } else {
             Vec::new()
         };
-        let latest = releases.first().cloned();
         let running = ReleaseVersion::try_parse(self.running.as_str());
+        // Soulcold tags are `vX.Y.Z`, while upstream Octo uses dated tags. A build compares only
+        // with releases of its own numbering scheme, so neither repository's history can make
+        // the other look newer.
+        let latest = releases
+            .iter()
+            .find(|release| {
+                running.is_none_or(|running| {
+                    ReleaseVersion::try_parse(release.tag.as_str())
+                        .is_some_and(|version| version.same_scheme(&running))
+                })
+            })
+            .cloned();
         let newer: Vec<ReleaseNote> = match running {
             Some(running) => releases
                 .iter()
-                .filter(|r| ReleaseVersion::try_parse(r.tag.as_str()).is_some_and(|v| v > running))
+                .filter(|r| {
+                    ReleaseVersion::try_parse(r.tag.as_str())
+                        .is_some_and(|v| v.same_scheme(&running) && v > running)
+                })
                 .take(Self::SHOWN_NEWER)
                 .cloned()
                 .collect(),
@@ -276,7 +291,8 @@ impl ReleaseCheck {
 
         if !REPO_PATTERN.is_match(&repo) {
             state.error = Some(format!(
-                "Updates:Repo should read owner/name, like winters27/octo, not \"{repo}\"."
+                "Updates:Repo should read owner/name, like {}, not \"{repo}\".",
+                UpdateSettings::DEFAULT_REPO
             ));
         } else {
             self.ask_git_hub(&repo, &mut state).await;
@@ -297,7 +313,7 @@ impl ReleaseCheck {
                 .get(format!("{}/repos/{repo}/releases?per_page=30", self.api_base))
                 .header(
                     reqwest::header::USER_AGENT,
-                    format!("Octo/{}", Self::sanitize(&self.running)),
+                    format!("Soulcold/{}", Self::sanitize(&self.running)),
                 )
                 .header(reqwest::header::ACCEPT, "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2022-11-28");
@@ -341,7 +357,9 @@ impl ReleaseCheck {
         }
     }
 
-    /// The dated, published, final releases in GitHub's answer, newest first.
+    /// The published, final releases in GitHub's answer, newest first. Both Soulcold's semantic
+    /// versions and upstream Octo's dated versions are kept; [`Self::view`] picks the family the
+    /// running build belongs to.
     pub fn server_releases(root: &Value) -> anyhow::Result<Vec<ReleaseNote>> {
         let Some(list) = root.as_array() else {
             anyhow::bail!("GitHub's answer was not a list of releases.");
@@ -395,7 +413,8 @@ impl ReleaseCheck {
                 .and_then(|v| v.to_str().ok())
                 .is_some_and(|left| left == "0");
         if limited {
-            return "GitHub's hourly limit for this address is used up. Octo tries again later.".to_string();
+            return "GitHub's hourly limit for this address is used up. Soulcold tries again later."
+                .to_string();
         }
         if status == StatusCode::NOT_FOUND {
             return "GitHub has no such repository. Check Updates:Repo.".to_string();
@@ -439,7 +458,7 @@ impl ReleaseCheck {
 
     fn repo(settings: &UpdateSettings) -> String {
         if settings.repo.trim().is_empty() {
-            "winters27/octo".to_string()
+            UpdateSettings::DEFAULT_REPO.to_string()
         } else {
             settings.repo.trim().trim_matches('/').to_string()
         }

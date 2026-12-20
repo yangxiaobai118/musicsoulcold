@@ -9,6 +9,8 @@
 
 use std::path::{Path, PathBuf};
 
+use octo_core::updates::ReleaseVersion;
+
 /// The marker file's name, beside the `octo` binary.
 pub const MARKER: &str = "native-install.txt";
 
@@ -46,12 +48,16 @@ pub struct NativeInstall {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NativeUpdate {
     /// The Octo file for this CPU, the shim's file and `SHA256SUMS`, as the release names them.
+    /// Soulcold semantic releases use their full install bundle instead, so this holds one file.
     pub files: Vec<String>,
     /// Where the release's files download from (ends in `/`).
     pub download: String,
     /// Every step, to paste as root: download, check, replace, the drop-in, restart. Each line ends in `&&`,
     /// so a failed step (a checksum that does not match) stops the rest.
     pub command: String,
+    /// True when the steps run Soulcold's installer from its full install bundle (a semantic
+    /// version such as `v1.1.0`) rather than replacing upstream Octo's files by hand.
+    pub install_bundle: bool,
 }
 
 impl NativeInstall {
@@ -80,9 +86,14 @@ impl NativeInstall {
     }
 
     /// The steps to `tag` of `repo`'s releases, or `None` when releases have no build for this
-    /// CPU. The old release folder is kept beside the new one as `<dir>.previous`.
+    /// CPU. Soulcold's semantic releases (`v1.1.0`) use their install bundle and installer;
+    /// upstream Octo's dated releases replace the release files by hand, keeping the old release
+    /// folder beside the new one as `<dir>.previous`.
     pub fn update(&self, repo: &str, tag: &str) -> Option<NativeUpdate> {
         let arch = self.arch?;
+        if ReleaseVersion::try_parse(tag).is_some_and(|version| version.is_semantic()) {
+            return Some(Self::update_from_install_bundle(repo, tag, arch));
+        }
         let octo = format!("octo-{tag}-linux-{arch}");
         let shim = format!("octo-yt-dlp-shim-{tag}");
         let files = vec![
@@ -123,7 +134,40 @@ impl NativeInstall {
             files,
             download,
             command: lines.join(" &&\n"),
+            install_bundle: false,
         })
+    }
+
+    /// Soulcold's full install bundle: it carries the program, the yt-dlp shim and
+    /// `install-soulcold.sh`, and verifies its own files with `SHA256SUMS`. The installer keeps
+    /// `/var/lib/octo` and `/etc/octo`, and puts the old release folder beside the new one.
+    fn update_from_install_bundle(
+        repo: &str,
+        tag: &str,
+        arch: &'static str,
+    ) -> NativeUpdate {
+        let version = tag.strip_prefix('v').unwrap_or(tag);
+        let bundle = format!("soulcold-{version}-linux-{arch}-install.tar.gz");
+        let bundle_dir = format!("soulcold-{version}-linux-{arch}-install");
+        let main = format!("octo-{version}-linux-{arch}.tar.gz");
+        let files = vec![bundle.clone()];
+        let download = format!("https://github.com/{repo}/releases/download/{tag}/");
+        let command = [
+            r#"cd "$(mktemp -d)""#.to_string(),
+            format!("base={}", quote(download.trim_end_matches('/'))),
+            format!(r#"curl -fLO "$base/{bundle}""#),
+            format!("tar -xzf {bundle}"),
+            format!("cd {bundle_dir}"),
+            "sha256sum -c SHA256SUMS".to_string(),
+            format!("bash ./install-soulcold.sh {main}"),
+        ]
+        .join(" &&\n");
+        NativeUpdate {
+            files,
+            download,
+            command,
+            install_bundle: true,
+        }
     }
 }
 

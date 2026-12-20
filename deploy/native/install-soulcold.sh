@@ -31,6 +31,7 @@ slskd_version=0.26.2
 slskd_dir=/opt/slskd
 slskd_app_dir=/var/lib/slskd
 slskd_config="${slskd_app_dir}/slskd.yml"
+update_repo=yangxiaobai118/musicsoulcold
 
 get_env() {
   local key="$1"
@@ -235,6 +236,47 @@ else:
         lines.insert(end, f"  password: {json.dumps(soulseek_pass)}\n")
 with open(path, "w", encoding="utf-8") as handle:
     handle.writelines(lines)
+PY
+}
+
+# 旧安装可能把上游仓库保存成了 Updates.Repo。只把这个旧值（或空值）迁移到 Soulcold 的仓库，
+# 用户自己选择的仓库保持不动。
+migrate_update_repo_settings() {
+  [ -f "$settings_file" ] || return 0
+  python3 - "$settings_file" <<'PY'
+import json
+import os
+import shutil
+import sys
+import time
+
+path = sys.argv[1]
+try:
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+except Exception as error:
+    print(f"警告：无法读取 {path}，保留原样：{error}", file=sys.stderr)
+    raise SystemExit()
+if not isinstance(data, dict):
+    raise SystemExit()
+updates = data.get("Updates")
+if not isinstance(updates, dict):
+    raise SystemExit()
+current = str(updates.get("Repo") or "").strip().rstrip("/")
+if current not in ("", "winters27/octo"):
+    raise SystemExit()
+updates["Repo"] = "yangxiaobai118/musicsoulcold"
+backup = path + ".pre-soulcold-update." + time.strftime("%Y%m%d%H%M%S")
+shutil.copy2(path, backup)
+os.chmod(backup, 0o600)
+temporary = path + ".soulcold-update.tmp"
+with open(temporary, "w", encoding="utf-8") as handle:
+    json.dump(data, handle, ensure_ascii=False, indent=2)
+    handle.write("\n")
+st = os.stat(path)
+os.chown(temporary, st.st_uid, st.st_gid)
+os.chmod(temporary, 0o600)
+os.replace(temporary, path)
 PY
 }
 
@@ -557,11 +599,18 @@ Soulseek__SharedFolders=[Music]/srv/music
 Soulseek__ShareLibrary=false
 # 原生安装没有 octo-sonic，关闭“相似推荐/过渡分析”。
 RadioSources__SoundsAlike=false
-# 不要向上游 Octo 的发布仓库检查更新，避免把 Soulcold 的改动覆盖掉。
+# 更新检查使用 Soulcold 自己的 Release；自动检查默认关闭，可在管理台手动检查。
+Updates__Repo=yangxiaobai118/musicsoulcold
 Updates__Check=false
 EOF
   chmod 640 /etc/octo/octo.env
 fi
+
+# 旧安装器可能没写更新仓库，或写成了上游仓库。只迁移这些旧值，用户主动选择的其他仓库保持不动。
+if grep -Eq '^Updates__Repo=(winters27/octo/?)?[[:space:]]*$' "$env_file" 2>/dev/null; then
+  set_env Updates__Repo "$update_repo"
+fi
+migrate_update_repo_settings
 
 share_choice="${SLSKD_SHARE_LIBRARY:-}"
 if [ -n "$share_choice" ]; then

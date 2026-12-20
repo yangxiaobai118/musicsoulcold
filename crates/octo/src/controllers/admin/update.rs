@@ -203,6 +203,7 @@ fn view(state: &AppState, view: ReleaseCheckView) -> Value {
 /// `command` is null when releases carry no build for this CPU.
 fn native_json(state: &AppState, install: &NativeInstall, repo: &str, tag: &str) -> Value {
     let update = install.update(repo, tag);
+    let bundle = update.as_ref().is_some_and(|u| u.install_bundle);
     let keeps = state
         .settings
         .settings_path()
@@ -214,6 +215,7 @@ fn native_json(state: &AppState, install: &NativeInstall, repo: &str, tag: &str)
         "cpu": std::env::consts::ARCH,
         "shimDir": SHIM_DIR,
         "keeps": keeps,
+        "bundle": bundle,
         "files": update.as_ref().map_or_else(Vec::new, |u| u.files.clone()),
         "download": update.as_ref().map(|u| u.download.clone()),
         "command": update.map(|u| u.command),

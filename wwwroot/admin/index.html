@@ -250,7 +250,7 @@
       <div class="notice notice-warn app-banner" id="restart-pending" role="status" hidden></div>
       <div class="notice notice-warn app-banner" id="backup-global-banner" role="status" hidden></div>
       <div class="notice notice-update app-banner" id="octo-updated" role="status" hidden>
-        <span>Octo 已更新。重新加载此页面。</span>
+        <span>Soulcold 已更新，请重新加载此页面。</span>
         <span class="update-banner-actions">
           <button type="button" class="btn btn-primary" id="octo-updated-reload">重新加载</button>
         </span>
@@ -258,9 +258,9 @@
       <div class="notice notice-update app-banner" id="update-banner" role="status" hidden>
         <span id="update-banner-text"></span>
         <span class="update-banner-actions">
-          <button type="button" class="btn btn-ghost" id="update-banner-notes">有什么新消息</button>
+          <button type="button" class="btn btn-ghost" id="update-banner-notes">更新内容</button>
           <button type="button" class="btn" id="update-banner-go">更新</button>
-          <button type="button" class="btn btn-ghost" id="update-banner-later">后来</button>
+          <button type="button" class="btn btn-ghost" id="update-banner-later">稍后</button>
         </span>
       </div>
 
@@ -4707,7 +4707,7 @@
         <header class="page-header">
           <div>
             <h1>关于 &amp; 更新</h1>
-            <p>你运行哪个 Octo，以及它如何保持最新状态。</p>
+            <p>当前运行的 Soulcold 版本与更新状态。</p>
           </div>
         </header>
 
@@ -4715,21 +4715,21 @@
         <div class="set-card update-hero" id="update-card" tabindex="-1">
           <div class="update-hero-top">
             <div class="update-hero-text">
-              <span class="update-hero-kicker">跑步</span>
-              <div class="update-hero-version">Octo <span id="meta-version">unknown</span></div>
+              <span class="update-hero-kicker">当前版本</span>
+              <div class="update-hero-version">Soulcold <span id="meta-version">未知</span></div>
               <div class="update-status">
                 <span class="status-dot pending" id="update-dot" aria-hidden="true"></span>
-                <p class="update-line" id="update-line" aria-live="polite">正在寻找新版本...</p>
+                <p class="update-line" id="update-line" aria-live="polite">正在检查更新...</p>
               </div>
             </div>
             <div class="update-actions">
-              <button type="button" class="btn btn-ghost" id="update-notes" hidden>有什么新消息</button>
+              <button type="button" class="btn btn-ghost" id="update-notes" hidden>更新内容</button>
               <button type="button" class="btn btn-ghost" id="update-check"><svg class="icon" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg><span>检查更新</span></button>
               <button type="button" class="btn btn-primary" id="update-now" hidden><svg class="icon" aria-hidden="true"><use href="#i-tray-arrow-down"/></svg><span>立即更新</span></button>
             </div>
           </div>
           <div class="notice notice-warn update-helper-old" id="update-helper-old" role="status" hidden>
-            <p><strong>此服务器上的更新帮助程序已过期。</strong> 它附带 Octo 2026.10.05 或更早版本，无法将 Octo 移动到新版本：它将重新启动相同的 Octo 并将其称为更新。现在更新将保持关闭状态，直到重新安装为止。运行这个 <span id="update-helper-old-where">在你的 Octo 文件夹中</span>:</p>
+            <p><strong>此服务器上的更新助手版本过旧。</strong> 它来自 Octo 2026.10.05 或更早的版本，无法把 Soulcold 更新到新版本，只会重启当前版本并误报为更新成功。请重新安装更新助手后再使用页内更新。请在 <span id="update-helper-old-where">你的 Soulcold 文件夹</span> 中运行：</p>
             <div class="update-command">
               <code id="update-reinstall-command">scripts/updater/install-updater.sh</code>
               <button type="button" class="btn btn-ghost" id="update-reinstall-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
@@ -4738,15 +4738,15 @@
           <ol class="update-steps" id="update-steps" hidden></ol>
           <pre class="update-log" id="update-log" hidden></pre>
           <div class="update-manual" id="update-manual" hidden>
-            <p id="update-manual-where">要更新，请在 Octo 文件夹中运行以下命令：</p>
+            <p id="update-manual-where">要更新，请运行下面显示的命令：</p>
             <ol class="ordered-list update-native-steps" id="update-native-steps" hidden></ol>
             <div class="update-command" id="update-command-row">
-              <p class="update-native-all" id="update-native-all" hidden>一次性执行相同的步骤：</p>
+              <p class="update-native-all" id="update-native-all" hidden>也可以直接以 root 执行下面的完整命令：</p>
               <div class="update-command-box"><code id="update-command"></code></div>
               <button type="button" class="btn btn-ghost" id="update-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>复制</span></button>
             </div>
-            <p class="update-fine" id="update-image-line">不是 Octo 的 git 克隆（手动复制的 docker-compose.yml）？请在 <code>.env</code> 中设置 <code>OCTO_IMAGE_TAG=latest</code>：<code id="update-image-command"></code></p>
-            <p class="update-fine" id="update-helper-hint">在 Linux 上使用 systemd， <code><span class="nobr">scripts/updater/install-updater.sh</span></code> 在 Octo 文件夹中安装一个小助手，然后 Update now 会为你完成此操作。</p>
+            <p class="update-fine" id="update-image-line">如果不是通过 git 克隆的 Octo（例如只复制了 <code>docker-compose.yml</code>），请先在 <code>.env</code> 中设置 <code>OCTO_IMAGE_TAG=latest</code>，然后运行：<code id="update-image-command"></code></p>
+            <p class="update-fine" id="update-helper-hint">在 Linux 主机上使用 systemd 时，可在 Soulcold 文件夹中运行 <code><span class="nobr">scripts/updater/install-updater.sh</span></code> 安装更新助手，之后“立即更新”会自动完成更新。</p>
             <p class="update-fine" id="update-native-fine" hidden></p>
           </div>
         </div>
@@ -4776,8 +4776,8 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">每 6 小时检查一次更新</div>
-                <div class="set-info-d">此处和每个页面的顶部都会显示新版本。</div>
-                <div class="set-info-more">Octo 询问 GitHub，并且仅计算日期的服务器版本。关闭意味着 Octo 永远不会为此联系 GitHub。具有自己的版本集的分叉 <code>Updates.Repo</code> 在设置文件中。</div>
+                <div class="set-info-d">发现新版本后，会在这里和每个页面顶部提示。</div>
+                <div class="set-info-more">Soulcold 读取 Soulcold 仓库（默认 <code>yangxiaobai118/musicsoulcold</code>）的 GitHub Release，并比较当前版本与 vX.Y.Z 发布标签。关闭后不会自动检查，但仍可点击上方“检查更新”手动查询。要改用其他仓库，可在设置文件的 <code>Updates.Repo</code> 中设置。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-updates-check" name="Updates.Check" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -4786,13 +4786,13 @@
 
         <div class="set-section">
           <div class="set-head">
-            <h3 class="set-title">关于Octo</h3>
+            <h3 class="set-title">关于 Soulcold</h3>
           </div>
           <div class="set-card about-facts">
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">它的作用</div>
-                <div class="set-info-d">Octo 位于你的 Navidrome 曲库前面。它会显示除你自己的歌曲之外不属于你的歌曲，播放任何歌曲中的电台，并且喜欢会将歌曲提取到你的曲库中。</div>
+                <div class="set-info-d">Soulcold 是在 Octo 基础上改造的搜索、播放与下载服务。它会读取你的曲库，显示曲库外的歌曲，支持播放、电台，并可通过 Soulseek（slskd）或 YouTube 把喜欢的歌曲和专辑下载到曲库。</div>
               </div>
             </div>
             <div class="set-row">
@@ -4805,7 +4805,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">制作人员</div>
-                <div class="set-info-d">放置数据来自 <a href="https://www.geonames.org/" target="_blank" rel="noopener">地名</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">抄送4.0</a>)，由 Octo 转换和简化，查找应用程序中某个位置附近的现场电台。</div>
+                <div class="set-info-d">地点数据来自 <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>），由 Octo 转换和简化，用于按附近位置查找现场电台。</div>
               </div>
             </div>
           </div>
@@ -4928,10 +4928,10 @@
   <!-- Release notes, from the update banner and the About page. -->
   <div class="modal-backdrop" id="notes-modal" hidden>
     <div class="modal notes-modal" role="dialog" aria-modal="true" aria-labelledby="notes-title">
-      <div class="modal-title" id="notes-title">有什么新消息</div>
+      <div class="modal-title" id="notes-title">更新内容</div>
       <div class="notes-body" id="notes-body"></div>
       <div class="modal-actions">
-        <a class="btn btn-ghost" id="notes-link" target="_blank" rel="noopener noreferrer">关于 GitHub</a>
+        <a class="btn btn-ghost" id="notes-link" target="_blank" rel="noopener noreferrer">在 GitHub 查看</a>
         <button type="button" class="btn btn-primary" id="notes-close">关闭</button>
       </div>
     </div>

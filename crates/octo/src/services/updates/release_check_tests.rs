@@ -19,6 +19,15 @@ const RELEASES: &str = r####"
 ]
 "####;
 
+const UPSTREAM: &str = "winters27/octo";
+
+fn upstream() -> UpdateSettings {
+    UpdateSettings {
+        repo: UPSTREAM.to_string(),
+        ..Default::default()
+    }
+}
+
 /// GitHub as the tests see it, a clock they move, and the cache file.
 struct Fixture {
     _dir: tempfile::TempDir,
@@ -40,7 +49,9 @@ impl Fixture {
     }
 
     fn check(&self, running: &str) -> ReleaseCheck {
-        self.check_with(running, UpdateSettings::default())
+        // Most tests keep the upstream dated-release fixture; the default repository is covered
+        // separately below.
+        self.check_with(running, upstream())
     }
 
     fn check_with(&self, running: &str, updates: UpdateSettings) -> ReleaseCheck {
@@ -71,11 +82,16 @@ impl Fixture {
         *self.now.lock() += by;
     }
 
-    /// Replaces GitHub's answer.
+    /// Replaces GitHub's answer for the upstream repository.
     async fn answer(&self, response: ResponseTemplate) {
+        self.answer_in(UPSTREAM, response).await;
+    }
+
+    /// Replaces GitHub's answer for `repo`.
+    async fn answer_in(&self, repo: &str, response: ResponseTemplate) {
         self.github.reset().await;
         Mock::given(method("GET"))
-            .and(path("/repos/winters27/octo/releases"))
+            .and(path(format!("/repos/{repo}/releases")))
             .and(query_param("per_page", "30"))
             .respond_with(response)
             .mount(&self.github)
@@ -149,11 +165,60 @@ async fn a_build_that_names_no_release_is_never_told_it_is_behind() {
     let f = Fixture::new().await;
     f.answer(ok(RELEASES)).await;
 
-    let view = f.check("1.0.0").check(false).await;
+    let view = f.check("local-build").check(false).await;
 
     assert!(!view.update_available);
     assert_eq!(view.standing, "unknown");
     assert_eq!(view.latest.expect("a latest release").tag, "2026.10.02.1");
+}
+
+const SOULCOLD_RELEASES: &str = r####"
+[
+  { "tag_name": "v1.0.2", "name": "v1.0.2", "draft": true, "prerelease": false, "body": "draft", "html_url": "", "published_at": null },
+  { "tag_name": "v1.0.2-rc", "name": "v1.0.2-rc", "draft": false, "prerelease": true, "body": "pre", "html_url": "", "published_at": "2026-12-21T10:00:00Z" },
+  { "tag_name": "v1.0.1", "name": "v1.0.1", "draft": false, "prerelease": false, "body": "one", "html_url": "https://github.com/yangxiaobai118/musicsoulcold/releases/tag/v1.0.1", "published_at": "2026-12-20T10:30:49Z" },
+  { "tag_name": "v1.0.0", "name": "", "draft": false, "prerelease": false, "body": "zero", "html_url": "https://github.com/yangxiaobai118/musicsoulcold/releases/tag/v1.0.0", "published_at": "2026-12-19T15:14:36Z" },
+  { "tag_name": "2026.12.18", "name": "上游日期版本", "draft": false, "prerelease": false, "body": "upstream", "html_url": "https://github.com/winters27/octo/releases/tag/2026.12.18", "published_at": "2026-12-18T10:00:00Z" }
+]
+"####;
+
+#[test]
+fn soulcold_is_the_default_update_repository() {
+    let settings = UpdateSettings::default();
+    assert_eq!(settings.repo, "yangxiaobai118/musicsoulcold");
+    assert_eq!(UpdateSettings::DEFAULT_REPO, "yangxiaobai118/musicsoulcold");
+    assert_eq!(ReleaseCheck::repo(&settings), "yangxiaobai118/musicsoulcold");
+    assert_eq!(
+        ReleaseCheck::repo(&UpdateSettings {
+            repo: "  ".into(),
+            ..settings
+        }),
+        "yangxiaobai118/musicsoulcold"
+    );
+}
+
+#[tokio::test]
+async fn the_default_update_source_uses_soulcold_semantic_versions() {
+    let f = Fixture::new().await;
+    f.answer_in("yangxiaobai118/musicsoulcold", ok(SOULCOLD_RELEASES))
+        .await;
+
+    let view = f
+        .check_with("1.0.0", UpdateSettings::default())
+        .check(false)
+        .await;
+
+    assert_eq!(view.repo, "yangxiaobai118/musicsoulcold");
+    assert!(view.update_available);
+    assert_eq!(view.standing, "behind");
+    assert_eq!(view.latest.expect("a release").tag, "v1.0.1");
+    assert_eq!(tags(&view.newer), vec!["v1.0.1"]);
+    let requests = f.requests().await;
+    assert_eq!(requests.len(), 1);
+    assert_eq!(
+        requests[0].url.path(),
+        "/repos/yangxiaobai118/musicsoulcold/releases"
+    );
 }
 
 #[tokio::test]
@@ -169,7 +234,7 @@ async fn it_asks_the_release_list_with_its_own_name() {
     assert_eq!(request.url.path(), "/repos/winters27/octo/releases");
     assert_eq!(request.url.query(), Some("per_page=30"));
     assert_eq!(ReleaseCheck::GITHUB_API, "https://api.github.com");
-    assert!(header(request, "user-agent").is_some_and(|ua| ua.starts_with("Octo/2026.10.01")));
+    assert!(header(request, "user-agent").is_some_and(|ua| ua.starts_with("Soulcold/2026.10.01")));
     assert_eq!(
         header(request, "accept").as_deref(),
         Some("application/vnd.github+json")
@@ -229,7 +294,7 @@ async fn no_network_keeps_the_last_answer_and_says_why() {
 
     // The same saved state, and GitHub out of reach.
     f.advance(TimeDelta::hours(7));
-    let offline = f.check_at("http://127.0.0.1:1", "2026.10.01", UpdateSettings::default());
+    let offline = f.check_at("http://127.0.0.1:1", "2026.10.01", upstream());
     let view = offline.check(false).await;
 
     assert_eq!(
@@ -260,7 +325,7 @@ async fn checks_off_asks_git_hub_only_when_pressed_by_hand() {
     f.answer(ok(RELEASES)).await;
     let off = UpdateSettings {
         check: false,
-        ..Default::default()
+        ..upstream()
     };
     let check = f.check_with("2026.10.01", off);
 
@@ -288,7 +353,7 @@ async fn an_old_answer_offers_nothing_once_checks_are_off() {
 
     let off = UpdateSettings {
         check: false,
-        ..Default::default()
+        ..upstream()
     };
     let manual_check = f.check_with("2026.10.01", off);
     let view = manual_check.view();

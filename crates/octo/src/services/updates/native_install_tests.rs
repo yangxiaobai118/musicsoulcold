@@ -57,6 +57,7 @@ fn the_update_downloads_checks_replaces_and_restarts_in_order() {
         arch: Some("arm64"),
     };
     let update = install.update("winters27/octo", "2026.11.20").unwrap();
+    assert!(!update.install_bundle);
     assert_eq!(
         update.files,
         [
@@ -96,6 +97,39 @@ fn the_update_downloads_checks_replaces_and_restarts_in_order() {
             r#"printf '[Service]\nEnvironment=GLIBC_TUNABLES=%s\n' "$t" > memory.conf &&"#,
             "systemctl daemon-reload &&",
             "systemctl restart octo-yt-dlp-shim octo",
+        ]
+        .join("\n")
+    );
+}
+
+#[test]
+fn a_semantic_release_uses_soulcold_install_bundle() {
+    let install = NativeInstall {
+        dir: PathBuf::from("/opt/octo"),
+        arch: Some("arm64"),
+    };
+    let update = install
+        .update("yangxiaobai118/musicsoulcold", "v1.1.0")
+        .unwrap();
+    assert!(update.install_bundle);
+    assert_eq!(
+        update.files,
+        ["soulcold-1.1.0-linux-arm64-install.tar.gz"]
+    );
+    assert_eq!(
+        update.download,
+        "https://github.com/yangxiaobai118/musicsoulcold/releases/download/v1.1.0/"
+    );
+    assert_eq!(
+        update.command,
+        [
+            r#"cd "$(mktemp -d)" &&"#,
+            "base=https://github.com/yangxiaobai118/musicsoulcold/releases/download/v1.1.0 &&",
+            r#"curl -fLO "$base/soulcold-1.1.0-linux-arm64-install.tar.gz" &&"#,
+            "tar -xzf soulcold-1.1.0-linux-arm64-install.tar.gz &&",
+            "cd soulcold-1.1.0-linux-arm64-install &&",
+            "sha256sum -c SHA256SUMS &&",
+            "bash ./install-soulcold.sh octo-1.1.0-linux-arm64.tar.gz",
         ]
         .join("\n")
     );

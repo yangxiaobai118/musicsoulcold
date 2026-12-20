@@ -461,6 +461,12 @@ impl UpdateFixture {
     }
 
     async fn start_in(running: &str, native: Option<NativeInstall>, settings: AppSettings) -> UpdateFixture {
+        // These fixtures serve upstream Octo's dated release list. Soulcold's semantic-version
+        // update check is covered by `services::updates::release_check_tests`.
+        let mut settings = settings;
+        if settings.updates.repo == "yangxiaobai118/musicsoulcold" {
+            settings.updates.repo = "winters27/octo".to_string();
+        }
         let dir = tempfile::tempdir().expect("a temp dir");
         let update_dir = dir.path().join("update");
         std::fs::create_dir_all(&update_dir).unwrap();
@@ -778,7 +784,7 @@ async fn with_checks_off_the_card_and_the_refusal_match_the_baseline() {
     assert_eq!(
         reply.body,
         format!(
-            r#"{{"enabled":false,"repo":"winters27/octo","running":"{running}","latest":null,"newer":[],"updateAvailable":false,"standing":"unknown","checkedUtc":null,"error":null,"askedByHand":false,"helper":{{"installed":false}},"reinstallCommand":"scripts/updater/install-updater.sh","pending":false,"pendingId":null,"unanswered":null,"run":null,"command":"git fetch --tags && git checkout --detach <release> && (docker compose pull octo yt-dlp-shim octo-sonic || docker compose --profile source build octo-source yt-dlp-shim-source octo-sonic-source) && docker compose up -d","imageCommand":"docker compose pull octo yt-dlp-shim octo-sonic && docker compose up -d octo yt-dlp-shim octo-sonic","install":"docker"}}"#
+            r#"{{"enabled":false,"repo":"yangxiaobai118/musicsoulcold","running":"{running}","latest":null,"newer":[],"updateAvailable":false,"standing":"unknown","checkedUtc":null,"error":null,"askedByHand":false,"helper":{{"installed":false}},"reinstallCommand":"scripts/updater/install-updater.sh","pending":false,"pendingId":null,"unanswered":null,"run":null,"command":"git fetch --tags && git checkout --detach <release> && (docker compose pull octo yt-dlp-shim octo-sonic || docker compose --profile source build octo-source yt-dlp-shim-source octo-sonic-source) && docker compose up -d","imageCommand":"docker compose pull octo yt-dlp-shim octo-sonic && docker compose up -d octo yt-dlp-shim octo-sonic","install":"docker"}}"#
         )
     );
     let reply = send(
