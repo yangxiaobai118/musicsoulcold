@@ -11,7 +11,7 @@ set -euo pipefail
 
 repo="yangxiaobai118/musicsoulcold"
 api="https://api.github.com/repos/${repo}/releases/latest"
-fallback_tag="v1.1.0"
+fallback_tag="v1.1.1"
 
 case "$(uname -s)" in
   Linux) ;;

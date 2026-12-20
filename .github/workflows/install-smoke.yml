@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag with Linux assets (for example v1.1.0)'
-        default: 'v1.1.0'
+        description: 'Release tag with Linux assets (for example v1.1.1)'
+        default: 'v1.1.1'
       arch:
         description: 'Release architecture to test'
         type: choice
@@ -29,7 +29,7 @@ jobs:
       - name: Resolve release
         id: release
         run: |
-          tag="${{ inputs.release_tag || github.event.release.tag_name || 'v1.1.0' }}"
+          tag="${{ inputs.release_tag || github.event.release.tag_name || 'v1.1.1' }}"
           version="${tag#v}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
