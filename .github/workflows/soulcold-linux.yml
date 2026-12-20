@@ -27,6 +27,8 @@ concurrency:
 
 env:
   UPSTREAM_TAG: ${{ inputs.upstream_tag || '2026.12.18' }}
+  # AcoustID 应用程序密钥：编译进二进制后，管理台“下载校验”页才有“连接 AcoustID”按钮。
+  OCTO_ACOUSTID_APPLICATION_KEY: cf2Bda1IqL
   CARGO_BUILD_JOBS: '2'
   CARGO_PROFILE_RELEASE_LTO: 'off'
   CARGO_PROFILE_RELEASE_DEBUG: '0'

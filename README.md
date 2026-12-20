@@ -32,6 +32,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 - 默认面向原生 Linux 安装。更新检查读取 Soulcold 自己的 GitHub Release（`vX.Y.Z`），不再查询上游 Octo；自动检查默认关闭（`Updates__Check=false`），可在“关于 & 更新”手动检查。
 - 默认 `Server__Mode=Octo`（自带音乐服务）；始终把 slskd 作为附加下载源：`Subsonic__DownloadSource=SoulseekThenYouTube`，Soulseek 失败或未登录时回退 YouTube。
 - 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并自动写入 Octo 的 slskd API 连接、下载来源和 `OutageHoldHours=0`（失败不等维护窗口，直接回退 YouTube）。安装过程不询问 Soulseek 网络账号。
+- 内置 AcoustID 应用程序密钥：构建时经 `OCTO_ACOUSTID_APPLICATION_KEY` 编译进二进制，安装器同时把同一把写入 `octo.env` 的 `Soulseek__AcoustIdApiKey`。管理台“下载校验”页因此可以直接“连接 AcoustID”账户，不需要自己注册应用。
 - “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
 - 已核对上游 Octo：最新 Release 仍为 `2026.12.18`，没有更新的提交；本次没有需要合并的上游更新。
 - 保留上游的 `octo` 内部名称，因此升级时不会破坏既有数据目录、服务名和配置项。

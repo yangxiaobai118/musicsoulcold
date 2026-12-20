@@ -32,6 +32,9 @@ slskd_dir=/opt/slskd
 slskd_app_dir=/var/lib/slskd
 slskd_config="${slskd_app_dir}/slskd.yml"
 update_repo=yangxiaobai118/musicsoulcold
+# AcoustID 应用程序密钥：“下载校验”页的“连接 AcoustID”按钮需要它。安装包已内置同一把；
+# 想换成自己的 AcoustID 应用时，安装前设置 ACOUSTID_API_KEY 覆盖。
+acoustid_api_key="${ACOUSTID_API_KEY:-cf2Bda1IqL}"
 
 get_env() {
   local key="$1"
@@ -604,6 +607,11 @@ Updates__Repo=yangxiaobai118/musicsoulcold
 Updates__Check=false
 EOF
   chmod 640 /etc/octo/octo.env
+fi
+
+# “连接 AcoustID”按钮需要应用程序密钥：没有设置时写入内置的那把。
+if [ -z "$(get_env Soulseek__AcoustIdApiKey)" ]; then
+  set_env Soulseek__AcoustIdApiKey "$acoustid_api_key"
 fi
 
 # 旧安装器可能没写更新仓库，或写成了上游仓库。只迁移这些旧值，用户主动选择的其他仓库保持不动。
