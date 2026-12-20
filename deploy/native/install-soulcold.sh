@@ -2,8 +2,8 @@
 # Soulcold 原生 Linux 安装脚本（不用 Docker，直接跑在 systemd 下）。
 #
 # 用法（root）：
-#   ./install-soulcold.sh /path/to/soulcold-1.0.0-linux-amd64.tar.gz \
-#                         [/path/to/octo-yt-dlp-shim-1.0.0.tar.gz]
+#   ./install-soulcold.sh /path/to/soulcold-1.0.1-linux-amd64.tar.gz \
+#                         [/path/to/octo-yt-dlp-shim-2026.12.18.tar.gz]
 # 不传第二个包时，脚本会尝试在第一个包旁边找 octo-yt-dlp-shim-*.tar.gz。
 #
 # 默认安装位置：

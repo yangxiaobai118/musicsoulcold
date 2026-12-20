@@ -1,11 +1,11 @@
-# Soulcold（霜魂）1.0.0
+# Soulcold（霜魂）1.0.1
 
 个人自用的音乐搜索、播放与下载服务，基于 [Octo](https://github.com/winters27/octo) 改造。
 界面和配置说明已汉化，保留上游的内部标识（`octo` 可执行文件、服务名、环境变量名）以保持兼容。
 
 - 搜：曲库内搜索，以及 YouTube / Deezer 等外部搜索。
 - 播：浏览器播放器、Subsonic / OpenSubsonic 客户端、YouTube 流式播放。
-- 下：红心歌曲自动下载入库；默认走 YouTube，也可以接 Soulseek（slskd）或 Lidarr。
+- 下：红心歌曲自动下载入库；“查找歌曲”对曲库外歌曲也支持 YouTube 直接下载；默认走 YouTube，也可以接 Soulseek（slskd）或 Lidarr。
 - 原生安装：直接运行在 Linux + systemd 下，**不需要 Docker**。
 
 > 本仓库是个人改造版。上游英文说明保留在 [docs/upstream-README.en.txt](docs/upstream-README.en.txt)，其中关于 Docker、云端部署等内容不适用于本改造版。
@@ -24,12 +24,13 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 ## 当前改造内容
 
-- 产品名改为 **Soulcold / 霜魂**，版本号 **1.0.0**。
+- 产品名改为 **Soulcold / 霜魂**，版本号 **1.0.1**。
 - 前端管理台、播放器、家庭页面的主要界面汉化；家庭页默认中文。
 - 中文语言包接入：前端与 Rust 服务端均增加 `zh` 语言。
 - 安装脚本、原生 Linux 安装脚本、systemd 单元、环境变量示例、本 README 汉化。
 - 默认面向原生 Linux 安装，并关闭了会覆盖改动的上游更新检查。
 - 默认 `Server__Mode=Octo`（自带音乐服务）、`Subsonic__DownloadSource=YouTube`。
+- “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
 - 保留上游的 `octo` 内部名称，因此升级时不会破坏既有数据目录、服务名和配置项。
 
 ## 系统要求
@@ -46,20 +47,20 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 仓库自带 `.github/workflows/soulcold-linux.yml`。推送到 `main`、手动运行该工作流，或推送 `v*` 标签时，会在 Linux 上编译并生成：
 
-- `soulcold-1.0.0-linux-amd64-install.tar.gz`：推荐下载的完整安装包，内含 Soulcold 主程序包、yt-dlp shim、安装脚本、配置示例和校验文件。
-- `octo-1.0.0-linux-amd64.tar.gz`：主程序包（安装脚本也接受它和单独的 shim 包）。
+- `soulcold-1.0.1-linux-amd64-install.tar.gz`：推荐下载的完整安装包，内含 Soulcold 主程序包、yt-dlp shim、安装脚本、配置示例和校验文件。
+- `octo-1.0.1-linux-amd64.tar.gz`：主程序包（安装脚本也接受它和单独的 shim 包）。
 - `octo-yt-dlp-shim-2026.12.18.tar.gz`：yt-dlp shim 包。
 
-也可以手动运行 GitHub Actions 的工作流，在 `arch` 中选择 `amd64` 或 `arm64`。工作流在标签 `v1.0.0` 上会自动创建 Release。
+也可以手动运行 GitHub Actions 的工作流，在 `arch` 中选择 `amd64` 或 `arm64`。工作流在标签 `v1.0.1` 上会自动创建 Release。
 
 下载完整安装包后，解压、校验并安装：
 
 ```bash
-tar -xzf soulcold-1.0.0-linux-amd64-install.tar.gz
-cd soulcold-1.0.0-linux-amd64-install
+tar -xzf soulcold-1.0.1-linux-amd64-install.tar.gz
+cd soulcold-1.0.1-linux-amd64-install
 sha256sum -c SHA256SUMS
 sudo ./install-soulcold.sh \
-  octo-1.0.0-linux-amd64.tar.gz \
+  octo-1.0.1-linux-amd64.tar.gz \
   octo-yt-dlp-shim-2026.12.18.tar.gz
 ```
 
@@ -89,7 +90,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 成功后会生成：
 
 ```text
-dist/octo-1.0.0-linux-amd64.tar.gz
+dist/octo-1.0.1-linux-amd64.tar.gz
 dist/SHA256SUMS
 ```
 
@@ -105,7 +106,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 
 把以下文件拷到目标服务器（或直接在目标服务器上执行构建）：
 
-- `dist/octo-1.0.0-linux-amd64.tar.gz`
+- `dist/octo-1.0.1-linux-amd64.tar.gz`
 - `octo-yt-dlp-shim-<上游标签>.tar.gz`
 - `deploy/native/install-soulcold.sh`
 
@@ -114,7 +115,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 ```bash
 chmod +x install-soulcold.sh
 sudo ./install-soulcold.sh \
-  dist/octo-1.0.0-linux-amd64.tar.gz \
+  dist/octo-1.0.1-linux-amd64.tar.gz \
   octo-yt-dlp-shim-<上游标签>.tar.gz
 ```
 
@@ -232,7 +233,7 @@ Environment=GLIBC_TUNABLES=glibc.malloc.mmap_threshold=131072
 更新步骤：
 
 1. 拉取新源码，重新执行 `deploy/native/build-soulcold.sh`。
-2. 用新的 `octo-1.0.0-linux-<arch>.tar.gz` 再跑一次 `install-soulcold.sh`；脚本会把旧目录改名为 `/opt/octo.previous.<时间>`。
+2. 用新的 `octo-1.0.1-linux-<arch>.tar.gz` 再跑一次 `install-soulcold.sh`；脚本会把旧目录改名为 `/opt/octo.previous.<时间>`。
 3. 观察日志和服务状态，确认搜索、播放、下载正常后再删除旧备份。
 
 ## 已知限制
