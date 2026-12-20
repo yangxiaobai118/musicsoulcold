@@ -1437,9 +1437,7 @@ async fn fetch(
 ) -> PickOutcome {
     if let Some(library_id) = &target.library_id {
         if copy.pick.is_youtube() {
-            return PickOutcome::skipped(
-                "YouTube 不能用于替换你曲库中的歌曲，只能下载曲库外的歌曲。",
-            );
+            return PickOutcome::skipped("YouTube 不能用于替换你曲库中的歌曲，只能下载曲库外的歌曲。");
         }
         let settings = services.soulseek_settings();
         let mut pick = (*copy.pick).clone();
@@ -2164,10 +2162,7 @@ async fn lidarr_left_alone(services: &SongFinderServices, target: &FindTarget) -
 /// YouTube does not list copies: it offers the song once. Picking it downloads the same audio a
 /// song heart would, through the YouTube source. This is only for a song outside the library;
 /// a library song's look finds replacement copies on lossless sources.
-async fn search_youtube(
-    services: &SongFinderServices,
-    target: &FindTarget,
-) -> anyhow::Result<SearchAnswer> {
+async fn search_youtube(services: &SongFinderServices, target: &FindTarget) -> anyhow::Result<SearchAnswer> {
     if target.library_id.is_some() {
         anyhow::bail!("YouTube 不能用于查找替换副本。");
     }
