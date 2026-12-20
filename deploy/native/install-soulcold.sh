@@ -2,15 +2,17 @@
 # Soulcold 原生 Linux 安装脚本（不用 Docker，直接跑在 systemd 下）。
 #
 # 用法（root）：
-#   ./install-soulcold.sh /path/to/soulcold-1.0.1-linux-amd64.tar.gz \
+#   ./install-soulcold.sh /path/to/soulcold-1.1.0-linux-amd64.tar.gz \
 #                         [/path/to/octo-yt-dlp-shim-2026.12.18.tar.gz]
 # 不传第二个包时，脚本会尝试在第一个包旁边找 octo-yt-dlp-shim-*.tar.gz。
 #
 # 默认安装位置：
 #   /opt/octo               主程序与静态资源（wwwroot/ Assets/ data/）
 #   /opt/octo-yt-dlp-shim   yt-dlp shim（Python 源码、venv、bin/yt-dlp）
+#   /opt/slskd              slskd（Soulseek 客户端）
 #   /etc/octo/octo.env      本机配置（Section__Key=value）
 #   /var/lib/octo           settings.json 及状态
+#   /var/lib/slskd          slskd 账本、日志和配置（slskd.yml）
 #   /srv/music              音乐目录（下载也落这里）
 #
 # 适用于 glibc ≥ 2.35 的系统：Debian 12、Ubuntu 22.04+、Fedora 36+。
@@ -22,6 +24,321 @@ if [ "$(id -u)" != "0" ]; then
   echo "请用 root 执行：sudo $0 ..." >&2
   exit 1
 fi
+
+env_file=/etc/octo/octo.env
+settings_file=/var/lib/octo/settings.json
+slskd_version=0.26.2
+slskd_dir=/opt/slskd
+slskd_app_dir=/var/lib/slskd
+slskd_config="${slskd_app_dir}/slskd.yml"
+
+can_prompt() {
+  [ -r /dev/tty ] && tty -s < /dev/tty 2>/dev/null
+}
+
+prompt_text() {
+  local prompt="$1" value=""
+  printf '%s' "$prompt" > /dev/tty
+  if ! IFS= read -r value < /dev/tty; then
+    value=""
+  fi
+  printf '%s' "$value"
+}
+
+prompt_secret() {
+  local prompt="$1" value=""
+  printf '%s' "$prompt" > /dev/tty
+  if ! IFS= read -r -s value < /dev/tty; then
+    value=""
+  fi
+  printf '\n' > /dev/tty || true
+  printf '%s' "$value"
+}
+
+get_env() {
+  local key="$1"
+  [ -f "$env_file" ] || return 0
+  sed -n "s/^${key}=//p" "$env_file" | tail -n 1
+}
+
+set_env() {
+  local key="$1" value="$2"
+  python3 - "$env_file" "$key" "$value" <<'PY'
+import sys
+
+path, key, value = sys.argv[1:4]
+try:
+    with open(path, encoding="utf-8") as handle:
+        lines = handle.readlines()
+except FileNotFoundError:
+    lines = []
+out = []
+replaced = False
+for line in lines:
+    if line.startswith(key + "="):
+        if not replaced:
+            out.append(f"{key}={value}\n")
+            replaced = True
+        continue
+    out.append(line)
+if not replaced:
+    if out and not out[-1].endswith("\n"):
+        out[-1] += "\n"
+    out.append(f"{key}={value}\n")
+with open(path, "w", encoding="utf-8") as handle:
+    handle.writelines(out)
+PY
+}
+
+ensure_env() {
+  local key="$1" value="$2"
+  [ -f "$env_file" ] || return 0
+  python3 - "$env_file" "$key" "$value" <<'PY'
+import sys
+
+path, key, value = sys.argv[1:4]
+with open(path, encoding="utf-8") as handle:
+    lines = handle.readlines()
+if any(line.startswith(key + "=") for line in lines):
+    raise SystemExit()
+if lines and not lines[-1].endswith("\n"):
+    lines[-1] += "\n"
+lines.append(f"{key}={value}\n")
+with open(path, "w", encoding="utf-8") as handle:
+    handle.writelines(lines)
+PY
+}
+
+is_true() {
+  case "${1:-}" in
+    1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Yy]|[Oo][Nn]) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+cleanup_install() {
+  local status=$?
+  if [ -n "${tmp:-}" ]; then
+    rm -rf "$tmp" 2>/dev/null || true
+  fi
+  if [ "$status" -ne 0 ]; then
+    echo "安装失败；尝试重新启动已有服务..." >&2
+    if command -v systemctl >/dev/null 2>&1; then
+      systemctl start octo-yt-dlp-shim.service 2>/dev/null || true
+      systemctl start slskd.service 2>/dev/null || true
+      systemctl start octo.service 2>/dev/null || true
+    fi
+  fi
+  exit "$status"
+}
+
+# Read a scalar from the simple YAML slskd writes. List items are ignored; the settings this
+# installer reads are single values at paths such as web.authentication.password.
+yaml_scalar() {
+  [ -f "$slskd_config" ] || return 0
+  python3 - "$slskd_config" "$1" <<'PY'
+import json
+import sys
+
+path, wanted = sys.argv[1], tuple(sys.argv[2].split("."))
+try:
+    with open(path, encoding="utf-8") as handle:
+        lines = handle.readlines()
+except OSError:
+    raise SystemExit()
+stack = []
+for raw in lines:
+    line = raw.rstrip("\n")
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
+        continue
+    indent = len(line) - len(line.lstrip(" "))
+    if stripped.startswith("- "):
+        continue
+    if ":" not in stripped:
+        continue
+    key, value = stripped.split(":", 1)
+    key = key.strip().strip("'\"")
+    while stack and stack[-1][0] >= indent:
+        stack.pop()
+    if value.strip():
+        if tuple([item[1] for item in stack] + [key]) == wanted:
+            value = value.strip()
+            if value in ("null", "~"):
+                raise SystemExit()
+            if value.startswith('"') and value.endswith('"'):
+                try:
+                    value = json.loads(value)
+                except json.JSONDecodeError:
+                    value = value[1:-1]
+            elif value.startswith("'") and value.endswith("'"):
+                value = value[1:-1].replace("''", "'")
+            print(value)
+            raise SystemExit()
+    else:
+        stack.append((indent, key))
+PY
+}
+
+write_slskd_config() {
+  local api_pass="$1" soulseek_user="$2" soulseek_pass="$3"
+  python3 - "$slskd_config" "$api_pass" "$soulseek_user" "$soulseek_pass" <<'PY'
+import json
+import os
+import sys
+
+path, api_pass, soulseek_user, soulseek_pass = sys.argv[1:5]
+
+def quote(value):
+    return json.dumps(value, ensure_ascii=False)
+
+lines = [
+    "# 由 Soulcold 安装器生成。可以继续修改，修改后重启 slskd。",
+    "remote_configuration: true",
+    "directories:",
+    "  incomplete: " + quote("/var/lib/slskd/incomplete"),
+    "  downloads: " + quote("/srv/music"),
+    "web:",
+    "  authentication:",
+    "    username: " + quote("slskd"),
+    "    password: " + quote(api_pass),
+]
+if soulseek_user and soulseek_pass:
+    lines += [
+        "soulseek:",
+        "  username: " + quote(soulseek_user),
+        "  password: " + quote(soulseek_pass),
+    ]
+else:
+    lines += ["soulseek:", "  username: null", "  password: null"]
+with open(path, "w", encoding="utf-8") as handle:
+    handle.write("\n".join(lines) + "\n")
+os.chmod(path, 0o600)
+PY
+}
+
+# Update the Soulseek network account in a slskd.yml this installer wrote. Other YAML is left
+# alone; a file someone else wrote is never rewritten here.
+set_slskd_soulseek_credentials() {
+  local soulseek_user="$1" soulseek_pass="$2"
+  [ -f "$slskd_config" ] || return 0
+  if ! head -n 1 "$slskd_config" | grep -q '由 Soulcold 安装器生成'; then
+    echo "警告：${slskd_config} 不是 Soulcold 安装器生成的，未改写其中的 Soulseek 账号。" >&2
+    return 1
+  fi
+  python3 - "$slskd_config" "$soulseek_user" "$soulseek_pass" <<'PY'
+import json
+import sys
+
+path, soulseek_user, soulseek_pass = sys.argv[1:4]
+with open(path, encoding="utf-8") as handle:
+    lines = handle.readlines()
+start = next((i for i, line in enumerate(lines) if line.rstrip() == "soulseek:"), None)
+if start is None:
+    lines += ["soulseek:", f"  username: {json.dumps(soulseek_user)}", f"  password: {json.dumps(soulseek_pass)}"]
+else:
+    end = len(lines)
+    for i in range(start + 1, len(lines)):
+        line = lines[i]
+        if line.strip() and not line.startswith(" "):
+            end = i
+            break
+    seen_user = False
+    seen_pass = False
+    for i in range(start + 1, end):
+        stripped = lines[i].lstrip(" ")
+        if stripped.startswith("username:"):
+            lines[i] = f"  username: {json.dumps(soulseek_user)}\n"
+            seen_user = True
+        elif stripped.startswith("password:"):
+            lines[i] = f"  password: {json.dumps(soulseek_pass)}\n"
+            seen_pass = True
+    if not seen_user:
+        lines.insert(end, f"  username: {json.dumps(soulseek_user)}\n")
+        end += 1
+    if not seen_pass:
+        lines.insert(end, f"  password: {json.dumps(soulseek_pass)}\n")
+with open(path, "w", encoding="utf-8") as handle:
+    handle.writelines(lines)
+PY
+}
+
+# Apply what the installer knows to settings.json when it already exists. The settings file is
+# above .env: a value saved by the dashboard hides the environment. Only known fields are
+# changed; unknown ones and a person's own ordering of other sources are kept.
+patch_octo_settings() {
+  local enabled="$1" base_url="$2" api_user="$3" api_pass="$4" share="$5" prefer_soulseek="$6"
+  [ -f "$settings_file" ] || return 0
+  python3 - "$settings_file" "$enabled" "$base_url" "$api_user" "$api_pass" "$share" "$prefer_soulseek" <<'PY'
+import json
+import os
+import shutil
+import sys
+import time
+
+path, enabled, base_url, api_user, api_pass, share, prefer_soulseek = sys.argv[1:8]
+try:
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+except Exception as error:
+    print(f"警告：无法读取 {path}，保留原样：{error}", file=sys.stderr)
+    raise SystemExit()
+if not isinstance(data, dict):
+    print(f"警告：{path} 不是 JSON 对象，保留原样。", file=sys.stderr)
+    raise SystemExit()
+
+backup = path + ".pre-slskd." + time.strftime("%Y%m%d%H%M%S")
+shutil.copy2(path, backup)
+os.chmod(backup, 0o600)
+
+soulseek = data.get("Soulseek")
+if not isinstance(soulseek, dict):
+    soulseek = {}
+    data["Soulseek"] = soulseek
+soulseek["Enabled"] = enabled == "true"
+if base_url:
+    soulseek["BaseUrl"] = base_url
+if api_user:
+    soulseek["Username"] = api_user
+if api_pass:
+    soulseek["Password"] = api_pass
+if share in ("true", "false"):
+    soulseek["ShareLibrary"] = share == "true"
+soulseek["SharedFolders"] = "[Music]/srv/music"
+
+subsonic = data.get("Subsonic")
+if not isinstance(subsonic, dict):
+    subsonic = {}
+    data["Subsonic"] = subsonic
+if prefer_soulseek == "true":
+    sources = subsonic.get("HeartDownloadSources")
+    if isinstance(sources, list):
+        soulseek_row = None
+        others = []
+        for row in sources:
+            if isinstance(row, dict) and str(row.get("Source", "")).lower() == "soulseek":
+                soulseek_row = row
+            else:
+                others.append(row)
+        if soulseek_row is None:
+            soulseek_row = {"Source": "Soulseek"}
+        soulseek_row["SongEnabled"] = True
+        soulseek_row["AlbumEnabled"] = True
+        subsonic["HeartDownloadSources"] = [soulseek_row, *others]
+    current = subsonic.get("DownloadSource")
+    if current in (None, "", "YouTube"):
+        subsonic["DownloadSource"] = "SoulseekThenYouTube"
+
+temporary = path + ".slskd.tmp"
+with open(temporary, "w", encoding="utf-8") as handle:
+    json.dump(data, handle, ensure_ascii=False, indent=2)
+    handle.write("\n")
+st = os.stat(path)
+os.chown(temporary, st.st_uid, st.st_gid)
+os.chmod(temporary, 0o600)
+os.replace(temporary, path)
+PY
+}
 
 main_tar="${1:-}"
 shim_tar="${2:-}"
@@ -40,18 +357,18 @@ if [ -z "$shim_tar" ] || [ ! -f "$shim_tar" ]; then
 fi
 
 # 有些机子没有 unzip；压缩包要求解压到 /tmp。
-need_pkgs=(ca-certificates ffmpeg libchromaprint-tools python3-venv curl unzip)
+need_pkgs=(ca-certificates ffmpeg libchromaprint-tools libicu-dev python3-venv curl unzip)
 echo ">>> 安装系统依赖：${need_pkgs[*]}"
 if command -v apt-get >/dev/null 2>&1; then
   apt-get update
   apt-get install -y --no-install-recommends "${need_pkgs[@]}" fonts-dejavu-core fonts-noto-cjk fonts-symbola
 elif command -v dnf >/dev/null 2>&1; then
-  dnf install -y ca-certificates ffmpeg chromaprint-tools python3-venv curl unzip \
+  dnf install -y ca-certificates ffmpeg chromaprint-tools libicu python3-venv curl unzip \
     dejavu-sans-fonts google-noto-sans-cjk-fonts google-noto-color-emoji-fonts
 elif command -v yum >/dev/null 2>&1; then
-  yum install -y ca-certificates ffmpeg chromaprint-tools python3-venv curl unzip
+  yum install -y ca-certificates ffmpeg chromaprint-tools libicu python3-venv curl unzip
 else
-  echo "未能识别包管理器，请手动安装：ca-certificates、ffmpeg、fpcalc（libchromaprint-tools）、python3-venv、curl、unzip 与中文字体。" >&2
+  echo "未能识别包管理器，请手动安装：ca-certificates、ffmpeg、fpcalc（libchromaprint-tools）、libicu、python3-venv、curl、unzip 与中文字体。" >&2
   exit 1
 fi
 
@@ -63,8 +380,10 @@ mkdir -p /srv/music /var/lib/octo /etc/octo /opt
 chown octo:octo /srv/music /var/lib/octo
 
 echo ">>> 解包主程序"
+# 升级时先停掉旧进程；下面的 restart 会重新拉起新版本。
+systemctl stop octo.service 2>/dev/null || true
 tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+trap cleanup_install EXIT
 tar -xzf "$main_tar" -C "$tmp"
 main_dir="$(find "$tmp" -maxdepth 1 -mindepth 1 -type d | head -n 1)"
 if [ -z "$main_dir" ] || [ ! -x "$main_dir/octo" ]; then
@@ -79,6 +398,7 @@ mv "$main_dir" /opt/octo
 chmod -R a+rX /opt/octo
 
 echo ">>> 解包 yt-dlp shim"
+systemctl stop octo-yt-dlp-shim.service 2>/dev/null || true
 tar -xzf "$shim_tar" -C "$tmp"
 shim_dir="$(find "$tmp" -maxdepth 1 -mindepth 1 -type d ! -path "$main_dir" | head -n 1)"
 if [ -z "$shim_dir" ] || [ ! -f "$shim_dir/app.py" ]; then
@@ -114,18 +434,152 @@ unzip -o /tmp/deno.zip -d /usr/local/bin
 chmod +x /usr/local/bin/deno
 rm -f /tmp/deno.zip
 
+echo ">>> 准备 slskd（Soulseek）"
+install_local_slskd=true
+existing_base_url="$(get_env Soulseek__BaseUrl)"
+case "$existing_base_url" in
+  ""|"http://127.0.0.1:5030"|"http://localhost:5030") ;;
+  *)
+    install_local_slskd=false
+    echo "检测到已有 Soulseek 地址 ${existing_base_url}，保留现有 slskd，不安装本机 slskd。"
+    ;;
+esac
+if [ "$install_local_slskd" = true ] && [ -f /etc/systemd/system/slskd.service ] && [ ! -f "$slskd_config" ]; then
+  install_local_slskd=false
+  echo "检测到已有的 slskd.service，保留它，不替换为本机安装版。"
+fi
+
+soulseek_user="${SLSKD_SOULSEEK_USERNAME:-}"
+soulseek_pass="${SLSKD_SOULSEEK_PASSWORD:-}"
+slskd_api_user="slskd"
+slskd_api_pass=""
+soulseek_configured=false
+slskd_integrated=false
+
+if [ "$install_local_slskd" = true ]; then
+  slskd_integrated=true
+  case "$(uname -m)" in
+    x86_64|amd64)
+      slskd_arch=x64
+      slskd_sha=53102e91e0123f62d17627d5e02a24d9dcd08a165e75182c0f1d76d087510f37
+      ;;
+    aarch64|arm64)
+      slskd_arch=arm64
+      slskd_sha=b8acb302df08f7751f2068c779380dec136882adb5af82a081cd0ead8f028a51
+      ;;
+    *)
+      echo "不支持的 CPU 架构：$(uname -m)" >&2
+      exit 1
+      ;;
+  esac
+  echo ">>> 下载 slskd ${slskd_version}（${slskd_arch}）"
+  slskd_zip="${tmp}/slskd-${slskd_version}.zip"
+  curl -fsSL --retry 5 --retry-all-errors -o "$slskd_zip" \
+    "https://github.com/slskd/slskd/releases/download/${slskd_version}/slskd-${slskd_version}-linux-${slskd_arch}.zip"
+  echo "${slskd_sha}  ${slskd_zip}" | sha256sum -c -
+  mkdir -p "${tmp}/slskd-unpack"
+  unzip -q "$slskd_zip" -d "${tmp}/slskd-unpack"
+  if [ ! -f "${tmp}/slskd-unpack/slskd" ]; then
+    echo "slskd 压缩包里没有可执行文件。" >&2
+    exit 1
+  fi
+  chmod +x "${tmp}/slskd-unpack/slskd"
+
+  systemctl stop slskd.service 2>/dev/null || true
+  if [ -d "$slskd_dir" ]; then
+    mv "$slskd_dir" "${slskd_dir}.previous.$(date +%Y%m%d%H%M%S)"
+    echo "已把旧的 /opt/slskd 备份为 /opt/slskd.previous.*"
+  fi
+  mv "${tmp}/slskd-unpack" "$slskd_dir"
+  chmod -R a+rX "$slskd_dir"
+  mkdir -p "${slskd_app_dir}/incomplete"
+  chown -R octo:octo "$slskd_app_dir"
+
+  if [ -f "$slskd_config" ]; then
+    echo ">>> 保留已有的 ${slskd_config}"
+    parsed_api_user="$(yaml_scalar web.authentication.username)"
+    parsed_api_pass="$(yaml_scalar web.authentication.password)"
+    if [ -n "$parsed_api_user" ] && [ -n "$parsed_api_pass" ]; then
+      slskd_api_user="$parsed_api_user"
+      slskd_api_pass="$parsed_api_pass"
+    else
+      resolved_api_user="$(get_env Soulseek__Username)"
+      resolved_api_pass="$(get_env Soulseek__Password)"
+      if [ -n "$resolved_api_user" ] && [ -n "$resolved_api_pass" ]; then
+        slskd_api_user="$resolved_api_user"
+        slskd_api_pass="$resolved_api_pass"
+      else
+        echo "警告：无法从 slskd 配置中读出网页登录，也没有现成的 Octo 登录；请在管理台填写 slskd 登录。" >&2
+      fi
+    fi
+    if [ -n "$soulseek_user" ] && [ -n "$soulseek_pass" ]; then
+      set_slskd_soulseek_credentials "$soulseek_user" "$soulseek_pass" || true
+    fi
+    parsed_soulseek_user="$(yaml_scalar soulseek.username)"
+    parsed_soulseek_pass="$(yaml_scalar soulseek.password)"
+    if [ -n "$parsed_soulseek_user" ] && [ -n "$parsed_soulseek_pass" ]; then
+      soulseek_configured=true
+    fi
+    parsed_remote_config="$(yaml_scalar remote_configuration)"
+    if [ "$parsed_remote_config" != "true" ]; then
+      echo "警告：${slskd_config} 没有开启 remote_configuration，管理台的“分享我的曲库”开关会不可用。" >&2
+    fi
+    parsed_downloads="$(yaml_scalar directories.downloads)"
+    if [ -n "$parsed_downloads" ] && [ "$parsed_downloads" != "/srv/music" ]; then
+      echo "警告：slskd 下载目录是 ${parsed_downloads}，不是 Octo 的 /srv/music；请在 slskd 配置中改好后重启。" >&2
+    fi
+  else
+    if [ -z "$soulseek_user" ]; then
+      if can_prompt; then
+        soulseek_user="$(prompt_text 'Soulseek 用户名（留空跳过，可稍后在 slskd 里填写）: ')"
+      fi
+    fi
+    if [ -n "$soulseek_user" ] && [ -z "$soulseek_pass" ] && can_prompt; then
+      soulseek_pass="$(prompt_secret 'Soulseek 密码（输入时不显示）: ')"
+    fi
+    if [ -n "$soulseek_user" ] && [ -z "$soulseek_pass" ]; then
+      echo "只填写了 Soulseek 用户名，没有密码；本次不写入登录。"
+      soulseek_user=""
+    fi
+    if [ -z "$soulseek_user" ]; then
+      soulseek_pass=""
+    fi
+    slskd_api_pass="$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+    write_slskd_config "$slskd_api_pass" "$soulseek_user" "$soulseek_pass"
+    chown octo:octo "$slskd_config"
+    chmod 600 "$slskd_config"
+    if [ -n "$soulseek_user" ] && [ -n "$soulseek_pass" ]; then
+      soulseek_configured=true
+    fi
+    echo ">>> 已生成 slskd 配置 ${slskd_config}"
+  fi
+  chown octo:octo "$slskd_config"
+  chmod 600 "$slskd_config"
+
+  if [ ! -f /opt/octo/slskd.service ]; then
+    echo "主程序包里缺少 slskd.service，无法安装 slskd 服务。" >&2
+    exit 1
+  fi
+  cp /opt/octo/slskd.service /etc/systemd/system/slskd.service
+fi
+
 echo ">>> 写入 /etc/octo/octo.env"
 if [ ! -f /etc/octo/octo.env ]; then
   cat >/etc/octo/octo.env <<'EOF'
 # Soulcold 本机配置（systemd 的 EnvironmentFile）。
 # 写法与 docker-compose 传给容器的设置一致：Section__Key=value。
 Server__Mode=Octo
-# 不用 Soulseek 时，红心下载走 YouTube（需要 yt-dlp shim）。
+# 填写了 Soulseek 账号时，安装器会改为 SoulseekThenYouTube；否则红心走 YouTube。
 Subsonic__DownloadSource=YouTube
 Library__DownloadPath=/srv/music
 YouTube__ShimUrl=http://127.0.0.1:8080
-# 不用 slskd 时保持关闭，启动时就不去找它。
+# slskd（Soulseek）：下载优先来源。Soulseek__Password 是安装器生成的 slskd 网页/API 密码。
 Soulseek__Enabled=false
+Soulseek__BaseUrl=http://127.0.0.1:5030
+Soulseek__Username=slskd
+# 管理台“分享我的曲库”开关使用这个目录；On 后 slskd 会以此名称共享 /srv/music。
+Soulseek__SharedFolders=[Music]/srv/music
+Soulseek__ShareLibrary=false
 # 原生安装没有 octo-sonic，关闭“相似推荐/过渡分析”。
 RadioSources__SoundsAlike=false
 # 不要向上游 Octo 的发布仓库检查更新，避免把 Soulcold 的改动覆盖掉。
@@ -134,15 +588,112 @@ EOF
   chmod 640 /etc/octo/octo.env
 fi
 
+share_choice="${SLSKD_SHARE_LIBRARY:-}"
+if [ -n "$share_choice" ]; then
+  if is_true "$share_choice"; then
+    share_choice=true
+  else
+    case "${share_choice,,}" in
+      false|0|no|n|off) share_choice=false ;;
+      *)
+        echo "忽略无法识别的 SLSKD_SHARE_LIBRARY=${share_choice}；请使用 true 或 false。"
+        share_choice=""
+        ;;
+    esac
+  fi
+fi
+if [ -z "$share_choice" ] && [ "$slskd_integrated" = true ] && [ "$soulseek_configured" = true ] && can_prompt; then
+  share_default=false
+  if is_true "$(get_env Soulseek__ShareLibrary)"; then
+    share_default=true
+  fi
+  if [ -f "$settings_file" ] && grep -Eq '"ShareLibrary"[[:space:]]*:[[:space:]]*true' "$settings_file"; then
+    share_default=true
+  fi
+  if [ "$share_default" = true ]; then
+    answer="$(prompt_text '在 Soulseek 上分享 /srv/music 曲库？[Y/n]: ')"
+  else
+    answer="$(prompt_text '在 Soulseek 上分享 /srv/music 曲库？[y/N]: ')"
+  fi
+  if [ -z "$answer" ]; then
+    share_choice="$share_default"
+  elif is_true "$answer"; then
+    share_choice=true
+  else
+    share_choice=false
+  fi
+fi
+
+if [ "$slskd_integrated" = true ]; then
+  set_env Soulseek__BaseUrl http://127.0.0.1:5030
+  if [ -n "$slskd_api_user" ] && [ -n "$slskd_api_pass" ]; then
+    set_env Soulseek__Username "$slskd_api_user"
+    set_env Soulseek__Password "$slskd_api_pass"
+  fi
+  set_env Soulseek__SharedFolders '[Music]/srv/music'
+  if [ "$soulseek_configured" = true ]; then
+    set_env Soulseek__Enabled true
+    current_source="$(get_env Subsonic__DownloadSource)"
+    case "$current_source" in
+      ""|YouTube) set_env Subsonic__DownloadSource SoulseekThenYouTube ;;
+    esac
+  else
+    set_env Soulseek__Enabled false
+    ensure_env Subsonic__DownloadSource YouTube
+  fi
+  if [ -n "$share_choice" ]; then
+    set_env Soulseek__ShareLibrary "$share_choice"
+    if [ "$share_choice" = true ]; then
+      echo "Soulseek 分享已打开；如需外网访问，请在路由器转发 TCP 50300（不要转发 5030）。"
+    fi
+  fi
+  if [ -f "$settings_file" ] && [ "$soulseek_configured" = true ] && grep -q '"HeartDownloadSources"' "$settings_file"; then
+    echo "管理台已保存自定义红心来源；安装器会把 Soulseek 打开并放到第一位，其他来源顺序不变。"
+  fi
+  if [ -n "$slskd_api_pass" ]; then
+    settings_api_user="$slskd_api_user"
+  else
+    settings_api_user=""
+  fi
+  patch_octo_settings \
+    "$soulseek_configured" \
+    "http://127.0.0.1:5030" \
+    "$settings_api_user" \
+    "$slskd_api_pass" \
+    "$share_choice" \
+    "$soulseek_configured"
+fi
+
 echo ">>> 安装 systemd 单元"
 cp /opt/octo/octo.service /etc/systemd/system/octo.service
 cp /opt/octo-yt-dlp-shim/octo-yt-dlp-shim.service /etc/systemd/system/octo-yt-dlp-shim.service
+services=(octo-yt-dlp-shim.service octo.service)
+if [ "$slskd_integrated" = true ]; then
+  services=(slskd.service "${services[@]}")
+fi
 systemctl daemon-reload
-systemctl enable --now octo-yt-dlp-shim.service
-systemctl enable --now octo.service
+systemctl enable "${services[@]}"
+systemctl restart octo-yt-dlp-shim.service
+if [ "$slskd_integrated" = true ]; then
+  systemctl restart slskd.service
+fi
+systemctl restart octo.service
 
 echo
 echo "完成。打开 http://<服务器地址>:5274/admin 创建管理员。"
 echo "播放器：http://<服务器地址>:5274/player/"
+if [ "$slskd_integrated" = true ]; then
+  echo "slskd：http://<服务器地址>:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
+  if [ "$soulseek_configured" != true ]; then
+    echo "尚未填写 Soulseek 账号：请打开上面的 slskd 页面补全，然后在 Octo 管理台打开“使用Soulseek”。"
+  else
+    echo "Soulseek 已接好；可在管理台“下载来源”里调整红心下载顺序。"
+  fi
+fi
 echo "查看日志：journalctl -u octo -f"
-echo "停止服务：systemctl stop octo octo-yt-dlp-shim"
+if [ "$slskd_integrated" = true ]; then
+  echo "        slskd：journalctl -u slskd -f"
+  echo "停止服务：systemctl stop octo octo-yt-dlp-shim slskd"
+else
+  echo "停止服务：systemctl stop octo octo-yt-dlp-shim"
+fi

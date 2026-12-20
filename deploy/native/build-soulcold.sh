@@ -71,6 +71,7 @@ cp target/release/octo "$pkg/octo"
 cp -a wwwroot Assets "$pkg/"
 cp LICENSE "$pkg/"
 cp deploy/native/octo.service "$pkg/octo.service"
+cp deploy/native/slskd.service "$pkg/slskd.service"
 
 echo ">>> 从上游包里取 data/ 和 native-install.txt"
 tar -xzf "$base_tar" -C "$base_dir"

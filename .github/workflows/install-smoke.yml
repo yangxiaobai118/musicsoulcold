@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag with Linux assets (for example v1.0.1)'
-        default: 'v1.0.1'
+        description: 'Release tag with Linux assets (for example v1.1.0)'
+        default: 'v1.1.0'
       arch:
         description: 'Release architecture to test'
         type: choice
@@ -29,7 +29,7 @@ jobs:
       - name: Resolve release
         id: release
         run: |
-          tag="${{ inputs.release_tag || github.event.release.tag_name || 'v1.0.1' }}"
+          tag="${{ inputs.release_tag || github.event.release.tag_name || 'v1.1.0' }}"
           version="${tag#v}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -59,6 +59,40 @@ jobs:
           cd "soulcold-${VERSION}-linux-${ARCH}-install"
           sha256sum -c SHA256SUMS
 
+      - name: Prepare upgrader's existing Soulseek settings
+        run: |
+          set -euo pipefail
+          id -u octo >/dev/null 2>&1 || sudo useradd --system --home-dir /var/lib/octo --shell /usr/sbin/nologin octo
+          sudo mkdir -p /var/lib/octo /etc/octo
+          sudo tee /etc/octo/octo.env >/dev/null <<'EOF'
+          Server__Mode=Octo
+          Subsonic__DownloadSource=YouTube
+          Library__DownloadPath=/srv/music
+          YouTube__ShimUrl=http://127.0.0.1:8080
+          Soulseek__Enabled=false
+          RadioSources__SoundsAlike=false
+          Updates__Check=false
+          EOF
+          sudo chmod 640 /etc/octo/octo.env
+          sudo tee /var/lib/octo/settings.json >/dev/null <<'EOF'
+          {
+            "Soulseek": {
+              "Enabled": false,
+              "BaseUrl": "http://127.0.0.1:5030",
+              "Username": "old",
+              "Password": "old"
+            },
+            "Subsonic": {
+              "DownloadSource": "YouTube",
+              "HeartDownloadSources": [
+                {"Source": "YouTube", "SongEnabled": true, "AlbumEnabled": true},
+                {"Source": "Soulseek", "SongEnabled": false, "AlbumEnabled": false}
+              ]
+            }
+          }
+          EOF
+          sudo chown -R octo:octo /var/lib/octo
+
       - name: Install with a fake systemctl
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -76,6 +110,9 @@ jobs:
           main="octo-${VERSION}-linux-${ARCH}.tar.gz"
           shim_tar="$(ls octo-yt-dlp-shim-*.tar.gz | head -n 1)"
           sudo env PATH="/tmp/fakebin:$PATH" \
+            SLSKD_SOULSEEK_USERNAME=smoke \
+            SLSKD_SOULSEEK_PASSWORD=smoke-secret \
+            SLSKD_SHARE_LIBRARY=false \
             bash install-soulcold.sh "$main" "$shim_tar"
 
       - name: Verify installer result
@@ -84,13 +121,49 @@ jobs:
           test -x /opt/octo/octo
           test -x /opt/octo-yt-dlp-shim/venv/bin/gunicorn
           test -x /opt/octo-yt-dlp-shim/bin/yt-dlp
+          test -x /opt/slskd/slskd
+          sudo -u octo env HOME=/var/lib/slskd /opt/slskd/slskd --version 2>&1 | grep -q '0.26.2'
           test -x /usr/local/bin/deno
+          test -f /opt/octo/slskd.service
           test -f /etc/octo/octo.env
+          test -f /var/lib/slskd/slskd.yml
+          test -d /var/lib/slskd/incomplete
           test -f /etc/systemd/system/octo.service
           test -f /etc/systemd/system/octo-yt-dlp-shim.service
+          test -f /etc/systemd/system/slskd.service
           sudo grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
-          sudo grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
-          sudo grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
+          sudo grep -qx 'Subsonic__DownloadSource=SoulseekThenYouTube' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Enabled=true' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__BaseUrl=http://127.0.0.1:5030' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Username=slskd' /etc/octo/octo.env
+          sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
+          sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
+          sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '    username: "slskd"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  username: "smoke"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  password: "smoke-secret"' /var/lib/slskd/slskd.yml
+          env_pass="$(sudo sed -n 's/^Soulseek__Password=//p' /etc/octo/octo.env)"
+          test -n "$env_pass"
+          sudo grep -Fq "    password: \"$env_pass\"" /var/lib/slskd/slskd.yml
+          sudo python3 - <<'PY'
+          import json
+          data = json.load(open('/var/lib/octo/settings.json', encoding='utf-8'))
+          assert data['Soulseek']['Enabled'] is True
+          assert data['Soulseek']['BaseUrl'] == 'http://127.0.0.1:5030'
+          assert data['Soulseek']['Username'] == 'slskd'
+          assert data['Soulseek']['Password']
+          assert data['Subsonic']['DownloadSource'] == 'SoulseekThenYouTube'
+          rows = data['Subsonic']['HeartDownloadSources']
+          assert rows[0]['Source'] == 'Soulseek'
+          assert rows[0]['SongEnabled'] is True
+          assert rows[0]['AlbumEnabled'] is True
+          assert rows[1]['Source'] == 'YouTube'
+          print('settings.json upgrade patch ok')
+          PY
+          sudo grep -q 'enable .*slskd.service' /tmp/install-smoke-systemctl.log || sudo grep -q 'enable slskd.service' /tmp/install-smoke-systemctl.log
+          sudo grep -q 'restart slskd.service' /tmp/install-smoke-systemctl.log
+          sudo grep -q 'restart octo.service' /tmp/install-smoke-systemctl.log
           file /opt/octo/octo
           ldd /opt/octo/octo >/dev/null
           echo 'Installer smoke test passed.'
@@ -114,6 +187,10 @@ jobs:
           sudo chmod +x /usr/local/sbin/systemctl
 
       - name: Run raw one-line installer
+        env:
+          SLSKD_SOULSEEK_USERNAME: smoke
+          SLSKD_SOULSEEK_PASSWORD: smoke-secret
+          SLSKD_SHARE_LIBRARY: "false"
         run: |
           set -euo pipefail
           bash <(curl -Ls "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/install.sh")
@@ -124,13 +201,34 @@ jobs:
           test -x /opt/octo/octo
           test -x /opt/octo-yt-dlp-shim/venv/bin/gunicorn
           test -x /opt/octo-yt-dlp-shim/bin/yt-dlp
+          test -x /opt/slskd/slskd
+          sudo -u octo env HOME=/var/lib/slskd /opt/slskd/slskd --version 2>&1 | grep -q '0.26.2'
           test -x /usr/local/bin/deno
           test -f /etc/octo/octo.env
+          test -f /var/lib/slskd/slskd.yml
+          test -d /var/lib/slskd/incomplete
+          test -f /opt/octo/slskd.service
           test -f /etc/systemd/system/octo.service
           test -f /etc/systemd/system/octo-yt-dlp-shim.service
+          test -f /etc/systemd/system/slskd.service
           sudo grep -qx 'Server__Mode=Octo' /etc/octo/octo.env
-          sudo grep -qx 'Subsonic__DownloadSource=YouTube' /etc/octo/octo.env
-          sudo grep -qx 'Soulseek__Enabled=false' /etc/octo/octo.env
+          sudo grep -qx 'Subsonic__DownloadSource=SoulseekThenYouTube' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Enabled=true' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__BaseUrl=http://127.0.0.1:5030' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__Username=slskd' /etc/octo/octo.env
+          sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
+          sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
+          sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '    username: "slskd"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  username: "smoke"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  password: "smoke-secret"' /var/lib/slskd/slskd.yml
+          env_pass="$(sudo sed -n 's/^Soulseek__Password=//p' /etc/octo/octo.env)"
+          test -n "$env_pass"
+          sudo grep -Fq "    password: \"$env_pass\"" /var/lib/slskd/slskd.yml
+          sudo grep -q 'enable .*slskd.service' /tmp/install-smoke-bootstrap-systemctl.log
+          sudo grep -q 'restart slskd.service' /tmp/install-smoke-bootstrap-systemctl.log
+          sudo grep -q 'restart octo.service' /tmp/install-smoke-bootstrap-systemctl.log
           file /opt/octo/octo
           ldd /opt/octo/octo >/dev/null
           echo 'One-line installer smoke test passed.'

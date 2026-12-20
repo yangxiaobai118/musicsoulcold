@@ -1,0 +1,21 @@
+# 由 Soulcold 安装器安装，和 Octo 一起在本机运行 slskd。
+# 配置在 /var/lib/slskd/slskd.yml，由安装器生成；Soulseek 网络账号也写在那里。
+[Unit]
+Description=slskd Soulseek 客户端
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=octo
+Group=octo
+WorkingDirectory=/opt/slskd
+StateDirectory=slskd
+StateDirectoryMode=0750
+ExecStart=/opt/slskd/slskd --app-dir /var/lib/slskd --config /var/lib/slskd/slskd.yml
+LimitNOFILE=65536
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

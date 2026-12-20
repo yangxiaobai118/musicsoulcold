@@ -11,7 +11,7 @@ set -euo pipefail
 
 repo="yangxiaobai118/musicsoulcold"
 api="https://api.github.com/repos/${repo}/releases/latest"
-fallback_tag="v1.0.1"
+fallback_tag="v1.1.0"
 
 case "$(uname -s)" in
   Linux) ;;
@@ -90,10 +90,25 @@ if [ ! -f "$installer" ]; then
 fi
 
 echo "开始安装 Soulcold ${version}..."
-if [ "$(id -u)" -eq 0 ]; then
-  bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+install_env=()
+for name in SLSKD_SOULSEEK_USERNAME SLSKD_SOULSEEK_PASSWORD SLSKD_SHARE_LIBRARY; do
+  value="${!name:-}"
+  if [ -n "$value" ]; then
+    install_env+=("${name}=${value}")
+  fi
+done
+if [ "${#install_env[@]}" -gt 0 ]; then
+  if [ "$(id -u)" -eq 0 ]; then
+    env "${install_env[@]}" bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+  else
+    sudo env "${install_env[@]}" bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+  fi
 else
-  sudo bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+  if [ "$(id -u)" -eq 0 ]; then
+    bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+  else
+    sudo bash "$installer" "${tmp}/${bundle_dir}/${main}" "$shim"
+  fi
 fi
 
 echo "Soulcold ${version} 安装完成。"

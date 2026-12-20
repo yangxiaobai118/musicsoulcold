@@ -6,6 +6,7 @@
 #   - 发行目录在 /opt/octo（二进制 octo 与 wwwroot/、Assets/、data/ 同级）
 #   - 运行用户为 octo，需要能读写音乐目录
 #   - yt-dlp shim 在 127.0.0.1:8080（octo-yt-dlp-shim.service）
+#   - slskd 在 127.0.0.1:5030（slskd.service）
 #   - 若使用 Navidrome，它在 127.0.0.1:4533
 # docker-compose.yml 传给容器的设置，可以按 Section__Key=value 的写法放进
 # /etc/octo/octo.env，例如 Soulseek__BaseUrl、Soulseek__Username、
@@ -13,8 +14,8 @@
 
 [Unit]
 Description=Octo 音乐服务器
-Wants=network-online.target octo-yt-dlp-shim.service
-After=network-online.target octo-yt-dlp-shim.service
+Wants=network-online.target octo-yt-dlp-shim.service slskd.service
+After=network-online.target octo-yt-dlp-shim.service slskd.service
 
 [Service]
 Type=simple
