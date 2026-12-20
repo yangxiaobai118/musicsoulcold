@@ -477,6 +477,34 @@ fi
 
 soulseek_user="${SLSKD_SOULSEEK_USERNAME:-}"
 soulseek_pass="${SLSKD_SOULSEEK_PASSWORD:-}"
+existing_soulseek_user="$(yaml_scalar soulseek.username)"
+# 没通过环境变量给账号、已有 slskd 配置里也还没有账号时，在终端里问一次（回车默认 N 跳过）。
+if [ -z "$soulseek_user" ] && [ -z "$soulseek_pass" ] && [ -z "$existing_soulseek_user" ] && [ "$install_local_slskd" = true ] && [ -t 0 ]; then
+  echo
+  echo ">>> Soulseek 账号"
+  echo "Soulseek 账号用来登录 Soulseek 网络，不是 slskd 网页/API 的登录。"
+  echo "现在填写，安装完成后就能用 Soulseek 下载；跳过则之后可在 slskd 页面填写。"
+  printf "是否现在填写 Soulseek 账号和密码？[y/N] "
+  soulseek_answer=""
+  read -r soulseek_answer || true
+  case "$soulseek_answer" in
+    [yY]|[yY][eE][sS])
+      printf "Soulseek 用户名："
+      read -r soulseek_user || soulseek_user=""
+      printf "Soulseek 密码（输入不显示）："
+      read -rs soulseek_pass || soulseek_pass=""
+      echo
+      if [ -z "$soulseek_user" ] || [ -z "$soulseek_pass" ]; then
+        echo "用户名或密码为空，跳过 Soulseek 账号。"
+        soulseek_user=""
+        soulseek_pass=""
+      fi
+      ;;
+    *)
+      echo "跳过 Soulseek 账号；之后可在 slskd 页面（端口 5030）填写。"
+      ;;
+  esac
+fi
 slskd_api_user="slskd"
 slskd_api_pass=""
 soulseek_configured=false

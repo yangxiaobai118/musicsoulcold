@@ -20,7 +20,7 @@
 bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
 ```
 
-脚本会自动识别 amd64/arm64，下载最新 Release 的完整安装包，校验 SHA256，然后在需要时调用 `sudo` 安装。安装 Octo、yt-dlp shim 和 slskd，并自动生成 slskd API 登录配置；安装过程不询问 Soulseek 账号。无需 Docker。
+脚本会自动识别 amd64/arm64，下载最新 Release 的完整安装包，校验 SHA256，然后在需要时调用 `sudo` 安装。安装 Octo、yt-dlp shim 和 slskd，并自动生成 slskd API 登录配置；安装时会询问一次是否现在填写 Soulseek 账号（输入 y 填写，回车默认跳过）。无需 Docker。
 
 ## 当前改造内容
 
@@ -31,7 +31,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 - 安装脚本、原生 Linux 安装脚本、systemd 单元、环境变量示例、本 README 汉化。
 - 默认面向原生 Linux 安装。更新检查读取 Soulcold 自己的 GitHub Release（`vX.Y.Z`），不再查询上游 Octo；自动检查默认关闭（`Updates__Check=false`），可在“关于 & 更新”手动检查。
 - 默认 `Server__Mode=Octo`（自带音乐服务）；始终把 slskd 作为附加下载源：`Subsonic__DownloadSource=SoulseekThenYouTube`，Soulseek 失败或未登录时回退 YouTube。
-- 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并自动写入 Octo 的 slskd API 连接、下载来源和 `OutageHoldHours=0`（失败不等维护窗口，直接回退 YouTube）。安装过程不询问 Soulseek 网络账号。
+- 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并自动写入 Octo 的 slskd API 连接、下载来源和 `OutageHoldHours=0`（失败不等维护窗口，直接回退 YouTube）。安装时可选择是否现在填写 Soulseek 网络账号（y 输入，回车默认跳过）。
 - 内置 AcoustID 应用程序密钥：构建时经 `OCTO_ACOUSTID_APPLICATION_KEY` 编译进二进制，安装器同时把同一把写入 `octo.env` 的 `Soulseek__AcoustIdApiKey`。管理台“下载校验”页因此可以直接“连接 AcoustID”账户，不需要自己注册应用。
 - “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
 - 已核对上游 Octo：最新 Release 仍为 `2026.12.18`，没有更新的提交；本次没有需要合并的上游更新。
@@ -137,7 +137,7 @@ sudo ./install-soulcold.sh \
 6. 自动写入/更新 `/etc/octo/octo.env` 与现有 `settings.json`：生成 slskd 网页/API 密码，接好 slskd API，设置 Soulseek 优先、YouTube 回退。
 7. 安装/更新并重启 `octo.service`、`octo-yt-dlp-shim.service`、`slskd.service`。
 
-安装过程不询问 Soulseek 网络账号，也不会停下来等输入。Octo 与 slskd 的 API 连接自动配好；slskd 的 Soulseek 网络账号可以之后在 slskd 页面填写，或安装前通过环境变量传入。没有填写时，喜欢的歌曲会先尝试 Soulseek，拿不到就立刻回退 YouTube。
+安装时会询问一次是否现在填写 Soulseek 网络账号：输入 y 后填用户名和密码，输入 n 或直接回车则跳过（默认跳过，非交互环境不询问）。Octo 与 slskd 的 API 连接自动配好；slskd 的 Soulseek 网络账号可以之后在 slskd 页面填写，或安装前通过环境变量传入。没有填写时，喜欢的歌曲会先尝试 Soulseek，拿不到就立刻回退 YouTube。
 
 安装结束时会自动探测本机 IPv4，直接打印管理台、播放器和 slskd 的实际地址，不再显示 `<服务器地址>` 占位符。
 
