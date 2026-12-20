@@ -5,7 +5,7 @@
 
 - 搜：曲库内搜索，以及 YouTube / Deezer 等外部搜索。
 - 播：浏览器播放器、Subsonic / OpenSubsonic 客户端、YouTube 流式播放。
-- 下：红心歌曲自动下载入库；填写 Soulseek 账号后默认 Soulseek 优先、YouTube 兜底；“查找歌曲”对曲库外歌曲也支持 YouTube 直接下载；也可以接 Lidarr。
+- 下：slskd 自动接入为附加下载源；红心默认 Soulseek 优先，失败或没有副本时回退 YouTube；“查找歌曲”对曲库外歌曲也支持 YouTube 直接下载；也可以接 Lidarr。
 - 原生安装：直接运行在 Linux + systemd 下，自动安装 yt-dlp shim 和 slskd，**不需要 Docker**。
 
 > 本仓库是个人改造版。上游英文说明保留在 [docs/upstream-README.en.txt](docs/upstream-README.en.txt)，其中关于 Docker、云端部署等内容不适用于本改造版。
@@ -20,7 +20,7 @@
 bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
 ```
 
-脚本会自动识别 amd64/arm64，下载最新 Release 的完整安装包，校验 SHA256，然后在需要时调用 `sudo` 安装。安装 Octo、yt-dlp shim 和 slskd；终端会询问 Soulseek 账号（可留空）。无需 Docker。
+脚本会自动识别 amd64/arm64，下载最新 Release 的完整安装包，校验 SHA256，然后在需要时调用 `sudo` 安装。安装 Octo、yt-dlp shim 和 slskd，并自动生成 slskd API 登录配置；安装过程不询问 Soulseek 账号。无需 Docker。
 
 ## 当前改造内容
 
@@ -29,8 +29,8 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 - 中文语言包接入：前端与 Rust 服务端均增加 `zh` 语言。
 - 安装脚本、原生 Linux 安装脚本、systemd 单元、环境变量示例、本 README 汉化。
 - 默认面向原生 Linux 安装，并关闭了会覆盖改动的上游更新检查。
-- 默认 `Server__Mode=Octo`（自带音乐服务）；安装 slskd 后，填写 Soulseek 账号时 `Subsonic__DownloadSource=SoulseekThenYouTube`，不填写时保持 `YouTube`。
-- 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并把 `/srv/music` 作为下载目录。
+- 默认 `Server__Mode=Octo`（自带音乐服务）；始终把 slskd 作为附加下载源：`Subsonic__DownloadSource=SoulseekThenYouTube`，Soulseek 失败或未登录时回退 YouTube。
+- 安装器自动安装 slskd 0.26.2（官方自包含 Linux 包，不需要额外 .NET 运行时），生成 slskd 配置和随机 API 密码，安装 `slskd.service`，并自动写入 Octo 的 slskd API 连接、下载来源和 `OutageHoldHours=0`（失败不等维护窗口，直接回退 YouTube）。安装过程不询问 Soulseek 网络账号。
 - “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
 - 已核对上游 Octo：最新 Release 仍为 `2026.12.18`，没有更新的提交；本次没有需要合并的上游更新。
 - 保留上游的 `octo` 内部名称，因此升级时不会破坏既有数据目录、服务名和配置项。
@@ -129,10 +129,10 @@ sudo ./install-soulcold.sh \
 3. 把主程序解包到 `/opt/octo`，shim 解包到 `/opt/octo-yt-dlp-shim`。
 4. 创建 shim 的 Python 虚拟环境，安装 `requirements.txt`，下载 yt-dlp 与 deno。
 5. 自动下载 slskd 0.26.2，解包到 `/opt/slskd`，生成 `/var/lib/slskd/slskd.yml` 和 `slskd.service`。
-6. 写入/更新 `/etc/octo/octo.env` 与现有 `settings.json`：接好 slskd 地址、随机 API 密码和 Soulseek 下载来源。
+6. 自动写入/更新 `/etc/octo/octo.env` 与现有 `settings.json`：生成 slskd 网页/API 密码，接好 slskd API，设置 Soulseek 优先、YouTube 回退。
 7. 安装/更新并重启 `octo.service`、`octo-yt-dlp-shim.service`、`slskd.service`。
 
-安装过程中会询问 Soulseek 网络账号和是否分享曲库（都可以留空/按默认，之后也能补）。不填 Soulseek 账号时 slskd 会安装但不启用，红心下载继续走 YouTube。
+安装过程不询问 Soulseek 网络账号，也不会停下来等输入。Octo 与 slskd 的 API 连接自动配好；slskd 的 Soulseek 网络账号可以之后在 slskd 页面填写，或安装前通过环境变量传入。没有填写时，红心下载会先尝试 Soulseek，拿不到就立刻回退 YouTube。
 
 默认路径：
 
@@ -162,7 +162,7 @@ sudo ./install-soulcold.sh \
 ```ini
 # 使用 Soulcold 自带音乐服务（不依赖 Navidrome）
 Server__Mode=Octo
-# 填写了 Soulseek 账号时为 SoulseekThenYouTube；否则为 YouTube
+# Soulseek 先试，失败或没有副本时回退 YouTube
 Subsonic__DownloadSource=SoulseekThenYouTube
 Library__DownloadPath=/srv/music
 YouTube__ShimUrl=http://127.0.0.1:8080
@@ -171,6 +171,8 @@ Soulseek__Enabled=true
 Soulseek__BaseUrl=http://127.0.0.1:5030
 Soulseek__Username=slskd
 Soulseek__Password=<安装器生成的密码>
+# 不等待 Soulseek 维护/未登录，失败立刻回退 YouTube
+Soulseek__OutageHoldHours=0
 Soulseek__SharedFolders=[Music]/srv/music
 Soulseek__ShareLibrary=false
 # 原生安装没有 octo-sonic
@@ -179,7 +181,7 @@ RadioSources__SoundsAlike=false
 Updates__Check=false
 ```
 
-不填 Soulseek 账号时，安装器写 `Soulseek__Enabled=false` 和 `Subsonic__DownloadSource=YouTube`；slskd 仍然安装，之后在管理台补上账号即可。
+不填 Soulseek 账号时，安装器仍然写 `Soulseek__Enabled=true`、自动配好 slskd API 和 `SoulseekThenYouTube`；slskd 只是还没登录 Soulseek。此时下载会先试 Soulseek、失败立刻回退 YouTube；在 slskd 页面补上账号后，Soulseek 下载自动开始工作。
 
 修改后重启：
 
@@ -193,30 +195,31 @@ sudo systemctl restart octo octo-yt-dlp-shim slskd
 
 - 搜索：曲库内搜索 + YouTube / Deezer 等外部搜索。
 - 播放：浏览器播放器通过 yt-dlp shim 获取 YouTube 音频流；曲库歌曲直接从 `/srv/music` 读取。
-- 下载：红心歌曲在填写 Soulseek 账号后默认 **Soulseek 优先，YouTube 兜底**（`SoulseekThenYouTube`）；没有填写 Soulseek 账号时使用 YouTube。
+- 下载：slskd 始终作为附加下载源。红心歌曲默认 **Soulseek 优先，失败、未登录或没有副本时立刻回退 YouTube**（`SoulseekThenYouTube`，`OutageHoldHours=0`）。
 - 查找歌曲：曲库外歌曲可以选 YouTube 直接下载；曲库内“更好音质”替换仍只使用 Soulseek/Lidarr。
 
-### Soulseek 账号与 slskd
+### Soulseek 账号与 slskd API
 
-安装时会询问你的 **Soulseek 网络账号**（不是 slskd 网页登录）。填写后，安装器会：
+安装器不会询问 Soulseek 网络账号。它会自动：
 
 1. 按官方自包含包安装 slskd 0.26.2 到 `/opt/slskd`。
 2. 生成 `/var/lib/slskd/slskd.yml`，下载目录设为 `/srv/music`，并开启远程配置（Octo 的“分享我的曲库”开关需要它）。
-3. 生成随机 slskd API 密码，写入 `/etc/octo/octo.env` 的 `Soulseek__Password`，并设置 `Soulseek__Username=slskd`。
-4. 在已存在的 `/var/lib/octo/settings.json` 中同步连接信息；如果以前保存过“下载来源”，把 Soulseek 打开并放到第一位，其他来源顺序不变。
-5. 没有保存过自定义来源时，将 `Subsonic__DownloadSource` 设为 `SoulseekThenYouTube`。
+3. 生成随机 slskd 网页/API 密码，写入 `/etc/octo/octo.env` 的 `Soulseek__Password`，并设置 `Soulseek__Username=slskd`。
+4. 设置 `Soulseek__BaseUrl=http://127.0.0.1:5030`、`Soulseek__Enabled=true` 和 `Soulseek__OutageHoldHours=0`。
+5. 在已存在的 `/var/lib/octo/settings.json` 中同步连接信息；把“下载来源”设为 Soulseek 第一、YouTube 第二并打开两者，失败时直接回退 YouTube。
+6. 没有保存过自定义来源时，`Subsonic__DownloadSource` 设为 `SoulseekThenYouTube`。
 
-如果安装时跳过了 Soulseek 账号，或以后要更换账号：
+Soulseek 网络账号只保存在 slskd 自己的配置里，Octo 只通过 slskd API 连接，不接触你的 Soulseek 密码。安装时不需要填；之后按下面步骤补充：
 
 1. 打开 slskd 自己的页面：`http://<服务器地址>:5030`。
 2. 用用户名 `slskd` 和 `/etc/octo/octo.env` 中的 `Soulseek__Password` 登录。这个密码是 slskd 的网页/API 密码；不要和 Soulseek 账号密码混淆。
-3. 在 slskd 的 Settings 里填写 Soulseek 用户名和密码并保存，然后重启 slskd：
+3. 在 slskd 的 Settings 里填写 Soulseek 用户名和密码并保存，需要时重启 slskd：
    ```bash
    sudo systemctl restart slskd
    ```
-4. 在 Octo 管理台 **Soulseek → 连接方式** 打开“使用Soulseek”；在 **播放源与红心 → 下载来源** 打开 Soulseek。
+4. 在 Octo 管理台 **Soulseek → 连接方式** 可以看到 slskd 地址和 API 登录已经自动填好；填好 Soulseek 账号后这里会显示已登录。
 
-也可以不交互安装，提前把账号放进环境变量：
+如果想在安装时直接写入 Soulseek 账号，可以在运行命令前设置环境变量：
 
 ```bash
 SLSKD_SOULSEEK_USERNAME='你的 Soulseek 用户名' \
@@ -224,14 +227,15 @@ SLSKD_SOULSEEK_PASSWORD='你的 Soulseek 密码' \
   bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
 ```
 
+这些变量只用于写 slskd 的 Soulseek 登录；Octo 的 slskd API 登录仍由安装器自动生成。
+
 需要 Last.fm 电台/推荐时，在管理台“Last.fm”页面填入自己的 API key（可选，不填也能用 YouTube Music / ListenBrainz 和其他内置电台）。
 
 ### 在 Soulseek 上分享
 
 Soulseek 依赖分享：很多人不会给不分享任何内容的人发送文件，所以不共享时下载更容易失败。
 
-- 安装器会询问是否把 `/srv/music` 分享给 Soulseek；选是后 Octo 在管理台 **Soulseek** 页面的“在 Soulseek 上分享我的曲库”开关就是打开的。
-- 也可以之后在管理台 Soulseek 页面切换；Octo 会通过 slskd 的 API 写入分享列表。
+- 安装器默认不开启分享。运行前设置 `SLSKD_SHARE_LIBRARY=true` 可以让安装器打开它；也可以之后在管理台 **Soulseek** 页面的“在 Soulseek 上分享我的曲库”开关切换。Octo 会通过 slskd 的 API 写入分享列表。
 - 要接受其他用户的下载，记得在路由器上把 **TCP 50300** 转发到这台机器。**不要转发 5030**（那是 slskd 管理页面）。
 - slskd 配置里的 `remote_configuration` 由安装器打开；如果手动改坏，管理台的分享开关会不可用。
 

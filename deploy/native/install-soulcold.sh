@@ -32,29 +32,6 @@ slskd_dir=/opt/slskd
 slskd_app_dir=/var/lib/slskd
 slskd_config="${slskd_app_dir}/slskd.yml"
 
-can_prompt() {
-  [ -r /dev/tty ] && tty -s < /dev/tty 2>/dev/null
-}
-
-prompt_text() {
-  local prompt="$1" value=""
-  printf '%s' "$prompt" > /dev/tty
-  if ! IFS= read -r value < /dev/tty; then
-    value=""
-  fi
-  printf '%s' "$value"
-}
-
-prompt_secret() {
-  local prompt="$1" value=""
-  printf '%s' "$prompt" > /dev/tty
-  if ! IFS= read -r -s value < /dev/tty; then
-    value=""
-  fi
-  printf '\n' > /dev/tty || true
-  printf '%s' "$value"
-}
-
 get_env() {
   local key="$1"
   [ -f "$env_file" ] || return 0
@@ -87,25 +64,6 @@ if not replaced:
     out.append(f"{key}={value}\n")
 with open(path, "w", encoding="utf-8") as handle:
     handle.writelines(out)
-PY
-}
-
-ensure_env() {
-  local key="$1" value="$2"
-  [ -f "$env_file" ] || return 0
-  python3 - "$env_file" "$key" "$value" <<'PY'
-import sys
-
-path, key, value = sys.argv[1:4]
-with open(path, encoding="utf-8") as handle:
-    lines = handle.readlines()
-if any(line.startswith(key + "=") for line in lines):
-    raise SystemExit()
-if lines and not lines[-1].endswith("\n"):
-    lines[-1] += "\n"
-lines.append(f"{key}={value}\n")
-with open(path, "w", encoding="utf-8") as handle:
-    handle.writelines(lines)
 PY
 }
 
@@ -296,6 +254,7 @@ if not isinstance(soulseek, dict):
     soulseek = {}
     data["Soulseek"] = soulseek
 soulseek["Enabled"] = enabled == "true"
+soulseek["OutageHoldHours"] = 0
 if base_url:
     soulseek["BaseUrl"] = base_url
 if api_user:
@@ -314,20 +273,25 @@ if prefer_soulseek == "true":
     sources = subsonic.get("HeartDownloadSources")
     if isinstance(sources, list):
         soulseek_row = None
+        youtube_row = None
         others = []
         for row in sources:
             if isinstance(row, dict) and str(row.get("Source", "")).lower() == "soulseek":
                 soulseek_row = row
+            elif isinstance(row, dict) and str(row.get("Source", "")).lower() == "youtube":
+                youtube_row = row
             else:
                 others.append(row)
         if soulseek_row is None:
             soulseek_row = {"Source": "Soulseek"}
+        if youtube_row is None:
+            youtube_row = {"Source": "YouTube"}
         soulseek_row["SongEnabled"] = True
         soulseek_row["AlbumEnabled"] = True
-        subsonic["HeartDownloadSources"] = [soulseek_row, *others]
-    current = subsonic.get("DownloadSource")
-    if current in (None, "", "YouTube"):
-        subsonic["DownloadSource"] = "SoulseekThenYouTube"
+        youtube_row["SongEnabled"] = True
+        youtube_row["AlbumEnabled"] = True
+        subsonic["HeartDownloadSources"] = [soulseek_row, youtube_row, *others]
+    subsonic["DownloadSource"] = "SoulseekThenYouTube"
 
 temporary = path + ".slskd.tmp"
 with open(temporary, "w", encoding="utf-8") as handle:
@@ -529,16 +493,8 @@ if [ "$install_local_slskd" = true ]; then
       echo "警告：slskd 下载目录是 ${parsed_downloads}，不是 Octo 的 /srv/music；请在 slskd 配置中改好后重启。" >&2
     fi
   else
-    if [ -z "$soulseek_user" ]; then
-      if can_prompt; then
-        soulseek_user="$(prompt_text 'Soulseek 用户名（留空跳过，可稍后在 slskd 里填写）: ')"
-      fi
-    fi
-    if [ -n "$soulseek_user" ] && [ -z "$soulseek_pass" ] && can_prompt; then
-      soulseek_pass="$(prompt_secret 'Soulseek 密码（输入时不显示）: ')"
-    fi
     if [ -n "$soulseek_user" ] && [ -z "$soulseek_pass" ]; then
-      echo "只填写了 Soulseek 用户名，没有密码；本次不写入登录。"
+      echo "环境变量只提供了 Soulseek 用户名，没有密码；本次不写入 Soulseek 登录。"
       soulseek_user=""
     fi
     if [ -z "$soulseek_user" ]; then
@@ -569,14 +525,16 @@ if [ ! -f /etc/octo/octo.env ]; then
 # Soulcold 本机配置（systemd 的 EnvironmentFile）。
 # 写法与 docker-compose 传给容器的设置一致：Section__Key=value。
 Server__Mode=Octo
-# 填写了 Soulseek 账号时，安装器会改为 SoulseekThenYouTube；否则红心走 YouTube。
-Subsonic__DownloadSource=YouTube
+# Soulseek 先试，失败或没有副本时回退 YouTube。
+Subsonic__DownloadSource=SoulseekThenYouTube
 Library__DownloadPath=/srv/music
 YouTube__ShimUrl=http://127.0.0.1:8080
-# slskd（Soulseek）：下载优先来源。Soulseek__Password 是安装器生成的 slskd 网页/API 密码。
-Soulseek__Enabled=false
+# slskd（Soulseek）始终作为附加下载源。Soulseek__Password 是安装器生成的 slskd 网页/API 密码。
+Soulseek__Enabled=true
 Soulseek__BaseUrl=http://127.0.0.1:5030
 Soulseek__Username=slskd
+# 不等待 Soulseek 维护窗口，失败立刻回退 YouTube。
+Soulseek__OutageHoldHours=0
 # 管理台“分享我的曲库”开关使用这个目录；On 后 slskd 会以此名称共享 /srv/music。
 Soulseek__SharedFolders=[Music]/srv/music
 Soulseek__ShareLibrary=false
@@ -602,28 +560,6 @@ if [ -n "$share_choice" ]; then
     esac
   fi
 fi
-if [ -z "$share_choice" ] && [ "$slskd_integrated" = true ] && [ "$soulseek_configured" = true ] && can_prompt; then
-  share_default=false
-  if is_true "$(get_env Soulseek__ShareLibrary)"; then
-    share_default=true
-  fi
-  if [ -f "$settings_file" ] && grep -Eq '"ShareLibrary"[[:space:]]*:[[:space:]]*true' "$settings_file"; then
-    share_default=true
-  fi
-  if [ "$share_default" = true ]; then
-    answer="$(prompt_text '在 Soulseek 上分享 /srv/music 曲库？[Y/n]: ')"
-  else
-    answer="$(prompt_text '在 Soulseek 上分享 /srv/music 曲库？[y/N]: ')"
-  fi
-  if [ -z "$answer" ]; then
-    share_choice="$share_default"
-  elif is_true "$answer"; then
-    share_choice=true
-  else
-    share_choice=false
-  fi
-fi
-
 if [ "$slskd_integrated" = true ]; then
   set_env Soulseek__BaseUrl http://127.0.0.1:5030
   if [ -n "$slskd_api_user" ] && [ -n "$slskd_api_pass" ]; then
@@ -631,24 +567,19 @@ if [ "$slskd_integrated" = true ]; then
     set_env Soulseek__Password "$slskd_api_pass"
   fi
   set_env Soulseek__SharedFolders '[Music]/srv/music'
-  if [ "$soulseek_configured" = true ]; then
-    set_env Soulseek__Enabled true
-    current_source="$(get_env Subsonic__DownloadSource)"
-    case "$current_source" in
-      ""|YouTube) set_env Subsonic__DownloadSource SoulseekThenYouTube ;;
-    esac
-  else
-    set_env Soulseek__Enabled false
-    ensure_env Subsonic__DownloadSource YouTube
-  fi
+  # slskd is always an additional source: Soulseek first, YouTube when it fails or has no copy.
+  set_env Soulseek__Enabled true
+  set_env Subsonic__DownloadSource SoulseekThenYouTube
+  # Never wait hours for a Soulseek outage before the YouTube fallback.
+  set_env Soulseek__OutageHoldHours 0
   if [ -n "$share_choice" ]; then
     set_env Soulseek__ShareLibrary "$share_choice"
     if [ "$share_choice" = true ]; then
       echo "Soulseek 分享已打开；如需外网访问，请在路由器转发 TCP 50300（不要转发 5030）。"
     fi
   fi
-  if [ -f "$settings_file" ] && [ "$soulseek_configured" = true ] && grep -q '"HeartDownloadSources"' "$settings_file"; then
-    echo "管理台已保存自定义红心来源；安装器会把 Soulseek 打开并放到第一位，其他来源顺序不变。"
+  if [ -f "$settings_file" ] && grep -q '"HeartDownloadSources"' "$settings_file"; then
+    echo "管理台已保存自定义红心来源；安装器会把 Soulseek 放第一位、YouTube 放第二位作为回退。"
   fi
   if [ -n "$slskd_api_pass" ]; then
     settings_api_user="$slskd_api_user"
@@ -656,12 +587,12 @@ if [ "$slskd_integrated" = true ]; then
     settings_api_user=""
   fi
   patch_octo_settings \
-    "$soulseek_configured" \
+    "true" \
     "http://127.0.0.1:5030" \
     "$settings_api_user" \
     "$slskd_api_pass" \
     "$share_choice" \
-    "$soulseek_configured"
+    "true"
 fi
 
 echo ">>> 安装 systemd 单元"
@@ -685,9 +616,10 @@ echo "播放器：http://<服务器地址>:5274/player/"
 if [ "$slskd_integrated" = true ]; then
   echo "slskd：http://<服务器地址>:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
   if [ "$soulseek_configured" != true ]; then
-    echo "尚未填写 Soulseek 账号：请打开上面的 slskd 页面补全，然后在 Octo 管理台打开“使用Soulseek”。"
+    echo "Soulseek 账号还未填写；Octo 已通过 API 自动接好 slskd，下载会先试 Soulseek、失败回退 YouTube。"
+    echo "在 slskd 页面填上 Soulseek 账号并保存后，Soulseek 下载就会开始工作。"
   else
-    echo "Soulseek 已接好；可在管理台“下载来源”里调整红心下载顺序。"
+    echo "Soulseek 已接好；下载先试 Soulseek，失败回退 YouTube。"
   fi
 fi
 echo "查看日志：journalctl -u octo -f"

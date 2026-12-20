@@ -110,9 +110,6 @@ jobs:
           main="octo-${VERSION}-linux-${ARCH}.tar.gz"
           shim_tar="$(ls octo-yt-dlp-shim-*.tar.gz | head -n 1)"
           sudo env PATH="/tmp/fakebin:$PATH" \
-            SLSKD_SOULSEEK_USERNAME=smoke \
-            SLSKD_SOULSEEK_PASSWORD=smoke-secret \
-            SLSKD_SHARE_LIBRARY=false \
             bash install-soulcold.sh "$main" "$shim_tar"
 
       - name: Verify installer result
@@ -137,12 +134,13 @@ jobs:
           sudo grep -qx 'Soulseek__BaseUrl=http://127.0.0.1:5030' /etc/octo/octo.env
           sudo grep -qx 'Soulseek__Username=slskd' /etc/octo/octo.env
           sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__OutageHoldHours=0' /etc/octo/octo.env
           sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
           sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '    username: "slskd"' /var/lib/slskd/slskd.yml
-          sudo grep -Fxq '  username: "smoke"' /var/lib/slskd/slskd.yml
-          sudo grep -Fxq '  password: "smoke-secret"' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  username: null' /var/lib/slskd/slskd.yml
+          sudo grep -Fxq '  password: null' /var/lib/slskd/slskd.yml
           env_pass="$(sudo sed -n 's/^Soulseek__Password=//p' /etc/octo/octo.env)"
           test -n "$env_pass"
           sudo grep -Fq "    password: \"$env_pass\"" /var/lib/slskd/slskd.yml
@@ -153,12 +151,15 @@ jobs:
           assert data['Soulseek']['BaseUrl'] == 'http://127.0.0.1:5030'
           assert data['Soulseek']['Username'] == 'slskd'
           assert data['Soulseek']['Password']
+          assert data['Soulseek']['OutageHoldHours'] == 0
           assert data['Subsonic']['DownloadSource'] == 'SoulseekThenYouTube'
           rows = data['Subsonic']['HeartDownloadSources']
           assert rows[0]['Source'] == 'Soulseek'
           assert rows[0]['SongEnabled'] is True
           assert rows[0]['AlbumEnabled'] is True
           assert rows[1]['Source'] == 'YouTube'
+          assert rows[1]['SongEnabled'] is True
+          assert rows[1]['AlbumEnabled'] is True
           print('settings.json upgrade patch ok')
           PY
           sudo grep -q 'enable .*slskd.service' /tmp/install-smoke-systemctl.log || sudo grep -q 'enable slskd.service' /tmp/install-smoke-systemctl.log
@@ -217,6 +218,7 @@ jobs:
           sudo grep -qx 'Soulseek__BaseUrl=http://127.0.0.1:5030' /etc/octo/octo.env
           sudo grep -qx 'Soulseek__Username=slskd' /etc/octo/octo.env
           sudo grep -q '^Soulseek__Password=.' /etc/octo/octo.env
+          sudo grep -qx 'Soulseek__OutageHoldHours=0' /etc/octo/octo.env
           sudo grep -Fqx 'Soulseek__SharedFolders=[Music]/srv/music' /etc/octo/octo.env
           sudo grep -qx 'remote_configuration: true' /var/lib/slskd/slskd.yml
           sudo grep -Fxq '  downloads: "/srv/music"' /var/lib/slskd/slskd.yml
