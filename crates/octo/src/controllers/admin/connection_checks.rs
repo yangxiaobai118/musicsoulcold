@@ -425,7 +425,7 @@ pub async fn test_soulseek(State(state): State<AppState>, headers: HeaderMap, bo
             (SoulseekLinkState::LoggedIn, _) => check("ok", "slskd is logged in to Soulseek."),
             _ => check(
                 "warn",
-                "slskd is not logged in to Soulseek. Check SLSKD_SOULSEEK_USERNAME and SLSKD_SOULSEEK_PASSWORD in .env.",
+                "slskd is not logged in to Soulseek. Set your Soulseek username and password in slskd: its Settings page on port 5030, or the soulseek section of /var/lib/slskd/slskd.yml. Then restart slskd.",
             ),
         });
     }

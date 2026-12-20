@@ -389,7 +389,7 @@ fn every_card_reads_as_its_cause() {
         ("ok", "Connected.", None),
         (
             "warn",
-            "Not signed in to the Soulseek network, so hearts can't download from it. Your Soulseek username and password go in the .env file beside docker-compose.yml (SLSKD_SOULSEEK_USERNAME and SLSKD_SOULSEEK_PASSWORD). Then restart Octo.",
+            "Not signed in to the Soulseek network, so hearts can't download from it. Your Soulseek username and password go in slskd's own settings: its Settings page on port 5030, or the soulseek section of /var/lib/slskd/slskd.yml. Then restart slskd.",
             fix("soulseek"),
         ),
         ("ok", "Connected.", None),
