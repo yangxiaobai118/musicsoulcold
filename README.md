@@ -49,13 +49,16 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 ## 预构建安装包（GitHub Actions）
 
-仓库自带 `.github/workflows/soulcold-linux.yml`。推送到 `main`、手动运行该工作流，或推送 `v*` 标签时，会在 Linux 上编译并生成：
+仓库自带 `.github/workflows/soulcold-linux.yml`。推送到 `main` 默认构建 amd64，推送 `v*` 标签会同时构建 amd64 和 arm64 并自动创建 Release。
+
+生成的包：
 
 - `soulcold-1.1.0-linux-amd64-install.tar.gz`：推荐下载的完整安装包，内含 Soulcold 主程序包、yt-dlp shim、安装脚本、配置示例和校验文件。
-- `octo-1.1.0-linux-amd64.tar.gz`：主程序包（安装脚本也接受它和单独的 shim 包）。
+- `soulcold-1.1.0-linux-arm64-install.tar.gz`：arm64 完整安装包。
+- `octo-1.1.0-linux-amd64.tar.gz` / `octo-1.1.0-linux-arm64.tar.gz`：对应架构的主程序包（安装脚本也接受它和单独的 shim 包）。
 - `octo-yt-dlp-shim-2026.12.18.tar.gz`：yt-dlp shim 包。
 
-也可以手动运行 GitHub Actions 的工作流，在 `arch` 中选择 `amd64` 或 `arm64`。工作流在标签 `v1.1.0` 上会自动创建 Release。
+也可以手动运行 GitHub Actions 的工作流，在 `arch` 中选择 `amd64`、`arm64` 或 `both`。推送到 `v*` 标签时会自动同时构建两种架构并创建 Release，不再需要手动补跑 arm64。
 
 下载完整安装包后，解压、校验并安装：
 

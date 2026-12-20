@@ -7,11 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       arch:
-        description: 'CPU architecture to build'
+        description: 'CPU architecture to build (push tags build both)'
         type: choice
         options:
           - amd64
           - arm64
+          - both
         default: amd64
       upstream_tag:
         description: 'Upstream Octo release tag used for data/ and native-install.txt'
@@ -21,12 +22,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: soulcold-linux-${{ github.ref }}-${{ inputs.arch || 'amd64' }}
+  group: soulcold-linux-${{ github.ref }}
   cancel-in-progress: false
 
 env:
   UPSTREAM_TAG: ${{ inputs.upstream_tag || '2026.12.18' }}
-  SOUL_ARCH: ${{ inputs.arch || 'amd64' }}
   CARGO_BUILD_JOBS: '2'
   CARGO_PROFILE_RELEASE_LTO: 'off'
   CARGO_PROFILE_RELEASE_DEBUG: '0'
@@ -35,10 +35,43 @@ env:
   RUSTFLAGS: '-C link-arg=-fuse-ld=lld'
 
 jobs:
+  plan:
+    name: Plan architectures
+    runs-on: ubuntu-24.04
+    outputs:
+      arch: ${{ steps.plan.outputs.arch }}
+    steps:
+      - name: Choose architectures
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          CHOSEN: ${{ inputs.arch }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$CHOSEN" in
+              both) list='["amd64","arm64"]' ;;
+              arm64) list='["arm64"]' ;;
+              *) list='["amd64"]' ;;
+            esac
+          elif [ "$REF_TYPE" = "tag" ]; then
+            list='["amd64","arm64"]'
+          else
+            list='["amd64"]'
+          fi
+          echo "arch=$list" >> "$GITHUB_OUTPUT"
+
   deps:
-    name: Compile Rust dependencies
-    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    name: Compile Rust dependencies (${{ matrix.arch }})
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(needs.plan.outputs.arch) }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 180
+    env:
+      SOUL_ARCH: ${{ matrix.arch }}
 
     steps:
       - name: Checkout
@@ -98,10 +131,16 @@ jobs:
         run: cargo build --release --locked --workspace --exclude octo
 
   build:
-    name: Build and package Linux (${{ inputs.arch || 'amd64' }})
-    needs: deps
-    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    name: Build and package Linux (${{ matrix.arch }})
+    needs: [plan, deps]
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(needs.plan.outputs.arch) }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 180
+    env:
+      SOUL_ARCH: ${{ matrix.arch }}
 
     steps:
       - name: Checkout
@@ -250,3 +289,16 @@ jobs:
         with:
           files: release/*
           generate_release_notes: true
+          body: |
+            ## 安装与升级
+
+            ```bash
+            bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/main/install.sh)
+            ```
+
+            Linux 上重新执行上面的命令即可升级，安装脚本会保留现有配置和曲库；不依赖 Docker。
+            本次同时提供 amd64 与 arm64 原生安装包，安装脚本会自动安装 yt-dlp shim 和 slskd，并写入 slskd API 连接。
+            Soulseek 网络账号仍需在 slskd 页面填写；未填写时下载会先尝试 Soulseek，失败后回退 YouTube。
+
+            管理台“关于 & 更新”现在读取本仓库的 Release。检测到新版本后，页面会给出对应完整安装包的升级命令。
+            完整说明见 [README](https://github.com/yangxiaobai118/musicsoulcold#readme)。
