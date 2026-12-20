@@ -1352,7 +1352,7 @@ function stateWord(state, fix, pendingRestart = false, required = false) {
 // primary button; the others are quieter.
 function fixButton(fix, title) {
   if (!fix?.tab || !fix.label) return '';
-  const style = fix.label === 'Fix' ? 'btn-primary' : 'btn-ghost';
+  const style = fix.label === 'Fix' || fix.label === '修复' ? 'btn-primary' : 'btn-ghost';
   return `<button type="button" class="btn ${style} btn-sm" data-open-tab="${escapeHtml(fix.tab)}" aria-label="${escapeHtml(`${fix.label} ${title}`)}">${escapeHtml(fix.label)}${icon('i-caret-right')}</button>`;
 }
 
@@ -11673,17 +11673,117 @@ function labelSettingControls() {
 // The rows come from the status read (`setup`): the server owns them, so the list can never
 // disagree with the pages it links to.
 
+// The setup rows and their sentences come from the status read in English. The dashboard is
+// Chinese, so a row's title, its sentence and its button are drawn through this map; a word or
+// sentence nobody mapped here stays as the server sent it.
 // One checklist row: the mark, the title with its hidden state label, the words, and one button
 // (Connect for the AcoustID row that asks for it, else the row's fix).
+const SETUP_ZH = {
+  'Music server': '音乐服务器',
+  'Your music library': '你的音乐库',
+  'A folder to save songs in': '保存歌曲的文件夹',
+  'Somewhere to download songs from': '歌曲下载来源',
+  'Song check account (AcoustID)': '歌曲校验账号（AcoustID）',
+  'Radio and Last.fm': '电台与 Last.fm',
+  'Notifications': '通知',
+  'Open': '打开',
+  'Fix': '修复',
+  'Set up': '设置',
+  'Turn on': '开启',
+  'Setup complete. Point your music apps at the address below.': '设置完成。把你的音乐应用指向下面的地址。',
+  '1 step needs attention.': '有 1 步需要注意。',
+  'Checking setup…': '正在检查设置…',
+  '1 step left before hearts work.': '还差 1 步，喜欢的歌曲就能下载了。',
+  'Checking the folder…': '正在检查文件夹…',
+  'No download source is switched on, so hearting a song downloads nothing.': '没有开启任何下载来源，给歌曲点喜欢也不会下载。',
+  "Soulseek is switched on but isn't signed in to the Soulseek network, so hearts can't download from it.": 'Soulseek 已开启，但未登录 Soulseek 网络，喜欢的歌曲无法从它下载。',
+  'Connected.': '已连接。',
+  'Waiting for AcoustID to answer.': '正在等待 AcoustID 应答。',
+  'Connecting to AcoustID was cancelled. Connect again to keep the song check on.': '连接 AcoustID 已取消。重新连接即可继续歌曲校验。',
+  'The AcoustID connection ran out. Connect again to keep the song check on.': 'AcoustID 连接已过期。重新连接即可继续歌曲校验。',
+  'AcoustID access was taken back. Connect again to keep the song check on.': 'AcoustID 访问权限已被收回。重新连接即可继续歌曲校验。',
+  "Song checks are off, so downloads aren't checked by their sound.": '歌曲校验已关闭，下载不会按声音校验。',
+  "Octo checks each download's sound on its own. Connect a free AcoustID account before January 1, 2027 to keep naming the exact recording.": 'Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。',
+  "Octo checks each download's sound on its own. Connect a free AcoustID account to name the exact recording.": 'Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。',
+  'Your AcoustID account was connected for an older version of Octo. Connect again to keep the song check on.': '你的 AcoustID 账户是为旧版本 Soulcold 连接的。重新连接即可继续歌曲校验。',
+  "AcoustID doesn't accept the user key you pasted. Fix or clear it on the Download checks page, under Paste a user key instead.": 'AcoustID 不接受你粘贴的用户密钥。请在“下载校验”页面的“改为粘贴用户密钥”里修改或清除它。',
+  "AcoustID refused Octo's own key, so the song check is off. Update Octo. Until then, your own AcoustID application works: set it on the Download checks page, under Use your own AcoustID application.": 'AcoustID 拒绝了 Soulcold 自带的密钥，歌曲校验已关闭。请更新 Soulcold；在此之前可以用你自己的 AcoustID 应用：在“下载校验”页面的“使用你自己的 AcoustID 应用程序”里填写。',
+  'This build of Octo has no AcoustID application key. Set your own on the Download checks page, under Use your own AcoustID application.': '这个 Soulcold 构建没有 AcoustID 应用程序密钥。请在“下载校验”页面“使用你自己的 AcoustID 应用程序”下填写自己的密钥。',
+  "Octo's library database is damaged, so your apps can't reach your music. Rebuild it from Octo's own library, further down this page.": 'Soulcold 的曲库数据库已损坏，你的应用无法访问音乐。请在本页下方的“Soulcold 自己的曲库”里重建。',
+  "Another Octo took over this library, so this server stopped serving it. Octo's own library, further down this page, says which one.": '另一个 Soulcold 接管了这个曲库，所以本服务器不再提供它。本页下方的“Soulcold 自己的曲库”会说明是哪一个。',
+  "Another Octo is using this library, so this server waits for it to be free before serving it. Octo's own library, further down this page, says which one.": '另一个 Soulcold 正在使用这个曲库，本服务器会等它空闲后再提供。本页下方的“Soulcold 自己的曲库”会说明是哪一个。',
+  "Octo is opening its library database. If this doesn't clear, Octo's own library, further down this page, says why.": 'Soulcold 正在打开曲库数据库。如果一直没有恢复，本页下方的“Soulcold 自己的曲库”会说明原因。',
+  "Your music folder stopped answering, so Octo changes nothing in the library until it does. Octo's own library, further down this page, says more.": '你的音乐文件夹没有响应了，在它恢复之前 Soulcold 不会改动曲库。本页下方的“Soulcold 自己的曲库”有更多说明。',
+  "Your music folder looks different from the library Octo knows, so Octo changes nothing until you choose. Octo's own library, further down this page, has the choices.": '你的音乐文件夹和 Soulcold 认识的曲库不一样，在你做出选择之前 Soulcold 不会改动。本页下方的“Soulcold 自己的曲库”里有选项。',
+  "Waiting for Octo's first look at your music folder.": '正在等待 Soulcold 第一次查看你的音乐文件夹。',
+  'Not set up yet. Add your Navidrome address on Music server.': '尚未设置。请在“音乐服务器”页面添加 Navidrome 地址。',
+  'Navidrome answered with an error. Check the address on Music server.': 'Navidrome 返回了错误。请在“音乐服务器”页面检查地址。',
+  "The Navidrome address isn't valid. Check it on Music server.": 'Navidrome 地址无效。请在“音乐服务器”页面检查。',
+  'Radio is off.': '电台已关闭。',
+  'A working key adds Last.fm to radio, artist mixes and search, and lets Octo scrobble. Since December 1, 2026 a key needs Last.fm Pro.': '配置密钥后，Last.fm 会用于电台、艺人混音和搜索，并让 Soulcold 记录播放。自 2026 年 12 月 1 日起，该密钥需要 Last.fm Pro。',
+  'Last.fm refused this key. Since December 1, 2026 a key needs Last.fm Pro.': 'Last.fm 拒绝了这个密钥。自 2026 年 12 月 1 日起，该密钥需要 Last.fm Pro。',
+  'Last.fm answers.': 'Last.fm 有响应。',
+  'A message on your phone when a heart fails.': '喜欢的歌曲下载失败时，在手机上发消息。',
+  'Messages are set up. Send a test from Notifications.': '消息已设置。可以在“通知”页面发送测试。',
+};
+const SETUP_ZH_PATTERNS = [
+  [/^Octo serves your library to your apps itself, over OpenSubsonic\. Your music folder has no songs yet\.$/,
+    () => 'Soulcold 直接通过 OpenSubsonic 向你的应用提供曲库。你的音乐文件夹里还没有歌曲。'],
+  [/^Octo serves your 1 song to your apps itself, over OpenSubsonic\.$/,
+    () => 'Soulcold 直接通过 OpenSubsonic 向你的应用提供 1 首歌曲。'],
+  [/^Octo serves your ([\d,]+) songs to your apps itself, over OpenSubsonic\.$/,
+    m => `Soulcold 直接通过 OpenSubsonic 向你的应用提供 ${m[1]} 首歌曲。`],
+  [/^Octo is indexing your music folder for the first time: (.+)\.$/,
+    m => `Soulcold 正在首次索引你的音乐文件夹：${setupProgressZh(m[1])}。`],
+  [/^New songs are saved to (.+)\.$/, m => `新歌曲保存到 ${m[1]}。`],
+  [/^Octo can't write to (.+)\. Check the folder's permissions, or pick another folder\.$/,
+    m => `Soulcold 无法写入 ${m[1]}。请检查该文件夹的权限，或者换一个文件夹。`],
+  [/^(.+?) (?:is|are) switched on but (?:isn't|aren't) answering\.$/, m => `${m[1]} 已开启，但没有响应。`],
+  [/^Hearting a song in your app downloads it\. (.+?) (?:is|are) answering\.$/,
+    m => `在应用里给歌曲点喜欢就会下载。${m[1]} 正在响应。`],
+  [/^(\d+) steps need attention\.$/, m => `有 ${m[1]} 步需要注意。`],
+  [/^(\d+) steps left before hearts work\.$/, m => `还差 ${m[1]} 步，喜欢的歌曲就能下载了。`],
+  [/^Connected to (.+)\.$/, m => `已连接到 ${m[1]}。`],
+  [/^Octo can't reach Navidrome at (.+)\. Check the address on Music server\.$/,
+    m => `Soulcold 无法访问 ${m[1]} 上的 Navidrome。请在“音乐服务器”页面检查地址。`],
+];
+function setupProgressZh(text) {
+  let m = text.match(/^([\d,]+) of ([\d,]+) files? read$/);
+  if (m) return `已读取 ${m[1]} / ${m[2]} 个文件`;
+  m = text.match(/^([\d,]+) files? found so far$/);
+  if (m) return `已找到 ${m[1]} 个文件`;
+  return text;
+}
+function setupZh(text) {
+  if (typeof text !== 'string' || !text) return text;
+  if (Object.prototype.hasOwnProperty.call(SETUP_ZH, text)) return SETUP_ZH[text];
+  const checking = " It's checking your music folder for changes now.";
+  if (text.endsWith(checking)) return `${setupZh(text.slice(0, -checking.length))}正在检查你的音乐文件夹是否有变化。`;
+  const signedOut = "Soulseek is switched on but isn't signed in to the Soulseek network, so hearts can't download from it.";
+  if (text.startsWith(signedOut)) {
+    const rest = text.slice(signedOut.length).trim();
+    const head = 'Soulseek 已开启，但未登录 Soulseek 网络，喜欢的歌曲无法从它下载。';
+    return rest ? `${head}${setupZh(rest)}` : head;
+  }
+  for (const [pattern, to] of SETUP_ZH_PATTERNS) {
+    const match = text.match(pattern);
+    if (match) return to(match);
+  }
+  return text;
+}
+
 function setupRowMarkup(row) {
+  const title = setupZh(row.title);
+  const text = setupZh(row.text);
+  const fix = row.fix ? { ...row.fix, label: setupZh(row.fix.label) } : row.fix;
   const button = row.action === 'acoustidConnect'
     ? "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-acoustid=\"connect\">连接 AcoustID</button>"
-    : fixButton(row.fix, row.title);
+    : fixButton(fix, title);
   return `<li class="setup-row">
       <span class="setup-state ${escapeHtml(row.state)}" aria-hidden="true"></span>
       <span class="setup-copy">
-        <span class="setup-title">${escapeHtml(row.title)}<span class="visually-hidden">: ${stateWord(row.state, row.fix, false, row.required === true)}</span></span>
-        <span class="setup-detail">${escapeHtml(row.text)}</span>
+        <span class="setup-title">${escapeHtml(title)}<span class="visually-hidden">: ${stateWord(row.state, fix, false, row.required === true)}</span></span>
+        <span class="setup-detail">${escapeHtml(text)}</span>
       </span>
       ${button}
     </li>`;
@@ -11700,7 +11800,7 @@ function setupMarkup(rows) {
 // The summary line: the server's words, and a meter of the required steps done (left out while
 // any are still being checked).
 function setupSummaryMarkup(summary) {
-  const text = `<span class="setup-summary-text">${escapeHtml(summary.text)}</span>`;
+  const text = `<span class="setup-summary-text">${escapeHtml(setupZh(summary.text))}</span>`;
   if (summary.checking > 0 || !(summary.required > 0)) return text;
   return `${text}<span class="setup-meter" role="img" aria-label="${summary.done} 的 ${summary.required} 完成所需步骤"><span style="width:${Math.round(100 * summary.done / summary.required)}%"></span></span>`;
 }
