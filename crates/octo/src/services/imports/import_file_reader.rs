@@ -410,6 +410,13 @@ pub(super) const TITLE_COLUMNS: &[&str] = &[
     "song name",
     "name",
     "track title",
+    // 中文导出的表头（网易云音乐、QQ 音乐和导出这些歌单的工具）
+    "歌曲名",
+    "歌曲名称",
+    "歌名",
+    "曲名",
+    "标题",
+    "歌曲",
 ];
 pub(super) const ARTIST_COLUMNS: &[&str] = &[
     "artist name(s)",
@@ -418,8 +425,23 @@ pub(super) const ARTIST_COLUMNS: &[&str] = &[
     "artists",
     "artist",
     "artist(s)",
+    "歌手",
+    "歌手名",
+    "歌手名称",
+    "艺人",
+    "艺人名",
+    "艺术家",
+    "演唱者",
 ];
-const ALBUM_COLUMNS: &[&str] = &["album name", "album", "album title", "release"];
+const ALBUM_COLUMNS: &[&str] = &[
+    "album name",
+    "album",
+    "album title",
+    "release",
+    "专辑",
+    "专辑名",
+    "专辑名称",
+];
 const LENGTH_COLUMNS: &[&str] = &[
     "track duration (ms)",
     "duration (ms)",
@@ -428,6 +450,11 @@ const LENGTH_COLUMNS: &[&str] = &[
     "duration",
     "length",
     "time",
+    "时长",
+    "时长(秒)",
+    "时长（秒）",
+    "时长(毫秒)",
+    "时长（毫秒）",
 ];
 const ISRC_COLUMNS: &[&str] = &["isrc"];
 const SPOTIFY_COLUMNS: &[&str] = &[
@@ -438,8 +465,24 @@ const SPOTIFY_COLUMNS: &[&str] = &[
     "uri",
     "spotify track id",
 ];
-const PLAYLIST_COLUMNS: &[&str] = &["playlist name", "playlist"];
-const ADDED_COLUMNS: &[&str] = &["added at", "added_at", "added date", "addeddate", "date added"];
+const PLAYLIST_COLUMNS: &[&str] = &[
+    "playlist name",
+    "playlist",
+    "歌单",
+    "歌单名",
+    "歌单名称",
+    "播放列表",
+];
+const ADDED_COLUMNS: &[&str] = &[
+    "added at",
+    "added_at",
+    "added date",
+    "addeddate",
+    "date added",
+    "添加时间",
+    "添加日期",
+    "收藏时间",
+];
 
 pub(crate) fn read_csv(name: &str, text: &str) -> Result<Vec<FileList>, FileReadError> {
     // One row past the most a file may hold is enough to know it holds too many.
@@ -465,7 +508,7 @@ pub(crate) fn read_csv(name: &str, text: &str) -> Result<Vec<FileList>, FileRead
     let spotify = column(SPOTIFY_COLUMNS);
     let playlist = column(PLAYLIST_COLUMNS);
     let added = column(ADDED_COLUMNS);
-    let length_in_ms = length.is_some_and(|l| header[l].contains("ms"));
+    let length_in_ms = length.is_some_and(|l| header[l].contains("ms") || header[l].contains("毫秒"));
 
     fn cell(row: &[String], index: Option<usize>) -> Option<String> {
         let value = row.get(index?)?.trim();
