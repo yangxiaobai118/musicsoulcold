@@ -26,7 +26,7 @@
     "shared.apps.windows_tile": "安装版或便携版",
     "shared.apps.windows_note": "64 位。安装程序（.msi）或便携版 .zip",
     "shared.apps.mac_tile": "适用于 Apple 芯片",
-    "shared.apps.mac_note": "Apple 芯片。打开 .dmg 并将 Soulcold 拖到“应用程序”",
+    "shared.apps.mac_note": "Apple 芯片。打开 .dmg 并将 Octo 拖到“应用程序”",
     "shared.apps.linux_tile": "AppImage、deb、rpm 安装包",
     "shared.apps.linux_note": "AppImage、Flatpak、.deb、.rpm 和 Arch",
     "shared.apps.github": "在 GitHub 获取",

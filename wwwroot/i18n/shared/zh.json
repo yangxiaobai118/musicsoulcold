@@ -15,7 +15,7 @@
     "shared.apps.iphone_tile": "TestFlight 测试版",
     "shared.apps.linux_note": "AppImage、Flatpak、.deb、.rpm 和 Arch",
     "shared.apps.linux_tile": "AppImage、deb、rpm 安装包",
-    "shared.apps.mac_note": "Apple 芯片。打开 .dmg 并将 Soulcold 拖到“应用程序”",
+    "shared.apps.mac_note": "Apple 芯片。打开 .dmg 并将 Octo 拖到“应用程序”",
     "shared.apps.mac_tile": "适用于 Apple 芯片",
     "shared.apps.other_devices": "其他设备",
     "shared.apps.this_device": "此设备",
