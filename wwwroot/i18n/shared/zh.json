@@ -42,9 +42,9 @@
     "shared.listening.from_your_library": "从你的曲库",
     "shared.listening.genres": "流派",
     "shared.listening.genres_sub": "分享聆听时间。",
-    "shared.listening.hearted": "播放时添加红心",
-    "shared.listening.hearts_all": "播放时添加红心的歌曲会显示在这里",
-    "shared.listening.hearts_own": "你在播放时添加红心的歌曲会显示在这里",
+    "shared.listening.hearted": "播放时点喜欢",
+    "shared.listening.hearts_all": "播放时点喜欢的歌曲会显示在这里",
+    "shared.listening.hearts_own": "你在播放时点喜欢的歌曲会显示在这里",
     "shared.listening.heat_cell": "{day} {hour} · {minutes} 分钟",
     "shared.listening.heat_sub_utc": "一周中每个小时的播放分钟数（UTC）。",
     "shared.listening.heat_sub_zone": "一周中每个小时的播放分钟数，{zone} 时间。",
@@ -130,7 +130,7 @@
       "other": "最近 {count} 天"
     },
     "shared.listening.no_hearts": {
-      "other": "{count} 天没有红心"
+      "other": "{count} 天没有喜欢"
     },
     "shared.listening.nothing_days": {
       "other": "过去 {count} 天没有播放任何内容"

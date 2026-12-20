@@ -74,6 +74,23 @@ is_true() {
   esac
 }
 
+detect_server_ip() {
+  local address=""
+  if command -v ip >/dev/null 2>&1; then
+    address="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i = 1; i <= NF; i++) if ($i == "src") { print $(i + 1); exit }}')"
+  fi
+  if [ -z "$address" ] && command -v hostname >/dev/null 2>&1; then
+    address="$(hostname -I 2>/dev/null | tr ' ' '\n' | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ && $0 !~ /^127\./ { print; exit }')"
+  fi
+  if [ -z "$address" ] && command -v ip >/dev/null 2>&1; then
+    address="$(ip -4 -o addr show scope global 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')"
+  fi
+  if [ -z "$address" ]; then
+    address="<服务器地址>"
+  fi
+  printf '%s' "$address"
+}
+
 cleanup_install() {
   local status=$?
   if [ -n "${tmp:-}" ]; then
@@ -579,7 +596,7 @@ if [ "$slskd_integrated" = true ]; then
     fi
   fi
   if [ -f "$settings_file" ] && grep -q '"HeartDownloadSources"' "$settings_file"; then
-    echo "管理台已保存自定义红心来源；安装器会把 Soulseek 放第一位、YouTube 放第二位作为回退。"
+    echo "管理台已保存自定义喜欢来源；安装器会把 Soulseek 放第一位、YouTube 放第二位作为回退。"
   fi
   if [ -n "$slskd_api_pass" ]; then
     settings_api_user="$slskd_api_user"
@@ -610,11 +627,12 @@ if [ "$slskd_integrated" = true ]; then
 fi
 systemctl restart octo.service
 
+server_ip="$(detect_server_ip)"
 echo
-echo "完成。打开 http://<服务器地址>:5274/admin 创建管理员。"
-echo "播放器：http://<服务器地址>:5274/player/"
+echo "完成。打开 http://${server_ip}:5274/admin 创建管理员。"
+echo "播放器：http://${server_ip}:5274/player/"
 if [ "$slskd_integrated" = true ]; then
-  echo "slskd：http://<服务器地址>:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
+  echo "slskd：http://${server_ip}:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
   if [ "$soulseek_configured" != true ]; then
     echo "Soulseek 账号还未填写；Octo 已通过 API 自动接好 slskd，下载会先试 Soulseek、失败回退 YouTube。"
     echo "在 slskd 页面填上 Soulseek 账号并保存后，Soulseek 下载就会开始工作。"

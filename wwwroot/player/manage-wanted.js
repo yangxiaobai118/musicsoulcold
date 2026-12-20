@@ -44,7 +44,7 @@
       case 'over-limit':
         return { label: "本周请求次数已用完", more: "下一周开始后 Octo 会再次请求。", tone: 'wait' };
       case 'getting':
-        return { label: "正在获取", more: "下载期间会显示在你的红心列表中。", tone: 'busy' };
+        return { label: "正在获取", more: "下载期间会显示在你的喜欢列表中。", tone: 'busy' };
       case 'retrying':
         return { label: "暂时无法获取", more: detail ? `${detail} Octo 每天都会重试。` : "Octo 每天都会重试。", tone: 'warn' };
       case 'not-found-yet':
@@ -687,7 +687,7 @@ ${results}
         <div class="w-view">
           ${scopeHtml()}
           ${loadError ? `<p class="w-error" role="alert">${esc(loadError)}</p>` : ''}
-          ${empty ? `<div class="state-card"><h3>还没有想听内容</h3><p>关注艺人后，Octo 会在这里列出他们的新专辑和即将发行的专辑。正在下载的红心歌曲，以及找不到的歌曲，也会显示在这里。</p></div>` : ''}
+          ${empty ? `<div class="state-card"><h3>还没有想听内容</h3><p>关注艺人后，Octo 会在这里列出他们的新专辑和即将发行的专辑。正在下载的喜欢的歌曲，以及找不到的歌曲，也会显示在这里。</p></div>` : ''}
           ${sections}
           ${doc.someHidden ? `<p class="w-hidden">${esc(SOME_HIDDEN)}</p>` : ''}
           ${artistsHtml()}

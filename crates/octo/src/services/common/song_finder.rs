@@ -661,7 +661,7 @@ impl SongFinder {
                 "没有可用的查找来源：YouTube 不能用于查找替换副本，请在“设置 → 下载来源”中开启 Soulseek 或 Lidarr。"
                     .to_string()
             } else {
-                "没有可用的下载来源：请在“设置 → 下载来源”中开启 Soulseek、Lidarr 或 YouTube（歌曲红心下载）。"
+                "没有可用的下载来源：请在“设置 → 下载来源”中开启 Soulseek、Lidarr 或 YouTube（喜欢的歌曲下载）。"
                     .to_string()
             });
         }
@@ -2055,7 +2055,7 @@ fn default_sources(services: &SongFinderServices, target: &FindTarget) -> Vec<(S
             if !youtube_up {
                 Some("此服务器未配置 YouTube（未设置 yt-dlp 服务地址）".to_string())
             } else if !youtube_used {
-                Some("YouTube 未启用歌曲红心下载".to_string())
+                Some("YouTube 未启用喜欢的歌曲下载".to_string())
             } else {
                 None
             },
@@ -2181,7 +2181,7 @@ async fn search_youtube(services: &SongFinderServices, target: &FindTarget) -> a
         .iter()
         .any(|step| step.source == HeartDownloadSource::YouTube && step.song_enabled == Some(true));
     if !enabled {
-        anyhow::bail!("YouTube 未启用歌曲红心下载");
+        anyhow::bail!("YouTube 未启用喜欢的歌曲下载");
     }
     let kind = settings.subsonic.you_tube_download_format.label();
     let copy = FoundCopy::new(

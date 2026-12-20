@@ -116,7 +116,7 @@
           <div class="sidebar-nav-label">获取歌曲</div>
           <button class="sidebar-nav-item" data-tab="downloads">
             <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
-            <span>播放源与红心</span>
+            <span>播放源与喜欢</span>
           </button>
           <button class="sidebar-nav-item" data-tab="checks">
             <svg class="icon" aria-hidden="true"><use href="#i-seal-check"/></svg>
@@ -348,7 +348,7 @@
         <header class="page-header">
           <div>
             <h1>智能播放列表</h1>
-            <p>自动更新播放列表，由标签、评分、红心数量和播放次数规则提供支持。自动出现在每个 OpenSubsonic 播放器中。</p>
+            <p>自动更新播放列表，由标签、评分、喜欢数量和播放次数规则提供支持。自动出现在每个 OpenSubsonic 播放器中。</p>
           </div>
           <div class="sp-header-actions">
             <button type="button" class="btn btn-primary btn-sm" id="sp-add-btn">
@@ -698,7 +698,7 @@
           </div>
           <p class="callout-fine" id="point-at-octo-fine">
             使用你常用的 Navidrome 用户名和密码登录。直接指向 
- Navidrome 的应用程序会跳过 Octo：没有发现，并且 Hearts 不会下载任何内容。
+ Navidrome 的应用程序会跳过 Octo：没有发现，并且喜欢不会下载任何内容。
           </p>
           <div class="apps-block" id="apps-block">
             <div class="apps-head">
@@ -751,7 +751,7 @@
             </div>
             <div class="status-card-body">正在检查...</div>
             <div class="status-card-actions"><span class="status-card-state visually-hidden">检查</span><button type="button" class="btn btn-sm status-card-action" hidden></button></div>
-            <div class="status-card-foot">slskd，红心下载</div>
+            <div class="status-card-foot">slskd，喜欢下载</div>
           </article>
           <article class="status-card" data-svc="mornye">
             <div class="status-card-head">
@@ -866,7 +866,7 @@
         <div class="set-head fetched-head">
           <div class="fetched-head-words">
             <h3 class="set-title">添加到你的曲库</h3>
-            <p class="set-desc">失败的红心会在“进行中”下显示三个小时。要在失败时收到提醒，请在 <button type="button" class="link-button" data-open-tab="notifications">通知</button> 中打开 <em>下载失败</em>。</p>
+            <p class="set-desc">失败的喜欢会在“进行中”下显示三个小时。要在失败时收到提醒，请在 <button type="button" class="link-button" data-open-tab="notifications">通知</button> 中打开 <em>下载失败</em>。</p>
           </div>
           <input class="set-input fetched-filter" id="fetched-q" type="search" placeholder="按标题或艺人过滤" aria-label="过滤获取的歌曲" autocomplete="off" spellcheck="false" />
         </div>
@@ -1066,8 +1066,8 @@
       <section data-pane="downloads">
         <header class="page-header">
           <div>
-            <h1>播放源与红心</h1>
-            <p>红心从哪里获取歌曲，以及你不拥有的歌曲如何播放。要跟踪红心，请打开 <button type="button" class="link-button" data-open-tab="fetched">已获取歌曲</button>。</p>
+            <h1>播放源与喜欢</h1>
+            <p>喜欢从哪里获取歌曲，以及你不拥有的歌曲如何播放。要跟踪喜欢，请打开 <button type="button" class="link-button" data-open-tab="fetched">已获取歌曲</button>。</p>
           </div>
         </header>
 
@@ -1104,7 +1104,7 @@
               <div class="set-info">
                 <div class="set-info-t">保存播放过的歌曲</div>
                 <div class="set-info-d">你播放的每首歌曲，只要还不在曲库中，就会从第一个下载源下载，电台中的歌曲也一样。</div>
-                <div class="set-info-more">红心始终优先。同一时间最多只有一首播放过的歌曲排队等待；如果另一首正在等待时又播放了歌曲，新歌会被跳过，并在下次播放时重试。</div>
+                <div class="set-info-more">喜欢始终优先。同一时间最多只有一首播放过的歌曲排队等待；如果另一首正在等待时又播放了歌曲，新歌会被跳过，并在下次播放时重试。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-download-on-play" name="Subsonic.DownloadOnPlay" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1121,7 +1121,7 @@
         <div class="set-section" data-spot="download-sources">
           <div class="set-head">
             <h3 class="set-title">下载来源</h3>
-            <p class="set-desc">红心在哪里寻找要保存的副本。有些应用用星标来表示红心。</p>
+            <p class="set-desc">喜欢在哪里寻找要保存的副本。有些应用用星标来表示喜欢。</p>
           </div>
           <form data-section="downloads" class="set-card">
             <div class="set-row stack source-priority-setting">
@@ -1141,7 +1141,7 @@
               <div class="set-info">
                 <div class="set-info-t" id="f-yt-format-label">YouTube 格式</div>
                 <div class="set-info-d"><span id="yt-format-help">YouTube 的最佳音频，与 YouTube 发送的内容完全相同。</span></div>
-                <div class="set-info-more">Opus 是默认值。M4A 只适用于无法播放 Opus 的播放器，MP3 只适用于需要 MP3 的播放器，因为它会被再次编码。来自 YouTube 的每次下载都会采用这种格式：红心、播放过的歌曲、导入和家庭成员请求都一样。曲库中已有的歌曲保持原样，Soulseek 和 Lidarr 的文件也绝不会被改动。</div>
+                <div class="set-info-more">Opus 是默认值。M4A 只适用于无法播放 Opus 的播放器，MP3 只适用于需要 MP3 的播放器，因为它会被再次编码。来自 YouTube 的每次下载都会采用这种格式：喜欢、播放过的歌曲、导入和家庭成员请求都一样。曲库中已有的歌曲保持原样，Soulseek 和 Lidarr 的文件也绝不会被改动。</div>
               </div>
               <div class="set-ctrl">
                 <div class="seg" data-seg-for="f-yt-format"><span class="seg-thumb"></span></div>
@@ -1162,17 +1162,17 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">喜欢一首歌，获取它的专辑</div>
-                <div class="set-info-d">来自你的曲库之外的歌曲上的红心也会获取其专辑的其余部分，就像专辑上的红心一样。</div>
-                <div class="set-info-d field-warn album-warning" id="album-on-song-warning" role="status" hidden>没有任何来源可以夺走专辑的心。打开专辑红心以获得上面的来源。</div>
-                <div class="set-info-more">歌曲先出现，一旦歌曲进入你的曲库，专辑就会出现。专辑按来源顺序排列，直至每个包含专辑红心的来源。你已经拥有的歌曲将被跳过，而 Lidarr 拍摄的歌曲将单独带来其专辑。</div>
+                <div class="set-info-d">来自你的曲库之外的歌曲上的喜欢也会获取其专辑的其余部分，就像专辑上的喜欢一样。</div>
+                <div class="set-info-d field-warn album-warning" id="album-on-song-warning" role="status" hidden>没有任何来源可以下载喜欢的专辑。打开“喜欢专辑”后才能使用上面的来源。</div>
+                <div class="set-info-more">歌曲先出现，一旦歌曲进入你的曲库，专辑就会出现。专辑按来源顺序排列，直至每个包含喜欢专辑的来源。你已经拥有的歌曲将被跳过，而 Lidarr 拍摄的歌曲将单独带来其专辑。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-download-album-on-song-star" name="Subsonic.DownloadAlbumOnSongStar" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">跳过已有的歌曲</div>
-                <div class="set-info-d">红心、专辑或一次播放永远不会下载曲库中已有歌曲的第二个副本。默认开启。</div>
-                <div class="set-info-more">当 Soulseek 或 Lidarr 可以查找它并且为你提供更好的质量时，MP3 或其他有损副本将被保留并排队等待更高质量的副本。关闭Leave Hearts albums to Lidarr后，你已经拥有的专辑歌曲将从Lidarr带来的内容中收回；同时，Lidarr 会保留它获取的专辑。同一首歌是指同一歌手、同一个歌名、同一版本、长度在8秒以内或同一张专辑。</div>
+                <div class="set-info-d">喜欢、专辑或一次播放永远不会下载曲库中已有歌曲的第二个副本。默认开启。</div>
+                <div class="set-info-more">当 Soulseek 或 Lidarr 可以查找它并且为你提供更好的质量时，MP3 或其他有损副本将被保留并排队等待更高质量的副本。关闭“把喜欢的专辑留给 Lidarr”后，你已经拥有的专辑歌曲将从Lidarr带来的内容中收回；同时，Lidarr 会保留它获取的专辑。同一首歌是指同一歌手、同一个歌名、同一版本、长度在8秒以内或同一张专辑。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-skip-owned-songs" name="Subsonic.SkipOwnedSongs" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1181,8 +1181,8 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">下载完成后自动标星</div>
-                <div class="set-info-d">歌曲下载完成后，也为请求它的人给已加红心或用 + 添加的歌曲标星。</div>
-                <div class="set-info-more">关闭时，歌曲到达后只会重新加红心。已在曲库中的歌曲在加红心时总会标星。开启后，在 Octo 自己的应用里用 + 添加的歌曲也会在下载完成后标星。歌曲下载完成前重启，这一操作会丢失。</div>
+                <div class="set-info-d">歌曲下载完成后，也为请求它的人给已点喜欢或用 + 添加的歌曲标星。</div>
+                <div class="set-info-more">关闭时，歌曲到达后只会重新点喜欢。已在曲库中的歌曲在点喜欢时总会标星。开启后，在 Octo 自己的应用里用 + 添加的歌曲也会在下载完成后标星。歌曲下载完成前重启，这一操作会丢失。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-star-downloads-for-requester" name="Subsonic.StarDownloadsForRequester" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1190,7 +1190,7 @@
               <div class="set-info">
                 <div class="set-info-t">显示请求者</div>
                 <div class="set-info-d">在“已获取的歌曲”、下载通知和仪表板的“正在进行”列表中显示每次下载的请求者。</div>
-                <div class="set-info-more">关闭时，这些位置和“更好质量”中都会省略名字，旧条目也不例外；“隐藏”页面会显示名字被省略的位置。每个红心、等待中的红心和关注仍属于发起它的人，服务器日志会记录他们的名字。</div>
+                <div class="set-info-more">关闭时，这些位置和“更好质量”中都会省略名字，旧条目也不例外；“隐藏”页面会显示名字被省略的位置。每个喜欢、等待中的喜欢和关注仍属于发起它的人，服务器日志会记录他们的名字。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-record-requested-by" name="Subsonic.RecordRequestedBy" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1207,7 +1207,7 @@
               <div class="set-info">
                 <label class="set-info-t" for="f-prefetch-enabled">提前下载歌曲</label>
                 <div class="set-info-d">Octo 的应用会播放准备好的副本。其他应用只有在 <button type="button" class="link-button" data-open-tab="downloads/songs-you-dont-own">不属于你的歌曲从哪里播放</button> 设为“等待后播放 FLAC 下载”时才会播放它。默认关闭。</div>
-                <div class="set-info-more">歌曲保存在你曲库之外的独立文件夹中。无人播放的歌曲会在“更多设置”设定的天数后被删除。给歌曲添加红心会保留它：它会移入你的曲库，无需再次下载。</div>
+                <div class="set-info-more">歌曲保存在你曲库之外的独立文件夹中。无人播放的歌曲会在“更多设置”设定的天数后被删除。给歌曲点喜欢会保留它：它会移入你的曲库，无需再次下载。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-prefetch-enabled" name="Prefetch.Enabled" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1252,9 +1252,9 @@
               <div class="set-row">
                 <div class="set-info">
                   <label class="set-info-t" for="f-prefetch-at-once">同时下载数 <span class="set-opt">1 至 3</span></label>
-                  <div class="set-info-d">同时下载几首。红心和播放过的歌曲始终优先。</div>
+                  <div class="set-info-d">同时下载几首。喜欢和播放过的歌曲始终优先。</div>
                   <div class="set-info-d prefetch-room" id="prefetch-room" role="status" aria-live="polite" hidden></div>
-                  <div class="set-info-more">总是比 Octo 同时运行的下载数少 1（Soulseek 页面上的“同时下载数”），这样红心就不会等待提前下载的歌曲。设为一次一首时，不会提前下载任何内容。如果不想让下载占满带宽，请在 slskd 自己的页面上设置速度限制。</div>
+                  <div class="set-info-more">总是比 Octo 同时运行的下载数少 1（Soulseek 页面上的“同时下载数”），这样喜欢就不会等待提前下载的歌曲。设为一次一首时，不会提前下载任何内容。如果不想让下载占满带宽，请在 slskd 自己的页面上设置速度限制。</div>
                 </div>
                 <input class="set-input" id="f-prefetch-at-once" name="Prefetch.AtOnce" type="number" min="1" max="3" value="1" />
               </div>
@@ -1275,7 +1275,7 @@
               <div class="set-row">
                 <div class="set-info">
                   <label class="set-info-t" for="f-prefetch-keep-days">保留 <span class="set-opt">天</span></label>
-                  <div class="set-info-d">一首长时间没有人播放的歌曲会被删除，除非你给它添加了红心。</div>
+                  <div class="set-info-d">一首长时间没有人播放的歌曲会被删除，除非你给它点了喜欢。</div>
                 </div>
                 <input class="set-input" id="f-prefetch-keep-days" name="Prefetch.KeepDays" type="number" min="1" max="365" value="30" />
               </div>
@@ -1387,7 +1387,7 @@
               <div class="set-info">
                 <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-acoustid"/></svg>验证下载</div>
                 <div class="set-info-d">还可以使用 AcoustID 检查每个其他下载的声音。人心和播放总是受到检查。默认开启。</div>
-                <div class="set-info-more"><p>Hearts 和 Plays 总是通过它们的声音进行检查：不是你听到的录音的文件将被拒绝，而 Octo 会保留你听到的版本。</p><p>其他下载：翻唱、卡拉 OK 版本、现场录音和标签错误的汇编副本均被拒绝，发送不同录音的同级不再尝试，将 YouTube 视频 AcoustID 命名为另一录音的歌曲不再用于该歌曲，并且保留 AcoustID 从未听说过的歌曲并标记为未证明。</p><p>如果没有 AcoustID 账户，Octo 仍会根据歌曲目录的剪辑检查每个下载的声音。账户添加了精确录音的命名：来自 MusicBrainz 的标记、匹配中的命名文件以及查找找到的歌曲。</p></div>
+                <div class="set-info-more"><p>喜欢和播放总是通过它们的声音进行检查：不是你听到的录音的文件将被拒绝，而 Octo 会保留你听到的版本。</p><p>其他下载：翻唱、卡拉 OK 版本、现场录音和标签错误的汇编副本均被拒绝，发送不同录音的同级不再尝试，将 YouTube 视频 AcoustID 命名为另一录音的歌曲不再用于该歌曲，并且保留 AcoustID 从未听说过的歌曲并标记为未证明。</p><p>如果没有 AcoustID 账户，Octo 仍会根据歌曲目录的剪辑检查每个下载的声音。账户添加了精确录音的命名：来自 MusicBrainz 的标记、匹配中的命名文件以及查找找到的歌曲。</p></div>
               </div>
               <label class="switch"><input type="checkbox" id="f-verify" name="Soulseek.VerifyDownloads" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1406,14 +1406,14 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-musicbrainz"/></svg>标签来自 MusicBrainz <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账户</span></div>
-                <div class="set-info-d">当声音匹配足够可信时（红心和播放始终校验，其他下载在开启“校验下载”时校验），用录音的标题、艺人、专辑和年份覆盖来源文件原有的标签。</div>
+                <div class="set-info-d">当声音匹配足够可信时（喜欢和播放始终校验，其他下载在开启“校验下载”时校验），用录音的标题、艺人、专辑和年份覆盖来源文件原有的标签。</div>
               </div>
               <label class="switch"><input type="checkbox" name="Soulseek.TagFromMusicBrainz" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">从匹配中命名文件 <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账户</span></div>
-                <div class="set-info-d">在通过声音进行自信匹配时（始终进行红心和播放记录，在验证下载打开时进行其他下载），还会从录音中命名文件，以便路径和标签一致。</div>
+                <div class="set-info-d">在通过声音进行自信匹配时（始终进行喜欢和播放记录，在验证下载打开时进行其他下载），还会从录音中命名文件，以便路径和标签一致。</div>
                 <div class="set-info-more">艺人文件夹、标题、专辑和歌曲编号。Octo 只会下载并校验文件；你的曲库中已有的内容不会被重命名。</div>
               </div>
               <label class="switch"><input type="checkbox" name="Soulseek.NameFromMatch" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
@@ -2022,7 +2022,7 @@
               <label class="switch"><input type="checkbox" name="LastFm.ExposeRadioAsPlaylists" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">作为网络电台</div><div class="set-info-d">每个电台都是应用程序电台部分中一个无尽的 MP3 流。红心不工作。</div></div>
+              <div class="set-info"><div class="set-info-t">作为网络电台</div><div class="set-info-d">每个电台都是应用程序电台部分中一个无尽的 MP3 流。喜欢功能不工作。</div></div>
               <label class="switch"><input type="checkbox" id="f-radio-streams" name="LastFm.ExposeRadioAsStreams" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row stack" id="radio-stream-quality-row" data-depends-on="f-radio-streams">
@@ -2396,7 +2396,7 @@
                 <div class="set-info">
                   <div class="set-info-t">改为从 YouTube 播放</div>
                   <div class="set-info-d">有人播放的歌曲没有 FLAC 副本，因此它从 YouTube 播放。</div>
-                  <div class="set-info-more">仅当“不属于你的歌曲从哪里播放”设为“等待后播放 FLAC 下载”时才适用。红心会通过“下载已完成”或“下载失败”通知报告。</div>
+                  <div class="set-info-more">仅当“不属于你的歌曲从哪里播放”设为“等待后播放 FLAC 下载”时才适用。喜欢会通过“下载已完成”或“下载失败”通知报告。</div>
                 </div>
                 <label class="switch"><input type="checkbox" id="f-notify-fallback" name="Notifications.NotifyLosslessFallback" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
               </div>
@@ -2876,8 +2876,8 @@
             <div class="set-row" data-spot="outside-music">
               <div class="set-info">
                 <div class="set-info-t">外部音乐</div>
-                <div class="set-info-d"><span id="outside-music-line" aria-live="polite">在线显示和播放找到的歌曲，红心和你的下载设置将它们保存到你的曲库中。</span></div>
-                <div class="set-info-more">立即生效，无需重启。离开 Stream 并保存不会删除任何内容：已经在等待的下载将保持等待并在 Stream 再次保存后继续，而在 Stream 下制作的红心仅保留链接。</div>
+                <div class="set-info-d"><span id="outside-music-line" aria-live="polite">在线显示和播放找到的歌曲，喜欢和你的下载设置将它们保存到你的曲库中。</span></div>
+                <div class="set-info-more">立即生效，无需重启。离开 Stream 并保存不会删除任何内容：已经在等待的下载将保持等待并在 Stream 再次保存后继续，而在 Stream 下制作的喜欢仅保留链接。</div>
                 <div class="set-info-d" id="outside-music-env" hidden></div>
               </div>
               <div class="set-ctrl">
@@ -2997,7 +2997,7 @@
               <label class="switch"><input type="checkbox" name="GeneratedPlaylists.NewReleases" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">重温旧歌</div><div class="set-info-d">每位听众喜欢过（经常播放、加红心或评分 4 星以上）但已有一段时间没听的歌曲。</div></div>
+              <div class="set-info"><div class="set-info-t">重温旧歌</div><div class="set-info-d">每位听众喜欢过（经常播放、点喜欢或评分 4 星以上）但已有一段时间没听的歌曲。</div></div>
               <label class="switch"><input type="checkbox" name="GeneratedPlaylists.Rediscover" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
@@ -3005,7 +3005,7 @@
               <label class="switch"><input type="checkbox" name="GeneratedPlaylists.DeepCuts" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">喜欢的歌曲</div><div class="set-info-d">每位听众加过红心的每首歌，最新的在前，并排在其他播放列表之前。</div></div>
+              <div class="set-info"><div class="set-info-t">喜欢的歌曲</div><div class="set-info-d">每位听众点过喜欢的每首歌，最新的在前，并排在其他播放列表之前。</div></div>
               <label class="switch"><input type="checkbox" id="f-mix-liked" name="GeneratedPlaylists.LikedSongs" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row sub" data-depends-on="f-mix-liked">
@@ -3134,7 +3134,7 @@
           </div>
           <form data-section="generated-playlists-charts" class="set-card">
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">当下热门</div><div class="set-info-d">Apple Music 榜单国家/地区中播放次数最多的 50 首歌曲，每 6 小时重新生成。听众已拥有的歌曲从曲库播放，其余歌曲可直接播放，并可添加红心。</div><div class="set-info-more">默认开启。如果无法读取 Apple 的榜单，就用 Deezer 的榜单代替。关闭搜索发现时，来自曲库外的歌曲会被排除；它们同样适用显式内容过滤器，与电台一致。</div></div>
+              <div class="set-info"><div class="set-info-t">当下热门</div><div class="set-info-d">Apple Music 榜单国家/地区中播放次数最多的 50 首歌曲，每 6 小时重新生成。听众已拥有的歌曲从曲库播放，其余歌曲可直接播放，并可点喜欢。</div><div class="set-info-more">默认开启。如果无法读取 Apple 的榜单，就用 Deezer 的榜单代替。关闭搜索发现时，来自曲库外的歌曲会被排除；它们同样适用显式内容过滤器，与电台一致。</div></div>
               <label class="switch"><input type="checkbox" name="GeneratedPlaylists.PopularNow" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row charts-detail" hidden>
@@ -3172,7 +3172,7 @@
         <header class="page-header" data-vocab-allow="slskd">
           <div>
             <h1>Soulseek</h1>
-            <p>通过 slskd 为红心下载 FLAC 副本，并与你下载来源的人分享你的音乐。</p>
+            <p>通过 slskd 为喜欢下载 FLAC 副本，并与你下载来源的人分享你的音乐。</p>
           </div>
           <a class="btn btn-ghost" id="slskd-open" target="_blank" rel="noopener noreferrer" title="slskd 自己的页面，位于新选项卡中。 slskd 要求自己登录。"><svg class="icon" aria-hidden="true"><use href="#i-arrow-square-out"/></svg><span>打开slskd</span></a>
         </header>
@@ -3187,7 +3187,7 @@
             <div class="set-row" data-spot="use-soulseek">
               <div class="set-info">
                 <label class="set-info-t" for="f-slskd-enabled">使用Soulseek</label>
-                <div class="set-info-d">关闭后，红心和其他下载会跳过 Soulseek，并且不会共享任何内容。重启后生效。</div>
+                <div class="set-info-d">关闭后，喜欢和其他下载会跳过 Soulseek，并且不会共享任何内容。重启后生效。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-slskd-enabled" name="Soulseek.Enabled" data-restart="true" data-restart-label="使用Soulseek" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -3287,8 +3287,8 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">等待 Soulseek <span class="set-opt">小时</span></div>
-                <div class="set-info-d">当 Soulseek 已连接但未登录时，红心会先等待这么长时间，再尝试下一个来源。填 0 表示不等待。</div>
-                <div class="set-info-more">Soulseek 自己的服务器偶尔会因维护停机两到四个小时。如果不等待，这段时间内加红心的歌曲都会以下载好的 YouTube 副本保存。等待中的红心在重启后仍会保留。</div>
+                <div class="set-info-d">当 Soulseek 已连接但未登录时，喜欢会先等待这么长时间，再尝试下一个来源。填 0 表示不等待。</div>
+                <div class="set-info-more">Soulseek 自己的服务器偶尔会因维护停机两到四个小时。如果不等待，这段时间内点喜欢的歌曲都会以下载好的 YouTube 副本保存。等待中的喜欢在重启后仍会保留。</div>
               </div>
               <input class="set-input" id="f-slskd-outage-hold" name="Soulseek.OutageHoldHours" type="number" min="0" max="48" aria-label="等待时间Soulseek" />
             </div>
@@ -3303,7 +3303,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">一个文件夹中的专辑</div>
-                <div class="set-info-d">一张添加了红心的专辑被搜一次，一个人的文件夹被一口气拿走。默认开启。</div>
+                <div class="set-info-d">一张点了喜欢的专辑被搜一次，一个人的文件夹被一口气拿走。默认开启。</div>
                 <div class="set-info-more">文件夹中缺少的歌曲或文件未通过检查的歌曲将像以前一样一一搜索。 Off 单独搜索每首歌曲。</div>
               </div>
               <label class="switch"><input type="checkbox" name="Soulseek.AlbumFolders" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
@@ -3768,7 +3768,7 @@
         <div class="set-section">
           <div class="set-head">
             <h3 class="set-title">获取丢失的歌曲</h3>
-            <p class="set-desc">一次一首歌曲，就像红心一样：首先检查你的曲库，然后按顺序下载每个源。</p>
+            <p class="set-desc">一次一首歌曲，就像喜欢一样：首先检查你的曲库，然后按顺序下载每个源。</p>
           </div>
           <div class="set-card imp-card">
             <div class="set-row imp-trickle-head">
@@ -3797,7 +3797,7 @@
               <div class="set-info">
                 <div class="set-info-t">一小时歌曲</div>
                 <div class="set-info-d">一小时内最多开始获取多少首丢失的歌曲 Octo。 0 停止它。</div>
-                <div class="set-info-more">当任何人自己的下载运行时、当音乐文件夹不可用时、当 Soulseek 已退出时，它都会等待，所以红心永远不会在它后面等待。</div>
+                <div class="set-info-more">当任何人自己的下载运行时、当音乐文件夹不可用时、当 Soulseek 已退出时，它都会等待，所以喜欢永远不会在它后面等待。</div>
               </div>
               <input class="set-input imp-num" name="Imports.SongsPerHour" type="number" min="0" max="600" step="1" />
             </div>
@@ -4317,10 +4317,10 @@
         <div class="source-use" id="source-use-lidarr" hidden></div>
 
         <div class="notice" id="lidarr-octo-files">
-          Lidarr 只能获取整张专辑，因此歌曲红心会带来其专辑。 Octo 将每首歌曲移动到你的库文件夹布局中，并且永远不会删除或重新标记 Lidarr 的文件，因此 Lidarr 稍后可能会将它们列为丢失。
+          Lidarr 只能获取整张专辑，因此喜欢歌曲会带来其专辑。 Octo 将每首歌曲移动到你的库文件夹布局中，并且永远不会删除或重新标记 Lidarr 的文件，因此 Lidarr 稍后可能会将它们列为丢失。
         </div>
         <div class="notice" id="lidarr-keeps-files" hidden>
-          Lidarr 只能获取整张专辑，因此歌曲红心会带来其专辑。每张专辑都会保存在 Lidarr 中，由 Lidarr 为其命名并评判其质量。 Octo 不会更改 Lidarr 艺人文件夹中的任何歌曲，除了 Octo 本身放在那里的歌曲。
+          Lidarr 只能获取整张专辑，因此喜欢歌曲会带来其专辑。每张专辑都会保存在 Lidarr 中，由 Lidarr 为其命名并评判其质量。 Octo 不会更改 Lidarr 艺人文件夹中的任何歌曲，除了 Octo 本身放在那里的歌曲。
         </div>
 
         <div class="set-section">
@@ -4385,10 +4385,10 @@
           <form data-section="lidarr-gets" class="set-card" id="lidarr-gets-form">
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">把红心专辑留给Lidarr</div>
+                <div class="set-info-t">把喜欢的专辑留给Lidarr</div>
                 <div class="set-info-d">收藏一张专辑，Lidarr 即可获取、命名并保留它，即使对于你在 Lidarr 中已有的艺人也是如此。 Octo 显示它的距离，并在到达时使其成为最爱。</div>
                 <div class="set-info-d field-warn" id="lidarr-keeps-choices-warn" role="status" hidden>在保存之前选择上面的根文件夹、质量配置文件和元数据配置文件，以便 Octo 可以将艺人添加到 Lidarr。</div>
-                <div class="set-info-more">无论你的来源顺序如何，Lidarr对于每一张添加了红心的专辑来说都是第一位的。其他来源仅获得 Lidarr 不知道的专辑。还添加了一位刚接触 Lidarr 的艺人，但只会获取你喜欢的专辑。当 Lidarr 没有发现任何内容时，Octo 会在一周内每天检查一次，然后每周检查一次。 Octo 不会检查、升级或重新标记这些歌曲。这里的改变只对新添加的红心有意义。</div>
+                <div class="set-info-more">无论你的来源顺序如何，Lidarr对于每一张点了喜欢的专辑来说都是第一位的。其他来源仅获得 Lidarr 不知道的专辑。还添加了一位刚接触 Lidarr 的艺人，但只会获取你喜欢的专辑。当 Lidarr 没有发现任何内容时，Octo 会在一周内每天检查一次，然后每周检查一次。 Octo 不会检查、升级或重新标记这些歌曲。这里的改变只对新点的喜欢有意义。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-lidarr-keeps-albums" name="Lidarr.KeepsAlbums" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -4403,8 +4403,8 @@
             <div class="set-row stack">
               <div class="set-info">
                 <label class="set-info-t" for="f-lidarr-completion">通知时机</label>
-                <div class="set-info-d">用于 Octo 自行导入 Lidarr 歌曲的情况；开启“把红心专辑留给 Lidarr”后，Octo 会始终等待 Lidarr 完成导入。</div>
-                <div class="set-info-more">选择“Lidarr 接受”时：搜索开始时通知一次，专辑红心被接受时再通知一次。选择“文件已导入”时：歌曲红心所在的专辑导入完成时也会通知，导入失败或超时同样会通知。这些通知既不会阻止播放，也不会阻止之后再加红心。</div>
+                <div class="set-info-d">用于 Octo 自行导入 Lidarr 歌曲的情况；开启“把喜欢的专辑留给 Lidarr”后，Octo 会始终等待 Lidarr 完成导入。</div>
+                <div class="set-info-more">选择“Lidarr 接受”时：搜索开始时通知一次，喜欢专辑被接受时再通知一次。选择“文件已导入”时：喜欢歌曲所在的专辑导入完成时也会通知，导入失败或超时同样会通知。这些通知既不会阻止播放，也不会阻止之后再点喜欢。</div>
               </div>
               <select class="set-input" id="f-lidarr-completion" name="Lidarr.CompletionMode">
                 <option value="Accepted">Lidarr 接受</option>
@@ -4414,7 +4414,7 @@
             <div class="set-row stack">
               <div class="set-info">
                 <label class="set-info-t" for="f-lidarr-timeout">等待 Lidarr的文件 <span class="set-opt">秒</span></label>
-                <div class="set-info-d" id="lidarr-timeout-words">在尝试下一个来源之前，红心需要等待导入多长时间。</div>
+                <div class="set-info-d" id="lidarr-timeout-words">在尝试下一个来源之前，喜欢需要等待导入多长时间。</div>
               </div>
               <input class="set-input" id="f-lidarr-timeout" name="Lidarr.ImportTimeoutSeconds" type="number" min="60" step="60" />
             </div>
@@ -4438,7 +4438,7 @@
                   <li>保留方法 POST，键入任意用户名和此密码。</li>
                   <li>勾选“释放导入”、“抓取”和“恢复健康”。</li>
                 </ol>
-                <div class="set-info-d">然后红心立即听到有关导入的信息，在 Octo 停止等待后导入的专辑仍然会添加，并且一个等待 Lidarr 索引器的红心一旦可以再次搜索就会继续。</div>
+                <div class="set-info-d">然后喜欢立即听到有关导入的信息，在 Octo 停止等待后导入的专辑仍然会添加，并且一个等待 Lidarr 索引器的喜欢一旦可以再次搜索就会继续。</div>
               </div>
               </div>
             </details>
@@ -4530,7 +4530,7 @@
             <div class="set-row">
               <div class="set-info">
                 <label class="set-info-t" for="f-spotiflac-enabled">使用Mornye</label>
-                <div class="set-info-d">让Octo通过Mornye下载：红心在它的位置 <button type="button" class="link-button" data-open-tab="downloads/download-sources">播放源与红心</button>、导入和更好的副本。</div>
+                <div class="set-info-d">让Octo通过Mornye下载：喜欢在它的位置 <button type="button" class="link-button" data-open-tab="downloads/download-sources">播放源与喜欢</button>、导入和更好的副本。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-spotiflac-enabled" name="Spotiflac.Enabled" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -4792,7 +4792,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">它的作用</div>
-                <div class="set-info-d">Octo 位于你的 Navidrome 曲库前面。它会显示除你自己的歌曲之外不属于你的歌曲，播放任何歌曲中的电台，并且红心会将歌曲提取到你的曲库中。</div>
+                <div class="set-info-d">Octo 位于你的 Navidrome 曲库前面。它会显示除你自己的歌曲之外不属于你的歌曲，播放任何歌曲中的电台，并且喜欢会将歌曲提取到你的曲库中。</div>
               </div>
             </div>
             <div class="set-row">

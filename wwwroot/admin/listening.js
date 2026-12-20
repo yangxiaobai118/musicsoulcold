@@ -210,11 +210,11 @@
     "shared.listening.session_rule": "两次播放相隔不到 20 分钟，即算作同一次收听会话",
     "shared.listening.best_streak": "最长连续收听",
     "shared.listening.streak_now": "现在{now}",
-    "shared.listening.hearted": "播放时添加红心",
+    "shared.listening.hearted": "播放时点喜欢",
     "shared.listening.now_your_top": "现在是你播放最多的歌曲",
     "shared.listening.now_the_top": "现在排名第一的歌曲",
-    "shared.listening.hearts_own": "你在播放时添加红心的歌曲会显示在这里",
-    "shared.listening.hearts_all": "播放时添加红心的歌曲会显示在这里",
+    "shared.listening.hearts_own": "你在播放时点喜欢的歌曲会显示在这里",
+    "shared.listening.hearts_all": "播放时点喜欢的歌曲会显示在这里",
     "shared.listening.heat_cell": "{day} {hour} · {minutes} 分钟",
     "shared.listening.heat_sub_utc": "一周中每个小时的播放分钟数（UTC）。",
     "shared.listening.heat_sub_zone": "一周中每个小时的播放分钟数，{zone} 时间。",
@@ -259,7 +259,7 @@
       "other": "连续 {count} 天"
     },
     "shared.listening.no_hearts": {
-      "other": "{count} 天没有红心"
+      "other": "{count} 天没有喜欢"
     }
   }
   };

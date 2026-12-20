@@ -2031,13 +2031,13 @@ function bindSecretPlaceholders() {
 // ── Outside music
 const OUTSIDE_MUSIC_LINES = {
   Off: "仅你的曲库显示。在线找到的歌曲不会出现在搜索、电台、电台和榜单中，并且在线找到的任何内容都不会被保存。",
-  StreamOnly: "显示和播放在线找到的歌曲，并且不会保存在线找到的任何内容。红心会保留一个链接，从发现它的地方播放。",
-  StreamAndSave: "在线显示和播放找到的歌曲，红心和你的下载设置会把它们保存到你的曲库中。",
+  StreamOnly: "显示和播放在线找到的歌曲，并且不会保存在线找到的任何内容。喜欢会保留一个链接，从发现它的地方播放。",
+  StreamAndSave: "在线显示和播放找到的歌曲，喜欢和你的下载设置会把它们保存到你的曲库中。",
 };
 const OUTSIDE_MUSIC_DOWNLOADS = {
   Off: "外部音乐已关闭，因此在线找到的歌曲不会在这台服务器上显示或播放，这个页面上的设置也不会保存歌曲，直到你开启“串流并保存”。",
-  StreamOnly: "外部音乐设为“仅串流”时，在线找到的歌曲可以播放，但不会被保存：红心只会保留一个链接，不会下载；在你把它改为“串流并保存”之前，这个页面上的设置都不会保存歌曲。",
-  StreamAndSave: "外部音乐设为“串流并保存”时，红心和这个页面上的设置会把在线找到的歌曲保存到你的曲库中。",
+  StreamOnly: "外部音乐设为“仅串流”时，在线找到的歌曲可以播放，但不会被保存：喜欢只会保留一个链接，不会下载；在你把它改为“串流并保存”之前，这个页面上的设置都不会保存歌曲。",
+  StreamAndSave: "外部音乐设为“串流并保存”时，喜欢和这个页面上的设置会把在线找到的歌曲保存到你的曲库中。",
 };
 const OUTSIDE_MUSIC_SAYS = { Off: "外部音乐已关闭", StreamOnly: "外部音乐仅串流" };
 const OUTSIDE_MUSIC_FIX = { tab: 'search/outside-music', label: "在“搜索”下更改它" };
@@ -2809,7 +2809,7 @@ const heartSourceMeta = {
   Soulseek: { title: 'Soulseek', detail: "FLAC 来自 Soulseek", mark: 'b-slskd' },
   Mornye: { title: 'Mornye', detail: "FLAC 通过你的 Mornye 服务器", mark: 'i-plugs-connected' },
   YouTube: { title: 'YouTube', detail: "有损，采用下面的 YouTube 格式", mark: 'b-youtube' },
-  Lidarr: { title: 'Lidarr', detail: "通过你的 Lidarr 获取整张专辑。给一首歌加红心，就会把它的专辑带进来。", mark: 'b-lidarr' },
+  Lidarr: { title: 'Lidarr', detail: "通过你的 Lidarr 获取整张专辑。给一首歌点喜欢，就会把它的专辑带进来。", mark: 'b-lidarr' },
 };
 let heartSourceSteps = [];
 let draggedHeartSourceRow = null;
@@ -2861,18 +2861,18 @@ ${icon('i-dots-six-vertical')}
 <span class="source-title">${meta.mark ? icon(meta.mark) : ''}${meta.title}</span>
  <span class="source-detail">${step.Source === 'YouTube' ? youTubeSourceDetail() : meta.detail}</span>
 </span>
-<span class="source-heart-controls" role="group" aria-label="${meta.title} 红心类型">
+<span class="source-heart-controls" role="group" aria-label="${meta.title} 喜欢类型">
 <span class="source-heart-choice">
- <span class="source-heart-label">歌曲红心</span>
+ <span class="source-heart-label">喜欢歌曲</span>
 <label class="switch source-kind-switch">
-<input type="checkbox" data-heart-kind="SongEnabled" aria-label="使用 ${meta.title} 为歌曲红心" ${step.SongEnabled ? 'checked' : ''} />
+<input type="checkbox" data-heart-kind="SongEnabled" aria-label="使用 ${meta.title} 喜欢歌曲" ${step.SongEnabled ? 'checked' : ''} />
  <span class="sw-track"></span><span class="sw-thumb"></span>
 </label>
 </span>
  <span class="source-heart-choice">
-<span class="source-heart-label">专辑红心</span>
+<span class="source-heart-label">喜欢专辑</span>
 <label class="switch source-kind-switch">
-<input type="checkbox" data-heart-kind="AlbumEnabled" aria-label="使用 ${meta.title} 为专辑红心" ${step.AlbumEnabled ? 'checked' : ''} />
+<input type="checkbox" data-heart-kind="AlbumEnabled" aria-label="使用 ${meta.title} 喜欢专辑" ${step.AlbumEnabled ? 'checked' : ''} />
  <span class="sw-track"></span><span class="sw-thumb"></span>
 </label>
 </span>
@@ -3071,7 +3071,7 @@ function syncHeartSourceInput() {
       && !heartSourceSteps.some(step => step.SongEnabled || step.AlbumEnabled);
     help.hidden = !noneEnabled;
     help.textContent = noneEnabled
-      ? "所有来源都已关闭，因此红心无法下载任何内容。"
+      ? "所有来源都已关闭，因此喜欢的歌曲无法下载任何内容。"
       : '';
   }
   syncAlbumHeartsWarning();
@@ -3215,16 +3215,16 @@ function heartUseNote(entry, settings) {
   }
   if (!entry.stepOn?.song && !entry.stepOn?.album) return null;
   if (entry.why === 'serviceOff') {
-    return "它的行在 Streams & Hearts 中处于打开状态，但 Soulseek 在此页面上处于关闭状态，因此 Hearts 会跳过它。";
+    return "它的行在“播放源与喜欢”中处于打开状态，但 Soulseek 在此页面上处于关闭状态，因此喜欢会跳过它。";
   }
   if (entry.why === 'mornyeOff') {
     const mornye = settings?.Spotiflac;
     return mornye?.Enabled === true && String(mornye?.Url ?? '').trim() === ''
-      ? "它的行在 Streams & Hearts 中打开，但是 Mornye 还没有地址，所以 Hearts 跳过它。"
-      : "它的行在 Streams & Hearts 中处于打开状态，但 Mornye 处于关闭状态，因此 Hearts 会跳过它。";
+      ? "它的行在“播放源与喜欢”中打开，但是 Mornye 还没有地址，所以喜欢跳过它。"
+      : "它的行在“播放源与喜欢”中处于打开状态，但 Mornye 处于关闭状态，因此喜欢会跳过它。";
   }
   if (entry.why === 'notSetUp') {
-    return "它的行在 Streams & Hearts 中已启用，但尚未设置，因此 Hearts 会跳过它。";
+    return "它的行在“播放源与喜欢”中已启用，但尚未设置，因此喜欢会跳过它。";
   }
   return null;
 }
@@ -3235,13 +3235,13 @@ function heartUseLine(entry, settings) {
   const { song, album } = entry;
   let text;
   if (!song && !album) {
-    text = "红心不使用这个。";
+    text = "喜欢功能不使用这个。";
   } else if (song && album && song.position === album.position && song.of === album.of) {
-    text = song.of === 1 ? "心只用这个。" : `红心使用这个：${ord(song.position)} of ${song.of}。`;
+    text = song.of === 1 ? "喜欢只用这个。" : `喜欢时使用这个：${ord(song.position)} of ${song.of}。`;
   } else {
-    const parts = [phrase("歌曲红心", song), phrase("专辑红心", album)].filter(Boolean);
-    const missing = !song ? "，不适合歌曲红心" : !album ? "，不适用于专辑红心" : '';
-    text = `红心使用这个：${parts.join(', ')}${missing}。`;
+    const parts = [phrase("喜欢歌曲", song), phrase("喜欢专辑", album)].filter(Boolean);
+    const missing = !song ? "，不用于喜欢歌曲" : !album ? "，不用于喜欢专辑" : '';
+    text = `喜欢时使用这个：${parts.join(', ')}${missing}。`;
   }
   return { text, note: heartUseNote(entry, settings) };
 }
@@ -3259,7 +3259,7 @@ function renderSourceUse(status = lastStatus) {
     holder.dataset.drawn = drawn;
     holder.hidden = !line;
     holder.innerHTML = line
-      ? `<p class="source-use-line">${esc(line.text)} <button type="button" class="link-button" data-open-tab="downloads/download-sources">播放源与红心</button></p>`
+      ? `<p class="source-use-line">${esc(line.text)} <button type="button" class="link-button" data-open-tab="downloads/download-sources">播放源与喜欢</button></p>`
         + (line.note ? `<p class="source-use-note">${esc(line.note)}</p>` : '')
       : '';
   });
@@ -3301,7 +3301,7 @@ function syncHeartSourcePaused(status = lastStatus) {
     holdControl(
       lidarrAlbum,
       keeps,
-      "由 Lidarr 页面上的“Leave heart albums to Lidarr”控制。",
+      "由 Lidarr 页面上的“把喜欢的专辑留给 Lidarr”控制。",
     );
   }
   const help = document.getElementById('heart-source-order-help');
@@ -3310,7 +3310,7 @@ function syncHeartSourcePaused(status = lastStatus) {
       && !heartSourceSteps.some(step => step.SongEnabled || step.AlbumEnabled);
     help.hidden = !noneEnabled;
     help.textContent = noneEnabled
-      ? "所有来源都已关闭，因此红心无法下载任何内容。"
+      ? "所有来源都已关闭，因此喜欢的歌曲无法下载任何内容。"
       : '';
   }
   if (typeof syncAlbumHeartsWarning === 'function') syncAlbumHeartsWarning();
@@ -6558,7 +6558,7 @@ function passView(assist, now = new Date()) {
   const views = {
     opening: { text: "正在打开 Mornye 的验证...", busy: true, polls: true },
     live: { text: "Mornye 的验证，实时。单击或点击这里的方框；Octo 只会传递你自己的指针。", live: true, polls: true },
-    passed: { text: "通过了。歌曲从现在开始再问Mornye；那些在暂停期间无法获得的东西需要再次获得红心。", tone: 'ok' },
+    passed: { text: "通过了。歌曲从现在开始再问Mornye；那些在暂停期间无法获得的东西需要再次获得喜欢。", tone: 'ok' },
     closed: { text: "检查在通过之前就关闭了。", tone: 'warn', retry: "再试一次" },
     'no-check': another
       ? { text: "那首歌没有达到Mornye的检查。", tone: 'warn', retry: "尝试另一首歌" }
@@ -6732,7 +6732,7 @@ function syncAsianScriptsHold() {
   const place = name => steps.findIndex(step => String(step?.Source ?? step?.source ?? '').toLowerCase() === name);
   const mornye = place('mornye');
   const soulseek = place('soulseek');
-  holdControl(box, mornye !== -1 && soulseek !== -1 && mornye < soulseek, "在 Streams & Hearts 中，Mornye 已经高于 Soulseek。");
+  holdControl(box, mornye !== -1 && soulseek !== -1 && mornye < soulseek, "在“播放源与喜欢”中，Mornye 已经高于 Soulseek。");
 }
 
 // The Mornye now card: asked when the page opens, after a Mornye setting is saved, after a pass,
@@ -7148,7 +7148,7 @@ function syncLidarrKeeps(connected) {
   holdControl(
     document.getElementById('f-lidarr-completion'),
     keeps,
-    "Octo 告诉你一张红心专辑何时到来。",
+    "Octo 告诉你一张喜欢的专辑何时到来。",
   );
   const rootEl = document.getElementById('f-lidarr-root');
   const qualityEl = document.getElementById('f-lidarr-quality');
@@ -7171,7 +7171,7 @@ function syncLidarrKeeps(connected) {
   if (words) {
     words.textContent = keeps
       ? "更换歌曲需要等待 Lidarr 导入多长时间。热情的专辑需要他们需要的时间。"
-      : "在尝试下一个来源之前，红心需要等待导入多长时间。";
+      : "在尝试下一个来源之前，喜欢需要等待导入多长时间。";
   }
 }
 document.getElementById('f-lidarr-keeps-albums')?.addEventListener('change', () => syncLidarrKeeps());
@@ -9424,7 +9424,7 @@ function fetchedEmptyBlock() {
   const setup = missing > 0
     ? " 设置尚未完成。 <button type=\"button\" class=\"link-button\" data-open-tab=\"status\">查看状态</button>"
     : '';
-  const words = "还没有获取到任何歌曲。在音乐应用中给 Octo 为你找到的一首歌加红心，等它进入你的曲库后，就会显示在这里。";
+  const words = "还没有获取到任何歌曲。在音乐应用中给 Octo 为你找到的一首歌点喜欢，等它进入你的曲库后，就会显示在这里。";
   return `<div class="state state-empty">${icon('i-circle-dashed')}<span>${escapeHtml(words)}${setup}</span></div>`;
 }
 
@@ -11012,7 +11012,7 @@ async function loadTrash({ ask = true } = {}) {
  <div class="dl-title">${escapeHtml(song.title || '?')}</div>
 <div class="dl-by">${[song.artist, song.album].filter(Boolean).map(escapeHtml).join(' <span class="dl-dash">·</span> ')}</div>
  <div class="dl-sub">${escapeHtml(sub)}</div>
-${both}${song.blocksDownloads ? "<div class=\"dl-sub\">已从磁盘中删除，因此红心不会再次下载它。</div>" : ''}
+${both}${song.blocksDownloads ? "<div class=\"dl-sub\">已从磁盘中删除，因此喜欢不会再次下载它。</div>" : ''}
 </div>
  <div class="dl-side">
 <div class="dl-tags"><span class="dl-badge ${left.tone}">${escapeHtml(left.text)}</span></div>
@@ -16365,7 +16365,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
   const TAB_KEYWORDS = {
     status: "概览仪表板运行状况服务地址连接应用程序服务器状态设置",
-    fetched: "下载的歌曲最近的历史队列失败的红心采集",
+    fetched: "下载的歌曲最近的历史队列失败的喜欢采集",
     listening: "历史 播放 统计 榜单 记录播放 活动",
     subsonic: "服务器模式 octo navidrome url 代理可信 opensubsonic 连接",
     migration: "navidrome plex jellyfin emby Spotify 苹果潮汐 qobuz pcloud 导入 移动 迁移 传输",
@@ -16373,7 +16373,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     users: "账户 密码 管理角色 API 密钥 亚音速权限",
     family: "成员家庭共享邀请请求设备",
     notifications: "ntfy 不和谐 webhook 警报推送失败",
-    downloads: "比特率质量流 flac heart 预取 youtube 转码源",
+    downloads: "比特率质量流 flac 喜欢 预取 youtube 转码源",
     soulseek: "Soulseek P2P共享acoustid指纹下载",
     spotiflac: "Mornye Spotiflac Flac 检查通行证后备",
     lidarr: "专辑艺人根文件夹质量配置文件arr",
@@ -16925,7 +16925,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         id: 'downloads',
         title: "下载源（可选）",
         detail: downloadsDone
-          ? `${readySources.join(', ')}已连接以在heart上下载。`
+          ? `${readySources.join(', ')}已连接，可用于下载喜欢的歌曲。`
           : "连接 Soulseek、Lidarr 或 Mornye 下载动人心弦的歌曲。",
         state: downloadsDone ? 'done' : 'optional',
         optional: true,

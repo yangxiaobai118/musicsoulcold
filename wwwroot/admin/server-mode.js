@@ -53,7 +53,7 @@
     if (fine) {
       fine.textContent = isOcto
         ? "使用用户页面中的 Octo 账户或 OpenSubsonic API 密钥登录。"
-        : "使用你常用的 Navidrome 用户名和密码登录。直接指向 Navidrome 的应用程序会跳过 Octo：没有发现，并且 Hearts 不会下载任何内容。";
+        : "使用你常用的 Navidrome 用户名和密码登录。直接指向 Navidrome 的应用程序会跳过 Octo：没有发现，并且喜欢不会下载任何内容。";
     }
   }
 

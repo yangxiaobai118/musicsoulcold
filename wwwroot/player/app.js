@@ -1178,7 +1178,7 @@
       { id: 'act-artists', title: "艺人", subtitle: "浏览艺人", icon: 'pi-users', route: 'artists', keywords: "音乐人 乐队" },
       { id: 'act-genres', title: "流派", subtitle: "按流派浏览", icon: 'pi-tag', route: 'genres', keywords: 'styles' },
       { id: 'act-playlists', title: "播放列表", subtitle: "你的播放列表", icon: 'pi-playlist', route: 'playlists', keywords: "巧妙混音" },
-      { id: 'act-favorites', title: "收藏", subtitle: "标星的音乐", icon: 'pi-heart', route: 'favorites', keywords: "标星 收藏 红心" },
+      { id: 'act-favorites', title: "收藏", subtitle: "标星的音乐", icon: 'pi-heart', route: 'favorites', keywords: "标星 收藏 喜欢" },
       { id: 'act-recent', title: "最近添加", subtitle: "最新加入的歌曲", icon: 'pi-clock', route: 'recent', keywords: "新专辑 最新" },
       { id: 'act-radio', title: "直播电台", subtitle: "网络电台", icon: 'pi-radio', route: 'explore', keywords: "电台 串流 探索" },
       { id: 'act-account', title: "更改密码", subtitle: "你的账户", icon: 'pi-key', route: 'account', keywords: "密码 账户 安全 登录" },
@@ -1795,8 +1795,8 @@
         delete btn.dataset.addSongId;
         applyAddPhaseClasses(btn, 'none');
         btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', "爱情轨迹");
-        btn.title = 'Love';
+        btn.setAttribute('aria-label', "喜欢这首歌");
+        btn.title = "喜欢";
         if (btn.dataset.renderSig !== 'heart:empty') {
           btn.dataset.renderSig = 'heart:empty';
           btn.innerHTML = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-heart\"/></svg>";
@@ -1829,8 +1829,8 @@
       delete btn.dataset.addSongId;
       applyAddPhaseClasses(btn, 'none');
       btn.setAttribute('aria-pressed', lovedStr);
-      btn.setAttribute('aria-label', loved ? "从收藏中删除" : "爱情轨迹");
-      btn.title = loved ? "从收藏中删除" : 'Love';
+      btn.setAttribute('aria-label', loved ? "从收藏中删除" : "喜欢这首歌");
+      btn.title = loved ? "从收藏中删除" : "喜欢";
       if (btn.dataset.renderSig !== sig) {
         btn.dataset.renderSig = sig;
         btn.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${loved ? 'pi-heart-fill' : 'pi-heart'}"/></svg>`;
@@ -1878,8 +1878,8 @@
           btn.dataset.toggleStar = landedId;
           btn.setAttribute('data-toggle-star', landedId);
           btn.setAttribute('aria-pressed', 'false');
-          btn.setAttribute('aria-label', "爱情轨迹");
-          btn.title = 'Love';
+          btn.setAttribute('aria-label', "喜欢这首歌");
+          btn.title = "喜欢";
           btn.dataset.renderSig = `heart:${landedId}:false`;
           btn.innerHTML = "<svg class=\"ic\" aria-hidden=\"true\"><use href=\"#pi-heart\"/></svg>";
           return;
@@ -7140,7 +7140,7 @@ ${pageMoreHtml()}
         if (ui.favTab === 'songs') {
           content = songs.length
             ? `<section class="track-table is-favorites">${songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('')}</section>`
-            : stateCard("还没有最喜欢的歌曲", "在播放歌曲时点击红心，或者在任何歌曲的菜单中选择“最喜欢的”，它就会出现在这里。", { icon: 'pi-heart' });
+            : stateCard("还没有最喜欢的歌曲", "在播放歌曲时点击喜欢，或者在任何歌曲的菜单中选择“最喜欢的”，它就会出现在这里。", { icon: 'pi-heart' });
         } else if (ui.favTab === 'albums') {
           content = albums.length
             ? `<div class="album-grid">${albums.map(albumCardHtml).join('')}</div>`

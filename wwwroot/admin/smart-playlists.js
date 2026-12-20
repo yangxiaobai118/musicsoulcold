@@ -410,7 +410,7 @@
         rootEl.innerHTML = `
  <div class="sp-empty">
  <div class="sp-empty-title">尚无智能播放列表</div>
- <div>针对流派、评分、红心数量、年份、格式或播放次数建立规则。从下面选择一个启动器或从头开始。</div>
+ <div>针对流派、评分、喜欢数量、年份、格式或播放次数建立规则。从下面选择一个启动器或从头开始。</div>
  <div class="sp-preset-row">${presetBtns}</div>
  </div>`;
         return;

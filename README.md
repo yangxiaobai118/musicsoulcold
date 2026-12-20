@@ -5,7 +5,7 @@
 
 - 搜：曲库内搜索，以及 YouTube / Deezer 等外部搜索。
 - 播：浏览器播放器、Subsonic / OpenSubsonic 客户端、YouTube 流式播放。
-- 下：slskd 自动接入为附加下载源；红心默认 Soulseek 优先，失败或没有副本时回退 YouTube；“查找歌曲”对曲库外歌曲也支持 YouTube 直接下载；也可以接 Lidarr。
+- 下：slskd 自动接入为附加下载源；喜欢的歌曲默认 Soulseek 优先，失败或没有副本时回退 YouTube；“查找歌曲”对曲库外歌曲也支持 YouTube 直接下载；也可以接 Lidarr。
 - 原生安装：直接运行在 Linux + systemd 下，自动安装 yt-dlp shim 和 slskd，**不需要 Docker**。
 
 > 本仓库是个人改造版。上游英文说明保留在 [docs/upstream-README.en.txt](docs/upstream-README.en.txt)，其中关于 Docker、云端部署等内容不适用于本改造版。
@@ -26,6 +26,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 - 产品名改为 **Soulcold / 霜魂**，版本号 **1.1.0**。
 - 前端管理台、播放器、家庭页面的主要界面汉化；家庭页默认中文。
+- 中文界面里的喜欢相关文案已统一；安装结束时直接输出本机 IPv4 对应的管理台、播放器和 slskd 地址。
 - 中文语言包接入：前端与 Rust 服务端均增加 `zh` 语言。
 - 安装脚本、原生 Linux 安装脚本、systemd 单元、环境变量示例、本 README 汉化。
 - 默认面向原生 Linux 安装，并关闭了会覆盖改动的上游更新检查。
@@ -132,7 +133,9 @@ sudo ./install-soulcold.sh \
 6. 自动写入/更新 `/etc/octo/octo.env` 与现有 `settings.json`：生成 slskd 网页/API 密码，接好 slskd API，设置 Soulseek 优先、YouTube 回退。
 7. 安装/更新并重启 `octo.service`、`octo-yt-dlp-shim.service`、`slskd.service`。
 
-安装过程不询问 Soulseek 网络账号，也不会停下来等输入。Octo 与 slskd 的 API 连接自动配好；slskd 的 Soulseek 网络账号可以之后在 slskd 页面填写，或安装前通过环境变量传入。没有填写时，红心下载会先尝试 Soulseek，拿不到就立刻回退 YouTube。
+安装过程不询问 Soulseek 网络账号，也不会停下来等输入。Octo 与 slskd 的 API 连接自动配好；slskd 的 Soulseek 网络账号可以之后在 slskd 页面填写，或安装前通过环境变量传入。没有填写时，喜欢的歌曲会先尝试 Soulseek，拿不到就立刻回退 YouTube。
+
+安装结束时会自动探测本机 IPv4，直接打印管理台、播放器和 slskd 的实际地址，不再显示 `<服务器地址>` 占位符。
 
 默认路径：
 
@@ -195,7 +198,7 @@ sudo systemctl restart octo octo-yt-dlp-shim slskd
 
 - 搜索：曲库内搜索 + YouTube / Deezer 等外部搜索。
 - 播放：浏览器播放器通过 yt-dlp shim 获取 YouTube 音频流；曲库歌曲直接从 `/srv/music` 读取。
-- 下载：slskd 始终作为附加下载源。红心歌曲默认 **Soulseek 优先，失败、未登录或没有副本时立刻回退 YouTube**（`SoulseekThenYouTube`，`OutageHoldHours=0`）。
+- 下载：slskd 始终作为附加下载源。喜欢的歌曲默认 **Soulseek 优先，失败、未登录或没有副本时立刻回退 YouTube**（`SoulseekThenYouTube`，`OutageHoldHours=0`）。
 - 查找歌曲：曲库外歌曲可以选 YouTube 直接下载；曲库内“更好音质”替换仍只使用 Soulseek/Lidarr。
 
 ### Soulseek 账号与 slskd API

@@ -326,7 +326,7 @@ bold "──── Soulseek (当你喜欢一首歌时下载) ──────�
 echo "  在 https://www.slsknet.org/news/node/1 免费注册"
 echo "  这些是你的 Soulseek-网络凭据； slskd 使用它们来登录。"
 if [ -z "$(existing SLSKD_SOULSEEK_USERNAME)" ]; then
-  echo "  （将用户名留空以跳过Soulseek：红心然后从YouTube下载）"
+  echo "  （将用户名留空以跳过Soulseek：喜欢然后从YouTube下载）"
 fi
 SLSKD_SOULSEEK_USERNAME=$(ask "你的 Soulseek 用户名" "$(existing SLSKD_SOULSEEK_USERNAME)")
 #  登录 slskd 也保留自己的设置计数：slskd 在环境之前读取其 yml。
@@ -425,9 +425,9 @@ COMPOSE_PROFILES="$(IFS=,; echo "${profiles[*]}")"
 echo
 
 # ─────────────────────────────────────────────────────────────────
-#  可选 Lidarr 红心下载源
+#  可选 Lidarr 喜欢下载源
 # ─────────────────────────────────────────────────────────────────
-bold "─── 红心下载源 ──────────────────────────────────"
+bold "─── 喜欢下载源 ──────────────────────────────────"
 #  仪表板自己的设置文件优于 .env：它管理的内容在那里发生了变化。
 CFG_JSON="$(existing OCTO_CONFIG_DIR octo-config)/settings.json"
 dashboard_has() { [ -r "$CFG_JSON" ] && grep -q "\"$1\"" "$CFG_JSON"; }
@@ -463,8 +463,8 @@ if [ -z "$SOURCE_DEFAULT" ] || { [ "$SLSKD_ENABLED" = false ] && needs_soulseek 
 fi
 if dashboard_has HeartDownloadSources; then
   DOWNLOAD_SOURCE="$(existing DOWNLOAD_SOURCE "$SOURCE_DEFAULT")"
-  dim "  红心下载优先级在仪表板的「播放源与红心」中管理；请在那里修改。"
-  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek 已关闭：请确保「播放源与红心」中已启用 YouTube。"
+  dim "  喜欢下载优先级在仪表板的「播放源与喜欢」中管理；请在那里修改。"
+  [ "$SOULSEEK_USABLE" = true ] || yellow "  Soulseek 已关闭：请确保「播放源与喜欢」中已启用 YouTube。"
 else
   if [ "$SLSKD_ENABLED" = true ] && [ "$MORNYE_ON" = true ]; then
     first="Soulseek，配合你的 Mornye"
@@ -479,9 +479,9 @@ else
   echo "  2 YouTube：YouTube自己的音频，无需帐户"
   echo "  3 Soulseek 然后 YouTube：先用 Soulseek，它没有时再用 YouTube"
   echo "  4 Lidarr：你现有的Lidarr服务器；总是获取完整专辑"
-  echo "  稍后可在仪表板的「播放源与红心」中修改顺序。"
+  echo "  稍后可在仪表板的「播放源与喜欢」中修改顺序。"
   while true; do
-    DOWNLOAD_SOURCE="$(normalize_source "$(ask "红心下载来源（1-4）" "$SOURCE_DEFAULT")")"
+    DOWNLOAD_SOURCE="$(normalize_source "$(ask "喜欢下载来源（1-4）" "$SOURCE_DEFAULT")")"
     if [ -z "$DOWNLOAD_SOURCE" ]; then
       red "  请回答1、2、3或4"
       continue

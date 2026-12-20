@@ -227,8 +227,8 @@ ${list}`;
         value: fmtNum(r.annotationsImported),
         sub:
           Number(r.songsDated || 0) > 0
-            ? `评分、红心数量和播放次数 · ${countOf(r.songsDated, "歌曲保留了你添加的日期", "歌曲保留了你添加它们的日期")}`
-            : "评分、红心数量和播放次数",
+            ? `评分、喜欢数量和播放次数 · ${countOf(r.songsDated, "歌曲保留了你添加的日期", "歌曲保留了你添加它们的日期")}`
+            : "评分、喜欢数量和播放次数",
       },
       {
         label: 'Playlists',
@@ -2065,7 +2065,7 @@ ${libs.map((lib) => {
         : { label: "尚未存入磁盘", value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? "可通过 YouTube 立即播放" : "每条已拥有的曲目" },
       { label: "近似匹配", value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? "标记为快速审查" : "零歧义曲目" },
       { label: 'Playlists', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
-      { label: "收藏和评分", value: fmtNum(preview?.annotationsCount), sub: "红心、星级和播放都很重要" },
+      { label: "收藏和评分", value: fmtNum(preview?.annotationsCount), sub: "喜欢、星级和播放都很重要" },
       { label: "播放历史", value: fmtNum(preview?.playEventsCount), sub: `${fmtNum(preview?.radiosCount)} 电台` },
     ];
   }
