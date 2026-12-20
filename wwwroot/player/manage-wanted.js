@@ -36,19 +36,19 @@
     const detail = String(r.detail || '').trim();
     switch (r.state) {
       case 'waiting':
-        return { label: `预计 ${formatReleaseDate(r.date, r.precision)} 发行`, more: "发行后 Octo 会自动获取。", tone: 'wait' };
+        return { label: `预计 ${formatReleaseDate(r.date, r.precision)} 发行`, more: "发行后 Soulcold 会自动获取。", tone: 'wait' };
       case 'not-on-provider-yet':
-        return { label: "现已发行", more: "尚未上架，Octo 每天会再检查。", tone: 'wait' };
+        return { label: "现已发行", more: "尚未上架，Soulcold 每天会再检查。", tone: 'wait' };
       case 'waiting-approval':
         return { label: "等待批准", more: "家庭管理员会决定这个请求。", tone: 'wait' };
       case 'over-limit':
-        return { label: "本周请求次数已用完", more: "下一周开始后 Octo 会再次请求。", tone: 'wait' };
+        return { label: "本周请求次数已用完", more: "下一周开始后 Soulcold 会再次请求。", tone: 'wait' };
       case 'getting':
         return { label: "正在获取", more: "下载期间会显示在你的喜欢列表中。", tone: 'busy' };
       case 'retrying':
-        return { label: "暂时无法获取", more: detail ? `${detail} Octo 每天都会重试。` : "Octo 每天都会重试。", tone: 'warn' };
+        return { label: "暂时无法获取", more: detail ? `${detail} Soulcold 每天都会重试。` : "Soulcold 每天都会重试。", tone: 'warn' };
       case 'not-found-yet':
-        return { label: "尚未找到", more: detail || "Octo 已停止查找。重试可再次查找。", tone: 'bad', retry: true };
+        return { label: "尚未找到", more: detail || "Soulcold 已停止查找。重试可再次查找。", tone: 'bad', retry: true };
       case 'declined':
         return { label: "已拒绝", more: detail || "家庭管理员拒绝了这个请求。", tone: 'bad' };
       case 'refused':
@@ -226,7 +226,7 @@
     async function unwatch(mbid, name) {
       const choice = await confirmAsk(
         `停止关注${name}？`,
-        "未开始自行发出的请求 Octo 将消失。你提出的留下来的请求。",
+        "未开始自行发出的请求 Soulcold 将消失。你提出的留下来的请求。",
         [{ id: 'go', label: "停止关注", danger: true }, { id: 'cancel', label: '取消' }],
         'cancel',
       );
@@ -239,7 +239,7 @@
         const choice = await confirmAsk(
           `删除${release.title}？`,
           release.state === 'getting'
-            ? "Octo 不再为你提供信息。其他提出要求的人仍然会得到它。"
+            ? "Soulcold 不再为你提供信息。其他提出要求的人仍然会得到它。"
             : "你家人的请求已被撤回。",
           [{ id: 'go', label: '移除', danger: true }, { id: 'cancel', label: "保留它" }],
           'cancel',
@@ -305,7 +305,7 @@
         const key = data('data-key');
         act('retryWanted', user ? { key, user } : { key }, busyKey(user, key), "再试一次");
       } else if (w === 'request') {
-        act('requestRelease', { rgMbid: data('data-rg') }, busyKey('', `rel:${data('data-rg')}`), "Octo 出来时得到它");
+        act('requestRelease', { rgMbid: data('data-rg') }, busyKey('', `rel:${data('data-rg')}`), "Soulcold 出来时得到它");
       } else if (w === 'cancel') {
         const release = findRelease(data('data-rg'));
         if (release) cancel(release);
@@ -657,7 +657,7 @@ ${controls}
 ${results}
 <div class="w-picker-foot">
  <button class="m-switch-opt w-auto${picker.autoGet ? ' is-on' : ''}" data-w="pick-auto" role="switch" aria-checked="${picker.autoGet ? 'true' : 'false'}"${chosen ? '' : ' disabled'}><svg class="ic m-switch-check" aria-hidden="true"><use href="#pi-check"/></svg>自动获取</button>
-<span class="m-quiet">Octo获取每张新专辑和EP。</span>
+<span class="m-quiet">Soulcold获取每张新专辑和EP。</span>
  <span class="w-grow"></span>
 <button class="btn btn-sm btn-ghost" data-w="watch-close">取消</button>
 <button class="btn btn-sm btn-primary" data-w="watch-go"${chosen ? '' : ' disabled'}>关注</button>
@@ -687,7 +687,7 @@ ${results}
         <div class="w-view">
           ${scopeHtml()}
           ${loadError ? `<p class="w-error" role="alert">${esc(loadError)}</p>` : ''}
-          ${empty ? `<div class="state-card"><h3>还没有想听内容</h3><p>关注艺人后，Octo 会在这里列出他们的新专辑和即将发行的专辑。正在下载的喜欢的歌曲，以及找不到的歌曲，也会显示在这里。</p></div>` : ''}
+          ${empty ? `<div class="state-card"><h3>还没有想听内容</h3><p>关注艺人后，Soulcold 会在这里列出他们的新专辑和即将发行的专辑。正在下载的喜欢的歌曲，以及找不到的歌曲，也会显示在这里。</p></div>` : ''}
           ${sections}
           ${doc.someHidden ? `<p class="w-hidden">${esc(SOME_HIDDEN)}</p>` : ''}
           ${artistsHtml()}

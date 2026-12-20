@@ -67,7 +67,7 @@
     stopping: "听完这些歌曲就停下来。",
     lyricsList: "获取没有歌词的歌曲。",
     lyricsNone: "没有歌曲等待歌词。",
-    lyricsBusy: "Octo 已经在寻找歌词。",
+    lyricsBusy: "Soulcold 已经在寻找歌词。",
   };
 
   const arr = v => (Array.isArray(v) ? v : []);
@@ -110,7 +110,7 @@
 
   // Where a trash row came from, in one word: a Manage change in Octo, an app, or Family (a pool
   // file no member had any more, or an app removal Octo no longer lists by itself)
-  const SOURCES = { run: 'Octo', app: 'Apps', pool: 'Family' };
+  const SOURCES = { run: 'Soulcold', app: 'Apps', pool: 'Family' };
 
   function sourceLabel(row) {
     return SOURCES[row.source] || '';

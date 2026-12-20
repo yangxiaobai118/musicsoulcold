@@ -700,7 +700,7 @@
     target_busy: to => `${to} 正忙。稍后再试一次。`,
     target_cannot_play: to => `${to} 无法从此处播放音乐。`,
     target_failed: to => `${to} 无法开始播放。`,
-    autoplay_blocked: to => `${to} 需要点击才能播放。打开 Octo 并按播放。`,
+    autoplay_blocked: to => `${to} 需要点击才能播放。打开 Soulcold 并按播放。`,
     all_tracks_local: (to, from) => `这些歌曲仅在 ${from} 上播放，因此无法在 ${to} 上播放。`,
     outside_music_disabled: to => `${to} 无法播放你的曲库之外的歌曲。`,
     radio_not_transferable: to => `该电台无法移动到 ${to}。先保存到服务器上。`,
@@ -709,9 +709,9 @@
     source_offline: (to, from) => `${from} 离线了。`,
     transfer_expired: to => `${to} 回答得太晚了，所以音乐留在了原处。`,
     target_slow: to => words('connect.err_target_slow', { device: to }),
-    not_connected: () => "Octo 正在重新连接。稍后再试一次。",
+    not_connected: () => "Soulcold 正在重新连接。稍后再试一次。",
     rate_limited: () => "水龙头太多。稍后再试一次。",
-    unreachable: () => "Octo 没有应答。检查你的连接。",
+    unreachable: () => "Soulcold 没有应答。检查你的连接。",
   };
 
   function moveWords(code, to, from) {
@@ -1165,7 +1165,7 @@
                 ? "在你的其他选项卡中"
                 : `在 ${esc(state.active.name || "另一个设备")}`}`
               : `准备好了${selfWord()}`)))
-        : "Octo 设备";
+        : "Soulcold 设备";
       const parts = [`<div class="connect-head"><span class="connect-head-title">${head}</span></div>`];
       const empty = (icon, title, detail, button) => `
           <div class="connect-empty">
@@ -1176,16 +1176,16 @@
             ${button}
           </div>`;
       if (state.kind === 'disabled') {
-        parts.push(empty('pi-device', "远程控制已关闭", "打开它即可查看和控制你的其他 Octo 设备。",
+        parts.push(empty('pi-device', "远程控制已关闭", "打开它即可查看和控制你的其他 Soulcold 设备。",
           "<button type=\"button\" class=\"connect-chip is-primary\" data-connect-act=\"turnOn\">打开</button>"));
       } else if (state.kind === 'offline' && ['signed_out', 'revoked'].includes(connect.getStopReason?.())) {
         parts.push(connect.getStopReason() === 'revoked'
           ? empty('pi-device', "该设备已被删除", "它已从你的账户中注销。再次登录即可使用。", '')
-          : empty('pi-device', "已退出该服务器", "再次登录即可查看你的其他 Octo 设备。", ''));
+          : empty('pi-device', "已退出该服务器", "再次登录即可查看你的其他 Soulcold 设备。", ''));
       } else if (state.kind === 'offline') {
         parts.push(state.connecting
-          ? empty('pi-device', 'Connecting…', "正在寻找你的其他 Octo 设备。", '')
-          : empty('pi-device', "你离线了", "重新连接以查看你的其他 Octo 设备。",
+          ? empty('pi-device', 'Connecting…', "正在寻找你的其他 Soulcold 设备。", '')
+          : empty('pi-device', "你离线了", "重新连接以查看你的其他 Soulcold 设备。",
             "<button type=\"button\" class=\"connect-chip is-primary\" data-connect-act=\"retry\">重试</button>"));
       } else {
         const ctx = {
@@ -1211,7 +1211,7 @@
         }
         parts.push('</div>');
         if (state.kind === 'alone') {
-          parts.push("<p class=\"connect-note\">没有其他设备在线。在登录到同一服务器和账户的另一台设备上打开 Octo。</p>");
+          parts.push("<p class=\"connect-note\">没有其他设备在线。在登录到同一服务器和账户的另一台设备上打开 Soulcold。</p>");
         }
       }
       const earlier = state.kind === 'disabled' ? [] : (offers?.earlier() || []);

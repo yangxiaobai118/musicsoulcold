@@ -645,7 +645,7 @@
         ms.metadata = new MediaMetadata({
           title: state.activeRadio.name || "网络电台",
           artist: "直播电台",
-          album: 'Octo',
+          album: 'Soulcold',
         });
       }
       ms.playbackState = state.playing ? 'playing' : 'paused';

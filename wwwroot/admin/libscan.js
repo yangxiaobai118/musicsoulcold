@@ -101,7 +101,7 @@
 
   function stepList(switching, activeId, details = {}) {
     const ids = switching ? ['restart', 'find', 'read', 'ready'] : ['find', 'read', 'ready'];
-    const labels = { restart: "重新启动 Octo", find: "找到你的音乐", read: "读取所有歌曲", ready: "准备就绪" };
+    const labels = { restart: "重新启动 Soulcold", find: "找到你的音乐", read: "读取所有歌曲", ready: "准备就绪" };
     const at = activeId === 'done' ? ids.length : Math.max(0, ids.indexOf(activeId));
     return ids.map((id, i) => ({
       id,
@@ -139,59 +139,59 @@
 
     if (stage === 'restarting') {
       view.steps = stepList(true, 'restart', { restart: "5 到 10 秒后返回" });
-      view.title = "切换到Octo";
-      view.lead = "Octo 正在重新启动，以便它可以自行播放你的音乐。它会在 5 到 10 秒后返回，然后开始索引。";
-      view.meter = { indeterminate: true, caption: "等待Octo回来" };
+      view.title = "切换到Soulcold";
+      view.lead = "Soulcold 正在重新启动，以便它可以自行播放你的音乐。它会在 5 到 10 秒后返回，然后开始索引。";
+      view.meter = { indeterminate: true, caption: "等待Soulcold回来" };
     } else if (stage === 'timeout') {
       view.tone = 'warn';
       view.steps = stepList(true, 'restart', { restart: "还没回来" });
-      view.title = "Octo还没回来";
-      view.lead = "已经过去一分多钟了。检查 Octo 容器是否正在运行，然后再次检查。";
+      view.title = "Soulcold还没回来";
+      view.lead = "已经过去一分多钟了。检查 Soulcold 容器是否正在运行，然后再次检查。";
       view.actions = [{ id: 'retry', label: "再次检查", kind: 'primary' }];
     } else if (stage === 'wrong-mode') {
       view.tone = 'warn';
       view.steps = stepList(true, 'restart', { restart: "仍在Navidrome" });
-      view.title = "Octo已重新启动，但仍在使用Navidrome";
-      view.lead = "未保存切换到 Octo。在音乐服务器页面上选择Octo，然后重新启动。";
+      view.title = "Soulcold已重新启动，但仍在使用Navidrome";
+      view.lead = "未保存切换到 Soulcold。在音乐服务器页面上选择Soulcold，然后重新启动。";
       view.actions = [{ id: 'music-server', label: "打开音乐服务器", kind: 'primary' }];
     } else if (stage === 'unreachable') {
       view.tone = 'warn';
       view.steps = stepList(false, 'find');
-      view.title = "Octo 没有回答";
+      view.title = "Soulcold 没有回答";
       view.lead = "它可能正在重新启动。该页面不断检查。";
       view.actions = [{ id: 'retry', label: "立即查看", kind: 'quiet' }];
     } else if (stage === 'off') {
       view.tone = 'off';
       view.steps = [];
       view.eyebrow = "曲库扫描";
-      view.title = "Octo 没有运行自己的库";
-      view.lead = "Octo 现在正在使用 Navidrome 播放你的音乐。移至 Octo 以呈现你的音乐、播放列表和历史记录。";
-      view.actions = [{ id: 'move', label: "移至Octo", kind: 'primary' }];
+      view.title = "Soulcold 没有运行自己的库";
+      view.lead = "Soulcold 现在正在使用 Navidrome 播放你的音乐。移至 Soulcold 以呈现你的音乐、播放列表和历史记录。";
+      view.actions = [{ id: 'move', label: "移至Soulcold", kind: 'primary' }];
     } else if (stage === 'starting') {
-      view.steps = stepList(switching, 'find', switching ? { restart: "Octo回来了" } : {});
+      view.steps = stepList(switching, 'find', switching ? { restart: "Soulcold回来了" } : {});
       view.title = "寻找你的音乐";
-      view.lead = "Octo 回来了，正在你的音乐文件夹中启动。";
+      view.lead = "Soulcold 回来了，正在你的音乐文件夹中启动。";
       view.meter = { indeterminate: true, caption: "开始使用" };
     } else if (stage === 'scanning') {
       const whole = !lib.kind || lib.kind === 'whole';
-      const restartDetail = switching ? { restart: "Octo回来了" } : {};
+      const restartDetail = switching ? { restart: "Soulcold回来了" } : {};
       if (lib.phase === 'listing' || (lib.phase !== 'reconciling' && !(lib.total > 0))) {
         const found = lib.listed ?? 0;
         view.steps = stepList(switching, 'find', { ...restartDetail, find: found > 0 ? `找到${plural(found, 'file', 'files')}` : 'Starting' });
         view.title = whole ? "寻找你的音乐" : "检查更改";
-        view.lead = "Octo 正在浏览你的音乐文件夹以查看其中有什么。";
+        view.lead = "Soulcold 正在浏览你的音乐文件夹以查看其中有什么。";
         view.meter = { indeterminate: true, count: found, value: found > 0 ? fmtNum(found) : '', unit: found > 0 ? (found === 1 ? "找到文件" : "找到文件") : '', caption: found > 0 ? '' : "浏览文件夹" };
       } else if (lib.phase === 'reconciling') {
         view.steps = stepList(switching, 'read', { ...restartDetail, find: plural(lib.total ?? lib.songs, 'song', 'songs'), read: "整理专辑和艺人" });
         view.title = "快完成了";
-        view.lead = "每首歌都被读过。 Octo 将专辑和艺人放在一起。";
+        view.lead = "每首歌都被读过。 Soulcold 将专辑和艺人放在一起。";
         view.meter = { count: lib.total ?? lib.songs, value: fmtNum(lib.total ?? lib.songs), of: '', unit: "读的歌曲", percent: 100, settling: true };
       } else {
         const read = Math.min(lib.read ?? 0, lib.total);
         const percent = Math.max(1, Math.min(99, Math.floor((read / lib.total) * 100)));
         view.steps = stepList(switching, 'read', { ...restartDetail, find: plural(lib.total, 'song', 'songs') });
         view.title = whole ? "为你的音乐编制索引" : "更新你的库";
-        view.lead = "Octo 正在读取每首歌：它的标签、艺人作品和长度。你可以离开此页面；索引继续进行。";
+        view.lead = "Soulcold 正在读取每首歌：它的标签、艺人作品和长度。你可以离开此页面；索引继续进行。";
         view.meter = { count: read, value: fmtNum(read), of: fmtNum(lib.total), unit: lib.total === 1 ? 'song' : 'songs', percent };
         const left = rate ? timeLeftWords((lib.total - read) / rate) : "算出剩余时间";
         view.pace = [left, rate ? rateWords(rate) : '', lib.elapsedMs !== null ? `${clockWords(lib.elapsedMs)} 到目前为止` : '']
@@ -204,7 +204,7 @@
       view.steps = stepList(switching, 'done');
       if (lib.songs > 0) {
         view.title = "你的曲库已准备就绪";
-        view.lead = `${plural(lib.songs, 'song', 'songs')}、${plural(lib.albums, 'album', 'albums')} 和 ${plural(lib.artists, 'artist', 'artists')} 位于 Octo 中。`
+        view.lead = `${plural(lib.songs, 'song', 'songs')}、${plural(lib.albums, 'album', 'albums')} 和 ${plural(lib.artists, 'artist', 'artists')} 位于 Soulcold 中。`
           + (fromMigration ? " 你的播放列表、星级和收听历史记录也会出现。" : '');
         view.actions = [
           { id: 'player', label: "打开网络播放器", kind: 'primary', href: playerHref },
@@ -212,8 +212,8 @@
         ];
       } else {
         view.tone = 'warn';
-        view.title = "Octo 尚未找到音乐";
-        view.lead = "Octo 正在运行自己的库，但音乐文件夹为空或未安装。将 Octo 指向“库”文件夹页面上的音乐。";
+        view.title = "Soulcold 尚未找到音乐";
+        view.lead = "Soulcold 正在运行自己的库，但音乐文件夹为空或未安装。将 Soulcold 指向“库”文件夹页面上的音乐。";
         view.actions = [{ id: 'library', label: "打开库文件夹", kind: 'primary' }];
       }
     }

@@ -7,7 +7,7 @@
   const API = '/api/admin/accounts';
   const LIBRARIES_API = '/api/admin/libraries';
   const MIN_PASSWORD_LEN = 8;
-  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
+  const NO_ANSWER = "Soulcold没有回答。稍后再试一次。";
 
   const DEFAULT_ROLES = {
     downloadRole: true,
@@ -95,7 +95,7 @@
         warn: true,
         html: "<div class=\"users-mode-banner-text\">"
           + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-warning-circle-fill\"/></svg>"
-          + "<span><strong>尚无所有者账户。</strong> 创建你的第一个 Octo 管理员账户，以便应用程序和此仪表板可以登录。</span>"
+          + "<span><strong>尚无所有者账户。</strong> 创建你的第一个 Soulcold 管理员账户，以便应用程序和此仪表板可以登录。</span>"
           + '</div>'
           + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建所有者账户</button>",
       };
@@ -105,7 +105,7 @@
         warn: false,
         html: "<div class=\"users-mode-banner-text\">"
           + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-info-fill\"/></svg>"
-          + "<span>Octo 当前正在 <strong>Navidrome 模式 </strong> 下运行。此处创建的账户保存在 Octo 的加密存储中，并且每当你切换到 Octo 模式时即可使用。</span>"
+          + "<span>Soulcold 当前正在 <strong>Navidrome 模式 </strong> 下运行。此处创建的账户保存在 Soulcold 的加密存储中，并且每当你切换到 Soulcold 模式时即可使用。</span>"
           + '</div>',
       };
     }
@@ -169,8 +169,8 @@
     const list = Array.isArray(users) ? users : [];
     if (!list.length) {
       return "<div class=\"users-empty\">"
-        + "<div class=\"users-empty-title\">还没有Octo账户</div>"
-        + "<div>添加账户以从 Subsonic 应用程序登录、生成 OpenSubsonic API 密钥或以 Octo 模式管理此服务器。</div>"
+        + "<div class=\"users-empty-title\">还没有Soulcold账户</div>"
+        + "<div>添加账户以从 Subsonic 应用程序登录、生成 OpenSubsonic API 密钥或以 Soulcold 模式管理此服务器。</div>"
         + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建第一个用户</button>"
         + '</div>';
     }
@@ -646,7 +646,7 @@
             + `<code id="uk-raw-code">${esc(revealedKey.rawKey)}</code>`
             + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-key-copy=\"1\">复制</button>"
             + '</div>'
-            + "<div class=\"users-hint\">立即复制此密钥。 Octo 只存储其哈希值，并且不会再显示它。</div>";
+            + "<div class=\"users-hint\">立即复制此密钥。 Soulcold 只存储其哈希值，并且不会再显示它。</div>";
         } else {
           reveal.hidden = true;
           reveal.innerHTML = '';

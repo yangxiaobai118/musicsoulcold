@@ -6,7 +6,7 @@
 
   const API = '/api/admin/backup';
   const MIN_PASSPHRASE_LEN = 8;
-  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
+  const NO_ANSWER = "Soulcold没有回答。稍后再试一次。";
 
   function esc(value) {
     return String(value ?? '')
@@ -130,7 +130,7 @@
           + "<span class=\"backup-banner-title\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-warning-circle-fill\"/></svg><span>恢复回滚</span></span>"
           + `<span class="backup-banner-time">${esc(formatUtc(result.appliedUtc))}</span>`
           + '</div>'
-          + `<p class="backup-banner-text">${esc(result.error || "无法应用暂存的恢复。 Octo 将之前的文件原封不动地放回去。")}</p>`
+          + `<p class="backup-banner-text">${esc(result.error || "无法应用暂存的恢复。 Soulcold 将之前的文件原封不动地放回去。")}</p>`
           + "<div class=\"backup-banner-actions\">"
           + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">解雇</button>"
           + '</div>'
@@ -147,11 +147,11 @@
         + "<span class=\"backup-banner-title\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-clock\"/></svg><span>为下次重新启动而进行的恢复</span></span>"
         + `<span class="backup-banner-time">已上演${esc(formatUtc(staged.stagedUtc))}</span>`
         + '</div>'
-        + `<p class="backup-banner-text">从创建的备份 ${esc(formatUtc(staged.backupCreatedUtc))} (Octo ${esc(staged.octoVersion || 'unknown')}): `
+        + `<p class="backup-banner-text">从创建的备份 ${esc(formatUtc(staged.backupCreatedUtc))} (Soulcold ${esc(staged.octoVersion || 'unknown')}): `
         + `${esc(plural(staged.databaseCount ?? 0, 'database'))}, ${esc(plural(staged.fileCount ?? 0, 'file'))} (${esc(formatBytes(staged.totalBytes))}). `
-        + "Octo 将在启动时打开任何数据库之前应用它，并将当前配置保存在恢复前文件夹中。</p>"
+        + "Soulcold 将在启动时打开任何数据库之前应用它，并将当前配置保存在恢复前文件夹中。</p>"
         + "<div class=\"backup-banner-actions\">"
-        + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-backup-action=\"restart-to-apply\">重启 Octo 以应用</button>"
+        + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-backup-action=\"restart-to-apply\">重启 Soulcold 以应用</button>"
         + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"cancel-staged\">取消暂存的恢复</button>"
         + '</div>'
         + '</div>'
@@ -175,7 +175,7 @@
   function renderGlobalBanner(status) {
     if (!status) return '';
     if (status.stagedRestore) {
-      return "<span><strong>备份恢复已暂存。</strong>重启 Octo 以应用它，或在备份&amp;恢复页面上取消它。</span>"
+      return "<span><strong>备份恢复已暂存。</strong>重启 Soulcold 以应用它，或在备份&amp;恢复页面上取消它。</span>"
         + "<span class=\"update-banner-actions\">"
         + "<button type=\"button\" class=\"btn btn-ghost\" data-open-tab=\"backup\">备份&amp;恢复</button>"
         + "<button type=\"button\" class=\"btn btn-primary\" data-backup-global=\"restart\">立即重新启动</button>"
@@ -228,7 +228,7 @@
 
     return "<div class=\"backup-preview-head\">"
       + "<span class=\"backup-verified-pill\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-check-circle-fill\"/></svg><span>已验证的备份</span></span>"
-      + `<span class="backup-preview-ver">格式 v${esc(preview.formatVersion ?? 1)} · Octo ${esc(preview.octoVersion || 'unknown')}</span>`
+      + `<span class="backup-preview-ver">格式 v${esc(preview.formatVersion ?? 1)} · Soulcold ${esc(preview.octoVersion || 'unknown')}</span>`
       + '</div>'
       + "<dl class=\"backup-facts\">"
       + `<div class="backup-fact"><dt>已创建</dt><dd>${esc(formatUtc(preview.createdUtc))}</dd></div>`
@@ -238,7 +238,7 @@
       + `<div class="backup-fact"><dt>家庭密钥</dt><dd>${preview.hasFamilyKey ? 'Included' : "不包括在内"}</dd></div>`
       + '</dl>'
       + (preview.olderAndPartial
-        ? "<div class=\"backup-env-note\"><strong>由较旧的 Octo 制作。</strong> 它的备份遗漏了导入的列表、挑选的歌词和歌曲版本、电台学习的内容以及 AcoustID 链接。如果该服务器有其中任何一个，它们将保持原样。</div>"
+        ? "<div class=\"backup-env-note\"><strong>由较旧的 Soulcold 制作。</strong> 它的备份遗漏了导入的列表、挑选的歌词和歌曲版本、电台学习的内容以及 AcoustID 链接。如果该服务器有其中任何一个，它们将保持原样。</div>"
         : '')
       + envNotice
       + "<details class=\"backup-disclosure\">"
@@ -248,7 +248,7 @@
       + `<div><div class="backup-item-group-title">文件</div>${fileList}</div>`
       + '</div>'
       + '</details>'
-      + "<p class=\"backup-stage-note\">暂存会在 <code>pending-restore/</code> 中解压并验证此备份，而无需接触你的实时服务器。在重新启动 Octo 之前，不会发生任何变化，并且当前文件将保留在 <code>before-restore</code> 文件夹中。</p>"
+      + "<p class=\"backup-stage-note\">暂存会在 <code>pending-restore/</code> 中解压并验证此备份，而无需接触你的实时服务器。在重新启动 Soulcold 之前，不会发生任何变化，并且当前文件将保留在 <code>before-restore</code> 文件夹中。</p>"
       + "<div class=\"backup-actions-row\">"
       + `<button type="button" class="btn btn-primary" data-backup-action="stage-restore"${staging ? ' disabled' : ''}>${staging ? "正在暂存恢复…" : (hasStaged ? "替换已暂存的恢复" : "暂存恢复")}</button>`
       + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-action=\"clear-preview\">关闭预览</button>"
@@ -583,7 +583,7 @@
         }
         preview = null;
         if (passEl) passEl.value = '';
-        setInlineMessage('backup-restore-msg', "恢复上演。当你准备好应用它时，重新启动 Octo。", 'ok');
+        setInlineMessage('backup-restore-msg', "恢复上演。当你准备好应用它时，重新启动 Soulcold。", 'ok');
         deps.toast?.("恢复已暂存，将在下次重启后应用。", 'ok');
         await refresh();
       } catch {

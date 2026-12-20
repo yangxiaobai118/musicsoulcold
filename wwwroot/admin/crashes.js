@@ -18,10 +18,10 @@
   const COPY_FAILED_TEXT = "复制无效。使用下载 .txt 并附加文件。";
   const COPY_FAILED_NO_TEXT = "复制无效。从此页面复制消息和堆栈顶部。";
   // What each request says when it fails and the server gave no words a person can use.
-  const LIST_FAILED = "Octo 无法加载崩溃。尝试刷新。";
-  const DETAIL_FAILED = "Octo 无法加载此崩溃。返回列表并再次打开它。";
-  const LINK_FAILED = "Octo 无法保存链接。再试一次。";
-  const UNLINK_FAILED = "Octo 无法忘记该链接。再试一次。";
+  const LIST_FAILED = "Soulcold 无法加载崩溃。尝试刷新。";
+  const DETAIL_FAILED = "Soulcold 无法加载此崩溃。返回列表并再次打开它。";
+  const LINK_FAILED = "Soulcold 无法保存链接。再试一次。";
+  const UNLINK_FAILED = "Soulcold 无法忘记该链接。再试一次。";
 
   // ---- text helpers ----------------------------------------------------------------------------
 
@@ -171,7 +171,7 @@
     }).join('');
     const limits = data.limits;
     const foot = limits && limits.maxGroups && limits.maxAgeDays
-      ? `<p class="cr-foot">Octo 保留最新的 ${esc(limits.maxGroups)} 崩溃并删除早于 ${esc(limits.maxAgeDays)} 天的报告。</p>`
+      ? `<p class="cr-foot">Soulcold 保留最新的 ${esc(limits.maxGroups)} 崩溃并删除早于 ${esc(limits.maxAgeDays)} 天的报告。</p>`
       : '';
     return `<div class="set-card cr-list">${rows}</div>${foot}`;
   }
@@ -230,7 +230,7 @@
   }
 
   function placeholderPage(message, href, label) {
-    return "<!doctype html><meta charset=\"utf-8\"><title>Octo 崩溃报告</title>"
+    return "<!doctype html><meta charset=\"utf-8\"><title>Soulcold 崩溃报告</title>"
       + "<body style=\"font:16px/1.5 system-ui,sans-serif;margin:2rem;max-width:36rem\">"
       + `<p>${esc(message)}</p><p><a id="go" href="${esc(href)}" rel="noreferrer">${esc(label)}</a></p></body>`;
   }
@@ -414,8 +414,8 @@
   const LOG_API = '/api/admin/logs?lines=500';
   const LOG_ISSUE_API = '/api/admin/logs/for-issue';
   const LOG_EMPTY_WORDS = "日志还没有行。";
-  const LOG_PAUSED_WORDS = "Octo 现在没有写入日志文件。";
-  const LOG_FAILED = "Octo 无法加载日志。尝试刷新。";
+  const LOG_PAUSED_WORDS = "Soulcold 现在没有写入日志文件。";
+  const LOG_FAILED = "Soulcold 无法加载日志。尝试刷新。";
   // One line under the bar per mode, saying what the text on screen is for.
   const LOG_CAPTIONS = {
     everything: "未清理：保存该服务器的名称和文件夹。使用警告和错误来解决问题。",
@@ -724,7 +724,7 @@
         const blob = await r.blob();
         env.saveBlob(blob, fileNameFrom(r.headers.get('Content-Disposition'), sig, row.receivedAt));
       } catch {
-        say("Octo没有回答。再试一次。", 'error');
+        say("Soulcold没有回答。再试一次。", 'error');
       }
     }
 
@@ -738,13 +738,13 @@
       const d = st.detail;
       if (!d) return;
       const yes = await env.askConfirm("删除这个崩溃吗？",
-        "Octo 忘记了这次崩溃及其保存的日志。如果再次发生这种情况，它会在此处显示为新的。", '移除', true);
+        "Soulcold 忘记了这次崩溃及其保存的日志。如果再次发生这种情况，它会在此处显示为新的。", '移除', true);
       if (!yes) return;
       try {
         const r = await env.api(`${API}/${d.group.signature}`, { method: 'DELETE' });
-        if (!r.ok) { say("Octo 无法删除它。再试一次。", 'error'); return; }
+        if (!r.ok) { say("Soulcold 无法删除它。再试一次。", 'error'); return; }
       } catch {
-        say("Octo没有回答。再试一次。", 'error');
+        say("Soulcold没有回答。再试一次。", 'error');
         return;
       }
       env.toast("崩溃已删除。", 'ok');

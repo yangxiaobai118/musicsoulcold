@@ -13,7 +13,7 @@
     adminsOnlyBody: "请运行此服务器的人员添加你想要的电台。你可以收听直播电台中的每个电台。",
     emptyTitle: "还没有电台",
     emptyBody: "添加一个电台及其流媒体的网址，该服务器上的每个人都可以从直播电台中收听。",
-    madeByOcto: "由 Octo 根据你所播放的内容制作",
+    madeByOcto: "由 Soulcold 根据你所播放的内容制作",
     nameMissing: "给电台起个名字。",
     streamMissing: "粘贴完整的流地址，以 http 或 https 开头。",
     homeBad: "使用以 http 或 https 开头的完整网址，或将其留空。",

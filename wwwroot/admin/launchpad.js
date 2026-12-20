@@ -181,7 +181,7 @@
 
     const rawName = String(mb?.name || '').trim();
     const serverName = isOcto
-      ? 'Octo'
+      ? 'Soulcold'
       : kind === 'navidrome'
         ? 'Navidrome'
         : (rawName || "音乐服务器");
@@ -402,8 +402,8 @@
     if (!model || !model.showUpgradeCard) return '';
     const hasSpecificServer = (model.kind === 'navidrome' || Boolean(model.rawName)) && model.serverName !== "音乐服务器";
     const title = hasSpecificServer
-      ? `从 ${model.serverName} 移动到 Octo`
-      : "在 Octo 中运行整个库";
+      ? `从 ${model.serverName} 移动到 Soulcold`
+      : "在 Soulcold 中运行整个库";
 
     return `
  <aside class="lp-upgrade-card" data-lp-upgrade-card aria-label="迁移到内置服务器">
@@ -438,7 +438,7 @@
 </div>
 <div class="lp-upgrade-actions">
  <button type="button" class="btn btn-primary lp-upgrade-cta" data-lp-open-tab="migration">
- <span>移至 Octo</span>
+ <span>移至 Soulcold</span>
  <svg class="lp-upgrade-cta-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
  </button>
  <span class="lp-upgrade-trust">源上只读 · 备份第一</span>

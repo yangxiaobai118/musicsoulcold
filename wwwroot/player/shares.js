@@ -23,7 +23,7 @@
     sharingOff: "该服务器上的共享已关闭",
     sharingOffBody: "运行该服务器的人可以打开共享。",
     sharingOffOwner: "Navidrome 决定这一点。在 Navidrome 运行的地方将 ND_ENABLESHARING 设置为 true，然后重新启动它。",
-    copyBlocked: "你的浏览器不允许 Octo 复制它。选择链接并复制它。",
+    copyBlocked: "你的浏览器不允许 Soulcold 复制它。选择链接并复制它。",
     copied: "链接已复制。",
     deleted: "分享链接已删除。",
     saved: "分享链接已保存。",

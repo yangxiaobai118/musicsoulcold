@@ -5,7 +5,7 @@
 
   const SP_API = '/api/admin/smart-playlists';
   const CAPS_API = '/api/admin/player-caps';
-  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
+  const NO_ANSWER = "Soulcold没有回答。稍后再试一次。";
   const DEFAULT_LIMIT = 200;
   const MAX_LIMIT = 2000;
   const NO_LIMIT = `无限制（最多 ${fmtCount(MAX_LIMIT)}）`;

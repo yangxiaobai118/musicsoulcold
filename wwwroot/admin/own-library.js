@@ -8,7 +8,7 @@
   const BUSY_MS = 2000;
   const TONES = ['ok', 'warn', 'bad', 'off', 'pending'];
   const KINDS = { primary: 'btn-primary', quiet: 'btn-ghost', danger: 'btn-ghost btn-danger' };
-  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
+  const NO_ANSWER = "Soulcold没有回答。稍后再试一次。";
 
   function esc(value) {
     return String(value ?? '')
@@ -59,7 +59,7 @@
       );
     }
     return `<ul class="own-library-waiting-summary-list">${rows.join('')}</ul>`
-      + "<p class=\"own-library-waiting-note\">Octo 每个文件夹应答后立即自动重试。</p>";
+      + "<p class=\"own-library-waiting-note\">Soulcold 每个文件夹应答后立即自动重试。</p>";
   }
 
   function waitingHtml(waiting, waitingOpen = false) {
@@ -148,7 +148,7 @@
     const card = status?.card;
     if (!card || (!status.enabled && !card.showWhenOff)) return '';
     const t = tone(card.tone);
-    const title = status.enabled ? "Octo自己的曲库" : "等待工作";
+    const title = status.enabled ? "Soulcold自己的曲库" : "等待工作";
     const foot = card.foot || defaultFoot(status);
     const openReport = viewState.openReport || null;
     const waitingOpen = Boolean(viewState.waitingOpen);

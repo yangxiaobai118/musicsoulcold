@@ -173,7 +173,7 @@
     // Node 2: Transport
     const transportTitle = isTranscoded
       ? `服务器转码 (${streamSpec?.label || String(streamSpec?.format || 'Transcode').toUpperCase()})`
-      : (isExternal ? "Octo 零等待流" : "直接播放（HTTP 206 字节范围）");
+      : (isExternal ? "Soulcold 零等待流" : "直接播放（HTTP 206 字节范围）");
     const transportDetail = isTranscoded
       ? (isExternal
           ? (isLanded
@@ -184,9 +184,9 @@
               : `流媒体质量预设：${quality?.label || quality?.shortLabel || 'Custom'}`))
       : (isExternal
           ? (isLanded
-              ? "通过 Octo 进行直播；保存到你的库（以后的播放使用你的本地副本）"
-              : "通过 Octo 进行直播；添加到你的曲库以保留永久副本")
-          : "直接来自你的 Octo 库的未经修改的音频字节");
+              ? "通过 Soulcold 进行直播；保存到你的库（以后的播放使用你的本地副本）"
+              : "通过 Soulcold 进行直播；添加到你的曲库以保留永久副本")
+          : "直接来自你的 Soulcold 库的未经修改的音频字节");
 
     // Node 3: Processing
     const dspSteps = [];

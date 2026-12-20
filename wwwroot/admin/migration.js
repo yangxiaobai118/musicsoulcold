@@ -59,19 +59,19 @@
     const others = groups.carried.length > 0;
     if (groups.notCarried.length === 0) {
       if (groups.carried.length === groups.all.length) {
-        return "每个人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Octo。";
+        return "每个人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Soulcold。";
       }
       if (!others) {
-        return "Octo 无法携带这些 Navidrome 密码，因此每个人都保留其 Octo 账户已有的密码。";
+        return "Soulcold 无法携带这些 Navidrome 密码，因此每个人都保留其 Soulcold 账户已有的密码。";
       }
-      return "其他人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Octo。";
+      return "其他人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Soulcold。";
     }
     const names = joinNames(groups.notCarried.map((o) => o.username));
     const tail = others
-      ? " 其他人都保留他们的 Navidrome 密码，并使用他们现在使用的相同名称和密码登录 Octo。"
+      ? " 其他人都保留他们的 Navidrome 密码，并使用他们现在使用的相同名称和密码登录 Soulcold。"
       : " 或者在上面输入Navidrome的密码键并再次检查。";
     const setOne = groups.notCarried.length === 1 ? "为他们设置一个" : "为每人设置一个";
-    return `Octo 不能携带 ${names} 的 Navidrome 密码。 ${setOne} 在切换之前，所以没有人被锁定。${tail}`;
+    return `Soulcold 不能携带 ${names} 的 Navidrome 密码。 ${setOne} 在切换之前，所以没有人被锁定。${tail}`;
   }
 
   function renderPasswordFieldMarkup(row, label, placeholder) {
@@ -95,17 +95,17 @@ ${renderPasswordFieldMarkup(row, `为${row.username}设置密码`, `至少${MIN_
     }
     if (row.kind === 'keeps') {
       return `<li class="mig-pw-row">
- <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">保留其 Octo 密码</span></div>
+ <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">保留其 Soulcold 密码</span></div>
  <p class="mig-pw-why">${esc(row.reason)}</p>
-${renderPasswordFieldMarkup(row, `${row.username}的新密码（可选）`, "留空以保留其Octo密码")}
+${renderPasswordFieldMarkup(row, `${row.username}的新密码（可选）`, "留空以保留其Soulcold密码")}
 </li>`;
     }
     return `<li class="mig-pw-row">
- <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">Octo密码更改</span></div>
- <p class="mig-pw-why">${name}已有Octo密码。这一举动将其更改为他们的 Navidrome 密码，因此他们现在使用 Navidrome 中使用的密码登录。</p>
+ <div class="mig-pw-who"><span class="mig-pw-name">${name}</span><span class="mig-badge">Soulcold密码更改</span></div>
+ <p class="mig-pw-why">${name}已有Soulcold密码。这一举动将其更改为他们的 Navidrome 密码，因此他们现在使用 Navidrome 中使用的密码登录。</p>
  <label class="mig-pw-keep" for="${esc(row.keepId)}">
  <input type="checkbox" id="${esc(row.keepId)}" data-username="${name}" />
- <span>保留Octo密码</span>
+ <span>保留Soulcold密码</span>
 </label>
 </li>`;
   }
@@ -115,7 +115,7 @@ ${renderPasswordFieldMarkup(row, `${row.username}的新密码（可选）`, "留
     if (groups.all.length === 0) return '';
     const rows = passwordRowsFor(outcomes);
     const shortNote = groups.short.length
-      ? `<p class="mig-pw-note">完全按照 Navidrome 中的选择，即使它比 ${MIN_NEW_PASSWORD} 字符短 Octo 要求新密码：${esc(joinNames(groups.short.map((o) => o.username)))}.</p>`
+      ? `<p class="mig-pw-note">完全按照 Navidrome 中的选择，即使它比 ${MIN_NEW_PASSWORD} 字符短 Soulcold 要求新密码：${esc(joinNames(groups.short.map((o) => o.username)))}.</p>`
       : '';
     const list = rows.length ? `<ul class="mig-pw-list">${rows.map(renderPasswordRowMarkup).join('')}</ul>` : '';
     return `<div class="mig-pw-head">
@@ -278,7 +278,7 @@ ${list}`;
   function peopleChoiceNote(people, choices, sourceName) {
     const chosen = (people || []).filter((person) => choices[person.name]);
     if (chosen.length === 0) {
-      return { warn: true, text: "还没有人被选中。为至少一个人选择一个 Octo 账户。" };
+      return { warn: true, text: "还没有人被选中。为至少一个人选择一个 Soulcold 账户。" };
     }
     const byAccount = new Map();
     for (const person of chosen) {
@@ -317,7 +317,7 @@ ${list}`;
  <span class="mig-person-counts">${esc(counts)}</span>
 </div>
 <svg class="icon mig-person-arrow" aria-hidden="true"><use href="#i-caret-right"/></svg>
- <span class="mig-person-to" aria-hidden="true">Octo账号</span>
+ <span class="mig-person-to" aria-hidden="true">Soulcold账号</span>
 <select class="set-input mig-person-account" data-umig-person="${esc(person.name)}" aria-label="奥克托账户 ${esc(person.name)}" aria-describedby="umig-people-note">
 <option value="">不要带过来</option>
  ${accounts.map((name) => `<option value="${esc(name)}"${name === chosen ? ' selected' : ''}>${esc(name)}</option>`).join('')}
@@ -331,12 +331,12 @@ ${list}`;
 <div class="mig-people-card">
 <div class="mig-people-sides" aria-hidden="true">
  <span><svg class="mig-people-logo"><use href="#${esc(iconId)}"/></svg>${esc(sourceName)}</span>
-<span>Octo帐号</span>
+<span>Soulcold帐号</span>
  </div>
 <ul class="mig-people-list">${rows}</ul>
 </div>
  <p class="mig-people-note${note.warn ? ' is-warn' : ''}" id="umig-people-note" role="status">${esc(note.text)}</p>
- <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>有人还没有Octo账户吗？ <button type="button" class="link-button" data-open-tab="users">在用户页面添加一个</button>，然后回到这里。</p>
+ <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>有人还没有Soulcold账户吗？ <button type="button" class="link-button" data-open-tab="users">在用户页面添加一个</button>，然后回到这里。</p>
 </div>`;
   }
 
@@ -346,13 +346,13 @@ ${list}`;
     const kept = named(report?.playlistsKept);
     if (kept.length > 0) {
       notes.push(
-        `自上次导入以来，${countOf(kept.length, "播放列表是", "播放列表是")} 在 Octo 中发生更改或删除，因此 ${kept.length === 1 ? "它留下来" : "他们留下来"} 在 Octo 中变为 ${kept.length === 1 ? "是的" : "他们是"}：${kept.join(', ')}。`
+        `自上次导入以来，${countOf(kept.length, "播放列表是", "播放列表是")} 在 Soulcold 中发生更改或删除，因此 ${kept.length === 1 ? "它留下来" : "他们留下来"} 在 Soulcold 中变为 ${kept.length === 1 ? "是的" : "他们是"}：${kept.join(', ')}。`
       );
     }
     const admins = named(report?.adminsToCheck);
     if (admins.length > 0) {
       notes.push(
-        `${joinNames(admins)} ${admins.length === 1 ? "是管理员" : "是管理员"} 在 Navidrome 中，但不在 Octo 中。如果需要，请在“用户”页面上进行更改。`
+        `${joinNames(admins)} ${admins.length === 1 ? "是管理员" : "是管理员"} 在 Navidrome 中，但不在 Soulcold 中。如果需要，请在“用户”页面上进行更改。`
       );
     }
     return notes.concat(named(report?.notCarried));
@@ -390,7 +390,7 @@ ${list}`;
     const more = count - songs.length;
     return `<div class="mig-warn-head">
  <svg class="icon" aria-hidden="true"><use href="#i-info-fill"/></svg>
- <span>${fmtNum(count)} Navidrome ${one ? "歌曲有" : "歌曲有"} 中没有匹配项Octo</span>
+ <span>${fmtNum(count)} Navidrome ${one ? "歌曲有" : "歌曲有"} 中没有匹配项Soulcold</span>
  <a class="btn btn-ghost btn-sm mig-warn-head-action" href="/api/admin/migration/unmatched.csv" download>下载列表</a>
 </div>
  <p class="mig-done-text">${esc(lines.join(' '))}</p>
@@ -502,17 +502,17 @@ ${list}`;
     } else if (status === 'partial') {
       modClass = 'is-warn';
       iconId = 'i-warning';
-      title = "某些曲库对 Octo 尚不可见";
+      title = "某些曲库对 Soulcold 尚不可见";
       counterBadgeClass = 'warn';
     } else if (status === 'not_visible') {
       modClass = hasDanger ? 'is-alert is-danger' : 'is-alert';
       iconId = 'i-warning';
-      title = "Octo 还无法看到你的音乐文件";
+      title = "Soulcold 还无法看到你的音乐文件";
       counterBadgeClass = hasDanger ? 'bad' : 'warn';
     } else if (status === 'folder_missing') {
       modClass = hasDanger ? 'is-alert is-danger' : 'is-alert';
       iconId = 'i-warning';
-      title = "Octo的音乐文件夹未安装";
+      title = "Soulcold的音乐文件夹未安装";
       counterBadgeClass = hasDanger ? 'bad' : 'warn';
     }
 
@@ -597,7 +597,7 @@ ${libs.map((lib) => {
       ? musicFiles.guidance.map((g) => String(g ?? '').trim()).filter(Boolean)
       : [];
     const openGuide = status === 'not_visible' || status === 'folder_missing';
-    const guideSummary = status === 'verified' ? "储存注意事项" : "如何使你的音乐文件对 Octo 可见";
+    const guideSummary = status === 'verified' ? "储存注意事项" : "如何使你的音乐文件对 Soulcold 可见";
     const guideHtml = guidance.length > 0
       ? `<details class="mig-files-guide"${openGuide ? ' open' : ''}>
           <summary>${esc(guideSummary)}</summary>
@@ -663,7 +663,7 @@ ${libs.map((lib) => {
     const playlists = Number(r.playlistsImported || 0) + Number(r.playlistsMerged || 0) + Number(r.smartPlaylistsImported || 0);
     if (playlists > 0) parts.push(`${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`);
     const favs = Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0);
-    if (favs > 0) parts.push(`${fmtNum(favs)} 星级和最爱`);
+    if (favs > 0) parts.push(`${fmtNum(favs)} 星级和喜欢`);
     const plays = Number(r.playEventsImported || 0);
     if (plays > 0) parts.push(`${fmtNum(plays)} 听`);
     return parts.length ? parts.join(', ') : "迁移数据已保存";
@@ -687,7 +687,7 @@ ${libs.map((lib) => {
     if (includeModeSwitch) {
       stages.push({
         id: 'mode',
-        label: "保存Octo内置服务器模式",
+        label: "保存Soulcold内置服务器模式",
         detail: 'Waiting...',
         state: 'pending',
       });
@@ -745,7 +745,7 @@ ${libs.map((lib) => {
  </div>`;
     } else if (view.showRetry) {
       footHtml = `<div class="mig-handoff-foot">
- <span class="mig-hint">${esc(view.retryNote || "Octo还没有回答。服务器完成重新启动后，你可以再次检查。")}</span>
+ <span class="mig-hint">${esc(view.retryNote || "Soulcold还没有回答。服务器完成重新启动后，你可以再次检查。")}</span>
  <button type="button" class="btn btn-ghost btn-sm" id="${esc(view.retryBtnId)}">重试检查</button>
 </div>`;
     }
@@ -764,12 +764,12 @@ ${libs.map((lib) => {
   }
 
   const SWITCH_STEPS = ['导入', '重启', "索引你的音乐", '播放'];
-  const SWITCH_ROW_DESC = "Octo 然后通过 OpenSubsonic 为你的库、账户和播放列表提供服务，无需其他音乐服务器。导入后：重新启动一次（5 到 10 秒）即可应用它，然后 Octo 在其自己的页面上索引每首歌曲的实时进度。将 Server.Mode = \"Octo\" 保存到 settings.json。";
+  const SWITCH_ROW_DESC = "Soulcold 然后通过 OpenSubsonic 为你的库、账户和播放列表提供服务，无需其他音乐服务器。导入后：重新启动一次（5 到 10 秒）即可应用它，然后 Soulcold 在其自己的页面上索引每首歌曲的实时进度。将 Server.Mode = \"Octo\" 保存到 settings.json。";
   const SWITCH_HEADLINE = "导入完成，还剩一步";
-  const SWITCH_BADGE = "重启切换到Octo";
+  const SWITCH_BADGE = "重启切换到Soulcold";
 
   function switchSummaryTail() {
-    return "现在重新启动 Octo 以切换到它自己的库。它会在 5 到 10 秒内返回，然后在自己的页面上索引你的音乐和进度。";
+    return "现在重新启动 Soulcold 以切换到它自己的库。它会在 5 到 10 秒内返回，然后在自己的页面上索引你的音乐和进度。";
   }
 
   function renderSwitchNextStepHtml(btnId, moreHtml) {
@@ -785,9 +785,9 @@ ${libs.map((lib) => {
  <div class="mig-next-row">
 <button type="button" class="btn btn-primary mig-next-cta" id="${esc(btnId)}">
  <svg class="icon" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg>
-<span>立即重启Octo</span>
+<span>立即重启Soulcold</span>
 </button>
- <span class="mig-next-note">切换到Octo自己的库。索引位于其自己的页面上。</span>
+ <span class="mig-next-note">切换到Soulcold自己的库。索引位于其自己的页面上。</span>
  </div>
  ${moreHtml ? `<div class="mig-next-more">${moreHtml}</div>` : ''}
  </div>`;
@@ -946,7 +946,7 @@ ${libs.map((lib) => {
       const stages = buildMigrationMilestones(includeModeSwitch);
       if (containerEl) {
         containerEl.hidden = false;
-        containerEl.innerHTML = renderLiveProgressMarkup("导入到 Octo", stages, 0, true);
+        containerEl.innerHTML = renderLiveProgressMarkup("导入到 Soulcold", stages, 0, true);
       }
       return {
         session,
@@ -958,7 +958,7 @@ ${libs.map((lib) => {
           const details = {
             snapshot: report?.preSnapshotTaken ? "已保存安全快照" : "快照已跳过",
             import: summarizeImportProgressDetail(report, isUniversal),
-            mode: report?.switchedToOctoMode ? "Octo 模式已保存（准备重新启动）" : "服务器模式不变",
+            mode: report?.switchedToOctoMode ? "Soulcold 模式已保存（准备重新启动）" : "服务器模式不变",
           };
           for (let i = 0; i < total; i += 1) {
             if (session.cancelled) return;
@@ -970,7 +970,7 @@ ${libs.map((lib) => {
             }
             const pct = Math.round(((i + 1) / total) * 100);
             containerEl.innerHTML = renderLiveProgressMarkup(
-              i + 1 === total ? "迁移已保存" : "导入到 Octo",
+              i + 1 === total ? "迁移已保存" : "导入到 Soulcold",
               stages,
               pct,
               false,
@@ -1085,7 +1085,7 @@ ${libs.map((lib) => {
         } else if (hubActive && hubState.selectedSource?.name) {
           focusCrumbEl.textContent = `从 ${hubState.selectedSource.name} 移动`;
         } else {
-          focusCrumbEl.textContent = "移至Octo";
+          focusCrumbEl.textContent = "移至Soulcold";
         }
       }
       onFocusChange(focused);
@@ -1286,7 +1286,7 @@ ${libs.map((lib) => {
         if (hasWal) {
           reviewWalHelp.hidden = false;
           reviewWalHelp.innerHTML = `
- <p class="mig-wal-note">你的实时数据库是安全的。 Octo 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 Navidrome 的文件夹。首先暂停 Navidrome 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
+ <p class="mig-wal-note">你的实时数据库是安全的。 Soulcold 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 Navidrome 的文件夹。首先暂停 Navidrome 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
  ${renderPauseServerHelpMarkup('Navidrome', 'navidrome')}`;
         } else {
           reviewWalHelp.hidden = true;
@@ -1349,9 +1349,9 @@ ${libs.map((lib) => {
         if (report.switchedToOctoMode) {
           const importedLine = summarizeImportProgressDetail(report, false);
           const snapLine = report.preSnapshotTaken ? "首先保存了安全快照。" : '';
-          doneSummaryEl.textContent = `将 ${importedLine} 导入到 Octo.${snapLine} ${switchSummaryTail()}`;
+          doneSummaryEl.textContent = `将 ${importedLine} 导入到 Soulcold.${snapLine} ${switchSummaryTail()}`;
         } else {
-          doneSummaryEl.textContent = "你的 Navidrome 账户、星级、播放列表、队列和共享已导入到 Octo 中。准备好后，将库后端切换到上面的Octo（内置）。";
+          doneSummaryEl.textContent = "你的 Navidrome 账户、星级、播放列表、队列和共享已导入到 Soulcold 中。准备好后，将库后端切换到上面的Soulcold（内置）。";
         }
       }
       renderNavDoneCta(Boolean(report.switchedToOctoMode), resolvePlayerUrl());
@@ -1366,7 +1366,7 @@ ${libs.map((lib) => {
       const notes = [];
       if (Array.isArray(report.usersNeedingPasswordReset) && report.usersNeedingPasswordReset.length > 0) {
         notes.push(
-          `Octo 还没有密码 ${joinNames(report.usersNeedingPasswordReset)} 会知道，因为他们的 Navidrome 密码无法携带。在切换到 Octo 之前，在“用户”页面上为每个用户设置一个。`
+          `Soulcold 还没有密码 ${joinNames(report.usersNeedingPasswordReset)} 会知道，因为他们的 Navidrome 密码无法携带。在切换到 Soulcold 之前，在“用户”页面上为每个用户设置一个。`
         );
       }
       const setHere = (Array.isArray(report.passwordOutcomes) ? report.passwordOutcomes : [])
@@ -1382,7 +1382,7 @@ ${libs.map((lib) => {
       }
       if (Array.isArray(report.smartPlaylistsAsManual) && report.smartPlaylistsAsManual.length > 0) {
         notes.push(
-          `这些智能播放列表使用 Octo 无法读取的规则，因此它们作为歌曲 Navidrome 的常规播放列表出现：${report.smartPlaylistsAsManual.join(', ')}。`
+          `这些智能播放列表使用 Soulcold 无法读取的规则，因此它们作为歌曲 Navidrome 的常规播放列表出现：${report.smartPlaylistsAsManual.join(', ')}。`
         );
       }
       if (Array.isArray(report.smartPlaylistsCapped) && report.smartPlaylistsCapped.length > 0) {
@@ -1409,7 +1409,7 @@ ${libs.map((lib) => {
           if (!unmatched?.looking) return;
         } while (await waitForSession(session, scanPollMs));
       } catch (_) {
-        toast("无法检查哪些 Navidrome 歌曲不匹配。再次打开“移至 Octo”即可查看它们。");
+        toast("无法检查哪些 Navidrome 歌曲不匹配。再次打开“移至 Soulcold”即可查看它们。");
       }
     }
 
@@ -1445,13 +1445,13 @@ ${libs.map((lib) => {
         if (state.report.preSnapshotTaken) {
           badges.push("<span class=\"mig-badge ok\">已保存安全快照</span>");
         }
-        badges.push("<span class=\"mig-badge ok\">Octo模式激活</span>");
+        badges.push("<span class=\"mig-badge ok\">Soulcold模式激活</span>");
         doneBadgesEl.innerHTML = badges.join('');
       }
       if (ready) {
         doneBannerEl?.classList?.remove?.('is-next');
         doneBannerEl?.querySelector?.('.mig-done-medallion use')?.setAttribute?.('href', '#i-check-circle');
-        if (doneHeadlineEl) doneHeadlineEl.textContent = "Octo 正在直播";
+        if (doneHeadlineEl) doneHeadlineEl.textContent = "Soulcold 正在直播";
         if (doneSummaryEl && readySummary) doneSummaryEl.textContent = readySummary;
         renderNavDoneCta(false, playerHref);
         showUnmatched(doneNotesBox);
@@ -1469,17 +1469,17 @@ ${libs.map((lib) => {
       const stages = [
         {
           id: 'restart',
-          label: "正在重新启动 Octo 服务器",
-          detail: skipRestartPost ? "正在检查 Octo 是否重新上线..." : "正在发送重启请求...",
+          label: "正在重新启动 Soulcold 服务器",
+          detail: skipRestartPost ? "正在检查 Soulcold 是否重新上线..." : "正在发送重启请求...",
           state: 'active',
         },
-        { id: 'active', label: "Octo 内置服务器处于活动状态", detail: "等待服务器重启...", state: 'pending' },
-        { id: 'scan', label: "扫描你的曲库", detail: "Octo回来后自动开始", state: 'pending' },
+        { id: 'active', label: "Soulcold 内置服务器处于活动状态", detail: "等待服务器重启...", state: 'pending' },
+        { id: 'scan', label: "扫描你的曲库", detail: "Soulcold回来后自动开始", state: 'pending' },
       ];
 
       applyHandoffRender(flow, {
         phase: 'restarting',
-        title: "切换到Octo内置服务器",
+        title: "切换到Soulcold内置服务器",
         badge: "第 1 步（共 3 步）",
         pct: null,
         stages,
@@ -1497,10 +1497,10 @@ ${libs.map((lib) => {
         }
         if (session.cancelled) return null;
 
-        stages[0].detail = "等待 Octo 重新上线（通常需要 5 到 10 秒）...";
+        stages[0].detail = "等待 Soulcold 重新上线（通常需要 5 到 10 秒）...";
         applyHandoffRender(flow, {
           phase: 'restarting',
-          title: "切换到Octo内置服务器",
+          title: "切换到Soulcold内置服务器",
           badge: 'Restarting...',
           pct: null,
           stages,
@@ -1535,10 +1535,10 @@ ${libs.map((lib) => {
 
       if (!initialStatus) {
         stages[0].state = 'warn';
-        stages[0].detail = "Octo 60 秒内没有回复。";
+        stages[0].detail = "Soulcold 60 秒内没有回复。";
         applyHandoffRender(flow, {
           phase: 'timeout',
-          title: "仍在等待Octo重新启动",
+          title: "仍在等待Soulcold重新启动",
           badge: "超时",
           pct: 0,
           warn: true,
@@ -1547,18 +1547,18 @@ ${libs.map((lib) => {
           retryNote: "检查你的容器或服务状态，然后重试检查。",
           stages,
         });
-        toast("Octo 60 秒内没有回复。", 'error');
+        toast("Soulcold 60 秒内没有回复。", 'error');
         if (activeHandoff === session) activeHandoff = null;
         return null;
       }
 
       stages[0].state = 'done';
-      stages[0].detail = "Octo服务器已重新启动";
+      stages[0].detail = "Soulcold服务器已重新启动";
       stages[1].state = 'active';
-      stages[1].detail = "正在将管理 UI 刷新为 Octo 模式...";
+      stages[1].detail = "正在将管理 UI 刷新为 Soulcold 模式...";
       applyHandoffRender(flow, {
         phase: 'active',
-        title: "激活Octo内置服务器",
+        title: "激活Soulcold内置服务器",
         badge: "第 2 步（共 3 步）",
         pct: 38,
         stages,
@@ -1620,23 +1620,23 @@ ${libs.map((lib) => {
         } else {
           const songCount = prog.songs ?? 0;
           const readyDetail = songCount > 0
-            ? `${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}在Octo准备好！`
+            ? `${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}在Soulcold准备好！`
             : "曲库准备好了。随时在库文件夹页面添加音乐。";
           stages[2].state = 'done';
           stages[2].detail = readyDetail;
           const readySummary = songCount > 0
             ? `${readyDetail} 你迁移的账户、播放列表和收听历史记录已在网络播放器中准备就绪。`
-            : "Octo内置服务器已上线。将你的库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
+            : "Soulcold内置服务器已上线。将你的库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
           applyHandoffRender(flow, {
             phase: 'ready',
-            title: "Octo 已上线并准备就绪",
+            title: "Soulcold 已上线并准备就绪",
             badge: 'Ready',
             pct: 100,
             complete: true,
             stages,
           }, { ready: true, activeMode: true, status: latestStatus, playerHref, readySummary });
           await notifyRestartHook({ phase: 'ready', status: latestStatus, progress: prog });
-          toast("Octo 内置服务器已上线并准备就绪。", 'ok');
+          toast("Soulcold 内置服务器已上线并准备就绪。", 'ok');
           if (activeHandoff === session) activeHandoff = null;
           return latestStatus;
         }
@@ -1686,7 +1686,7 @@ ${libs.map((lib) => {
         setStep(2);
         return preview;
       } catch (err) {
-        setError(err?.message || "无法到达 Octo 来检查数据库。");
+        setError(err?.message || "无法到达 Soulcold 来检查数据库。");
         return null;
       } finally {
         setBusy(false, '');
@@ -1702,7 +1702,7 @@ ${libs.map((lib) => {
       const unusable = Array.isArray(state.preview?.unusableUsernames) ? state.preview.unusableUsernames : [];
       if (unusable.length) {
         setError(
-          `Octo 无法为 ${joinNames(unusable.map((u) => `"${u.username}"`))} 创建账户。在 Navidrome 的用户页面上重命名它们，然后再次检查。原因已在上面列出。`
+          `Soulcold 无法为 ${joinNames(unusable.map((u) => `"${u.username}"`))} 创建账户。在 Navidrome 的用户页面上重命名它们，然后再次检查。原因已在上面列出。`
         );
         return null;
       }
@@ -1714,7 +1714,7 @@ ${libs.map((lib) => {
       }
       if (gaps.missing.length) {
         setError(
-          `切换前为${joinNames(gaps.missing)}设置密码。 Octo 无法携带他们的 Navidrome 密码，如果没有密码进行切换会将他们锁定。要立即导入并稍后设置密码，请关闭下面的开关。`
+          `切换前为${joinNames(gaps.missing)}设置密码。 Soulcold 无法携带他们的 Navidrome 密码，如果没有密码进行切换会将他们锁定。要立即导入并稍后设置密码，请关闭下面的开关。`
         );
         return null;
       }
@@ -1744,11 +1744,11 @@ ${libs.map((lib) => {
         if (report.switchedToOctoMode) {
           onModeSwitched('Octo');
         }
-        toast("Navidrome 数据导入到 Octo。", { source: 'navidrome', iconSymbol: 'b-navidrome' });
+        toast("Navidrome 数据导入到 Soulcold。", { source: 'navidrome', iconSymbol: 'b-navidrome' });
         return report;
       } catch (err) {
         progress.hide();
-        setError(err?.message || "无法到达 Octo 来运行迁移。");
+        setError(err?.message || "无法到达 Soulcold 来运行迁移。");
         return null;
       } finally {
         setBusy(false, '');
@@ -1927,7 +1927,7 @@ ${libs.map((lib) => {
 
     function markSwitched() {
       cancelHandoff();
-      const liveSummary = "Octo 现在为你的曲库本身提供服务。你的账户、播放列表和收听历史记录都在网络播放器中。";
+      const liveSummary = "Soulcold 现在为你的曲库本身提供服务。你的账户、播放列表和收听历史记录都在网络播放器中。";
       if (state.report?.switchedToOctoMode) {
         applyHandoffRender('navidrome', { phase: 'ready', title: '', stages: [] }, { ready: true, activeMode: true, readySummary: liveSummary });
         if (doneHandoffEl) {
@@ -1958,8 +1958,8 @@ ${libs.map((lib) => {
   const DEFAULT_SOURCES = [
     { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['Users', 'Playlists', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
     { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", 'Playlists', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", 'Playlists', "最爱和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", 'Playlists', "最爱和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", 'Playlists', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", 'Playlists', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
     { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['Playlists', 'Favorites', 'Radios'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
     { kind: 'youtube-music', id: 'youtube-music', name: "YouTube Music", group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ["播放列表 URL", 'Takeout', "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'apple-music', id: 'apple-music', name: "Apple Music / iTunes", group: 'streaming', iconId: 'b-svc-apple-music', brandAccent: '#FF4D63', pills: ['Library.xml', "评分和播放量", 'TuneMyMusic'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
@@ -1967,7 +1967,7 @@ ${libs.map((lib) => {
     { kind: 'tidal', id: 'tidal', name: 'TIDAL', group: 'streaming', iconId: 'b-svc-tidal', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'qobuz', id: 'qobuz', name: 'Qobuz', group: 'streaming', iconId: 'b-svc-qobuz', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'last-fm', id: 'last-fm', name: 'Last.fm', group: 'history', iconId: 'b-lastfm', brandAccent: '#F03A31', pills: ["播放历史", "喜欢的曲目", "离线 CSV / JSON"], inputModes: ['file'], isServer: false, supportsHybridStreaming: false },
-    { kind: 'listen-brainz', id: 'listen-brainz', name: 'ListenBrainz', group: 'history', iconId: 'b-listenbrainz', brandAccent: '#F58F5B', pills: ["播放历史", "喜欢的曲目", "无钥匙API"], inputModes: ['api', 'file'], isServer: false, supportsHybridStreaming: false },
+    { kind: 'listen-brainz', id: 'listen-brainz', name: 'ListenBrainz', group: 'history', iconId: 'b-listenbrainz', brandAccent: '#F58F5B', pills: ["播放历史", "喜欢的曲目", "无需密钥的 API"], inputModes: ['api', 'file'], isServer: false, supportsHybridStreaming: false },
     { kind: 'playlist-files', id: 'playlist-files', name: "播放列表文件", group: 'history', iconId: 'b-mig-playlist-files', brandAccent: '#5DE4DB', pills: ['M3U / M3U8', "PLS/XSPF", "CSV / TXT"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
   ];
 
@@ -1976,22 +1976,22 @@ ${libs.map((lib) => {
       "API 模式：输入你的 Plex URL（例如端口 32400 上的 LAN IP）和 X-Plex-Token。",
       "Plex 仅告诉地址和令牌属于该账户的内容。对于 Plex Home 中的每个人，切换到读取数据库文件并指向 com.plexapp.plugins.library.db（只读）。",
       "与常规播放列表一样，智能播放列表仅通过地址进行传送。",
-      "10 点 Plex 评级自动转换为 Octo 1-5 星。",
+      "10 点 Plex 评级自动转换为 Soulcold 1-5 星。",
     ],
     jellyfin: [
-      "在 Jellyfin Dashboard > API 密钥中，为 Octo 创建密钥并粘贴你的服务器 URL + 密钥。",
-      "Octo 读取每个人的播放列表、收藏、评分和播放，并且不会改变 Jellyfin 中的任何内容。",
+      "在 Jellyfin Dashboard > API 密钥中，为 Soulcold 创建密钥并粘贴你的服务器 URL + 密钥。",
+      "Soulcold 读取每个人的播放列表、收藏、评分和播放，并且不会改变 Jellyfin 中的任何内容。",
       "已经关闭 Jellyfin 了吗？切换到读取数据库文件并指向 jellyfin.db（10.11 或更高版本）或library.db（早期版本，旁边有 jellyfin.db）。",
     ],
     emby: [
       "在 Emby 设置 > API 密钥中，创建一个读取密钥并在左侧输入你的服务器 URL。",
-      "Octo 清晰地导入所有用户的播放列表、收藏和播放计数。",
+      "Soulcold 清晰地导入所有用户的播放列表、收藏和播放计数。",
       "已经关闭 Emby 了吗？切换到“读取数据库文件”并指向“library.db”，其旁边是“users.db”。",
     ],
     'open-subsonic': [
       "适用于 Subsonic、Airsonic-Advanced、Gonic、Ampache 和 LMS。",
       "输入你的服务器 URL、用户名和密码以提取播放列表、加星标的音乐和电台。",
-      "Octo 使用标准加盐 Subsonic 令牌身份验证，并且不会更改远程服务器上的任何内容。",
+      "Soulcold 使用标准加盐 Subsonic 令牌身份验证，并且不会更改远程服务器上的任何内容。",
     ],
     'youtube-music': [
       "最快：将任何公开或未列出的 YouTube 或 YouTube Music 播放列表 URL 粘贴到左侧。",
@@ -2000,11 +2000,11 @@ ${libs.map((lib) => {
     ],
     'apple-music': [
       "在 Apple Music 或 iTunes 桌面中，选择“文件”>“资源库”>“导出资源库...”以保存 Library.xml。",
-      "将 Library.xml 放在左侧以保留播放列表、5 星级评分、喜爱的曲目和播放次数。",
+      "将 Library.xml 放在左侧以保留播放列表、5 星级评分、喜欢的曲目和播放次数。",
       "仅通过电话？单击下面的“通过 TuneMyMusic 导出”或拖放你的 Apple 数据和隐私 ZIP。",
     ],
     spotify: [
-      "一个公共播放列表：粘贴其 Spotify 链接。 Octo 无需登录即可读取其中的每首歌曲。",
+      "一个公共播放列表：粘贴其 Spotify 链接。 Soulcold 无需登录即可读取其中的每首歌曲。",
       "私人播放列表和喜欢的歌曲：单击下面的“通过 TuneMyMusic 导出”，然后将下载的 CSV 拖放到此处。",
       "完整账户存档：删除你的 Spotify 隐私导出 ZIP（YourLibrary.json、Playlist1.json、StreamingHistory）。",
     ],
@@ -2020,17 +2020,17 @@ ${libs.map((lib) => {
     ],
     'last-fm': [
       "删除离线 Last.fm CSV 或 JSON 导出（例如来自 lastfmstats 或 scrobble-export）。",
-      "Octo 自动删除重复的时间戳，因此重新运行导入不会重复计数。",
-      "匹配的聆听会干净地更新你的 Octo 播放历史记录和喜爱的曲目。",
+      "Soulcold 自动删除重复的时间戳，因此重新运行导入不会重复计数。",
+      "匹配的收听会干净地更新你的 Soulcold 播放历史记录和喜欢的曲目。",
     ],
     'listen-brainz': [
       "在左侧输入你的 ListenBrainz 用户名即可提取你最近收听的歌曲和喜欢的曲目，无需 API 密钥。",
       "拥有超过 100,000 次历史收听次数？删除你的 ListenBrainz 导出 ZIP/JSONL 以进行即时离线导入。",
-      "MusicBrainz 录制 ID 直接与你的本地 Octo 库匹配。",
+      "MusicBrainz 录制 ID 直接与你的本地 Soulcold 库匹配。",
     ],
     'playlist-files': [
       "一次删除一个或多个 M3U、M3U8、PLS、XSPF、CSV 或 TXT 播放列表文件。",
-      "Octo 首先匹配文件路径（甚至跨 Windows/Linux 文件夹），然后回退到标题和艺人。",
+      "Soulcold 首先匹配文件路径（甚至跨 Windows/Linux 文件夹），然后回退到标题和艺人。",
       "不匹配的条目可以立即流式传输或排队等待后台下载。",
     ],
   };
@@ -2061,7 +2061,7 @@ ${libs.map((lib) => {
         ? { label: "准备绑定", value: fmtNum(ms.total), sub: "在磁盘上验证，首次扫描后绑定" }
         : { label: "库中匹配", value: fmtNum(ms.matchedTotal), sub: `${Number(ms.matchPct || 0).toFixed(1)}%（共 ${fmtNum(ms.total)} 首曲目）` },
       preScanVerified
-        ? { label: "尚未存入磁盘", value: '0', sub: "在 Octo 音乐文件夹中验证" }
+        ? { label: "尚未存入磁盘", value: '0', sub: "在 Soulcold 音乐文件夹中验证" }
         : { label: "尚未存入磁盘", value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? "可通过 YouTube 立即播放" : "每条已拥有的曲目" },
       { label: "近似匹配", value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? "标记为快速审查" : "零歧义曲目" },
       { label: 'Playlists', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
@@ -2373,15 +2373,15 @@ ${showFile ? `
  ${s.kind === 'plex' ? `
  <div class="mig-switch-row">
  <div class="mig-switch-text">
- <div class="mig-switch-title">将 4.5-5 星 Plex 评分视为最爱</div>
- <div class="mig-switch-desc">将 Plexamp 最高评级直接映射到 Octo 心以及 5 星级评级。</div>
+ <div class="mig-switch-title">将 4.5-5 星 Plex 评分视为喜欢</div>
+ <div class="mig-switch-desc">将 Plexamp 最高评级直接映射到 Soulcold 心以及 5 星级评级。</div>
  </div>
  <label class="switch"><input type="checkbox" id="umig-plex-love" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
 </div>` : ''}
 
 ${hState.users.length > 1 ? `
  <div class="mig-field">
- <label class="mig-label" for="umig-step2-target-user">导入Octo账户</label>
+ <label class="mig-label" for="umig-step2-target-user">导入Soulcold账户</label>
 <select class="set-input" id="umig-step2-target-user">
  ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
 </select>
@@ -2558,7 +2558,7 @@ ${s.tunemymusicUrl ? `
         ? `
  <div class="mig-reassurance is-verified-prescan">
  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
- <span id="umig-reassure-text">你的音乐文件已在磁盘上验证，并且在 Octo 完成第一次扫描后将自动绑定重新启动。</span>
+ <span id="umig-reassure-text">你的音乐文件已在磁盘上验证，并且在 Soulcold 完成第一次扫描后将自动绑定重新启动。</span>
 </div>`
         : !hasNotOwned
           ? ''
@@ -2573,7 +2573,7 @@ ${s.tunemymusicUrl ? `
 <div class="mig-onboard-title">流立即</div>
 <span class="mig-onboard-tag">即时·0盘</span>
 </div>
-<div class="mig-onboard-desc">每个播放列表和喜欢的歌曲立即播放Octo的YouTube流层。在你喜欢曲目之前，不会下载任何内容。</div>
+<div class="mig-onboard-desc">每个播放列表和喜欢的歌曲立即播放Soulcold的YouTube流层。在你喜欢曲目之前，不会下载任何内容。</div>
  </button>
  <button type="button" class="mig-onboard-card${hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="hybrid-acquire">
  <span class="mig-onboard-radio" aria-hidden="true"></span>
@@ -2581,7 +2581,7 @@ ${s.tunemymusicUrl ? `
 <div class="mig-onboard-title">立即直播+逐步建立自己的曲库</div>
 <span class="mig-onboard-tag">推荐</span>
  </div>
-<div class="mig-onboard-desc" id="umig-onboard-acquire-desc">通过YouTube播放今天的所有内容，而Octo轻轻地获取所有${fmtNum(notOwnedCount)}曲目（〜${estHours}小时在${p.tricklePerHour}/小时）并将每个条目升级到本地FLAC地点.</div>
+<div class="mig-onboard-desc" id="umig-onboard-acquire-desc">通过YouTube播放今天的所有内容，而Soulcold轻轻地获取所有${fmtNum(notOwnedCount)}曲目（〜${estHours}小时在${p.tricklePerHour}/小时）并将每个条目升级到本地FLAC地点.</div>
 </button>
 </div>
 </div>`
@@ -2649,7 +2649,7 @@ ${(row.candidates || []).map((c) => `
         ? `
  <div class="mig-switch-row">
  <div class="mig-switch-text">
- <div class="mig-switch-title">导入后将Octo切换到自己的音乐服务器</div>
+ <div class="mig-switch-title">导入后将Soulcold切换到自己的音乐服务器</div>
  <div class="mig-switch-desc">${esc(SWITCH_ROW_DESC)}</div>
 </div>
  <label class="switch"><input type="checkbox" id="umig-switch-octo" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
@@ -2682,7 +2682,7 @@ ${(row.candidates || []).map((c) => `
       const serviceSlug = SERVICE_SLUGS[s.kind] || s.kind;
       const walHelpHtml = hasWal
         ? `
- <p class="mig-wal-note">你的实时数据库是安全的。 Octo 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 ${esc(s.name)} 的文件夹。首先暂停 ${esc(s.name)} 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
+ <p class="mig-wal-note">你的实时数据库是安全的。 Soulcold 已经读取了一份私人副本，包括其活动的 <code>-wal</code> 日志，并且从未修改 ${esc(s.name)} 的文件夹。首先暂停 ${esc(s.name)} 是可选的，并且仅刷新最后一分钟的播放或星级。如果现在没有人在听，你可以按原样安全导入。</p>
  ${renderPauseServerHelpMarkup(s.name, serviceSlug)}`
         : '';
       const warningsHtml = hasWal || otherWarnings.length
@@ -2762,7 +2762,7 @@ ${(p.playlists || []).length ? `
 
  ${hState.users.length > 1 && !people.length ? `
  <div class="mig-field">
- <label class="mig-label" for="umig-target-user">导入Octo账户</label>
+ <label class="mig-label" for="umig-target-user">导入Soulcold账户</label>
 <select class="set-input" id="umig-target-user">
  ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
 </select>
@@ -2781,7 +2781,7 @@ ${(p.playlists || []).length ? `
  <div class="mig-switch-row">
 <div class="mig-switch-text">
 <div class="mig-switch-title">保持最高播放次数&amp;保留现有评分</div>
- <div class="mig-switch-desc">安全合并收听历史记录，而不会覆盖你在Octo中设置的评分。</div>
+ <div class="mig-switch-desc">安全合并收听历史记录，而不会覆盖你在Soulcold中设置的评分。</div>
 </div>
  <label class="switch"><input type="checkbox" id="umig-keep-best" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
 </div>
@@ -2803,7 +2803,7 @@ ${switchModeHtml}
     function buildUniversalDoneBadgesHtml(r, activeMode) {
       const modeBadge = r.switchedToOctoMode
         ? (activeMode
-          ? "<span class=\"mig-badge ok\">Octo模式激活</span>"
+          ? "<span class=\"mig-badge ok\">Soulcold模式激活</span>"
           : `<span class="mig-badge is-next">${SWITCH_BADGE}</span>`)
         : '';
       return `
@@ -2839,12 +2839,12 @@ ${csvBtn}`);
       const needsRestart = Boolean(r.switchedToOctoMode) && !hState.handoffReady;
       const handoffRunning = Boolean(hState.handoffView) && !hState.handoffReady;
       const headline = hState.handoffReady
-        ? "Octo 正在直播"
+        ? "Soulcold 正在直播"
         : hasErrors
           ? `迁移已完成，已跳过 ${(r.itemErrors || []).length || 'some'} 项目`
           : needsRestart
             ? SWITCH_HEADLINE
-            : `一切就绪！你的 ${s.name} 音乐现在位于 Octo 中。`;
+            : `一切就绪！你的 ${s.name} 音乐现在位于 Soulcold 中。`;
       const also = alsoCameAcross(r);
       const notes = r.notes || [];
       const forWhom = `${String(r.targetUsername || '').includes(',') ? 'accounts' : 'account'} <strong>${esc(r.targetUsername)}</strong>`;
@@ -2911,7 +2911,7 @@ ${csvBtn}`);
         const ctaEl = doc.getElementById('umig-done-cta-row');
         if (options.ready) {
           const headlineEl = doc.getElementById('umig-done-headline');
-          if (headlineEl) headlineEl.textContent = "Octo 正在直播";
+          if (headlineEl) headlineEl.textContent = "Soulcold 正在直播";
           const summaryEl = doc.getElementById('umig-done-summary');
           if (summaryEl && hState.handoffReadySummary) summaryEl.textContent = hState.handoffReadySummary;
           if (ctaEl && hState.report) {
@@ -3047,7 +3047,7 @@ ${csvBtn}`);
         setHubStep(3);
         return hState.preview;
       } catch (err) {
-        setHubError(err?.message || "无法到达 Octo。");
+        setHubError(err?.message || "无法到达 Soulcold。");
         return null;
       } finally {
         if (btn) btn.disabled = false;
@@ -3078,7 +3078,7 @@ ${csvBtn}`);
       const statusEl = doc.getElementById('umig-step3-status');
       const progressEl = doc.getElementById('umig-run-progress');
       if (btn) btn.disabled = true;
-      if (statusEl) statusEl.textContent = "正在保存安全快照并导入到 Octo…";
+      if (statusEl) statusEl.textContent = "正在保存安全快照并导入到 Soulcold…";
       let progress = null;
       try {
         const plBoxes = Array.from(step3El.querySelectorAll('[data-umig-pl]'));
@@ -3144,7 +3144,7 @@ ${csvBtn}`);
         return hState.report;
       } catch (err) {
         progress?.hide();
-        setHubError(err?.message || "无法到达 Octo。");
+        setHubError(err?.message || "无法到达 Soulcold。");
         return null;
       } finally {
         if (btn) btn.disabled = false;
@@ -3328,7 +3328,7 @@ ${csvBtn}`);
       }
       const onboardDesc = doc.getElementById('umig-onboard-acquire-desc');
       if (onboardDesc) {
-        onboardDesc.textContent = `通过 YouTube 播放今天的所有内容，同时 Octo 轻轻地获取所有 ${fmtNum(remaining)} 曲目（~${estHours}h 在 ${p.tricklePerHour}/小时）并将每个条目升级到本地 FLAC 到位。`;
+        onboardDesc.textContent = `通过 YouTube 播放今天的所有内容，同时 Soulcold 轻轻地获取所有 ${fmtNum(remaining)} 曲目（~${estHours}h 在 ${p.tricklePerHour}/小时）并将每个条目升级到本地 FLAC 到位。`;
       }
     }
 
@@ -3418,7 +3418,7 @@ ${csvBtn}`);
         }
         toast(msg, { source: 'octo' });
       } catch (err) {
-        toast(err?.message || "无法到达 Octo 来检查库。");
+        toast(err?.message || "无法到达 Soulcold 来检查库。");
       } finally {
         reconcileBtn.disabled = false;
       }

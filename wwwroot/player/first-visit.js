@@ -69,7 +69,7 @@
     const open = facts.dashboard === 'open';
     if (facts.state === 'no-accounts') {
       return {
-        title: "欢迎来到Octo",
+        title: "欢迎来到Soulcold",
         where: open
           ? "该服务器还没有账户。创建第一个管理员，然后返回此处收听。"
           : "该服务器还没有账户。无论谁运行它，都会在其仪表板中创建第一个管理员。",
@@ -81,10 +81,10 @@
     }
     if (facts.state === 'no-navidrome') {
       return {
-        title: "欢迎来到Octo",
+        title: "欢迎来到Soulcold",
         where: open
-          ? "Octo 尚未连接到 Navidrome，因此没有可登录的音乐。"
-          : "Octo 尚未连接到 Navidrome。运行该服务器的人可以在仪表板中连接它。",
+          ? "Soulcold 尚未连接到 Navidrome，因此没有可登录的音乐。"
+          : "Soulcold 尚未连接到 Navidrome。运行该服务器的人可以在仪表板中连接它。",
         setup: open ? "完成设置" : '',
         help: open ? SOMEONE_ELSES : '',
         form: false,
@@ -92,7 +92,7 @@
       };
     }
     return {
-      title: returning ? "欢迎回来" : "欢迎来到Octo",
+      title: returning ? "欢迎回来" : "欢迎来到Soulcold",
       where: signInPlace(hostname),
       setup: '',
       help: signInHelp(facts),

@@ -30,19 +30,19 @@
 
   const WORDS = {
     filterUnreadable: "无法读取此过滤器",
-    navidromeLine: "一旦 Octo 运行自己的库，库工具就会在此处打开。在那之前它们都在仪表板中。",
-    capsTitle: "无法到达 Octo",
+    navidromeLine: "一旦 Soulcold 运行自己的库，库工具就会在此处打开。在那之前它们都在仪表板中。",
+    capsTitle: "无法到达 Soulcold",
     capsBody: "曲库现在无法加载。",
     toolsMissing: "库工具未加载。重新加载页面以重试。",
-    heic: "Octo无法读取HEIC图片。选择 JPEG、PNG 或 WebP。",
+    heic: "Soulcold无法读取HEIC图片。选择 JPEG、PNG 或 WebP。",
     tooLarge: "那张图太大了。使用 25 MB 以下的一个。",
     tooManyPixels: "那张图太大了，用不了。选择 64 兆像素以下的一个。",
     candidateGone: "该封面不再可用。再次搜索封面。",
     yearOnly: "该文件的标签仅存储年份。",
     tooBig: "该选择太大而无法发送。一次选择较少的。",
-    unreachable: "无法到达 Octo。检查你的连接并重试。",
-    slow: "Octo 花了太长时间才回答。再试一次。",
-    serverHiccup: "Octo 刚才还做不到。再试一次。",
+    unreachable: "无法到达 Soulcold。检查你的连接并重试。",
+    slow: "Soulcold 花了太长时间才回答。再试一次。",
+    serverHiccup: "Soulcold 刚才还做不到。再试一次。",
     unknownRule: "此规则使用了该播放器尚无法编辑的内容。它保持原样。",
   };
 
@@ -888,7 +888,7 @@
       const left = Math.max(0, s.total - s.done);
       if (left > 0) actions.push({ id: 'finish', label: "完成它" });
       if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `放回(${fmtCount(s.changed)})` });
-      return { text: `当 Octo 重新启动时，此更改停止。 ${total} 的 ${fmtCount(s.changed)} 已更改。`, actions, busy: false };
+      return { text: `当 Soulcold 重新启动时，此更改停止。 ${total} 的 ${fmtCount(s.changed)} 已更改。`, actions, busy: false };
     }
     if (s.phase === 'partial') {
       if (s.changed > 0 && s.undoable) actions.push({ id: 'putBack', label: `放回(${fmtCount(s.changed)})` });

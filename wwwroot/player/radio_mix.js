@@ -59,7 +59,7 @@
 
   function discoveryRatioCopy(percent, { adminCopy = false } = {}) {
     const p = clampDiscoveryPercent(percent);
-    const who = adminCopy ? "听者" : 'you';
+    const who = adminCopy ? "听众" : 'you';
     if (p === 0) return adminCopy ? "只有熟悉的歌曲" : "仅限你的曲库中已有的歌曲";
     if (p <= 7) return `大约每 20 首歌曲中就有 1 首是 ${who} 的新歌`;
     if (p <= 12) return `大约每 10 首歌曲中就有 1 首是 ${who} 的新歌`;

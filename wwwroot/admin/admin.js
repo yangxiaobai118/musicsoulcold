@@ -4,7 +4,7 @@
 // What a person reads when a call to Octo fails. A failed call becomes words a person can act on,
 // never engine text: the server's own sentence when it is fit to read, otherwise one fixed
 // sentence from the call site that says what failed and what to try.
-const NO_ANSWER = "Octo没有回答。如果正在重新启动，请稍等片刻，然后重试。";
+const NO_ANSWER = "Soulcold没有回答。如果正在重新启动，请稍等片刻，然后重试。";
 
 // Text only an engine says: an HTTP status, a stack trace, a library or file-system message, a
 // bare number, or a JSON or markup body.
@@ -97,12 +97,12 @@ let lastSession = null;
 function recoveryWords(session) {
   const hint = session?.recoveryHint || {};
   const code = text => `<code>${escapeHtml(text)}</code>`;
-  const file = hint.file ? code(hint.file) : "Octo的配置文件夹";
+  const file = hint.file ? code(hint.file) : "Soulcold的配置文件夹";
   if (session?.navidromeSet === false) {
     const where = hint.logCommand
-      ? `它位于 Octo 日志 (${code(hint.logCommand)}) 的末尾和文件 ${file} 中。`
-      : `它位于 Octo 日志的末尾和文件 ${file} 中。`;
-    return `Octo 尚未找到你的 Navidrome 服务器，因此第一次使用一次性代码登录。 ${where}`;
+      ? `它位于 Soulcold 日志 (${code(hint.logCommand)}) 的末尾和文件 ${file} 中。`
+      : `它位于 Soulcold 日志的末尾和文件 ${file} 中。`;
+    return `Soulcold 尚未找到你的 Navidrome 服务器，因此第一次使用一次性代码登录。 ${where}`;
   }
   return hint.catCommand
     ? `你的恢复代码位于文件 ${file} 中。显示它：${code(hint.catCommand)}。每个代码只能运行一次。`
@@ -130,12 +130,12 @@ function syncServerModeCopy(mode) {
   const modalTitle = document.getElementById('signin-title');
   const modalDesc = document.getElementById('signin-desc');
   if (modalTitle) {
-    modalTitle.textContent = currentServerMode === 'octo' ? "登录 Octo" : "使用 Navidrome 登录";
+    modalTitle.textContent = currentServerMode === 'octo' ? "登录 Soulcold" : "使用 Navidrome 登录";
   }
   if (modalDesc) {
     modalDesc.innerHTML = currentServerMode === 'octo'
-      ? "确认你的 Octo <strong>管理员</strong> 账户以继续。"
-      : "这需要 Navidrome <strong>管理员</strong> 账户，而不是恢复代码。 Octo 使用你的 Navidrome 服务器检查它，并且从不存储它。";
+      ? "确认你的 Soulcold <strong>管理员</strong> 账户以继续。"
+      : "这需要 Navidrome <strong>管理员</strong> 账户，而不是恢复代码。 Soulcold 使用你的 Navidrome 服务器检查它，并且从不存储它。";
   }
 }
 
@@ -184,7 +184,7 @@ function signInGate(opts = {}) {
       document.getElementById('gate-recovery-text').hidden = bootstrapMode || !useCode;
       if (toggle) toggle.hidden = bootstrapMode || navidromeUnset;
       if (title) {
-        title.textContent = bootstrapMode || navidromeUnset ? "欢迎来到Octo" : useCode ? "恢复码" : "欢迎回来";
+        title.textContent = bootstrapMode || navidromeUnset ? "欢迎来到Soulcold" : useCode ? "恢复码" : "欢迎回来";
       }
       if (where) {
         where.hidden = !bootstrapMode && useCode;
@@ -198,12 +198,12 @@ function signInGate(opts = {}) {
         desc.innerHTML = bootstrapMode
           ? "密码密封存储在你的配置文件夹中。"
           : isOcto
-            ? "使用 Octo <strong> 管理员 </strong> 账户。"
-            : "使用你的 Navidrome 管理员账户（你在 Navidrome 中创建的第一个账户）登录。 Octo 用 Navidrome 进行检查，并且从不保留密码。";
+            ? "使用 Soulcold <strong> 管理员 </strong> 账户。"
+            : "使用你的 Navidrome 管理员账户（你在 Navidrome 中创建的第一个账户）登录。 Soulcold 用 Navidrome 进行检查，并且从不保留密码。";
       }
       if (toggle) {
         toggle.textContent = useCode
-          ? (isOcto ? "使用 Octo 登录" : "使用 Navidrome 登录")
+          ? (isOcto ? "使用 Soulcold 登录" : "使用 Navidrome 登录")
           : "使用恢复代码";
       }
       (bootstrapMode ? bootUser : useCode ? code : user)?.focus();
@@ -267,7 +267,7 @@ function signInGate(opts = {}) {
       const kept = await fetch('/api/admin/browse/session', { credentials: 'same-origin' }).then(x => x.json()).catch(() => ({}));
       checking('');
       if (!kept.signedIn) {
-        say("已登录，但该浏览器没有保留登录信息。允许该地址的cookie，并每次通过相同的地址打开Octo。");
+        say("已登录，但该浏览器没有保留登录信息。允许该地址的cookie，并每次通过相同的地址打开Soulcold。");
         return;
       }
       pass.value = '';
@@ -1207,7 +1207,7 @@ async function refreshStatus() {
   clearStatusScanTimer();
   statusRefreshInFlight = true;
   const mine = ++statusReadSeq;
-  const fallback = "无法读取 Octo 的状态。尝试刷新。";
+  const fallback = "无法读取 Soulcold 的状态。尝试刷新。";
   let data = null;
   let words = null;
   try {
@@ -1292,7 +1292,7 @@ function drawStatusFailure(words) {
     if (state) state.textContent = stateWord('bad', null, false);
     if (action) action.hidden = true;
   });
-  setStatusBadge('!', "Octo 未回答状态检查");
+  setStatusBadge('!', "Soulcold 未回答状态检查");
   const summary = document.getElementById('setup-summary');
   if (summary) summary.innerHTML = "<span class=\"setup-summary-text\">刚才无法检查设置。</span>";
 }
@@ -1390,8 +1390,8 @@ function setStatusCard(svc, probe) {
 // one (the published images do), else AcoustID off until one is added, with the disclosure that
 // holds the field open. Unknown (an older server) leaves the page's own words.
 const ACOUSTID_KEY_HELP = {
-  builtIn: "留空，Octo 使用自己的应用程序密钥；你的取代了它的位置。输入 off 可关闭 AcoustID；长度检查及其对被拒绝文件的记忆仍然有效。",
-  none: "该服务器是在没有 Octo 自己的应用程序密钥的情况下构建的，因此 AcoustID 处于关闭状态，直到你在此处添加一个。输入 off 将其关闭；长度检查及其对被拒绝文件的记忆仍然有效。",
+  builtIn: "留空，Soulcold 使用自己的应用程序密钥；你的取代了它的位置。输入 off 可关闭 AcoustID；长度检查及其对被拒绝文件的记忆仍然有效。",
+  none: "该服务器是在没有 Soulcold 自己的应用程序密钥的情况下构建的，因此 AcoustID 处于关闭状态，直到你在此处添加一个。输入 off 将其关闭；长度检查及其对被拒绝文件的记忆仍然有效。",
 };
 function renderAcoustIdKeyHelp(builtIn) {
   const help = document.getElementById('acoustid-key-help');
@@ -1533,7 +1533,7 @@ function syncOwnLibrarySettings() {
   if (watchDesc) {
     watchDesc.textContent = octoServes
       ? "自动通知添加、移动和删除的文件。"
-      : "Octo 直接为你的曲库提供服务后即可使用。现在Octo遵循Navidrome的扫描和上面的文件夹检查计划。";
+      : "Soulcold 直接为你的曲库提供服务后即可使用。现在Soulcold遵循Navidrome的扫描和上面的文件夹检查计划。";
   }
   if (zeroNote && quickEl) {
     const minutes = Number(quickEl.value);
@@ -1590,18 +1590,18 @@ document.addEventListener('visibilitychange', () => {
 // Connect opens a tab inside the click (a tab opened later is blocked) and points it at AcoustID's
 // page once Octo has the code; while the link waits the row is read every 3 s, and once connected
 // the tab is closed. Every button sits inside the settings form, so each is type="button".
-const ACOUSTID_SAVE_FAILED = "Octo 无法保存此连接，因此当 Octo 重新启动时它会结束。检查 Octo 是否可以写入其配置文件夹。";
+const ACOUSTID_SAVE_FAILED = "Soulcold 无法保存此连接，因此当 Soulcold 重新启动时它会结束。检查 Soulcold 是否可以写入其配置文件夹。";
 const ACOUSTID_NO_ANSWER = "AcoustID 没有回答。稍后再试一次。";
 // The note under a Soulseek source line while its switch waits for a restart. Equal to the
 // server's SOULSEEK_TURNED_ON and SOULSEEK_TURNED_OFF.
 const SOULSEEK_RESTART_WORDS = {
-  on: "已开启。重启 Octo 以应用。",
-  off: "已关闭。重启 Octo 以应用。",
+  on: "已开启。重启 Soulcold 以应用。",
+  off: "已关闭。重启 Soulcold 以应用。",
 };
 
 // The sentence under the Last.fm page header; it is the same text as `LASTFM_KEY_WORDS` in the
 // server's system.rs.
-const LASTFM_KEY_WORDS = "配置密钥后，Last.fm 会用于电台、艺人混音和搜索，并让 Octo 记录播放。自 2026 年 12 月 1 日起，该密钥需要 Last.fm Pro。";
+const LASTFM_KEY_WORDS = "配置密钥后，Last.fm 会用于电台、艺人混音和搜索，并让 Soulcold 记录播放。自 2026 年 12 月 1 日起，该密钥需要 Last.fm Pro。";
 
 function fillLastFmKeyWords() {
   const span = document.getElementById('lastfm-key-words');
@@ -1610,8 +1610,8 @@ function fillLastFmKeyWords() {
 fillLastFmKeyWords();
 
 const ACOUSTID_CONNECT_WORDS = {
-  before: "Octo 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。",
-  after: "Octo 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。",
+  before: "Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。",
+  after: "Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。",
 };
 // Every state carries a dot (so its words never move sideways between states): ok with a key in
 // use, warn for something to do soon, bad for a refusal, pending while AcoustID's word is awaited,
@@ -1626,7 +1626,7 @@ function acoustIdRowParts(view) {
     case 'pending':
       return {
         dot: 'pending',
-        text: "打开 AcoustID 并批准 Octo，或在任何设备上访问 acoustid.org/link 并输入",
+        text: "打开 AcoustID 并批准 Soulcold，或在任何设备上访问 acoustid.org/link 并输入",
         code: view.code,
         until: view.expiresUtc,
         actions: [{ action: 'open', label: "打开 AcoustID", kind: 'primary', href: view.url }, quiet('copy', "复制代码"), quiet('cancel', '取消')],
@@ -1637,7 +1637,7 @@ function acoustIdRowParts(view) {
     case 'connected':
       return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账户", actions: [quiet('disconnect', 'Disconnect')] };
     case 'notTaking':
-      return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Octo 几分钟后重试。", actions: [quiet('disconnect', 'Disconnect')] };
+      return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Soulcold 几分钟后重试。", actions: [quiet('disconnect', 'Disconnect')] };
     case 'pasted':
       return { dot: 'ok', text: "使用你粘贴的用户密钥。", actions: [] };
     case 'pastedRefused':
@@ -1650,13 +1650,13 @@ function acoustIdRowParts(view) {
     case 'unknown':
       return { dot: 'bad', text: "AcoustID 不再接受此连接。", actions: again };
     case 'otherApp':
-      return { dot: 'warn', text: "此连接是通过与 Octo 现在使用的应用程序密钥不同的应用程序密钥建立的。", actions: [connect("再次连接")] };
+      return { dot: 'warn', text: "此连接是通过与 Soulcold 现在使用的应用程序密钥不同的应用程序密钥建立的。", actions: [connect("再次连接")] };
     case 'off':
       return { dot: 'off', text: "AcoustID 已关闭，因为其应用程序密钥显示为关闭。在使用你自己的 AcoustID 应用程序打开 AcoustID 下清除它。", actions: [] };
     case 'noAppKey':
-      return { dot: 'bad', text: "该服务器是在没有 Octo 的 AcoustID 应用程序的情况下构建的。在“使用你自己的 AcoustID 应用程序”下添加一项，然后连接你的账户。", actions: [] };
+      return { dot: 'bad', text: "该服务器是在没有 Soulcold 的 AcoustID 应用程序的情况下构建的。在“使用你自己的 AcoustID 应用程序”下添加一项，然后连接你的账户。", actions: [] };
     case 'appKeyRefused':
-      return { dot: 'bad', text: "AcoustID 拒绝了 Octo 拥有的每个应用程序密钥。", actions: [] };
+      return { dot: 'bad', text: "AcoustID 拒绝了 Soulcold 拥有的每个应用程序密钥。", actions: [] };
     default:
       return null;
   }
@@ -1773,7 +1773,7 @@ async function acoustIdAction(action, button) {
   }
   const device = acoustIdView?.device;
   if (action === 'disconnect'
-      && !(await askConfirm("断开 AcoustID 的连接？", "从 2027 年 1 月 1 日起，如果没有它，Octo 就无法确定每次下载对应的确切录音版本。", 'Disconnect', true))) return;
+      && !(await askConfirm("断开 AcoustID 的连接？", "从 2027 年 1 月 1 日起，如果没有它，Soulcold 就无法确定每次下载对应的确切录音版本。", 'Disconnect', true))) return;
   // The tab has to open inside the click or the browser blocks it; AcoustID's page goes into it
   // once Octo has the code.
   let tab = null;
@@ -1803,7 +1803,7 @@ async function acoustIdAction(action, button) {
     } else if (action === 'cancel') {
       acoustIdCloseTab();
     } else if (action === 'disconnect' && view.state === 'idle') {
-      toast(device ? `已断开连接。同时删除 acoustid.org/my-keys 上的“${device}”。` : "已断开连接。同时删除 acoustid.org/my-keys 上的 Octo。", 'ok');
+      toast(device ? `已断开连接。同时删除 acoustid.org/my-keys 上的“${device}”。` : "已断开连接。同时删除 acoustid.org/my-keys 上的 Soulcold。", 'ok');
     }
     renderAcoustIdLink(view);
     await refreshStatus();
@@ -1901,7 +1901,7 @@ function setSettingsAvailable(ok, words = '') {
 }
 document.getElementById('settings-retry')?.addEventListener('click', () => loadSettings());
 
-const SETTINGS_UNREADABLE = "Octo 无法读取其设置。重新加载页面以重试。";
+const SETTINGS_UNREADABLE = "Soulcold 无法读取其设置。重新加载页面以重试。";
 
 async function loadSettings() {
   let r;
@@ -2115,7 +2115,7 @@ function renderRestartPending() {
   // own words stand only while the settings name no mode.
   const saved = typeof currentSettings?.Server?.Mode === 'string' ? currentSettings.Server.Mode.toLowerCase() : '';
   const waitWords = {
-    octo: "重新启动以完成移动到Octo自己的库。",
+    octo: "重新启动以完成移动到Soulcold自己的库。",
     navidrome: "重新启动以完成移回 Navidrome。",
   };
   let modeWords = typeof lastStatus?.pendingMode === 'string' ? lastStatus.pendingMode : '';
@@ -2130,7 +2130,7 @@ function renderRestartPending() {
   const labels = [...new Set(pending.map(settingLabel))];
   const lead = modeWords ? `<strong>${esc(modeWords)}</strong>` : '';
   const rest = labels.length
-    ? `<strong>${modeWords ? "还等待重新启动：" : "重启Octo即可应用："}</strong>${esc(labels.join(', '))}。`
+    ? `<strong>${modeWords ? "还等待重新启动：" : "重启Soulcold即可应用："}</strong>${esc(labels.join(', '))}。`
     : '';
   banner.innerHTML = `<span>${[lead, rest].filter(Boolean).join(' ')}</span>
 <button type="button" class="btn btn-ghost" id="restart-pending-now">立即重新启动</button>`;
@@ -2579,7 +2579,7 @@ async function saveFormRun(form) {
   if (form.id === 'library-actions-form') {
     const dry = form.querySelector('[name="LibraryActions.DryRun"]');
     if (currentSettings?.LibraryActions?.DryRun && dry && !dry.checked
-        && !(await askConfirm("停止排练？", "从下一次检查开始，添加到动作播放列表中的歌曲，或者如果评级打开则进行评级的歌曲，会将真实文件移动到 Octo 的垃圾箱。", "关闭排练", true))) return false;
+        && !(await askConfirm("停止试运行？", "从下一次检查开始，添加到动作播放列表中的歌曲，或者如果评级打开则进行评级的歌曲，会将真实文件移动到 Soulcold 的垃圾箱。", "关闭试运行", true))) return false;
   }
   if (form.id === 'radio-discovery-form' && !syncRadioDiscoveryInput()) return false;
   if (form.id === 'genre-form' && !syncGenreMappingsInput()) return false;
@@ -2692,7 +2692,7 @@ async function saveFormRun(form) {
     updateDirty(form);
     const at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     saveStatus(form, !reread ? "已保存。重新加载页面以查看当前值。"
-      : needsRestart ? `保存在${at}。重新启动 Octo 以应用它。`
+      : needsRestart ? `保存在${at}。重新启动 Soulcold 以应用它。`
       : `保存在 ${at}`);
     return true;
   } catch (err) {
@@ -3470,7 +3470,7 @@ function renderKeepReady(view) {
   if (!user) text = "一旦有人播放过某些内容，播放列表就会显示在此处。";
   else if (!view.enabled) text = "打开提前下载歌曲以保持播放列表准备就绪。";
   else if (!view.lists.length) text = "这些播放列表都不能包含库中尚未存在的歌曲。导入的播放列表无需下载即可流式传输，混音和榜单显示在此处。";
-  else if (view.mostPlayed && !view.listeningOn) text = "查找最需要收听的播放列表，以便录制播放内容。";
+  else if (view.mostPlayed && !view.listeningOn) text = "查找播放最多的播放列表需要开启收听记录，这样才会记录播放。";
   else if (view.keptCap && view.keptBytes >= view.keptCap) text = `${gigabytes(view.keptBytes)} 处的空间已满。提高空间以保持更多准备。`;
   else if (view.keptBytes) text = `${gigabytes(view.keptBytes)} 准备就绪。`;
   keepReadySay(text);
@@ -3563,7 +3563,7 @@ function prefetchRoomLine(answer) {
     if (!Number.isFinite(parallel)) return null;
     return parallel <= 1
       ? "当 Soulseek 页面上的一次下载次数为 1 时，不会提前下载任何内容。"
-      : "尚未下载任何内容：Octo 一次下载一首歌曲，直到 Soulseek 完成下载到其自己的文件夹中。";
+      : "尚未下载任何内容：Soulcold 一次下载一首歌曲，直到 Soulseek 完成下载到其自己的文件夹中。";
   }
   return null;
 }
@@ -3827,12 +3827,12 @@ document.getElementById('genre-preset-broad')?.addEventListener('click', async (
   if (existing > 0 && !(await askConfirm(`替换你的${existing}规则${existing === 1 ? '' : 's'}？`, "它们被替换为广泛的预设。在你按下“保存”之前，不会保存任何内容。", "替换规则"))) return;
   try {
     const response = await api('/api/admin/genre/presets');
-    if (!response.ok) throw await failure(response, "Octo 无法加载预设。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法加载预设。再试一次。");
     const body = await response.json();
     renderGenreMappings(body.broad);
     note(document.querySelector('#genre-form .genre-preset-actions'), `已加载 ${body.broad.length} 规则。保存即可申请。`, 'info');
   } catch (error) {
-    note(document.querySelector('#genre-form .genre-preset-actions'), failureWords(error, "Octo 无法加载预设。再试一次。"), 'error');
+    note(document.querySelector('#genre-form .genre-preset-actions'), failureWords(error, "Soulcold 无法加载预设。再试一次。"), 'error');
   }
 });
 document.getElementById('genre-add-custom')?.addEventListener('click', () => {
@@ -3887,7 +3887,7 @@ let genreBackfillPoll = null;
 let lastBackfillRun = null;
 let backfillScopeInitialised = false;
 
-const backfillScopeLabels = { OctoDownloads: "已下载 Octo", WholeLibrary: "整个曲库" };
+const backfillScopeLabels = { OctoDownloads: "已下载 Soulcold", WholeLibrary: "整个曲库" };
 
 async function genreBackfillFetch(url, options = {}, retry = true) {
   const response = await api(url, options);
@@ -4036,7 +4036,7 @@ async function startGenreBackfill(dryRun, scopeOverride = null) {
       title: "将流派写入你的整个库？",
       message: `这会重写以下每个音频文件上的标签：
 ${expected}
-，包括从未下载的音乐Octo。准确输入该路径以继续。`,
+，包括从未下载的音乐Soulcold。准确输入该路径以继续。`,
       confirm: "写流派", danger: true,
       input: { label: "音乐文件夹", placeholder: expected, mustEqual: expected },
     });
@@ -4050,7 +4050,7 @@ ${expected}
   });
 
   if (!response.ok) {
-    backfillNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
+    backfillNote(failureWords(await failure(response, "Soulcold 无法启动它。再试一次。"), "Soulcold 无法启动它。再试一次。"), 'error');
     return;
   }
   backfillNote(dryRun ? "预览。什么也没写。" : "应用更改。", 'info');
@@ -4072,7 +4072,7 @@ document.getElementById('genre-backfill-apply')?.addEventListener('click', async
 document.getElementById('genre-backfill-cancel')?.addEventListener('click', async () => {
   const response = await genreBackfillFetch('/api/admin/genre/backfill/cancel', { method: 'POST' });
   if (!response.ok) {
-    backfillNote(failureWords(await failure(response, "Octo无法阻止它。再试一次。"), "Octo无法阻止它。再试一次。"), 'error');
+    backfillNote(failureWords(await failure(response, "Soulcold无法阻止它。再试一次。"), "Soulcold无法阻止它。再试一次。"), 'error');
     return;
   }
   backfillNote("在当前文件之后取消。", 'info');
@@ -4220,7 +4220,7 @@ function renderTrustedProxies() {
   if (problem) {
     problem.hidden = rejected.length === 0;
     problem.textContent = rejected.length
-      ? `Octo 无法读取 ${rejected.map(part => `"${part}"`).join(', ')}，因此它会忽略 ${rejected.length === 1 ? 'it' : 'them'}。写入地址或网络，例如 172.18.0.0/16。`
+      ? `Soulcold 无法读取 ${rejected.map(part => `"${part}"`).join(', ')}，因此它会忽略 ${rejected.length === 1 ? 'it' : 'them'}。写入地址或网络，例如 172.18.0.0/16。`
       : '';
   }
   const fix = document.getElementById('trusted-proxies-fix');
@@ -4352,7 +4352,7 @@ const tidyKindLabels = {
 const TIDY_WORDS = {
   Artists: {
     desc: "新的下载记录在他们的第一位艺人下，每个艺人和嘉宾都有一个拼写，列在他们自己的标签中。这将使你库中已有的音乐保持一致。在你看到预览之前，什么都不会写。",
-    scope: "每个文件都可以以任何一种方式读取，因为大多数库使用的拼写是获胜的方式。仅更改Octo所做的下载，或整个库，包括你自己的片段和购买。",
+    scope: "每个文件都可以以任何一种方式读取，因为大多数库使用的拼写是获胜的方式。仅更改Soulcold所做的下载，或整个库，包括你自己的片段和购买。",
     notice: "<strong>首先备份你的音乐文件夹。</strong>应用会移动整个专辑文件夹，需要 Navidrome 0.55或更高版本才能保留星级、播放记录和播放列表。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。",
     preview: "列出每项更改以及它保留的每个文件夹及其原因。什么也没写。",
     previewMore: "歌曲没有内容的文件夹会在 MusicBrainz 上查找，大约每秒一次，因此大型库可能需要第二次预览才能完成查询。",
@@ -4365,7 +4365,7 @@ const TIDY_WORDS = {
   },
   FileLayout: {
     desc: "新下载遵循文件布局。这会将你库中已有的歌曲移动并重命名，包括家庭成员的文件夹。歌曲 Lidarr 会按照 Lidarr 的命名保留下来。在你看到预览之前，不会移动任何内容。",
-    scope: "仅移动 Octo 所做的下载，或整个库，包括你自己的片段和购买。",
+    scope: "仅移动 Soulcold 所做的下载，或整个库，包括你自己的片段和购买。",
     notice: "<strong>首先备份你的音乐文件夹。</strong>应用重命名文件夹，然后每次移动歌曲一次一个文件夹，每次仅在 Navidrome 未扫描且歌曲与上次扫描时看到的一样，因此每首歌曲都会保留其星级、播放记录和播放列表条目。这需要 Navidrome 0.55 或更高版本。一张专辑只会整体移动，歌词也会随着歌曲一起移动。撤消会将歌曲和文件夹恢复原状。",
     preview: "读取每个文件并列出哪些文件夹和歌曲将移至文件布局中，以及保留哪些文件夹和歌曲以及原因。什么也没写。",
     previewMore: '',
@@ -4665,7 +4665,7 @@ async function postTidy(url, body) {
     body: JSON.stringify(body ?? {}),
   });
   if (!response.ok) {
-    tidyNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
+    tidyNote(failureWords(await failure(response, "Soulcold 无法启动它。再试一次。"), "Soulcold 无法启动它。再试一次。"), 'error');
     return false;
   }
   await loadTidy();
@@ -4678,7 +4678,7 @@ async function confirmTidyPath(run, action) {
     title: `${action} 在你的整个曲库？`,
     message: `${tidyWords(run.task).wholeLibrary}
 ${run.musicPath}
-包括从未下载过的音乐Octo。准确输入该路径以继续。`,
+包括从未下载过的音乐Soulcold。准确输入该路径以继续。`,
     confirm: action, danger: true,
     input: { label: "音乐文件夹", placeholder: run.musicPath, mustEqual: run.musicPath },
   });
@@ -4750,7 +4750,7 @@ document.getElementById('library-tidy-resume')?.addEventListener('click', async 
 document.getElementById('library-tidy-cancel')?.addEventListener('click', async () => {
   const response = await libraryTidyFetch('/api/admin/tidy/cancel', { method: 'POST' });
   if (!response.ok) {
-    tidyNote(failureWords(await failure(response, "Octo无法阻止它。再试一次。"), "Octo无法阻止它。再试一次。"), 'error');
+    tidyNote(failureWords(await failure(response, "Soulcold无法阻止它。再试一次。"), "Soulcold无法阻止它。再试一次。"), 'error');
     return;
   }
   tidyNote("在当前文件之后取消。", 'info');
@@ -4867,7 +4867,7 @@ async function explicitPost(path, body = null) {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : null,
   });
-  if (!response.ok) explicitNote(failureWords(await failure(response, "Octo 无法做到这一点。再试一次。"), "Octo 无法做到这一点。再试一次。"), 'error');
+  if (!response.ok) explicitNote(failureWords(await failure(response, "Soulcold 无法做到这一点。再试一次。"), "Soulcold 无法做到这一点。再试一次。"), 'error');
   return response.ok;
 }
 
@@ -4908,7 +4908,7 @@ document.getElementById('explicit-backfill-apply')?.addEventListener('click', as
     title: `标记 ${run.toWrite.toLocaleString()} 歌曲${run.toWrite === 1 ? '' : 's'} 露骨还是干净？`,
     message: `这会将标记写入以下文件中：
 ${expected}
-包括从未下载的音乐Octo。准确输入该路径以继续。`,
+包括从未下载的音乐Soulcold。准确输入该路径以继续。`,
     confirm: "标记歌曲", danger: true,
     input: { label: "音乐文件夹", placeholder: expected, mustEqual: expected },
   });
@@ -5155,7 +5155,7 @@ async function startCovers(mode, albums = null) {
     body: JSON.stringify({ scope, mode, folderCovers, smallerThan, albums }),
   }, true);
   if (!response.ok) {
-    coverNote(failureWords(await failure(response, "Octo 无法启动它。再试一次。"), "Octo 无法启动它。再试一次。"), 'error');
+    coverNote(failureWords(await failure(response, "Soulcold 无法启动它。再试一次。"), "Soulcold 无法启动它。再试一次。"), 'error');
     return;
   }
   await loadCoverUpgrade();
@@ -5447,12 +5447,12 @@ function showLibraryActionsHistory() {
   return showSessionTable(document.getElementById('library-actions-history'), '/api/admin/library-actions',
     ['Song', 'Action', 'Who', 'Result'], entry => `
             <span class="key">${esc(entry.artist)} - ${esc(entry.title)}</span>
-            <span class="value">${esc(libraryActionName(entry.action))}${entry.dryRun ? " （排练）" : ''}</span>
+            <span class="value">${esc(libraryActionName(entry.action))}${entry.dryRun ? " （试运行）" : ''}</span>
             <span class="value">${esc(libraryActionWho(entry))}</span>
             <span class="value">${esc(entry.state)}${entry.detail ? `: ${esc(entry.detail)}` : ''}${entry.blocksDownloads
               ? ` <button type="button" class="btn btn-ghost btn-sm" data-allow-download="${esc(entry.key)}">允许再次下载</button>`
               : ''}</span>`,
-    () => '', { empty: "还没有采取任何行动。", fallback: "Octo 无法加载历史记录。再试一次。" });
+    () => '', { empty: "还没有采取任何行动。", fallback: "Soulcold 无法加载历史记录。再试一次。" });
 }
 
 // Recent actions shows one list at a time, picked by the Show choice. Once Show has been pressed,
@@ -5490,12 +5490,12 @@ document.getElementById('library-actions-history')?.addEventListener('click', as
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key: button.dataset.allowDownload }),
     });
-    if (!response.ok) throw await failure(response, "Octo 无法允许此下载。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法允许此下载。再试一次。");
     toast("可以再次下载。");
     await showLibraryActionsHistory();
   } catch (error) {
     button.disabled = false;
-    toast(failureWords(error, "Octo 无法允许此下载。再试一次。"), 'err');
+    toast(failureWords(error, "Soulcold 无法允许此下载。再试一次。"), 'err');
   }
 });
 
@@ -5544,7 +5544,7 @@ document.getElementById('notices-refresh')?.addEventListener('click', () =>
       const when = new Date(scan.atUtc).toLocaleString();
       return `上次重复扫描 ${esc(when)}：具有录制 ID 的 ${scan.tracks} 首歌曲，${scan.groups} 组 ${scan.groups === 1 ? '' : 's'}`
         + (scan.complete ? '.' : "但步行并没有结束，所以什么也没有解决。");
-    }, { fallback: "Octo 无法加载问题。再试一次。" }));
+    }, { fallback: "Soulcold 无法加载问题。再试一次。" }));
 
 // A star rating that asked for an action and got none says why, with the setting to change.
 function showIgnoredRatings() {
@@ -5554,7 +5554,7 @@ function showIgnoredRatings() {
 <span class="key">${entry.title ? `${entry.artist ? `${esc(entry.artist)} - ` : ''}${esc(entry.title)}` : esc(entry.songId)}</span>
  <span class="value">${esc(entry.username || 'Unknown')}</span>
 <span class="value">${esc(String(entry.rating))}${entry.rating === 1 ? '' : 's'}${esc(libraryActionName(entry.action))}：${esc(entry.reason)}</span>`,
-    () => '', { empty: "最近的每一个星级评级都被采取了行动，或者没有。", fallback: "Octo 无法加载评级。再试一次。" });
+    () => '', { empty: "最近的每一个星级评级都被采取了行动，或者没有。", fallback: "Soulcold 无法加载评级。再试一次。" });
 }
 
 document.getElementById('duplicates-scan')?.addEventListener('click', async (event) => {
@@ -5562,10 +5562,10 @@ document.getElementById('duplicates-scan')?.addEventListener('click', async (eve
   button.disabled = true;
   try {
     const response = await api('/api/admin/duplicates/scan', { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Octo 无法启动扫描。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法启动扫描。再试一次。");
     noteOrToast(button, "现在扫描。它找到的内容显示在“问题”下、“垃圾箱”和“历史记录”中。");
   } catch (error) {
-    noteOrToast(button, failureWords(error, "Octo 无法启动扫描。再试一次。"), 'error');
+    noteOrToast(button, failureWords(error, "Soulcold 无法启动扫描。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     syncDependents();
@@ -5580,7 +5580,7 @@ async function loadReviewSweep() {
   if (!status) return;
   try {
     const response = await api('/api/admin/review-sweep');
-    if (!response.ok) throw await failure(response, "Octo 无法读取库检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取库检查。再试一次。");
     const s = await response.json();
     const parts = [`${reviewSweepStates[s.state] || s.state}.`];
     if (s.total > 0) parts.push(`检查了 ${s.total} 首歌曲的 ${s.position}（通过 ${s.pass}）。`);
@@ -5603,7 +5603,7 @@ async function loadReviewSweep() {
     toggle.querySelector('span').textContent = s.paused ? '开始' : '暂停';
     holdControl(toggle, s.perHour === 0, "先把歌曲设置在一个小时以上。");
   } catch (error) {
-    status.textContent = failureWords(error, "Octo 无法读取库检查。再试一次。");
+    status.textContent = failureWords(error, "Soulcold 无法读取库检查。再试一次。");
   }
 }
 
@@ -5615,8 +5615,8 @@ function showRecheck(s) {
   if (status && r) {
     const found = `${r.found}询问${r.replaced > 0 ? `, ${r.replaced} 替换` : ''}`;
     status.textContent = r.running
-      ? `重新检查 Octo 的下载：${r.total}、${found} 的 ${r.position}。`
-      : `完成：重新检查 Octo 的 ${r.checked} 在 ${r.threshold}%、${found} 处的下载。`;
+      ? `重新检查 Soulcold 的下载：${r.total}、${found} 的 ${r.position}。`
+      : `完成：重新检查 Soulcold 的 ${r.checked} 在 ${r.threshold}%、${found} 处的下载。`;
   }
   const offer = document.getElementById('recheck-offer');
   if (offer) offer.hidden = !s.thresholdChanged || !!r?.running;
@@ -5628,10 +5628,10 @@ async function reviewSweepPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Octo 无法更改库检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法更改库检查。再试一次。");
     noteOrToast(button, message);
   } catch (error) {
-    noteOrToast(button, failureWords(error, "Octo 无法更改库检查。再试一次。"), 'error');
+    noteOrToast(button, failureWords(error, "Soulcold 无法更改库检查。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadReviewSweep();
@@ -5646,8 +5646,8 @@ document.getElementById('review-sweep-toggle')?.addEventListener('click', (event
 });
 document.querySelectorAll('[data-recheck-octo]').forEach(button => button.addEventListener('click', async (event) => {
   const clicked = event.currentTarget;
-  if (!(await askConfirm("重新检查Octo的下载？", "下载的每首歌曲 Octo 都会再次检查一次，每小时至少 60 首。已在评论中回答的歌曲不会再次被询问。", 'Re-check'))) return;
-  reviewSweepPost(clicked, '/api/admin/review-sweep/recheck-octo', "重新检查 Octo 的下载。");
+  if (!(await askConfirm("重新检查Soulcold的下载？", "下载的每首歌曲 Soulcold 都会再次检查一次，每小时至少 60 首。已在评论中回答的歌曲不会再次被询问。", 'Re-check'))) return;
+  reviewSweepPost(clicked, '/api/admin/review-sweep/recheck-octo', "重新检查 Soulcold 的下载。");
 }));
 document.getElementById('review-sweep-reset')?.addEventListener('click', async (event) => {
   // Taken before the question: once it is awaited the event no longer says which button it was.
@@ -5667,7 +5667,7 @@ async function loadYoutubeCheck() {
   if (!status) return;
   try {
     const response = await api('/api/admin/youtube-check', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, "Octo 无法读取 YouTube 检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取 YouTube 检查。再试一次。");
     const s = await response.json();
     const parts = [];
     if (s.running) {
@@ -5689,7 +5689,7 @@ async function loadYoutubeCheck() {
     pause.dataset.paused = s.paused ? 'true' : 'false';
     pause.querySelector('span').textContent = s.paused ? "继续" : '暂停';
   } catch (error) {
-    status.textContent = failureWords(error, "Octo 无法读取 YouTube 检查。再试一次。");
+    status.textContent = failureWords(error, "Soulcold 无法读取 YouTube 检查。再试一次。");
   }
 }
 
@@ -5697,10 +5697,10 @@ async function youtubeCheckPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Octo 无法更改 YouTube 检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法更改 YouTube 检查。再试一次。");
     noteOrToast(button, message);
   } catch (error) {
-    noteOrToast(button, failureWords(error, "Octo 无法更改 YouTube 检查。再试一次。"), 'error');
+    noteOrToast(button, failureWords(error, "Soulcold 无法更改 YouTube 检查。再试一次。"), 'error');
   } finally {
     button.disabled = false;
     await loadYoutubeCheck();
@@ -5759,12 +5759,12 @@ async function loadTagCheck() {
   if (!status) return;
   try {
     const response = await api('/api/admin/health/tags', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, "Octo 无法读取标签检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取标签检查。再试一次。");
     const body = await response.json();
     status.textContent = tagCheckWords(body.tagCheck, true);
     showTagCheckButtons(body.tagCheck, document.getElementById('tag-check-toggle'));
   } catch (error) {
-    status.textContent = failureWords(error, "Octo 无法读取标签检查。再试一次。");
+    status.textContent = failureWords(error, "Soulcold 无法读取标签检查。再试一次。");
   }
 }
 
@@ -5772,10 +5772,10 @@ async function tagCheckPost(button, path, message) {
   button.disabled = true;
   try {
     const response = await api(path, { method: 'POST' });
-    if (!response.ok) throw await failure(response, "Octo 无法更改标签检查。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法更改标签检查。再试一次。");
     note(button, message);
   } catch (error) {
-    const words = failureWords(error, "Octo 无法更改标签检查。再试一次。");
+    const words = failureWords(error, "Soulcold 无法更改标签检查。再试一次。");
     if (words) note(button, words, 'error');
   } finally {
     button.disabled = false;
@@ -5867,7 +5867,7 @@ function musicGraphNoteText(status) {
   const note = String(status.note || '').trim();
   if (note) return note;
   if (status.mounted) return '';
-  return "如果 Octo 的此副本是在没有音乐目录的情况下构建的，请将 music-graph.pin 中命名的文件下载到你的服务器配置文件夹中一次，然后单击立即更新。";
+  return "如果 Soulcold 的此副本是在没有音乐目录的情况下构建的，请将 music-graph.pin 中命名的文件下载到你的服务器配置文件夹中一次，然后单击立即更新。";
 }
 
 function musicGraphNoteIsWarning(status) {
@@ -6080,7 +6080,7 @@ const sonicReasonZh = {
   "Sounds alike is off on the Radio page.": "电台页面已关闭 Sounds alike。",
   "Sounds alike is off on the Radio page, so only transition profiles are made.": "电台页面已关闭 Sounds alike，因此只生成过渡配置文件。",
   "Sounds alike is off in .env (RADIO_SOUNDS_ALIKE=false), so only transition profiles are made.": "环境变量已关闭 Sounds alike（RADIO_SOUNDS_ALIKE=false），因此只生成过渡配置文件。",
-  "octo-sonic cannot see the music folder. Check that it mounts the same folder as Octo (DOWNLOAD_PATH) and can read it (SONIC_USER).": "octo-sonic 无法看到音乐文件夹。请检查它是否挂载了与 Octo 相同的文件夹（DOWNLOAD_PATH），并且拥有读取权限（SONIC_USER）。",
+  "octo-sonic cannot see the music folder. Check that it mounts the same folder as Octo (DOWNLOAD_PATH) and can read it (SONIC_USER).": "octo-sonic 无法看到音乐文件夹。请检查它是否挂载了与 Soulcold 相同的文件夹（DOWNLOAD_PATH），并且拥有读取权限（SONIC_USER）。",
   "Every song has been analyzed. New or changed ones are looked for later.": "所有歌曲都已分析；之后会检查新增或有改动的歌曲。",
   "Every song has its transition profile. New or changed ones are looked for later.": "所有歌曲都已有过渡配置文件；之后会检查新增或有改动的歌曲。",
   "New or changed songs are read first.": "新增或有改动的歌曲会优先读取。",
@@ -6096,7 +6096,7 @@ function sonicStatusText(s) {
   const updating = s.updatingProfiles;
   if (updating) parts.push(`正在更新歌曲配置文件：${updating.done} / ${updating.total}。`);
   if (s.failed > 0) parts.push(`${s.failed} 首无法读取。`);
-  if (s.skipped > 0) parts.push(`${s.skipped} 首已跳过：Octo 找不到文件，或歌曲没有时长，或超过 45 分钟。`);
+  if (s.skipped > 0) parts.push(`${s.skipped} 首已跳过：Soulcold 找不到文件，或歌曲没有时长，或超过 45 分钟。`);
   if (s.reason) parts.push(sonicReasonZh[s.reason] || s.reason);
   return parts.join(' ');
 }
@@ -6139,7 +6139,7 @@ document.getElementById('sonic-toggle')?.addEventListener('click', (event) => {
 document.getElementById('sonic-reset')?.addEventListener('click', async (event) => {
   // Taken before the question: once it is awaited the event no longer says which button it was.
   const button = event.currentTarget;
-  if (!(await askConfirm("再次分析每首歌？", "Octo 忘记了每首歌听起来是什么样的，然后一次一首地重新读一遍。", "重新开始"))) return;
+  if (!(await askConfirm("再次分析每首歌？", "Soulcold 忘记了每首歌听起来是什么样的，然后一次一首地重新读一遍。", "重新开始"))) return;
   sonicPost(button, '/api/admin/sonic/reset', "重新开始。");
 });
 
@@ -6473,7 +6473,7 @@ function mornyeCard(status, now = new Date()) {
   const webUrl = status.webUrl || null;
   if (!status.reachable) {
     add('fail', status.problem || "Mornye没有在其地址上回复。测试下面的连接。");
-    return { tone: 'bad', title: "Octo 无法到达 Mornye。", lines, canPass: false, webUrl };
+    return { tone: 'bad', title: "Soulcold 无法到达 Mornye。", lines, canPass: false, webUrl };
   }
   const name = [status.name || 'Mornye', status.version].filter(Boolean).join(' ');
   add('warn', status.problem);
@@ -6502,9 +6502,9 @@ function mornyeCard(status, now = new Date()) {
   if (status.reportsCheck === false) add('info', "此 Mornye 不报告其检查");
 
   const checkSongs = Number(status.checkSongs) || 0;
-  if (status.helper === 'no token') add('info', "为 Mornye (SPOTIFLAC_WEB_TOKEN) 设置网络令牌以通过 Octo 的检查");
-  if (status.helper === 'refused') add('info', "Octo 在 Mornye 旁边的助手拒绝了网络令牌。 Octo 和 Mornye 必须共享 SPOTIFLAC_WEB_TOKEN");
-  if (paused.length && status.helper === 'absent') add('info', "从这里通过检查需要Octo的compose文件中的spotiflac服务");
+  if (status.helper === 'no token') add('info', "为 Mornye (SPOTIFLAC_WEB_TOKEN) 设置网络令牌以通过 Soulcold 的检查");
+  if (status.helper === 'refused') add('info', "Soulcold 在 Mornye 旁边的助手拒绝了网络令牌。 Soulcold 和 Mornye 必须共享 SPOTIFLAC_WEB_TOKEN");
+  if (paused.length && status.helper === 'absent') add('info', "从这里通过检查需要Soulcold的compose文件中的spotiflac服务");
   if (paused.length && status.helper === 'ok' && checkSongs === 0) {
     add('info', "自从检查暂停以来，没有歌曲询问过 Mornye。一旦获得，你可以在此处通过检查");
   }
@@ -6557,13 +6557,13 @@ function passView(assist, now = new Date()) {
   const another = Number(assist?.checkSongs) > 0;
   const views = {
     opening: { text: "正在打开 Mornye 的验证...", busy: true, polls: true },
-    live: { text: "Mornye 的验证，实时。单击或点击这里的方框；Octo 只会传递你自己的指针。", live: true, polls: true },
+    live: { text: "Mornye 的验证，实时。单击或点击这里的方框；Soulcold 只会传递你自己的指针。", live: true, polls: true },
     passed: { text: "通过了。歌曲从现在开始再问Mornye；那些在暂停期间无法获得的东西需要再次获得喜欢。", tone: 'ok' },
     closed: { text: "检查在通过之前就关闭了。", tone: 'warn', retry: "再试一次" },
     'no-check': another
       ? { text: "那首歌没有达到Mornye的检查。", tone: 'warn', retry: "尝试另一首歌" }
       : { text: "那首歌没有达到Mornye的检查。没有其他歌曲等待尝试。", tone: 'warn' },
-    unavailable: { text: assist?.why || "Octo 现在无法打开 Mornye 的验证。", tone: 'warn' },
+    unavailable: { text: assist?.why || "Soulcold 现在无法打开 Mornye 的验证。", tone: 'warn' },
   };
   const view = views[state] || { text: assist?.why || "Mornye 的验证未打开。", tone: 'warn', retry: "再试一次" };
   return { state, tone: 'info', busy: false, live: false, polls: false, retry: null, ...view, notes: waits };
@@ -6713,9 +6713,9 @@ function syncMornyeNotifyRow() {
   applyMornyeNotifyRow(document.getElementById('f-notify-mornye-check')?.closest('.set-row'), currentSettings);
 }
 
-const MORNYE_STATE_FAILED = "Octo 无法读取 Mornye 的状态。稍后再试一次。";
-const MORNYE_BROWSER_OPEN_FAILED = "Octo 无法打开 Mornye 的浏览器。稍后再试一次。";
-const MORNYE_PASS_FAILED = "Octo 无法将其传递到 Mornye 的浏览器。";
+const MORNYE_STATE_FAILED = "Soulcold 无法读取 Mornye 的状态。稍后再试一次。";
+const MORNYE_BROWSER_OPEN_FAILED = "Soulcold 无法打开 Mornye 的浏览器。稍后再试一次。";
+const MORNYE_PASS_FAILED = "Soulcold 无法将其传递到 Mornye 的浏览器。";
 
 // The "What you bring" list stays open while Mornye has not answered, is off or is in trouble,
 // and folds away once Mornye works.
@@ -6753,7 +6753,7 @@ function loadMornyeNow() {
       const body = await r.json().catch(() => ({}));
       drawMornyeNow(mornyeCard(body));
     } catch (error) {
-      drawMornyeNow({ tone: 'bad', title: "Octo 无法读取 Mornye 的状态。", lines: [{ state: 'fail', text: mornyeSentence(failureWords(error, MORNYE_STATE_FAILED)) }], canPass: false, webUrl: null });
+      drawMornyeNow({ tone: 'bad', title: "Soulcold 无法读取 Mornye 的状态。", lines: [{ state: 'fail', text: mornyeSentence(failureWords(error, MORNYE_STATE_FAILED)) }], canPass: false, webUrl: null });
     } finally {
       refresh?.classList.remove('busy');
       mornyeNowLoad = null;
@@ -7148,7 +7148,7 @@ function syncLidarrKeeps(connected) {
   holdControl(
     document.getElementById('f-lidarr-completion'),
     keeps,
-    "Octo 告诉你一张喜欢的专辑何时到来。",
+    "Soulcold 告诉你一张喜欢的专辑何时到来。",
   );
   const rootEl = document.getElementById('f-lidarr-root');
   const qualityEl = document.getElementById('f-lidarr-quality');
@@ -7360,7 +7360,7 @@ async function loadRawConfig(force = false) {
   if (rawDirty && !force) return false;
   try {
     const response = await api('/api/admin/settings-file', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, "Octo 无法读取 settings.json。尝试从磁盘重新加载。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取 settings.json。尝试从磁盘重新加载。");
     const answer = await response.json();
     // Typing that started while the file was being read wins over the file.
     if (rawDirty && !force) return false;
@@ -7371,7 +7371,7 @@ async function loadRawConfig(force = false) {
     setRawDirty(false);
     return true;
   } catch (error) {
-    showRawError(failureWords(error, "Octo 无法读取 settings.json。尝试从磁盘重新加载。"));
+    showRawError(failureWords(error, "Soulcold 无法读取 settings.json。尝试从磁盘重新加载。"));
     return false;
   }
 }
@@ -7392,7 +7392,7 @@ function rawUnsavedPages() {
 function rawSaveWords(pages) {
   const named = pages.length > 1 ? `${pages.slice(0, -1).join(', ')} 和 ${pages[pages.length - 1]}` : pages[0];
   const lost = named ? ` ${named} 上未保存的更改将会丢失，因为每张卡都会重新加载。` : '';
-  return `Octo 准确保存此文本并应用它。此文件中的值优于你环境中的相同值。${lost}`;
+  return `Soulcold 准确保存此文本并应用它。此文件中的值优于你环境中的相同值。${lost}`;
 }
 
 // Sends `text` with If-Match `match`, or with none when the file was never read, which the server
@@ -7418,11 +7418,11 @@ async function saveRawFile(text, match) {
     if (response.status === 400 || response.status === 428) {
       const answer = await response.json().catch(() => null);
       if (rawSavedStatus) rawSavedStatus.textContent = '';
-      showRawError(serverWords(answer, response.status === 428 ? "重新加载此页面，然后再次保存。" : "Octo 无法保存此文本。检查并重试。"));
+      showRawError(serverWords(answer, response.status === 428 ? "重新加载此页面，然后再次保存。" : "Soulcold 无法保存此文本。检查并重试。"));
       if (Number.isInteger(answer?.line) && Number.isInteger(answer?.column)) rawCaretTo(answer.line, answer.column);
       return false;
     }
-    if (!response.ok) throw await failure(response, "Octo 无法保存 settings.json。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法保存 settings.json。再试一次。");
     const answer = await response.json();
     rawVersion = answer.version ?? rawVersion;
     showRawError('');
@@ -7437,7 +7437,7 @@ async function saveRawFile(text, match) {
     return true;
   } catch (error) {
     if (rawSavedStatus) rawSavedStatus.textContent = '';
-    showRawError(failureWords(error, "Octo 无法保存 settings.json。再试一次。"));
+    showRawError(failureWords(error, "Soulcold 无法保存 settings.json。再试一次。"));
     return false;
   } finally {
     submit.disabled = false;
@@ -7596,14 +7596,14 @@ async function loadConfigSources() {
   let answer;
   try {
     const response = await api('/api/admin/config-sources', { cache: 'no-store' });
-    if (!response.ok) throw await failure(response, "Octo 无法读取正在使用的值。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取正在使用的值。再试一次。");
     answer = await response.json();
   } catch (error) {
     if (read !== configReads) return;
     configAnswer = null;
     clearConfigRows();
     drawConfigNotices();
-    const words = failureWords(error, "Octo 无法读取正在使用的值。再试一次。");
+    const words = failureWords(error, "Soulcold 无法读取正在使用的值。再试一次。");
     if (words) addConfigState(stateBlock('error', words));
     return;
   }
@@ -7638,7 +7638,7 @@ async function unpinConfig() {
       noteOrToast(button, serverWords(refused, "同时settings.json发生了变化。该列表现已更新；按 让 .env 再次决定。"), 'error');
       return;
     }
-    if (!response.ok) throw await failure(response, "Octo 无法更改 settings.json。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法更改 settings.json。再试一次。");
     const done = await response.json();
     const kept = (done.kept ?? []).map(entry => `${entry.key}: ${entry.why}`);
     await loadConfigSources();
@@ -7649,7 +7649,7 @@ async function unpinConfig() {
     if (typeof refreshLibraryStatus === 'function') refreshLibraryStatus();
     noteOrToast(button, kept.length ? kept.join(' ') : "从 settings.json 中删除。你的环境现在就决定了这些。", kept.length ? 'info' : 'ok');
   } catch (error) {
-    const words = failureWords(error, "Octo 无法更改 settings.json。再试一次。");
+    const words = failureWords(error, "Soulcold 无法更改 settings.json。再试一次。");
     if (words) noteOrToast(button, words, 'error');
   } finally {
     syncUnpinHold();
@@ -7691,7 +7691,7 @@ function restartSignInNote() {
   if (!signedInWithCode) return '';
   return currentSettings?.Subsonic?.Url?.trim()
     ? "\n\n重新启动后，你将使用你的 Navidrome 管理员账户再次登录。"
-    : "\n\n重新启动后，你将使用新的恢复代码再次登录。 Octo 启动时将其打印在日志中。";
+    : "\n\n重新启动后，你将使用新的恢复代码再次登录。 Soulcold 启动时将其打印在日志中。";
 }
 
 document.getElementById('restart-btn').addEventListener('click', async () => {
@@ -7701,7 +7701,7 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
 
 你在${unsavedCards}卡${unsavedCards === 1 ? '' : 's'}上有未保存的更改；重新启动会丢弃它们。`
     : '';
-  if (!(await askConfirm("重新启动Octo？", `正在传输的请求将被丢弃，Octo 将在 5 到 10 秒内返回。${restartSignInNote()}${unsavedNote}`, '重启', true))) return;
+  if (!(await askConfirm("重新启动Soulcold？", `正在传输的请求将被丢弃，Soulcold 将在 5 到 10 秒内返回。${restartSignInNote()}${unsavedNote}`, '重启', true))) return;
   if (restartSwitchesToOcto() && ensureLibScan()) {
     ensureLibScan().beginSwitch({ fromMigration: false });
     return;
@@ -7724,7 +7724,7 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
       const r = await api('/api/admin/status', { cache: 'no-store' });
       const waitedForExit = Date.now() - startedWaiting > 15_000;
       if (r.ok && (sawItGo || waitedForExit)) {
-        toast("Octo 已恢复在线。", 'ok');
+        toast("Soulcold 已恢复在线。", 'ok');
         btn.disabled = false;
         if (label) label.textContent = '重启';
         await loadSettings();
@@ -7737,7 +7737,7 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
       if (!r.ok) sawItGo = true;
     } catch { sawItGo = true; }
   }
-  toast("Octo 一分钟后还没有回来。它在服务器上的日志说明了原因。", 'error');
+  toast("Soulcold 一分钟后还没有回来。它在服务器上的日志说明了原因。", 'error');
   btn.disabled = false;
   if (label) label.textContent = '重启';
 });
@@ -7853,7 +7853,7 @@ async function loadRadioStatus() {
     select.disabled = users.length === 0;
     const listenerSummary = document.getElementById('radio-listener-summary');
     if (listenerSummary) listenerSummary.textContent = users.length === 0
-      ? "一旦有人通过 Octo 播放音乐就会出现。"
+      ? "一旦有人通过 Soulcold 播放音乐就会出现。"
       : users.length === 1
         ? `电台从${users[0].username}的播放中学习。`
         : "选择要查看的电台。";
@@ -7868,7 +7868,7 @@ async function loadRadioStatus() {
     const refreshWords = refreshError ? peopleText(refreshError) : false;
     const refreshFailed = !refreshError ? ''
       : refreshWords ? `上次刷新失败：${refreshWords}`
-      : "上次刷新失败。 Octo 自行再次尝试。";
+      : "上次刷新失败。 Soulcold 自行再次尝试。";
     const stateMessage = !data.enabled ? "电台已关闭。电台及其历史记录均被保留。"
       : lastFmKeyState === 'refused' ? "Last.fm 拒绝了保存的密钥，因此电台会使用其他来源。"
       : !learning ? "等待第一首歌播放到结束。"
@@ -7877,15 +7877,15 @@ async function loadRadioStatus() {
       : refreshFailed || `${learning.plays}歌曲播放至最后。`;
     // A no-break space keeps the number and its unit on one line.
     const carriedLine = carried
-      ? `<p class="radio-carried-note">${escapeHtml(`${carried}。 Octo 每 ${learning.carriedRetryMinutes} 分钟重试一次。`)}</p>`
+      ? `<p class="radio-carried-note">${escapeHtml(`${carried}。 Soulcold 每 ${learning.carriedRetryMinutes} 分钟重试一次。`)}</p>`
       : '';
     output.innerHTML = `<p class="radio-state-copy">${escapeHtml(stateMessage)}</p>` + carriedLine + ((data.stations || []).length
       ? `<div class="radio-station-grid">${data.stations.map(station => `<article class="radio-station-item"><div><strong>${escapeHtml(station.name)}</strong><span>${escapeHtml(station.kind)}·${station.trackCount}歌曲</span></div><p>${(station.preview || []).map(track => `${escapeHtml(track.title)} by ${escapeHtml(track.artist)}`).join(' · ') || "还没有可以显示的歌曲。"}</p></article>`).join('')}</div>`
-      : "<div class=\"radio-empty\">尚无电台。它们在 Octo 学习演奏的内容时出现。</div>");
+      : "<div class=\"radio-empty\">尚无电台。它们在 Soulcold 学习演奏的内容时出现。</div>");
   } catch (error) { output.textContent = failureWords(error, RADIO_READ_WORDS); }
 }
 
-const RADIO_READ_WORDS = "Octo 无法读取电台。稍后再试一次。";
+const RADIO_READ_WORDS = "Soulcold 无法读取电台。稍后再试一次。";
 const RADIO_FORGET_WORDS = "无法忘记它。稍后再试一次。";
 
 // Whether the saved Last.fm key works, as the radio answer says it: 'ok', 'missing' (no key),
@@ -8066,12 +8066,12 @@ async function loadLastFmScrobbling() {
     state.className = `lfm-scrobble-state notice ${ready ? '' : 'notice-warn'}`;
     state.textContent = !d.available ? "Last.fm 记录功能在此版本中不可用。"
       : !d.hasApiKey ? "保存上面的 Last.fm API 密钥和共享密钥后才能连接听众。"
-      : !d.hasApiSecret ? "保存上面的共享密钥以连接听众。Last.fm 需要它来接收来自 Octo 的播放记录。"
+      : !d.hasApiSecret ? "保存上面的共享密钥以连接听众。Last.fm 需要它来接收来自 Soulcold 的播放记录。"
       : "记录播放已关闭。已连接的听众仍保持连接。";
     const users = d.users || [];
     lfmLastUsers = users;
     list.innerHTML = users.length ? users.map(u => lfmRow(u, ready)).join('')
-      : "<div class=\"radio-empty\">听众一旦使用了Octo就会出现在这里。你还可以通过下面的名称连接之一。</div>";
+      : "<div class=\"radio-empty\">听众一旦使用了Soulcold就会出现在这里。你还可以通过下面的名称连接之一。</div>";
     const add = document.getElementById('lfm-scrobble-add');
     if (add) add.disabled = !ready;
     // Keep waiting on every Connect the server still holds, and stop for the rest.
@@ -8158,7 +8158,7 @@ async function lastFmScrobbleAction(action, user, button) {
     return;
   }
   if (action === 'disconnect'
-      && !(await askConfirm(`停止为“${user}”记录 Octo 播放之外的播放吗？`, "他们的 Last.fm 历史不受影响。", "停止记录", true))) return;
+      && !(await askConfirm(`停止为“${user}”记录 Soulcold 播放之外的播放吗？`, "他们的 Last.fm 历史不受影响。", "停止记录", true))) return;
   // The tab has to open inside the click or the browser blocks it; Last.fm's page goes into it
   // once Octo has the link.
   let tab = null;
@@ -8578,7 +8578,7 @@ async function refreshLibraryStatus() {
       markCleanIfWasClean(pick.closest('form'), () => {
         pick.innerHTML = [`<option value="">第一个曲库Navidrome报告</option>`]
           .concat(libs.map(l => {
-            const label = `${l.name || l.folder}${l.visible ? '' : " （Octo不可见）"}`;
+            const label = `${l.name || l.folder}${l.visible ? '' : " （Soulcold不可见）"}`;
             return `<option value="${esc(l.folder)}">${esc(label)}</option>`;
           })).join('');
         pick.value = s.pinnedLibraryPath || '';
@@ -8605,29 +8605,29 @@ function libraryStatusLines(status) {
   if (status.serverMode === 'octo') {
     const folder = `<code>${esc(status.effectiveDownloadPath || '(unset)')}</code>`;
     if (!status.visibleToOcto) {
-      return line('bad', `Octo 找不到你的音乐文件夹，${folder}。`,
-        `<div class="set-info-more">在 Docker 中，在此路径上为 Octo 的容器提供一个文件夹。或者选择下面的另一个。</div>`);
+      return line('bad', `Soulcold 找不到你的音乐文件夹，${folder}。`,
+        `<div class="set-info-more">在 Docker 中，在此路径上为 Soulcold 的容器提供一个文件夹。或者选择下面的另一个。</div>`);
     }
-    return line('ok', `Octo 播放 ${folder} 中的音乐。`)
+    return line('ok', `Soulcold 播放 ${folder} 中的音乐。`)
       + (status.writable
         ? line('ok', "新歌曲也保存在那里。")
-        : line('bad', `Octo 无法写入 ${folder}，因此无法保存新歌曲。`));
+        : line('bad', `Soulcold 无法写入 ${folder}，因此无法保存新歌曲。`));
   }
   const navidromeFolder = `<code>${esc(status.navidromeReports || '')}</code>`;
   if (status.navidromeReports && status.visibleToOcto) {
-    lines.push(line('ok', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Octo可以看到。`));
+    lines.push(line('ok', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Soulcold可以看到。`));
   } else if (status.navidromeReports) {
-    lines.push(line('bad', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Octo看不到。`,
-      `<div class="set-info-more" id="library-unseen-more">在 Docker 中，为 Octo 的容器提供相同路径下的相同文件夹。或者选择我在下面选择的文件夹。</div>`));
+    lines.push(line('bad', `Navidrome 将你的音乐保存在 ${navidromeFolder} 中。 Soulcold看不到。`,
+      `<div class="set-info-more" id="library-unseen-more">在 Docker 中，为 Soulcold 的容器提供相同路径下的相同文件夹。或者选择我在下面选择的文件夹。</div>`));
   } else if (status.autoDetect) {
     lines.push(line('pending', "等待Navidrome说出它的音乐在哪里。"));
   }
   const saving = `<code>${esc(status.effectiveDownloadPath || '(unset)')}</code>`;
   lines.push(status.writable
     ? line('ok', `新歌曲将保存到 ${saving}。`)
-    : line('bad', `Octo 无法写入 ${saving}。`));
+    : line('bad', `Soulcold 无法写入 ${saving}。`));
   if (!status.rescanAuthenticated) {
-    lines.push(line('warn', "在 Octo 拥有管理员账户之前，Navidrome 可能不会注意到新歌曲。 <button type=\"button\" class=\"link-button\" data-open-tab=\"subsonic/navidrome-admin\">在音乐服务器上添加一个</button>"));
+    lines.push(line('warn', "在 Soulcold 拥有管理员账户之前，Navidrome 可能不会注意到新歌曲。 <button type=\"button\" class=\"link-button\" data-open-tab=\"subsonic/navidrome-admin\">在音乐服务器上添加一个</button>"));
   }
   return lines.join('');
 }
@@ -9038,10 +9038,10 @@ function renderBrowse(data, result, input) {
     ? ` <span class="detect-tag">${data.audioFiles.toLocaleString()} 音频 ${data.audioFiles === 1 ? 'file' : 'files'} 这里</span>`
     : (data.path && !data.entries?.length ? " <span class=\"detect-tag\">空</span>" : '');
   const here = data.path
-    ? `<code>${esc(data.path)}</code>${tracks}${data.writable ? '' : "<strong>(Octo这里不能写)</strong>"}`
+    ? `<code>${esc(data.path)}</code>${tracks}${data.writable ? '' : "<strong>(Soulcold这里不能写)</strong>"}`
     : 'Drives';
   const note = data.containerised
-    ? "<div class=\"detect-tag\">Octo 在容器中运行，因此这是它可以看到的内容。主机自己的驱动器仅在安装后才会显示。</div>"
+    ? "<div class=\"detect-tag\">Soulcold 在容器中运行，因此这是它可以看到的内容。主机自己的驱动器仅在安装后才会显示。</div>"
     : '';
   const useBtn = data.path && data.exists
     ? `<button type="button" class="btn" id="browse-use" data-path="${esc(data.path)}">使用此文件夹</button>`
@@ -9055,7 +9055,7 @@ function renderBrowse(data, result, input) {
   document.getElementById('browse-use')?.addEventListener('click', () => {
     input.value = data.path;
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    result.innerHTML = `设置为 <code>${esc(data.path)}</code>。保存，然后重新启动Octo即可应用。`;
+    result.innerHTML = `设置为 <code>${esc(data.path)}</code>。保存，然后重新启动Soulcold即可应用。`;
   });
 }
 
@@ -9089,7 +9089,7 @@ document.getElementById('btn-browse-path')?.addEventListener('click', () => {
 // ── Music server
 const NAVIDROME_TEST_FAILED = "无法测试连接。稍后再试一次。";
 const DETECT_FAILED = "无法寻找服务器。请输入 Navidrome 的地址。";
-const DETECT_NONE = "未找到服务器。 Docker 中的 Octo 经常看不到你的网络。如果 Navidrome 在 Octo 的 docker-compose 中运行，则输入 http://navidrome:4533. 否则输入其网络地址，例如 http://192.168.1.10:4533.";
+const DETECT_NONE = "未找到服务器。 Docker 中的 Soulcold 经常看不到你的网络。如果 Navidrome 在 Soulcold 的 docker-compose 中运行，则输入 http://navidrome:4533. 否则输入其网络地址，例如 http://192.168.1.10:4533.";
 const DEFAULT_TRUSTED_PROXIES = ['127.0.0.0/8', '::1/128'];
 
 // The last answer of /api/admin/library-status, kept for the line under the admin account.
@@ -9108,13 +9108,13 @@ function renderNavidromeAdminLine() {
     words = "该地址的服务器没有说它是Navidrome。音乐仍然可以播放，但其账户都无法打开此仪表板，只能打开恢复代码。";
   } else if (libraryFacts.rescanAuthenticated && user) {
     state = 'ok';
-    words = `Octo 具有 ${user} 的管理员访问权限。`;
+    words = `Soulcold 具有 ${user} 的管理员访问权限。`;
   } else if (libraryFacts.rescanAuthenticated) {
     state = 'warn';
-    words = "Octo 现在通过你的登录获得管理员访问权限。在此处保存账户，以便在重新启动后保留该账户。";
+    words = "Soulcold 现在通过你的登录获得管理员访问权限。在此处保存账户，以便在重新启动后保留该账户。";
   } else {
     state = 'bad';
-    words = "Octo 尚无管理员权限，因此 Navidrome 可能不会注意到新歌曲。";
+    words = "Soulcold 尚无管理员权限，因此 Navidrome 可能不会注意到新歌曲。";
   }
   line.querySelector('.status-dot').className = `status-dot ${state}`;
   line.querySelector('.dot-line-body').textContent = words;
@@ -9398,7 +9398,7 @@ async function loadFetched({ withAcquisitions = true } = {}) {
     if (items.length) {
       list.innerHTML = items.map(fetchedRow).join('');
     } else if (q) {
-      list.innerHTML = stateBlock('empty', "没有获取匹配的歌曲。仅列出下载的歌曲Octo，并且仅保留最新的 500 首。");
+      list.innerHTML = stateBlock('empty', "没有获取匹配的歌曲。仅列出下载的歌曲Soulcold，并且仅保留最新的 500 首。");
     } else {
       list.dataset.empty = 'true';
       list.innerHTML = fetchedEmptyBlock();
@@ -9424,7 +9424,7 @@ function fetchedEmptyBlock() {
   const setup = missing > 0
     ? " 设置尚未完成。 <button type=\"button\" class=\"link-button\" data-open-tab=\"status\">查看状态</button>"
     : '';
-  const words = "还没有获取到任何歌曲。在音乐应用中给 Octo 为你找到的一首歌点喜欢，等它进入你的曲库后，就会显示在这里。";
+  const words = "还没有获取到任何歌曲。在音乐应用中给 Soulcold 为你找到的一首歌点喜欢，等它进入你的曲库后，就会显示在这里。";
   return `<div class="state state-empty">${icon('i-circle-dashed')}<span>${escapeHtml(words)}${setup}</span></div>`;
 }
 
@@ -9594,7 +9594,7 @@ function ensureKeepDaysChoice(days) {
 // card (so it is not left showing off, and is marked changed only for the person's other edit),
 // and reads the page again. Answers true, or the words to show when it did not work.
 async function turnOnListeningRecording() {
-  const words = "无法开启录音。使用下面的录音监听开关。";
+  const words = "无法开启收听记录。请使用下方的“记录收听”开关。";
   try {
     const r = await api('/api/admin/settings', {
       method: 'POST',
@@ -9681,7 +9681,7 @@ function renderTagReport(report) {
   const chosen = report.releaseTitle
     ? `<strong>${escapeHtml(report.releaseTitle)}</strong>${report.releaseDate ? ' (' + escapeHtml(report.releaseDate) + ')' : ''} 来自 ${escapeHtml(report.source || '?')}`
     : "没有选择发布；标签像以前一样来自目录和文件。";
-  const rehearsed = report.rehearsed ? "<span class=\"dl-badge warn\">排练</span>" : '';
+  const rehearsed = report.rehearsed ? "<span class=\"dl-badge warn\">试运行</span>" : '';
 
   const candidates = (report.candidates || []).map(c => `<div class="config-row tag-candidate">
 <div><span class="key">${escapeHtml(c.source)}</span> ${escapeHtml(c.title)}<div class="tag-sub">${escapeHtml(c.album || '')}${c.type ? ' · ' + escapeHtml(c.type) : ''}${c.date ? ' · ' + escapeHtml(c.date) : ''}</div></div>
@@ -9760,7 +9760,7 @@ async function parityFetch(path, options = {}, holder = null, { ask = true } = {
   return response;
 }
 const parityJson = body => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-const PARITY_FALLBACK = "Octo 无法做到这一点。稍后再试一次。";
+const PARITY_FALLBACK = "Soulcold 无法做到这一点。稍后再试一次。";
 async function parityError(response, fallback = PARITY_FALLBACK) {
   return failureWords(await failure(response, fallback), fallback);
 }
@@ -9799,7 +9799,7 @@ function dlogCopy(c) {
     c.peer ? `来自 ${c.peer}` : '', typeof c.queueLength === 'number' && c.queueLength > 0 ? `${c.queueLength} 在他们的队列中` : '',
     c.freeSlot === true ? "空闲槽位" : ''].filter(Boolean);
   const verdict = typeof c.rank === 'number'
-    ? `<span class="dl-badge good">${c.rank === 1 ? "Octo的首选" : `选择${c.rank}`}</span>`
+    ? `<span class="dl-badge good">${c.rank === 1 ? "Soulcold的首选" : `选择${c.rank}`}</span>`
     : '';
   return `<div class="dlog-copy">
 <div class="dlog-copy-head">${verdict}<span class="dlog-copy-facts">${escapeHtml(facts.join(' · '))}</span></div>
@@ -9832,7 +9832,7 @@ function renderDlog(events) {
   }).join('')}</ol>`;
 }
 
-const DLOG_NONE = "Octo 没有保留此下载的日志。它会保存从此版本开始的每个下载日志，空间用满后就让最旧的日志消失。";
+const DLOG_NONE = "Soulcold 没有保留此下载的日志。它会保存从此版本开始的每个下载日志，空间用满后就让最旧的日志消失。";
 
 // What a log answer draws, cached so a list that redraws every few seconds keeps it in place.
 function dlogBody(entry) {
@@ -10008,7 +10008,7 @@ function acqRemoveWords(a, label) {
       ? `${acqName(row)}等待的${held}歌曲被删除； ${stay}`
       : `等待的${acqName(row)}歌曲被删除； ${stay}`;
   }
-  return `Octo 停止获取 ${acqFor(label)} 的 ${acqName(row)}。`;
+  return `Soulcold 停止获取 ${acqFor(label)} 的 ${acqName(row)}。`;
 }
 
 function acqMenuMarkup(key, kind, label) {
@@ -10121,7 +10121,7 @@ async function acqMenuAct(button) {
   } catch (error) {
     // The menu still lists the person, so the refusal says whom nothing is left for.
     const said = failureWords(error, "不能那样做。稍后再试一次。");
-    acqMenu.error.set(id, said === menu.none ? `对于 ${acqFor(label)}，Octo 已没有剩余 ${kind}。` : said);
+    acqMenu.error.set(id, said === menu.none ? `对于 ${acqFor(label)}，Soulcold 已没有剩余 ${kind}。` : said);
   } finally {
     acqMenu.busy.delete(id);
   }
@@ -10150,7 +10150,7 @@ function acqCancelWords(row) {
       : r.removable
         ? "对于所有提出问题的人"
         : '';
-  const lead = `Octo 停止下载 ${name}${scope} 并将其从“正在进行”中删除。`;
+  const lead = `Soulcold 停止下载 ${name}${scope} 并将其从“正在进行”中删除。`;
   if (r.keepAnyway || held > 0) {
     return `${lead} 任何尚未保留的等待副本都将被删除；库中已有的歌曲将保留。`;
   }
@@ -10419,14 +10419,14 @@ function findFollow(token) {
     if (token !== finder.token) return;
     try {
       const response = await parityFetch(`/api/admin/find/${encodeURIComponent(finder.look.id)}`);
-      if (!response.ok) throw await failure(response, "Octo 丢失了此搜索。再搜索一下。");
+      if (!response.ok) throw await failure(response, "Soulcold 丢失了此搜索。再搜索一下。");
       const body = await response.json();
       if (token !== finder.token) return;
       finder.look = body;
       renderFindLook();
     } catch (error) {
       if (token !== finder.token) return;
-      finder.look = { ...finder.look, state: 'failed', error: failureWords(error, "Octo 丢失了此搜索。再搜索一下。") };
+      finder.look = { ...finder.look, state: 'failed', error: failureWords(error, "Soulcold 丢失了此搜索。再搜索一下。") };
       renderFindLook();
       return;
     }
@@ -10464,7 +10464,7 @@ function findCopyRow(c, song, cover, searching) {
   const title = c.title || parityFileName(c.file) || song.title;
   const ranked = typeof c.rank === 'number';
   const why = ranked
-    ? `<div class="find-why good">${escapeHtml(c.rank === 1 ? "Octo的首选" : `Octo的选择${c.rank}`)}${c.note ? ` <span class="find-why-more">${escapeHtml(c.note)}</span>` : ''}</div>`
+    ? `<div class="find-why good">${escapeHtml(c.rank === 1 ? "Soulcold的首选" : `Soulcold的选择${c.rank}`)}${c.note ? ` <span class="find-why-more">${escapeHtml(c.note)}</span>` : ''}</div>`
     : c.note ? `<div class="find-why">${escapeHtml(c.note)}</div>` : '';
   const format = (c.format || '').replace(/^\./, '').toUpperCase() || '?';
   return `<div class="dl-item find-copy${ranked && c.rank === 1 ? ' best' : ''}">
@@ -10605,7 +10605,7 @@ findEl('find-look')?.addEventListener('click', async event => {
       const what = [copy?.quality || (copy?.format || '').toUpperCase(), copy?.peer ? `来自 ${copy.peer}` : copy?.source].filter(Boolean).join(' ');
       const yours = song.quality || (song.format || '').toUpperCase() || "你的副本";
       if (!(await askConfirm(`替换你的 ${song.title} 副本？`,
-        `Octo 获取 ${what || "这个副本"} 并在通过每项检查后将其替换为 ${yours}。在此之前，你的副本将在垃圾箱中等待。`,
+        `Soulcold 获取 ${what || "这个副本"} 并在通过每项检查后将其替换为 ${yours}。在此之前，你的副本将在垃圾箱中等待。`,
         "更换它"))) return;
       outcome = await send(true);
     } else if (outcome.state === 'confirm') {
@@ -10647,7 +10647,7 @@ const VERSION_WORDS = {
   yourPick: "你的选择",
   pickedBySomeone: "由该服务器上的某人挑选",
   pickFromBefore: "之前的精选",
-  octosPick: "Octo的选择",
+  octosPick: "Soulcold的选择",
   nextStart: "从你下一次开始播放",
   kindRelease: "官方音频",
   kindMusicVideo: "音乐录影带",
@@ -10664,7 +10664,7 @@ const VERSION_WORDS = {
   playsFromFile: "这首歌曲从你的曲库中的文件中播放，因此无法在此处选择其版本。",
   busy: "这首歌正在添加到你的曲库中。完成后你可以选择其版本。",
   note: "你选择的版本可供该服务器上的每个设备上的每个人播放。",
-  goBack: "返回Octo的选择",
+  goBack: "返回Soulcold的选择",
   pickUnreachable: "无法到达你的服务器。再试一次。",
 };
 // The video a pick names to go back to Octo's own pick.
@@ -10988,7 +10988,7 @@ async function loadTrash({ ask = true } = {}) {
       list.innerHTML = '';
       return;
     }
-    if (!response.ok) throw await failure(response, "Octo 无法读取垃圾箱。尝试刷新。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取垃圾箱。尝试刷新。");
     const body = await response.json();
     const songs = body.songs || [];
     const keep = body.keepDays > 0 ? `删除歌曲后，扫描会删除歌曲 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'}。` : "垃圾箱中没有任何内容被删除。";
@@ -10996,8 +10996,8 @@ async function loadTrash({ ask = true } = {}) {
     const foot = findEl('health-foot-keep');
     if (foot && typeof body.keepDays === 'number') {
       foot.textContent = body.keepDays > 0
-        ? `修复了将 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'} 的文件移至 Octo 垃圾箱的问题。`
-        : "修复了将文件移至 Octo 垃圾箱的问题。";
+        ? `修复了将 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'} 的文件移至 Soulcold 垃圾箱的问题。`
+        : "修复了将文件移至 Soulcold 垃圾箱的问题。";
     }
     if (!songs.length) { list.innerHTML = stateBlock('empty', "最近没有删除任何内容。"); return; }
     list.innerHTML = songs.map(song => {
@@ -11025,7 +11025,7 @@ ${both}${song.blocksDownloads ? "<div class=\"dl-sub\">已从磁盘中删除，�
     }).join('');
   } catch (error) {
     summary.textContent = "需要你的 Navidrome 管理员登录。";
-    list.innerHTML = stateBlock('error', failureWords(error, "Octo 无法读取垃圾箱。尝试刷新。"));
+    list.innerHTML = stateBlock('error', failureWords(error, "Soulcold 无法读取垃圾箱。尝试刷新。"));
   }
 }
 
@@ -11043,15 +11043,15 @@ findEl('trash-list')?.addEventListener('click', async event => {
     const response = restore
       ? await parityFetch('/api/admin/trash/restore', parityJson({ id: restore.dataset.trashRestore }), findEl('trash-list'))
       : await parityFetch('/api/admin/library-actions/allow-download', parityJson({ key: allow.dataset.trashAllow }), findEl('trash-list'));
-    if (!response.ok) throw await failure(response, restore ? "Octo 无法放回这首歌。再试一次。" : "Octo 无法允许此下载。再试一次。");
+    if (!response.ok) throw await failure(response, restore ? "Soulcold 无法放回这首歌。再试一次。" : "Soulcold 无法允许此下载。再试一次。");
     const body = await response.json().catch(() => ({}));
     const done = restore ? body.state === 'applied' : true;
-    if (!done) { note(button, serverWords({ error: body.detail }, "Octo 无法放回这首歌。再试一次。"), 'error'); button.disabled = false; return; }
+    if (!done) { note(button, serverWords({ error: body.detail }, "Soulcold 无法放回这首歌。再试一次。"), 'error'); button.disabled = false; return; }
     const words = restore ? body.detail || "已放回。" : "可以再次下载。";
     toast(restore ? `${words} Navidrome 在下次扫描后显示它。` : words);
     await loadTrash();
   } catch (error) {
-    const words = failureWords(error, restore ? "Octo 无法放回这首歌。再试一次。" : "Octo 无法允许此下载。再试一次。");
+    const words = failureWords(error, restore ? "Soulcold 无法放回这首歌。再试一次。" : "Soulcold 无法允许此下载。再试一次。");
     if (words) note(button, words, 'error');
     button.disabled = false;
   }
@@ -11513,8 +11513,8 @@ function appAddress() {
   if (!info?.split) return { url: location.origin, sentence: null, hint: null, port: pagePort };
   if (info.appPortGuessed) {
     const hint = info.publicUrl
-      ? "这是 Octo 监听的端口。如果 Docker 将其映射到不同的端口，请使用该端口。"
-      : "这是 Octo 监听的端口。如果 Docker 将其映射到其他端口，请使用该端口，或在音乐服务器上设置外部地址。";
+      ? "这是 Soulcold 监听的端口。如果 Docker 将其映射到不同的端口，请使用该端口。"
+      : "这是 Soulcold 监听的端口。如果 Docker 将其映射到其他端口，请使用该端口，或在音乐服务器上设置外部地址。";
     return { url: null, sentence: says(info.appPort), hint, port: info.appPort };
   }
   const openedOn = Number(location.port || (location.protocol === 'https:' ? 443 : 80));
@@ -11662,7 +11662,7 @@ function labelSettingControls() {
     });
     if (row.querySelector('[data-restart="true"]') && !title.querySelector('.restart-badge')) {
       title.insertAdjacentHTML('beforeend',
-        " <span class=\"restart-badge restart-badge-inline\" title=\"Octo重启后生效\">重新启动</span>");
+        " <span class=\"restart-badge restart-badge-inline\" title=\"Soulcold重启后生效\">重新启动</span>");
     }
   });
 }
@@ -11775,7 +11775,7 @@ document.getElementById('setup-summary')?.addEventListener('click', () => {
 const lyricsSourceMeta = {
   song: { title: "这首歌自己的歌词", detail: "已经在它的标签或旁边的文件中。始终开启；对其进行排名以决定他们何时获胜。", fixed: true },
   kugou: { title: 'KuGou', detail: "大多数歌曲的歌词。非官方 API，可能会更改，恕不另行通知。" },
-  lrclib: { title: 'LRCLIB', detail: "打开且无钥匙。逐行计时，时不时逐字计时。" },
+  lrclib: { title: 'LRCLIB', detail: "打开且无密钥。逐行计时，时不时逐字计时。" },
   netease: { title: 'NetEase', detail: "深入研究非西方和古老的音乐。非官方 API。" },
   lyricsovh: { title: 'lyrics.ovh', detail: "仅纯文本，最后的手段。" },
 };
@@ -11981,7 +11981,7 @@ function lyricsItem(run, row) {
   else if (row.result === 'none') badges.push(`<span class="lyrics-badge">${row.kind === 'instrumental' ? 'Instrumental' : "没有什么比这更好的了"}</span>`);
   else if (row.result === 'busy') badges.push("<span class=\"lyrics-badge warn\">无人应答，请重试</span>");
   else if (row.result === 'kept') badges.push("<span class=\"lyrics-badge\">已经很好了</span>");
-  else if (row.result === 'blocked') badges.push("<span class=\"lyrics-badge warn\" title=\"它的歌词文件不是奥克托写的，所以奥克托不管它。\">有歌词Octo不会取代</span>");
+  else if (row.result === 'blocked') badges.push("<span class=\"lyrics-badge warn\" title=\"它的歌词文件不是奥克托写的，所以奥克托不管它。\">有歌词Soulcold不会取代</span>");
   else if (row.result === 'failed') badges.push("<span class=\"lyrics-badge warn\">无法读取文件</span>");
   const preview = row.preview?.length && ['found', 'saved'].includes(row.result)
     ? `<span class="lyrics-preview">${row.preview.map(esc).join(' / ')}</span>` : '';
@@ -12041,7 +12041,7 @@ function renderLyricsBar(run) {
     go.hidden = false;
   } else if (run.mode === 'Save' && run.status === 'Completed') {
     hint.textContent = !run.written ? "没有什么需要保存的。"
-      : run.saveTo === 'beside' ? "现在每个应用程序都会显示它们。" : "Navidrome 在下次扫描时拾取歌曲中的歌词，这是 Octo 要求的。";
+      : run.saveTo === 'beside' ? "现在每个应用程序都会显示它们。" : "Navidrome 在下次扫描时拾取歌曲中的歌词，这是 Soulcold 要求的。";
   } else if (run.mode === 'Undo' && run.status === 'Completed') {
     hint.textContent = run.reason || "旧歌词又回来了。";
   } else if (run.status === 'Cancelled' || run.status === 'Interrupted') {
@@ -12104,7 +12104,7 @@ function renderLyricsLibrary(run) {
       run.busy ? `${run.busy} 未回复` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Save') {
     head = run.written ? `歌词已保存为 ${plural(run.written, 'song')}` : "没有保存任何内容";
-    sub = [run.alreadyHad ? `${run.alreadyHad} 已经很好了` : '', run.skipped ? `${run.skipped} 歌词 Octo 不会替换` : '',
+    sub = [run.alreadyHad ? `${run.alreadyHad} 已经很好了` : '', run.skipped ? `${run.skipped} 歌词 Soulcold 不会替换` : '',
       run.failed ? `${run.failed} 失败` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Undo') {
     head = run.written ? `旧歌词放回${plural(run.written, 'file')}` : "没有放回任何东西";
@@ -12159,9 +12159,9 @@ async function loadLyricsLibrary(retry = false) {
   }
   if (!response?.ok) {
     const signIn = response?.status === 401;
-    lyricsLoadError = signIn ? '' : response ? await lyricsError(response) : "Octo没有回答。";
+    lyricsLoadError = signIn ? '' : response ? await lyricsError(response) : "Soulcold没有回答。";
     renderLyricsTrouble(lyricsExpectRunning
-      ? `Octo 没有说它走了多远（${lyricsLoadError}）。再次检查。`
+      ? `Soulcold 没有说它走了多远（${lyricsLoadError}）。再次检查。`
       : lyricsLoadError, signIn);
     // A step started from here goes on on the server; keep asking until it can be shown.
     lyricsWatch(lyricsExpectRunning && !signIn);
@@ -12248,7 +12248,7 @@ lyricsEl('lyrics-go')?.addEventListener('click', async () => {
   if (run.mode === 'Scan') { await startLyrics('Preview', ids); return; }
   if (run.mode === 'Preview') {
     if (!(await askConfirm(`保存 ${ids.length} 歌曲 ${ids.length === 1 ? '' : 's'} 的歌词吗？`,
-      "Octo 仅替换其编写的歌词，并保留其替换的内容，因此“撤消”将其放回原处。", "保存歌词"))) return;
+      "Soulcold 仅替换其编写的歌词，并保留其替换的内容，因此“撤消”将其放回原处。", "保存歌词"))) return;
     await startLyrics('Save', ids);
   }
 });
@@ -12439,7 +12439,7 @@ async function loadLossy(refresh = false) {
   list.innerHTML = stateBlock('loading', "阅读你的曲库...");
   try {
     const response = await lossyFetch(`/api/admin/lossy${refresh ? '?refresh=true' : ''}`);
-    if (!response.ok) throw await failure(response, "Octo 无法读取你的曲库。请尝试刷新。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法读取你的曲库。请尝试刷新。");
     const body = await response.json().catch(() => ({}));
     lossy.rows = body.songs || [];
     if (body.limits) lossy.limits = body.limits;
@@ -12461,7 +12461,7 @@ async function loadLossy(refresh = false) {
     genreSelect.value = genres.has(genre) ? genre : '';
     await loadUpgrades();
   } catch (error) {
-    list.innerHTML = stateBlock('error', failureWords(error, "Octo 无法读取你的曲库。请尝试刷新。"));
+    list.innerHTML = stateBlock('error', failureWords(error, "Soulcold 无法读取你的曲库。请尝试刷新。"));
   }
 }
 
@@ -12476,7 +12476,7 @@ async function loadUpgrades() {
       renderLossy();
       return;
     }
-    if (!response.ok) throw await failure(response, "Octo 无法检查升级队列。再试一次。");
+    if (!response.ok) throw await failure(response, "Soulcold 无法检查升级队列。再试一次。");
     lossy.view = await response.json();
     lossy.viewError = null;
     const jobs = new Map((lossy.view.jobs || []).map(job => [job.id, job]));
@@ -12491,7 +12491,7 @@ async function loadUpgrades() {
     // A song that became lossless leaves the list, so the list is read again once work ends.
     if (finishedSome && open === 0) { loadLossy(true); return; }
   } catch (error) {
-    lossy.viewError = failureWords(error, "Octo 无法检查升级队列。再试一次。");
+    lossy.viewError = failureWords(error, "Soulcold 无法检查升级队列。再试一次。");
     renderLossy();
   }
   if (open > 0 && document.querySelector('section[data-pane="lossy"].active')) {
@@ -12687,7 +12687,7 @@ function renderLossy() {
 
   const shut = lossyGateClosed();
   const savesOff = typeof outsideMusicSavesOff === 'function' ? outsideMusicSavesOff() : '';
-  const closed = shut || (savesOff ? `${savesOff}，因此 Octo 现在不会下载更好的歌曲副本。` : null);
+  const closed = shut || (savesOff ? `${savesOff}，因此 Soulcold 现在不会下载更好的歌曲副本。` : null);
   const gate = document.getElementById('lossy-gate');
   gate.hidden = !closed;
   if (closed) {
@@ -12859,8 +12859,8 @@ document.getElementById('lossy-go')?.addEventListener('click', async () => {
   if (!songs.length) return;
   const n = songs.length;
   const pace = typeof lossy.view?.parallel === 'number' ? ` ${lossyNum(lossy.view.parallel)} 一次运行；其余的人等待轮到他们。` : '';
-  if (!(await askConfirm(`寻找更高质量的 ${lossySongs(n)}？`, `Octo 在 ${lossy.view?.source ?? "升级源"} 上查找每个副本的 FLAC 副本。${pace} 每个原始副本都保留在 Octo 的垃圾箱中，直到其替代品通过检查。`, "寻找更高品质"))) return;
-  const failed = "Octo 无法对这些歌曲进行排队。再试一次。";
+  if (!(await askConfirm(`寻找更高质量的 ${lossySongs(n)}？`, `Soulcold 在 ${lossy.view?.source ?? "升级源"} 上查找每个副本的 FLAC 副本。${pace} 每个原始副本都保留在 Soulcold 的垃圾箱中，直到其替代品通过检查。`, "寻找更高品质"))) return;
+  const failed = "Soulcold 无法对这些歌曲进行排队。再试一次。";
   let response;
   try {
     response = await lossyFetch('/api/admin/upgrades', {
@@ -12887,7 +12887,7 @@ document.getElementById('lossy-go')?.addEventListener('click', async () => {
 document.getElementById('lossy-cancel')?.addEventListener('click', async () => {
   const ids = (lossy.view?.jobs || []).filter(job => ['queued', 'waiting'].includes(job.state)).map(job => job.id);
   if (!ids.length) return;
-  const failed = "Octo无法收回这些歌曲。再试一次。";
+  const failed = "Soulcold无法收回这些歌曲。再试一次。";
   let response;
   try {
     response = await lossyFetch('/api/admin/upgrades/cancel', {
@@ -12905,7 +12905,7 @@ document.getElementById('lossy-cancel')?.addEventListener('click', async () => {
 });
 
 document.getElementById('lossy-clear')?.addEventListener('click', async () => {
-  const failed = "Octo无法清除已完成的歌曲。再试一次。";
+  const failed = "Soulcold无法清除已完成的歌曲。再试一次。";
   try {
     const response = await lossyFetch('/api/admin/upgrades/clear', { method: 'POST' });
     if (!response.ok) throw await failure(response, failed);
@@ -13534,7 +13534,7 @@ function showShareUnreachable(line) {
     field?.scrollIntoView({ block: 'center' });
     field?.focus();
   });
-  line.replaceChildren("Octo 无法到达 Soulseek。测试地址并登录 ", link, '.');
+  line.replaceChildren("Soulcold 无法到达 Soulseek。测试地址并登录 ", link, '.');
 }
 
 function renderSharing(report) {
@@ -13550,7 +13550,7 @@ function renderSharing(report) {
     toggle.checked = !!choice.on;
     shareControlOff(toggle, !report.reachable);
   }
-  const outside = choice.control === 'Outside' ? " 你的共享文件夹设置在 slskd.yml 中的 Octo 外部，因此上面的开关处于一边。" : '';
+  const outside = choice.control === 'Outside' ? " 你的共享文件夹设置在 slskd.yml 中的 Soulcold 外部，因此上面的开关处于一边。" : '';
   if (!report.reachable) showShareUnreachable(line);
   else if (shared.length === 0 && !choice.on && choice.control !== 'Outside')
     line.textContent = "分享已关闭，因此曲库中的任何内容都不会被分享。Soulseek 上很多人更愿意向分享者发送文件，所以开启分享也有助于你自己下载。";
@@ -13718,19 +13718,19 @@ const IMP_OTHER = [
 const IMP_LINK_WAYS = {
   spotify: {
     title: "或者公共播放列表或专辑",
-    desc: "在 Spotify 上分享，然后复制链接。无需登录，Octo 可以读取其中的每首歌曲。私人播放列表以文件形式出现，如上所示。",
+    desc: "在 Spotify 上分享，然后复制链接。无需登录，Soulcold 可以读取其中的每首歌曲。私人播放列表以文件形式出现，如上所示。",
     placeholder: 'https://open.spotify.com/playlist/…',
     label: "Spotify 播放列表或专辑链接",
   },
   'youtube-music': {
     title: "或者公开或不公开的播放列表链接",
-    desc: "粘贴 YouTube Music 播放列表链接。无需登录。 Octo 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
+    desc: "粘贴 YouTube Music 播放列表链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
     placeholder: 'https://music.youtube.com/playlist?list=…',
     label: "YouTube Music 播放列表链接",
   },
   youtube: {
     title: "或者公开或不公开的播放列表链接",
-    desc: "粘贴 YouTube 播放列表链接。无需登录。 Octo 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
+    desc: "粘贴 YouTube 播放列表链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
     placeholder: 'https://www.youtube.com/playlist?list=…',
     label: "YouTube 播放列表链接",
   },
@@ -13822,7 +13822,7 @@ async function impPost(path, body, anchor) {
     body: body instanceof FormData ? body : JSON.stringify(body ?? {}),
   });
   const answer = await response.json().catch(() => ({}));
-  const message = response.ok ? answer.message || '' : impRefusal(answer, "无法到达 Octo。稍后再试一次。");
+  const message = response.ok ? answer.message || '' : impRefusal(answer, "无法到达 Soulcold。稍后再试一次。");
   if (anchor && message) note(anchor, message, response.ok ? 'ok' : 'error');
   return { ok: response.ok, answer, message };
 }
@@ -13922,7 +13922,7 @@ async function loadImportServices() {
   if (response?.status === 401) return;
   const body = await response?.json().catch(() => null);
   if (!response?.ok || !Array.isArray(body?.services)) {
-    impEl('imp-services').innerHTML = `<p class="set-info-d">Octo 无法列出服务。重新加载页面并重试。</p>`;
+    impEl('imp-services').innerHTML = `<p class="set-info-d">Soulcold 无法列出服务。重新加载页面并重试。</p>`;
     return;
   }
   imp.services = body.services.filter(service => impExportUrl(service.exportUrl));
@@ -13962,7 +13962,7 @@ function renderImportPanel() {
   impEl('imp-panel-sub').textContent = isSpotify
     ? "TuneMyMusic 将你的 Spotify 播放列表和喜欢的歌曲导出到免费的私人播放列表文件中。三个步骤，然后文件就到了这里。一个公共播放列表或专辑也可以通过其链接进入。"
     : guided ? `TuneMyMusic 将你的 ${service.name} 播放列表和喜欢的歌曲免费导出到文件。三个步骤，文件就到了。${IMP_LINK_WAYS[choice] ? " 一个公共或未列出的播放列表也可以通过其链接进入。" : ''}`
-      : isPaste ? "每行一首歌，写为“艺人 - 标题”。当 Octo 为你的曲库中更多内容命名时，也会显示“标题 - 艺人”。"
+      : isPaste ? "每行一首歌，写为“艺人 - 标题”。当 Soulcold 为你的曲库中更多内容命名时，也会显示“标题 - 艺人”。"
         : "来自 Exportify、Soundiiz 或任何其他带有标题和艺人列的工具的 CSV，或者带有一位艺人的简单列表 - 标题一行。";
 
   const linkWay = IMP_LINK_WAYS[choice];
@@ -14059,7 +14059,7 @@ function impSendFile(file, onProgress, onSent) {
       try { body = JSON.parse(xhr.responseText || '{}'); } catch { /* not JSON */ }
       resolve({ status: xhr.status, body });
     });
-    xhr.addEventListener('error', () => resolve({ status: 0, body: { message: "文件未到达 Octo。检查连接并重试。" } }));
+    xhr.addEventListener('error', () => resolve({ status: 0, body: { message: "文件未到达 Soulcold。检查连接并重试。" } }));
     xhr.addEventListener('abort', () => resolve({ status: 0, body: { message: "文件发送已停止。" } }));
     xhr.send(form);
   });
@@ -14068,7 +14068,7 @@ function impSendFile(file, onProgress, onSent) {
 async function impUpload(file) {
   if (!file || imp.busy) return;
   if (file.size > IMP_MAX_BYTES) {
-    impShowResult({ error: `${file.name} 是 ${impSize(file.size)}，超过任何导出 Octo 读取 (64 MB)。将其分割成更小的文件。` });
+    impShowResult({ error: `${file.name} 是 ${impSize(file.size)}，超过任何导出 Soulcold 读取 (64 MB)。将其分割成更小的文件。` });
     return;
   }
   imp.busy = true;
@@ -14158,7 +14158,7 @@ function impShowResult({ error = null, list = null, message = '', from = '' }) {
  <span class="lossy-meter imp-result-meter" aria-hidden="true"><span style="width:${pct}%"></span></span>
 ${list.partial ? `<p class="imp-result-partial">${icon('i-warning')}<span>${esc(list.partial)}</span></p>` : ''}
 <div class="imp-result-actions">
- ${list.streamWithoutDownloading ? `<span class="imp-result-note">${icon('i-check')}流媒体Octo</span>`
+ ${list.streamWithoutDownloading ? `<span class="imp-result-note">${icon('i-check')}流媒体Soulcold</span>`
         : `<button type="button" class="btn btn-primary" data-imp-result-stream="${esc(list.id)}">${icon('i-playlist')}<span>无需下载即可直播</span></button>`}
  ${missing && !fetching ? `<button type="button" class="btn btn-primary" data-imp-result-fetch="${esc(list.id)}">${icon('i-tray-arrow-down')}<span>获取缺失的${missing.toLocaleString()}</span></button>` : ''}
  ${fetching ? `<span class="imp-result-note">${icon('i-check')}获取丢失的歌曲</span>` : ''}
@@ -14289,7 +14289,7 @@ ${list.partial ? `<span class="lossy-detail">${esc(list.partial)}</span>` : ''}
  ${list.playlistNote ? `<span class="lossy-detail">${esc(list.playlistNote)}</span>` : ''}</span></span>
  <span><span class="lossy-sub">${esc(counts)}</span><span class="lossy-meter"><span style="width:${pct}%"></span></span></span>
 <span class="imp-switch-cell"><span class="imp-cell-label">无流下载</span><label class="switch" title="仅流式播放，不下载"><input type="checkbox" data-imp-stream="${esc(list.id)}" ${list.streamWithoutDownloading ? 'checked' : ''}
-              aria-label="串流${esc(list.name)}在 Octo 中，无需下载" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
+              aria-label="串流${esc(list.name)}在 Soulcold 中，无需下载" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
 <span class="imp-switch-cell"><span class="imp-cell-label">保留为播放列表</span><label class="switch" title="保留为播放列表"><input type="checkbox" data-imp-playlist="${esc(list.id)}" ${list.keepPlaylist ? 'checked' : ''}
               aria-label="保留 ${esc(list.name)} 作为 Navidrome 播放列表" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
 <span class="imp-switch-cell"><span class="imp-cell-label">失踪歌曲</span><label class="switch" title="获取缺失歌曲"><input type="checkbox" data-imp-fetch="${esc(list.id)}" ${list.getMissing ? 'checked' : ''}
@@ -14491,7 +14491,7 @@ impEl('imp-link-add')?.addEventListener('click', async event => {
   note(button, "阅读链接...大型播放列表可能需要几分钟的时间。", 'busy');
   const { ok, answer } = await impPost('/api/admin/imports/link', { url }, null);
   button.disabled = false;
-  note(button, ok ? '' : impRefusal(answer, "Octo 无法读取该链接。"), 'error');
+  note(button, ok ? '' : impRefusal(answer, "Soulcold 无法读取该链接。"), 'error');
   if (ok) {
     impEl('imp-link').value = '';
     await impFinished(answer);
@@ -14517,7 +14517,7 @@ impEl('imp-paste-add')?.addEventListener('click', async event => {
   note(button, "阅读列表并检查你的曲库......", 'busy');
   const { ok, answer } = await impPost('/api/admin/imports/text', { name, text }, null);
   button.disabled = false;
-  note(button, ok ? '' : impRefusal(answer, "Octo 无法读取该列表。"), 'error');
+  note(button, ok ? '' : impRefusal(answer, "Soulcold 无法读取该列表。"), 'error');
   if (ok) {
     impEl('imp-paste-text').value = '';
     impEl('imp-paste-name').value = '';
@@ -14539,7 +14539,7 @@ impEl('imp-lists')?.addEventListener('click', async event => {
   if (remove) {
     const list = imp.view.lists.find(l => l.id === remove.dataset.impRemove);
     if (!(await askConfirm(`删除${list?.name ?? "这个清单"}？`,
-      "Octo 忘记了列表并停止获取丢失的歌曲。它制作的播放列表保留在 Navidrome 中，提取的歌曲保留在你的曲库中。", '移除', true))) return;
+      "Soulcold 忘记了列表并停止获取丢失的歌曲。它制作的播放列表保留在 Navidrome 中，提取的歌曲保留在你的曲库中。", '移除', true))) return;
     const response = await impFetch(`/api/admin/imports/lists/${encodeURIComponent(remove.dataset.impRemove)}`, { method: 'DELETE' });
     const answer = await response.json().catch(() => ({}));
     toast(response.ok ? answer.message || 'Removed.' : impRefusal(answer, "无法删除该列表。稍后再试一次。"), response.ok ? 'ok' : 'error');
@@ -14909,7 +14909,7 @@ function healthSection(check) {
           </div>
           ${buttons ? `<div class="set-ctrl health-ctrl">${buttons}</div>` : ''}
         </div>
-        ${check.check === 'tags' ? "<div class=\"set-row\"><div class=\"set-info-d\">更改每小时播放多少首歌曲Octo检查下面<a class=\"link-button\" href=\"#health/tag-check\">标签检查</a>。</div></div>" : ''}
+        ${check.check === 'tags' ? "<div class=\"set-row\"><div class=\"set-info-d\">更改每小时播放多少首歌曲Soulcold检查下面<a class=\"link-button\" href=\"#health/tag-check\">标签检查</a>。</div></div>" : ''}
         ${healthKeepRatedRow(check)}
         <div class="set-row stack health-preview" id="health-preview-${check.check}" hidden></div>
         ${fixable && check.handLine ? `<div class="set-row health-hand-row"><div class="set-info-d hw-hand">${esc(check.handLine)}</div></div>` : ''}
@@ -15052,7 +15052,7 @@ ${can.edit ? `<button class="btn btn-ghost btn-sm" type="button" data-version-bu
     const lines = [
       `<div class="dl-sub"><strong>${esc(item.problemLabel)}。</strong>${esc(item.words)}</div>`,
       item.is ? `<div class="dl-sub">是<strong>${esc(item.is)}</strong>。</div>` : '',
-      item.cover ? "<div class=\"dl-sub\">替换封面由其艺人放置专辑自己的封面，或者在没有封面时使用Octo绘制的封面。撤消会将其恢复。</div>"
+      item.cover ? "<div class=\"dl-sub\">替换封面由其艺人放置专辑自己的封面，或者在没有封面时使用Soulcold绘制的封面。撤消会将其恢复。</div>"
         : item.retag?.length ? `<div class="dl-sub">重新标记写入${esc(item.retag.map(change => change.words).join('; '))}。</div>` : "<div class=\"dl-sub\">没有什么说明它到底是什么，所以它可以被替换或保留。</div>",
     ].join('');
     const pick = `<label class="lossy-check version-pick-label"><input type="checkbox" class="pick version-pick" data-id="${esc(item.id)}"${versionPicked.has(item.id) ? ' checked' : ''} aria-label="挑选 ${esc(song.title)}" /><span>挑选</span></label>`;
@@ -15166,7 +15166,7 @@ function versionReplaceAsk(ids) {
   holder.hidden = false;
   holder.innerHTML = `<div class="set-info">
  <div class="set-info-t">将 ${esc(healthPlural(ids.length, 'song'))} 替换为标签名称的版本？</div>
- <div class="set-info-d">Octo 通过下载检查查找每一个并拒绝另一次拍摄。那里的文件现在转到最近删除，在那里放回撤消它。</div>
+ <div class="set-info-d">Soulcold 通过下载检查查找每一个并拒绝另一次拍摄。那里的文件现在转到最近删除，在那里放回撤消它。</div>
 </div>
 <div class="form-actions health-preview-actions">
  <button class="btn btn-ghost" type="button" data-health-cancel="versions">取消</button>
@@ -16006,7 +16006,7 @@ async function loadFamily() {
     const customRow = familyEl('div', { class: 'set-row stack', hidden: where !== 'Custom' },
       familyEl('label', { class: 'set-info', for: 'family-members-path' },
         familyEl('span', { class: 'set-info-t' }, "会员音乐文件夹"),
-        familyEl('span', { class: 'set-info-d' }, "将此文件夹安装在 Octo 和 Navidrome 中的同一路径中。")),
+        familyEl('span', { class: 'set-info-d' }, "将此文件夹安装在 Soulcold 和 Navidrome 中的同一路径中。")),
       customPath);
     const option = (value, title, desc) => {
       const input = familyEl('input', { type: 'radio', name: 'family-place', value, checked: where === value });
@@ -16027,7 +16027,7 @@ async function loadFamily() {
     }
   } else {
     rows.push(line("打开家庭功能会为每个成员创建一个文件夹，地址为 ", familyEl('code', null, data.membersPath),
-      "。 Octo 检查它是否可以先写入那里。 Navidrome 需要同一路径下的同一文件夹，你添加的第一个成员会检查该文件夹。"));
+      "。 Soulcold 检查它是否可以先写入那里。 Navidrome 需要同一路径下的同一文件夹，你添加的第一个成员会检查该文件夹。"));
   }
   if (data.loadWarning) rows.push(familyEl('div', { class: 'notice notice-warn' }, data.loadWarning));
   rows.push(result);
@@ -16330,7 +16330,7 @@ async function loadAnimatedArt() {
   let line;
   if (sweep.running) line = `查找你的曲库：${Number(sweep.checked).toLocaleString()} 专辑，共 ${Number(sweep.total).toLocaleString()} 个专辑。`;
   else if (sweep.finishedUtc) line = `曲库查找了${new Date(sweep.finishedUtc).toLocaleString()}。每天都会查找新专辑。`;
-  else line = "Octo 启动后几分钟就会查找你的库，然后每天查找。";
+  else line = "Soulcold 启动后几分钟就会查找你的库，然后每天查找。";
   if (summary.hidden) line += ` ${Number(summary.hidden).toLocaleString()} hidden.`;
   document.getElementById('art-sweep').textContent = line;
   const progress = document.getElementById('art-progress');
@@ -16391,7 +16391,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     library: "音乐文件夹下载路径扫描布局组织文件夹存储",
     users: "账户 密码 管理角色 API 密钥 亚音速权限",
     family: "成员家庭共享邀请请求设备",
-    notifications: "ntfy 不和谐 webhook 警报推送失败",
+    notifications: "ntfy Discord webhook 警报推送失败",
     downloads: "比特率质量流 flac 喜欢 预取 youtube 转码源",
     soulseek: "Soulseek P2P共享acoustid指纹下载",
     spotiflac: "Mornye Spotiflac Flac 检查通行证后备",
@@ -16876,10 +16876,10 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     const libraryDone = hasSongs || navLibraryReady;
     const libraryState = scanning ? 'active' : libraryDone ? 'done' : 'todo';
     let libraryDetail = isOcto
-      ? "选择你的音乐文件夹，以便 Octo 可以扫描并索引你的歌曲。"
+      ? "选择你的音乐文件夹，以便 Soulcold 可以扫描并索引你的歌曲。"
       : serverDone
         ? "Navidrome 尚未索引歌曲。在 Navidrome 中添加音乐或检查你的库文件夹。"
-        : "连接Navidrome读取其库，或切换到Octo模式扫描本地音乐文件夹。";
+        : "连接Navidrome读取其库，或切换到Soulcold模式扫描本地音乐文件夹。";
     if (scanning) {
       if (scanTotal !== null && scanTotal > 0) {
         libraryDetail = `扫描·${fmtNum(scanRead ?? 0)}/${fmtNum(scanTotal)}歌曲`;
@@ -16910,13 +16910,13 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         id: 'server',
         title: navWarning ? "音乐服务器需要注意" : "音乐服务器准备就绪",
         detail: isOcto
-          ? (serverDone ? "Octo 直接通过 OpenSubsonic 为你的曲库提供服务。" : (navProbe?.detail || "查看音乐服务器设置以完成设置。"))
-          : (serverDone ? "Navidrome 已连接。随时切换至 Octo 模式。" : (navProbe?.detail || mb?.detail || "连接Navidrome或切换到内置Octo模式。")),
+          ? (serverDone ? "Soulcold 直接通过 OpenSubsonic 为你的曲库提供服务。" : (navProbe?.detail || "查看音乐服务器设置以完成设置。"))
+          : (serverDone ? "Navidrome 已连接。随时切换至 Soulcold 模式。" : (navProbe?.detail || mb?.detail || "连接Navidrome或切换到内置Soulcold模式。")),
         state: serverDone ? 'done' : 'todo',
         optional: false,
         tab: !isOcto && serverDone ? 'migration' : 'subsonic',
         href: null,
-        actionLabel: !isOcto && serverDone ? "移至Octo" : (serverDone ? "音乐服务器" : (navWarning ? 'Fix' : "设置服务器")),
+        actionLabel: !isOcto && serverDone ? "移至Soulcold" : (serverDone ? "音乐服务器" : (navWarning ? 'Fix' : "设置服务器")),
       },
       {
         id: 'library',
@@ -17226,7 +17226,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
     const scanningStep = guide.steps.find(step => step.state === 'active');
     if (titleEl) {
-      titleEl.textContent = scanningStep ? "为你的曲库建立索引" : "完成设置 Octo";
+      titleEl.textContent = scanningStep ? "为你的曲库建立索引" : "完成设置 Soulcold";
     }
     if (progressEl) {
       progressEl.textContent = `${guide.totalCount} 的 ${guide.completedCount} 已完成`;

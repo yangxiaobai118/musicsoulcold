@@ -20,7 +20,7 @@
       const title = card.querySelector?.('.status-card-title');
       const foot = card.querySelector?.('.status-card-foot');
       if (mark) mark.innerHTML = iconHtml;
-      if (title) title.textContent = isOcto ? "Octo 曲库" : 'Navidrome';
+      if (title) title.textContent = isOcto ? "Soulcold 曲库" : 'Navidrome';
       if (foot) foot.textContent = isOcto ? "内置开放Subsonic服务器" : "你的曲库";
     }
 
@@ -52,8 +52,8 @@
     const fine = doc.getElementById?.('point-at-octo-fine');
     if (fine) {
       fine.textContent = isOcto
-        ? "使用用户页面中的 Octo 账户或 OpenSubsonic API 密钥登录。"
-        : "使用你常用的 Navidrome 用户名和密码登录。直接指向 Navidrome 的应用程序会跳过 Octo：没有发现，并且喜欢不会下载任何内容。";
+        ? "使用用户页面中的 Soulcold 账户或 OpenSubsonic API 密钥登录。"
+        : "使用你常用的 Navidrome 用户名和密码登录。直接指向 Navidrome 的应用程序会跳过 Soulcold：没有发现，并且喜欢不会下载任何内容。";
     }
   }
 
@@ -63,8 +63,8 @@
     const subtitle = doc.getElementById('music-server-subtitle');
     if (subtitle) {
       subtitle.textContent = isOcto
-        ? "Octo 直接通过 OpenSubsonic 为你的曲库提供服务，无需外部音乐服务器。"
-        : "Navidrome服务器Octo位于前面。 Octo 首先需要这个。";
+        ? "Soulcold 直接通过 OpenSubsonic 为你的曲库提供服务，无需外部音乐服务器。"
+        : "Navidrome服务器Soulcold位于前面。 Soulcold 首先需要这个。";
     }
 
     const navSection = doc.getElementById('navidrome-connection-section');
@@ -77,7 +77,7 @@
     if (proxyDesc) {
       proxyDesc.textContent = isOcto
         ? "地址或网络，以逗号分隔。来自其中之一的请求可能会说出其背后的真实客户端地址。"
-        : "地址或网络，以逗号分隔。其中一个请求可能会说出其背后的人的名字，并且 Octo 将该地址传递给 Navidrome。";
+        : "地址或网络，以逗号分隔。其中一个请求可能会说出其背后的人的名字，并且 Soulcold 将该地址传递给 Navidrome。";
     }
   }
 

@@ -1254,8 +1254,8 @@ ${inner}
             }
             const unwritable = Number(p.unwritable) || 0;
             const linked = Number(p.linked) || 0;
-            if (linked) notes.push(`${core.plural(linked, "歌曲是一个链接", "歌曲是链接")} 到库之外的文件，因此 Octo 无法更改 ${linked === 1 ? 'it' : 'them'}。`);
-            if (unwritable) notes.push(`${core.plural(unwritable, "歌曲是", "歌曲是")} 在只读库中，因此 Octo 无法合并这些名称。`);
+            if (linked) notes.push(`${core.plural(linked, "歌曲是一个链接", "歌曲是链接")} 到库之外的文件，因此 Soulcold 无法更改 ${linked === 1 ? 'it' : 'them'}。`);
+            if (unwritable) notes.push(`${core.plural(unwritable, "歌曲是", "歌曲是")} 在只读库中，因此 Soulcold 无法合并这些名称。`);
             box.innerHTML = `<ul class="m-list-plain">${lines.join('')}</ul>${notes.map(t => `<p class="m-insp-note">${esc(t)}</p>`).join('')}`;
             go.disabled = unwritable > 0;
           } catch (err) {

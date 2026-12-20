@@ -313,7 +313,7 @@
   // Lists and smart playlist previews move from GET to POST once their encoded rules pass this.
   const RULES_GET_LIMIT = 2048;
   const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-  const UPLOAD_TYPE_WORDS = "Octo无法读取HEIC图片。选择 JPEG、PNG 或 WebP。";
+  const UPLOAD_TYPE_WORDS = "Soulcold无法读取HEIC图片。选择 JPEG、PNG 或 WebP。";
 
   function createClient({ fetchImpl, storage, baseOrigin = '', codecCaps = null, timers = null, deviceHeaders = null } = {}) {
     const doFetch = fetchImpl || (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
@@ -418,7 +418,7 @@
         }) : null;
       } catch (cause) {
         if (timedOut) {
-          const err = new Error("Octo 花了太长时间才回答。");
+          const err = new Error("Soulcold 花了太长时间才回答。");
           err.code = 0;
           err.timedOut = true;
           throw err;

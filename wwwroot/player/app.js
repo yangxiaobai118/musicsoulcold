@@ -366,7 +366,7 @@
   function signInWords(err) {
     const words = String(err?.message || '');
     const unanswered = err?.name === 'TypeError' || /^(Server returned HTTP|Unexpected response)/.test(words);
-    if (unanswered) return "Octo没有回答。检查你的连接并重试。";
+    if (unanswered) return "Soulcold没有回答。检查你的连接并重试。";
     return words || "无法登录。请稍后重试。";
   }
 
@@ -429,7 +429,7 @@
     detailsLabelFormat: 'Format',
     detailsLabelSource: 'Source',
     loadingOptions: "正在检查修复选项...",
-    offlineNotice: "连接到你的 Octo 服务器来修复这首歌曲。",
+    offlineNotice: "连接到你的 Soulcold 服务器来修复这首歌曲。",
     loadOptionsError: "无法加载这首歌曲的修复选项。",
     lostConnection: "与服务器失去连接。再次检查...",
     pollTimedOut: "这花费的时间比预期的要长。你可以继续收听并稍后回来查看。",
@@ -507,7 +507,7 @@
     lyricsHeading: "选择同步歌词",
     lyricsLoading: "正在找歌词...",
     lyricsEmpty: "没有找到这首歌的替代歌词。",
-    lyricsAuto: "使用Octo自动歌词",
+    lyricsAuto: "使用Soulcold自动歌词",
     lyricsHide: "隐藏这首歌的歌词",
     lyricsWordSyncedTag: 'Word-synced',
     lyricsSyncedTag: 'Synced',
@@ -528,7 +528,7 @@
     streamLoading: "正在加载可用版本...",
     streamEmpty: "没有找到这首歌的其他流版本。",
     streamCurrentBadge: "正在播放",
-    streamResetPick: "返回Octo的选择",
+    streamResetPick: "返回Soulcold的选择",
     streamWrongLyrics: "歌词写错了？",
     streamUpdatedToast: "流版本已更新。",
     streamError: "无法加载流版本。",
@@ -1125,7 +1125,7 @@
     return `
  <div class="state-card is-scanning" role="status" aria-live="polite">
  <div class="state-mark" aria-hidden="true"></div>
- <h3>Octo 正在扫描你的曲库</h3>
+ <h3>Soulcold 正在扫描你的曲库</h3>
  <p id="scan-live-count">${esc(msg)}</p>
  <button type="button" class="btn btn-ghost" id="btn-scan-show-now" data-scan-show-now${count > 0 ? '' : ' hidden'}>显示目前已索引的歌曲</button>
 </div>`;
@@ -3180,7 +3180,7 @@
         ui.remoteMediaKey = key;
         const art = track ? client.coverArtUrl?.(track.coverArt || track.id, 512) : '';
         ms.metadata = new MediaMetadata({
-          title: track?.title || snap.activeRadio?.name || 'Octo',
+          title: track?.title || snap.activeRadio?.name || 'Soulcold',
           artist: track?.artist || (snap.activeRadio ? "直播电台" : ''),
           album: `关于 ${snap.deviceName || "另一个设备"}`,
           artwork: art ? [{ src: art, sizes: '512x512', type: 'image/jpeg' }] : [],
@@ -3726,12 +3726,12 @@
 
       // Dynamic browser tab title
       if (radio) {
-        doc.title = `${snap.playing ? '▶ ' : ''}${radio.name} | Octo`;
+        doc.title = `${snap.playing ? '▶ ' : ''}${radio.name} | Soulcold`;
       } else if (track) {
         const label = [track.title, track.artist].filter(Boolean).join(' · ');
-        doc.title = `${snap.playing ? '▶ ' : ''}${label} | Octo`;
+        doc.title = `${snap.playing ? '▶ ' : ''}${label} | Soulcold`;
       } else {
-        doc.title = 'Octo';
+        doc.title = 'Soulcold';
       }
 
       // Announce track change for screen readers
@@ -4449,7 +4449,7 @@
 <img src="/Assets/octo_logo.png" alt="" class="octo-upgrade-logo" />
  </span>
  <div class="octo-tools-banner-copy">
- <strong class="octo-tools-banner-title">Octo内置库工具已解锁</strong>
+ <strong class="octo-tools-banner-title">Soulcold内置库工具已解锁</strong>
 <span class="octo-tools-banner-sub">右键单击任何歌曲或专辑，或单击 ··· 可编辑标签、修复封面、查找元数据和管理文件。</span>
  </div>
  </div>
@@ -4484,11 +4484,11 @@
  </span>
  <div class="octo-upgrade-strip-copy">
  <strong class="octo-upgrade-strip-title">想直接编辑标签、修复封面并管理这个曲库吗？</strong>
-<span class="octo-upgrade-strip-sub">切换到Octo的内置服务器可解锁电动工具并掉落第二个服务器。</span>
+<span class="octo-upgrade-strip-sub">切换到Soulcold的内置服务器可解锁电动工具并掉落第二个服务器。</span>
 </div>
 </div>
  <div class="octo-upgrade-strip-right">
-<a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">移至Octo</a>
+<a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">移至Soulcold</a>
 <button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-upgrade aria-label="关闭迁移提示" title="忽略">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
@@ -4509,8 +4509,8 @@
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
 <span>一体化服务器</span>
  </span>
-<h2 class="octo-upgrade-title">解锁Octo</h2>
-<p class="octo-upgrade-desc">运行Octo作为你唯一的音乐服务器来编辑标签和封面，在需要注意中捕获问题，构建智能播放列表，然后删除第二个服务器。播放列表、收藏、评分和播放历史记录以只读方式移动。</p>
+<h2 class="octo-upgrade-title">解锁Soulcold</h2>
+<p class="octo-upgrade-desc">运行Soulcold作为你唯一的音乐服务器来编辑标签和封面，在需要注意中捕获问题，构建智能播放列表，然后删除第二个服务器。播放列表、收藏、评分和播放历史记录以只读方式移动。</p>
  <div class="octo-upgrade-chips">
  <span class="octo-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -4533,7 +4533,7 @@
 </div>
  <div class="octo-upgrade-actions">
 <a class="btn btn-primary octo-upgrade-cta" href="${esc(adminHref('/admin#migration'))}">
-<span>移至Octo</span>
+<span>移至Soulcold</span>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
  </a>
  <span class="octo-upgrade-trust">只读来源</span>
@@ -4625,10 +4625,10 @@
         if (!MANAGE_ONLY.has(route.name)) return false;
         const canAdmin = ui.userProfile?.adminRole !== false;
         const body = canAdmin
-          ? `${core.WORDS.navidromeLine} 切换到Octo的内置服务器来编辑标签和封面、运行“需要注意”并构建实时智能播放列表。`
+          ? `${core.WORDS.navidromeLine} 切换到Soulcold的内置服务器来编辑标签和封面、运行“需要注意”并构建实时智能播放列表。`
           : core.WORDS.navidromeLine;
         const action = canAdmin
-          ? `<a class="btn btn-primary" href="${esc(adminHref('/admin#migration'))}">移动到Octo</a>`
+          ? `<a class="btn btn-primary" href="${esc(adminHref('/admin#migration'))}">移动到Soulcold</a>`
           : '';
         showToolsCard(route, updateHash, "曲库工具", body, action);
         return true;
@@ -4925,7 +4925,7 @@
           if (typeof syncManageChrome === 'function') syncManageChrome();
           if (typeof refreshSidebarPlaylists === 'function') refreshSidebarPlaylists();
           if (next.octoMode && !prevSnap.octoMode) {
-            toast("Octo 内置库工具现已激活。", 'info', { showArt: false });
+            toast("Soulcold 内置库工具现已激活。", 'info', { showArt: false });
           }
           const currentRoute = parseRouteHash(window.location?.hash || '');
           openRoute(currentRoute, { updateHash: false });
@@ -5501,7 +5501,7 @@
           } else {
             html += upgradeSlot + stateCard(
               "这里还没有音乐",
-              "将 Octo 指向管理仪表板中的音乐文件夹并运行扫描。完成后你的专辑就会显示在此处。",
+              "将 Soulcold 指向管理仪表板中的音乐文件夹并运行扫描。完成后你的专辑就会显示在此处。",
               { icon: 'pi-disc', action: `<a class="btn btn-primary" href="${esc(adminHref())}">打开管理</a>` },
             );
           }
@@ -7593,7 +7593,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
                 const box = readyBody.querySelector('#share-url-input');
                 box?.focus();
                 box?.select();
-                toast("你的浏览器不允许 Octo 复制它。该链接已被选中，因此从那里复制它。", 'info', { showArt: false });
+                toast("你的浏览器不允许 Soulcold 复制它。该链接已被选中，因此从那里复制它。", 'info', { showArt: false });
               });
             });
           } catch (err) {
@@ -9803,7 +9803,7 @@ ${bands.map((b, i) => {
 <div class="settings-row">
 <div class="settings-label-wrap">
 <div class="settings-label">单声道缩混</div>
-<div class="settings-note">合并左右声道进行单耳聆听</div>
+<div class="settings-note">合并左右声道进行单耳收听</div>
 </div>
  <label class="switch"><input type="checkbox" data-user-toggle="mono"${u.mono ? ' checked' : ''} /><span class="switch-track"></span></label>
 </div>
@@ -10074,7 +10074,7 @@ ${chips.length ? `<div class="role-chips">${chips.join('')}</div>` : ''}
       stage.innerHTML = `
  <header class="page-head settings-page-head">
  <h1>设置</h1>
- <p class="settings-page-sub">调整播放、声音、外观并连接Octo的原生应用程序.</p>
+ <p class="settings-page-sub">调整播放、声音、外观并连接 Octo 的原生应用。</p>
 </header>
 <div class="settings-page-shell" id="settings-page-root">
 <label class="settings-page-select"><span class="sr-only">设置节</span><select class="sort-select" data-settings-select>${tabs.map(t => `<option value="${t.key}"${t.key === activeTab ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select></label>
@@ -11300,7 +11300,7 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
           }
         }
         if (manageItems.length > 0) {
-          rows.push("<div class=\"menu-sep\" role=\"separator\"></div><div class=\"menu-section-label\">Octo库</div>");
+          rows.push("<div class=\"menu-sep\" role=\"separator\"></div><div class=\"menu-section-label\">Soulcold库</div>");
           for (let idx = 0; idx < manageItems.length; idx += 1) {
             const [id, label, icon, handler, itemOpts] = manageItems[idx];
             if (itemOpts?.danger && idx > 0) {
@@ -13193,7 +13193,7 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
         }
         showShell();
         setError(
-          err?.message || "无法到达你的 Octo 服务器。你的登录信息仍会保存。",
+          err?.message || "无法到达你的 Soulcold 服务器。你的登录信息仍会保存。",
           () => bootSession(),
         );
       }

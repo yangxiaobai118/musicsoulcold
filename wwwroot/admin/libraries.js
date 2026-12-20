@@ -5,7 +5,7 @@
   'use strict';
 
   const API = '/api/admin/libraries';
-  const NO_ANSWER = "Octo没有回答。稍后再试一次。";
+  const NO_ANSWER = "Soulcold没有回答。稍后再试一次。";
   const PEOPLE_SHOWN = 3;
   const BUSY_MS = 2000;
   // After a check is asked for, the server may still say "Up to date" for a moment.
@@ -63,7 +63,7 @@
       parts.push(`${people.length === 1 ? "这个人就输了" : "这些人输了"} it: ${people.join(', ')}.`);
     }
     if (songs > 0) {
-      parts.push(`${songs === 1 ? "它的 1 首歌离开" : `它的${fmtNum(songs)}歌曲离开了`} Octo 以及每个带有 ${songs === 1 ? 'its' : 'their'} 星和播放次数的应用。播放列表保留其他歌曲。`);
+      parts.push(`${songs === 1 ? "它的 1 首歌离开" : `它的${fmtNum(songs)}歌曲离开了`} Soulcold 以及每个带有 ${songs === 1 ? 'its' : 'their'} 星和播放次数的应用。播放列表保留其他歌曲。`);
     }
     parts.push(`文件保留在原来的位置，在 ${lib?.path || "他们的文件夹"} 中。`);
     return parts.join('\n\n');
@@ -122,13 +122,13 @@
   function dialogHtml() {
     return "<form class=\"modal libs-modal\" id=\"libs-form\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"libs-title\" novalidate>"
       + "<div class=\"modal-title\" id=\"libs-title\">添加库</div>"
-      + "<div class=\"modal-desc\" id=\"libs-desc\">Octo 读取该文件夹，持续监控，并将其作为自己的音乐文件夹显示给应用程序。</div>"
+      + "<div class=\"modal-desc\" id=\"libs-desc\">Soulcold 读取该文件夹，持续监控，并将其作为自己的音乐文件夹显示给应用程序。</div>"
       + "<div class=\"modal-fields\">"
       + "<div class=\"libs-field\"><label class=\"libs-label\" for=\"libs-name\">姓名</label>"
       + "<input class=\"set-input\" id=\"libs-name\" type=\"text\" autocomplete=\"off\" maxlength=\"80\" placeholder=\"例如有声读物\" /></div>"
       + "<div class=\"libs-field\" id=\"libs-path-field\"><label class=\"libs-label\" for=\"libs-path\">文件夹</label>"
       + "<input class=\"set-input\" id=\"libs-path\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"/audiobooks\" />"
-      + "<div class=\"libs-hint\">Octo 看到的完整路径。在 Docker 中，这是容器内的路径。</div></div>"
+      + "<div class=\"libs-hint\">Soulcold 看到的完整路径。在 Docker 中，这是容器内的路径。</div></div>"
       + "<fieldset class=\"libs-field libs-who\" id=\"libs-who-field\"><legend class=\"libs-label\">谁可以播放</legend>"
       + "<label class=\"libs-choice\"><input type=\"radio\" name=\"libs-who\" value=\"everyone\" checked />"
       + "<span><span class=\"libs-choice-t\">每个人</span><span class=\"libs-choice-d\">每个账户现在都会获得它，以后添加的账户也是如此。你可以在“用户”页面上将每个人拿走。</span></span></label>"
@@ -277,7 +277,7 @@
       byId('libs-title').textContent = lib ? `重命名${lib.name}` : "添加库";
       byId('libs-desc').textContent = lib
         ? "应用程序会显示库的音乐文件夹的名称。"
-        : "Octo 读取该文件夹，持续监控它，并将其作为自己的音乐文件夹显示给应用程序。";
+        : "Soulcold 读取该文件夹，持续监控它，并将其作为自己的音乐文件夹显示给应用程序。";
       byId('libs-submit').textContent = lib ? "保存名称" : "添加库";
       byId('libs-path-field').hidden = Boolean(lib);
       byId('libs-who-field').hidden = Boolean(lib);
@@ -350,7 +350,7 @@
       }
       if (opened === at) close();
       const now = data.library?.name || name;
-      deps.toast?.(lib ? `重命名为${now}。` : `添加了${now}。 Octo正在阅读它的歌曲。`, 'ok');
+      deps.toast?.(lib ? `重命名为${now}。` : `添加了${now}。 Soulcold正在阅读它的歌曲。`, 'ok');
       if (!lib) asksLeft = ASKS_AFTER_A_CHECK;
       await refresh();
     }
