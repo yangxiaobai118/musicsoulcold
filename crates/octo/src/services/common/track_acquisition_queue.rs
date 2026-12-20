@@ -24,7 +24,9 @@ use tokio::sync::{Notify, mpsc};
 use tokio_util::sync::CancellationToken;
 use tracing::{debug, info, warn};
 
-use crate::services::common::download_picks::{DownloadPicks, LIDARR_SOURCE, PickedCopy, SOULSEEK_SOURCE};
+use crate::services::common::download_picks::{
+    DownloadPicks, LIDARR_SOURCE, PickedCopy, SOULSEEK_SOURCE, YOUTUBE_SOURCE,
+};
 use crate::services::common::gate_parked_store::{
     GateParkedRecord, GateParkedStore, ParkedRequestRecord, ParkedSettleRecord, SettleOrigin,
 };
@@ -4222,7 +4224,8 @@ impl TrackAcquisitionQueue {
         };
         let copy = picks
             .take(&request.external_id, SOULSEEK_SOURCE)
-            .or_else(|| picks.take(&request.external_id, LIDARR_SOURCE));
+            .or_else(|| picks.take(&request.external_id, LIDARR_SOURCE))
+            .or_else(|| picks.take(&request.external_id, YOUTUBE_SOURCE));
         if let Some(copy) = copy {
             request.set_picked_copy(person, copy);
         }

@@ -10130,7 +10130,9 @@ impl CoordinatorReentryRunner {
         run: Option<HeartRun>,
     ) {
         let source_override = record.picked_copy.as_ref().map(|pick| {
-            if pick.is_soulseek() {
+            if pick.is_youtube() {
+                DownloadSource::YouTube
+            } else if pick.is_soulseek() {
                 DownloadSource::Soulseek
             } else {
                 DownloadSource::Lidarr

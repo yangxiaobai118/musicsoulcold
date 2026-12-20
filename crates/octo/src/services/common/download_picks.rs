@@ -14,11 +14,16 @@ use serde::{Deserialize, Serialize};
 
 use crate::services::state_file;
 
-/// Which source a picked copy is from: Soulseek's peer file, or Lidarr's release.
+/// Which source a picked copy is from: Soulseek's peer file, Lidarr's release, or YouTube's
+/// audio of a song outside the library.
 pub const SOULSEEK_SOURCE: &str = "Soulseek";
 
 /// The other source a copy can be picked from.
 pub const LIDARR_SOURCE: &str = "Lidarr";
+
+/// The source of a song that is not in the library: YouTube downloads it by its name, through
+/// the same heart sources the music apps use.
+pub const YOUTUBE_SOURCE: &str = "YouTube";
 
 /// One copy someone picked in Find songs: a Soulseek peer's file, or a Lidarr release. Kept as
 /// plain values, so an upgrade job waiting for its turn can carry it on disk. What is derived
@@ -27,7 +32,7 @@ pub const LIDARR_SOURCE: &str = "Lidarr";
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase", default)]
 pub struct PickedCopy {
-    /// "Soulseek" or "Lidarr".
+    /// "Soulseek", "Lidarr", or "YouTube" for a song outside the library.
     #[serde(deserialize_with = "state_file::null_as_default")]
     pub source: String,
 
@@ -101,6 +106,16 @@ impl PickedCopy {
         dotnet::eq_ignore_case(&self.source, SOULSEEK_SOURCE)
     }
 
+    /// A Lidarr release rather than a Soulseek file or YouTube's audio.
+    pub fn is_lidarr(&self) -> bool {
+        dotnet::eq_ignore_case(&self.source, LIDARR_SOURCE)
+    }
+
+    /// YouTube's audio of a song that is not in the library.
+    pub fn is_youtube(&self) -> bool {
+        dotnet::eq_ignore_case(&self.source, YOUTUBE_SOURCE)
+    }
+
     /// Whether this is the same copy: the same peer's same file, or the same release.
     pub fn same_as(&self, other: Option<&PickedCopy>) -> bool {
         other.is_some_and(|other| {
@@ -133,7 +148,7 @@ impl PickedCopy {
     pub fn release(&self) -> Option<LidarrReleasePick> {
         let guid = self.release_guid.as_deref().filter(|g| !g.is_empty())?;
         let indexer_id = self.indexer_id?;
-        (!self.is_soulseek()).then(|| LidarrReleasePick {
+        self.is_lidarr().then(|| LidarrReleasePick {
             guid: guid.to_string(),
             indexer_id,
             title: self.release_title.clone(),
@@ -141,9 +156,13 @@ impl PickedCopy {
         })
     }
 
-    /// "FLAC 16-bit 44.1 kHz from someone", for the log and the upgrade queue.
+    /// "FLAC 16-bit 44.1 kHz from someone", for the log and the upgrade queue. YouTube's audio
+    /// has no file or release to name; the song is looked up by its name.
     pub fn describe(&self) -> String {
-        if !self.is_soulseek() {
+        if self.is_youtube() {
+            return "YouTube audio".to_string();
+        }
+        if self.is_lidarr() {
             return match self.release_title.as_deref().filter(|t| !t.is_empty()) {
                 Some(release) => format!("Lidarr release \"{release}\""),
                 None => "Lidarr's choice".to_string(),

@@ -27,7 +27,7 @@ use tokio_util::sync::CancellationToken;
 use super::acquisition_tracker::{
     AcquisitionState, AcquisitionTracker, acquisition_event_kinds, acquisition_kinds,
 };
-use super::download_picks::{DownloadPicks, PickedCopy};
+use super::download_picks::{DownloadPicks, PickedCopy, YOUTUBE_SOURCE};
 use super::song_finder::{
     FindTarget, FoundCopy, PickOutcome, SearchAnswer, SongFinder, SongFinderServices, find_states,
 };
@@ -796,7 +796,70 @@ async fn with_every_source_off_a_look_fails_at_once_and_says_why() {
     assert!(
         look.error
             .as_deref()
-            .is_some_and(|e| e.contains("None of your download sources can search"))
+            .is_some_and(|e| e.contains("没有可用的下载来源"))
+    );
+}
+
+/// A song outside the library with YouTube on for song hearts is a source Find songs can fetch:
+/// it offers the song once, and picking it downloads YouTube's audio through the heart source.
+#[tokio::test]
+async fn find_songs_offers_youtube_for_a_song_outside_the_library_when_it_takes_song_hearts() {
+    use octo_core::settings::{
+        AppSettings, HeartDownloadSource, HeartDownloadStep, SettingsStore, SubsonicSettings,
+    };
+
+    let settings = Arc::new(SettingsStore::for_tests(AppSettings {
+        subsonic: SubsonicSettings {
+            heart_download_sources: vec![HeartDownloadStep {
+                source: HeartDownloadSource::YouTube,
+                enabled: None,
+                song_enabled: Some(true),
+                album_enabled: Some(false),
+            }],
+            ..Default::default()
+        },
+        ..Default::default()
+    }));
+    settings.set_raw("YouTube:ShimUrl", Some("http://shim.test"));
+    let finder = Arc::new(SongFinder::new(SongFinderServices {
+        settings: Some(settings),
+        ..Default::default()
+    }));
+    let looked_for = target("田馥甄", "魔鬼中的天使", Some("My Love"), Some(258));
+    finder.seams(|seams| {
+        seams.resolve = Arc::new(move |_, _| {
+            let target = looked_for.clone();
+            async move { Some(target) }.boxed()
+        });
+    });
+
+    let started = finder
+        .app_start("id", "alice", &CancellationToken::new())
+        .await
+        .expect("a look");
+    let done = finder.wait(&started.id, TEN).await.expect("the look");
+
+    assert_eq!(done.state, find_states::DONE);
+    let youtube = done
+        .sources
+        .iter()
+        .find(|source| source.name == YOUTUBE_SOURCE)
+        .expect("YouTube's row");
+    assert_eq!(youtube.state, find_states::DONE);
+    let copies: Vec<_> = done
+        .copies
+        .iter()
+        .filter(|copy| copy.shown.source == YOUTUBE_SOURCE)
+        .collect();
+    assert_eq!(copies.len(), 1);
+    assert_eq!(copies[0].shown.title.as_deref(), Some("魔鬼中的天使"));
+    assert_eq!(copies[0].pick.source, YOUTUBE_SOURCE);
+    assert!(
+        done.sources
+            .iter()
+            .filter(|source| source.name != YOUTUBE_SOURCE)
+            .all(|source| source.state == find_states::OFF),
+        "only YouTube was set up for this look"
     );
 }
 
@@ -837,7 +900,7 @@ async fn find_songs_counts_slskd_by_its_link_as_better_quality_does() {
             .find(|source| source.name == "Soulseek")
             .map(|source| source.text)
     };
-    let not_set_up = Some("Soulseek is not set up on this server".to_string());
+    let not_set_up = Some("此服务器未配置 Soulseek".to_string());
     let signed_in = SoulseekSettings {
         base_url: Some("http://slskd:5030".into()),
         username: Some("u".into()),

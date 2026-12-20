@@ -26,7 +26,7 @@ use tracing::{info, warn};
 use std::path::Path;
 
 use super::acquisition_tracker::{AcquisitionState, AcquisitionTracker, acquisition_kinds, key_of};
-use super::download_picks::{DownloadPicks, LIDARR_SOURCE, PickedCopy, SOULSEEK_SOURCE};
+use super::download_picks::{DownloadPicks, LIDARR_SOURCE, PickedCopy, SOULSEEK_SOURCE, YOUTUBE_SOURCE};
 use super::gate_parked_store::{ParkedRequestRecord, RequestWait, StoredAcquisitionTarget};
 use super::heart_acquisition_coordinator::{GateStart, HeartGates};
 use super::replace_anyway::{self, OtherTake, PickCompare, ReplaceCheck};
@@ -297,6 +297,9 @@ pub struct SongFinderSeams {
     pub resolve: ResolveFn,
     pub search_soulseek: SearchFn,
     pub search_lidarr: SearchFn,
+    /// YouTube's "search" does not list videos: it offers the song once, by its name, for the
+    /// same YouTube audio a song heart downloads.
+    pub search_youtube: SearchFn,
     pub sources_for: SourcesFn,
     pub fetch: FetchFn,
     pub take_of: TakeFn,
@@ -447,7 +450,8 @@ impl Job {
 }
 
 /// Find songs: a person runs a song's search again, by hand, across the download sources they
-/// use (Soulseek and Lidarr), sees every copy found with its details, and picks the one to fetch.
+/// use (Soulseek and Lidarr; YouTube for a song outside the library), sees every copy found with
+/// its details, and picks the one to fetch.
 ///
 /// A look runs in the background and is read by its id while it goes, the way the apps already
 /// follow downloads. It never downloads anything; a pick does, through the same pipeline and
@@ -529,6 +533,13 @@ impl SongFinder {
                 Arc::new(move |target, ct| {
                     let services = services.clone();
                     async move { search_lidarr(&services, &target, &ct).await }.boxed()
+                })
+            },
+            search_youtube: {
+                let services = services.clone();
+                Arc::new(move |target, _ct| {
+                    let services = services.clone();
+                    async move { search_youtube(&services, &target).await }.boxed()
                 })
             },
             sources_for: {
@@ -646,10 +657,13 @@ impl SongFinder {
             state.error = Some(refused);
         } else if state.sources.iter().all(|s| s.state == find_states::OFF) {
             state.state = find_states::FAILED.to_string();
-            state.error = Some(
-                "None of your download sources can search: Soulseek or Lidarr has to be set up and switched on for hearts."
-                    .to_string(),
-            );
+            state.error = Some(if target.library_id.is_some() {
+                "没有可用的查找来源：YouTube 不能用于查找替换副本，请在“设置 → 下载来源”中开启 Soulseek 或 Lidarr。"
+                    .to_string()
+            } else {
+                "没有可用的下载来源：请在“设置 → 下载来源”中开启 Soulseek、Lidarr 或 YouTube（歌曲红心下载）。"
+                    .to_string()
+            });
         }
         let id: String = uuid::Uuid::new_v4().simple().to_string()[..12].to_string();
         let job = Arc::new(Job {
@@ -688,7 +702,7 @@ impl SongFinder {
                     for source in state.sources.iter_mut() {
                         if source.state == find_states::SEARCHING {
                             source.state = find_states::OFF.to_string();
-                            source.text = Some("Not searched".to_string());
+                            source.text = Some("未搜索".to_string());
                         }
                     }
                 }
@@ -788,7 +802,7 @@ impl SongFinder {
                     .sources
                     .iter()
                     .find_map(|s| s.text.clone())
-                    .unwrap_or_else(|| "No source could search.".to_string()),
+                    .unwrap_or_else(|| "没有来源可以搜索。".to_string()),
             );
         }
         state.updated_at = now;
@@ -799,6 +813,8 @@ impl SongFinder {
             let seams = self.seams.lock();
             if source == SOULSEEK_SOURCE {
                 (seams.search_soulseek.clone(), None)
+            } else if source == YOUTUBE_SOURCE {
+                (seams.search_youtube.clone(), None)
             } else {
                 (seams.search_lidarr.clone(), Some(seams.lidarr_left_alone.clone()))
             }
@@ -838,7 +854,7 @@ impl SongFinder {
                     name: source.to_string(),
                     state: find_states::FAILED.to_string(),
                     text: Some(
-                        user_safe(Some(&e.to_string())).unwrap_or_else(|| format!("{source} did not answer")),
+                        user_safe(Some(&e.to_string())).unwrap_or_else(|| format!("{source} 没有回应")),
                     ),
                     queries: Vec::new(),
                 }
@@ -973,7 +989,7 @@ impl SongFinder {
         };
         // A Lidarr copy listed before its artist gained music in Lidarr is not fetched now; the
         // person's other copies stay on the list.
-        if !copy.pick.is_soulseek() {
+        if copy.pick.is_lidarr() {
             let left_alone = self.seams.lock().lidarr_left_alone.clone();
             if left_alone(job.target_now()).await {
                 return PickOutcome::skipped(LIDARR_LEFT_ALONE);
@@ -1326,8 +1342,10 @@ fn place(copy: &FoundCopy) -> (i32, i32) {
         copy.shown.rank.unwrap_or(i32::MAX),
         if copy.shown.source == SOULSEEK_SOURCE {
             0
-        } else {
+        } else if copy.shown.source == LIDARR_SOURCE {
             1
+        } else {
+            2
         },
     )
 }
@@ -1402,8 +1420,11 @@ fn first_word(quality: Option<&str>) -> Option<&str> {
 fn copy_is_lossless(copy: &FoundCopy) -> bool {
     if copy.pick.is_soulseek() {
         is_lossless(copy.shown.format.as_deref())
-    } else {
+    } else if copy.pick.is_lidarr() {
         copy.pick.release().is_none() || is_lossless(first_word(copy.shown.format.as_deref()))
+    } else {
+        // YouTube's audio is a lossy copy, never a replacement for a lossless library file.
+        false
     }
 }
 
@@ -1415,6 +1436,11 @@ async fn fetch(
     ask: &PickAsk,
 ) -> PickOutcome {
     if let Some(library_id) = &target.library_id {
+        if copy.pick.is_youtube() {
+            return PickOutcome::skipped(
+                "YouTube 不能用于替换你曲库中的歌曲，只能下载曲库外的歌曲。",
+            );
+        }
         let settings = services.soulseek_settings();
         let mut pick = (*copy.pick).clone();
         let mut asked: Option<String> = None;
@@ -1629,12 +1655,17 @@ async fn fetch(
             target.album.as_deref(),
             acquisition_kinds::PICK,
         );
+        let stage_note = if copy.pick.is_youtube() {
+            "正在获取 YouTube 音频".to_string()
+        } else {
+            format!("Getting {}", copy.pick.describe())
+        };
         tracker.stage(
             provider,
             &external_id,
             AcquisitionState::Queued,
             Some(&copy.pick.source),
-            Some(&format!("Getting {}", copy.pick.describe())),
+            Some(&stage_note),
         );
     }
     info!(
@@ -1682,7 +1713,9 @@ async fn fetch(
         true,
         false,
         true,
-        Some(if copy.pick.is_soulseek() {
+        Some(if copy.pick.is_youtube() {
+            DownloadSource::YouTube
+        } else if copy.pick.is_soulseek() {
             DownloadSource::Soulseek
         } else {
             DownloadSource::Lidarr
@@ -1834,7 +1867,11 @@ async fn fetch(
         key: Some(key),
         ..PickOutcome::new(
             library_action_states::QUEUED,
-            format!("Getting {}.", copy.pick.describe()),
+            if copy.pick.is_youtube() {
+                "正在通过 YouTube 下载这首歌，完成后会出现在你的曲库中。".to_string()
+            } else {
+                format!("Getting {}.", copy.pick.describe())
+            },
         )
     }
 }
@@ -1944,7 +1981,8 @@ async fn library_song(resolver: &dyn LibraryApi, id: &str, _ct: &CancellationTok
 }
 
 /// Each source, and why it may not be searched. An outside song uses the sources hearts download
-/// from; a library song the sources Better quality uses.
+/// from, YouTube included; a library song the sources Better quality uses, where YouTube takes
+/// no part.
 fn default_sources(services: &SongFinderServices, target: &FindTarget) -> Vec<(String, Option<String>)> {
     let current = services.settings.as_ref().map(|s| s.current());
     let soulseek_up = match services.upgrade_sources.as_ref() {
@@ -1954,6 +1992,14 @@ fn default_sources(services: &SongFinderServices, target: &FindTarget) -> Vec<(S
     let lidarr_up = current
         .as_ref()
         .is_some_and(|c| UpgradeSources::lidarr_set_up(&c.lidarr));
+    let heart_steps = if target.library_id.is_none() {
+        current
+            .as_ref()
+            .map(|c| c.heart_steps_in_use())
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
     let (soulseek_used, lidarr_used) = if target.library_id.is_some() {
         let wanted = services
             .upgrade_sources
@@ -1964,26 +2010,22 @@ fn default_sources(services: &SongFinderServices, target: &FindTarget) -> Vec<(S
             wanted.contains(&DownloadSource::Lidarr),
         )
     } else {
-        let steps = current
-            .as_ref()
-            .map(|c| c.heart_steps_in_use())
-            .unwrap_or_default();
         (
-            steps
+            heart_steps
                 .iter()
                 .any(|step| step.source == HeartDownloadSource::Soulseek && step.song_enabled == Some(true)),
-            steps
+            heart_steps
                 .iter()
                 .any(|step| step.source == HeartDownloadSource::Lidarr && step.song_enabled == Some(true)),
         )
     };
-    vec![
+    let mut sources = vec![
         (
             SOULSEEK_SOURCE.to_string(),
             if !soulseek_up {
-                Some("Soulseek is not set up on this server".to_string())
+                Some("此服务器未配置 Soulseek".to_string())
             } else if !soulseek_used {
-                Some("Soulseek is not one of your download sources".to_string())
+                Some("Soulseek 未加入你的下载来源".to_string())
             } else {
                 None
             },
@@ -1991,14 +2033,37 @@ fn default_sources(services: &SongFinderServices, target: &FindTarget) -> Vec<(S
         (
             LIDARR_SOURCE.to_string(),
             if !lidarr_up {
-                Some("Lidarr is not set up on this server".to_string())
+                Some("此服务器未配置 Lidarr".to_string())
             } else if !lidarr_used {
-                Some("Lidarr is not one of your download sources".to_string())
+                Some("Lidarr 未加入你的下载来源".to_string())
             } else {
                 None
             },
         ),
-    ]
+    ];
+    // YouTube takes no part in Better quality: it downloads a song the library does not have,
+    // from the same heart sources the music apps use.
+    if target.library_id.is_none() {
+        let youtube_used = heart_steps
+            .iter()
+            .any(|step| step.source == HeartDownloadSource::YouTube && step.song_enabled == Some(true));
+        let youtube_up = services.settings.as_ref().is_some_and(|store| {
+            store
+                .raw("YouTube:ShimUrl")
+                .is_some_and(|url| !url.trim().is_empty())
+        });
+        sources.push((
+            YOUTUBE_SOURCE.to_string(),
+            if !youtube_up {
+                Some("此服务器未配置 YouTube（未设置 yt-dlp 服务地址）".to_string())
+            } else if !youtube_used {
+                Some("YouTube 未启用歌曲红心下载".to_string())
+            } else {
+                None
+            },
+        ));
+    }
+    sources
 }
 
 async fn search_soulseek(
@@ -2094,6 +2159,58 @@ async fn lidarr_left_alone(services: &SongFinderServices, target: &FindTarget) -
             false
         }
     }
+}
+
+/// YouTube does not list copies: it offers the song once. Picking it downloads the same audio a
+/// song heart would, through the YouTube source. This is only for a song outside the library;
+/// a library song's look finds replacement copies on lossless sources.
+async fn search_youtube(
+    services: &SongFinderServices,
+    target: &FindTarget,
+) -> anyhow::Result<SearchAnswer> {
+    if target.library_id.is_some() {
+        anyhow::bail!("YouTube 不能用于查找替换副本。");
+    }
+    let Some(store) = services.settings.as_ref() else {
+        anyhow::bail!("此服务器未配置 YouTube（未设置 yt-dlp 服务地址）");
+    };
+    if !store
+        .raw("YouTube:ShimUrl")
+        .is_some_and(|url| !url.trim().is_empty())
+    {
+        anyhow::bail!("此服务器未配置 YouTube（未设置 yt-dlp 服务地址）");
+    }
+    let settings = store.current();
+    let enabled = settings
+        .heart_steps_in_use()
+        .iter()
+        .any(|step| step.source == HeartDownloadSource::YouTube && step.song_enabled == Some(true));
+    if !enabled {
+        anyhow::bail!("YouTube 未启用歌曲红心下载");
+    }
+    let kind = settings.subsonic.you_tube_download_format.label();
+    let copy = FoundCopy::new(
+        AcquisitionCandidate {
+            source: YOUTUBE_SOURCE.to_string(),
+            title: Some(target.title.clone()),
+            album: target.album.clone(),
+            format: Some(kind.to_string()),
+            length: target.duration,
+            note: Some("按歌曲名从 YouTube 获取音频，不列出视频".to_string()),
+            ..Default::default()
+        },
+        PickedCopy {
+            source: YOUTUBE_SOURCE.to_string(),
+            format: Some(kind.to_string()),
+            length: target.duration,
+            ..Default::default()
+        },
+    );
+    Ok((
+        vec![copy],
+        Vec::new(),
+        Some(format!("YouTube 已就绪：将获取 {kind} 音频")),
+    ))
 }
 
 async fn search_lidarr(
