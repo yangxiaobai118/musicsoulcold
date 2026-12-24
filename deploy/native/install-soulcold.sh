@@ -717,7 +717,12 @@ echo
 echo "完成。打开 http://${server_ip}:5274/admin 创建管理员。"
 echo "播放器：http://${server_ip}:5274/player/"
 if [ "$slskd_integrated" = true ]; then
-  echo "slskd：http://${server_ip}:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
+  if [ -n "$slskd_api_pass" ]; then
+    echo "slskd：http://${server_ip}:5030（用户名 ${slskd_api_user:-slskd}；密码 ${slskd_api_pass}）"
+    echo "       同一个密码也写在 /etc/octo/octo.env 的 Soulseek__Password"
+  else
+    echo "slskd：http://${server_ip}:5030（用户名 slskd；密码见 /etc/octo/octo.env 的 Soulseek__Password）"
+  fi
   if [ "$soulseek_configured" != true ]; then
     echo "Soulseek 账号还未填写；Octo 已通过 API 自动接好 slskd，下载会先试 Soulseek、失败回退 YouTube。"
     echo "在 slskd 页面填上 Soulseek 账号并保存后，Soulseek 下载就会开始工作。"
