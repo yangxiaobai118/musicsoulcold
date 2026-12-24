@@ -18,9 +18,8 @@ static DATED: LazyLock<Regex> = LazyLock::new(|| {
 
 /// `^v?(\d+)\.(\d+)\.(\d+)$`, with ASCII digits only. Soulcold's release tags use this form
 /// (`v1.1.0`); the app releases' `desktop-v1.3.2` and `android-v1.3.0` still never parse.
-static SEMANTIC: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^v?([0-9]+)\.([0-9]+)\.([0-9]+)$").expect("a fixed pattern compiles")
-});
+static SEMANTIC: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^v?([0-9]+)\.([0-9]+)\.([0-9]+)$").expect("a fixed pattern compiles"));
 
 /// A release version, either a Soulcold semantic version or an upstream dated version.
 ///
@@ -78,8 +77,7 @@ impl ReleaseVersion {
     pub fn same_scheme(&self, other: &Self) -> bool {
         matches!(
             (self, other),
-            (Self::Semantic { .. }, Self::Semantic { .. })
-                | (Self::Dated { .. }, Self::Dated { .. })
+            (Self::Semantic { .. }, Self::Semantic { .. }) | (Self::Dated { .. }, Self::Dated { .. })
         )
     }
 }
@@ -87,11 +85,7 @@ impl ReleaseVersion {
 impl fmt::Display for ReleaseVersion {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Semantic {
-                major,
-                minor,
-                patch,
-            } => write!(f, "{major}.{minor}.{patch}"),
+            Self::Semantic { major, minor, patch } => write!(f, "{major}.{minor}.{patch}"),
             Self::Dated {
                 year,
                 month,
