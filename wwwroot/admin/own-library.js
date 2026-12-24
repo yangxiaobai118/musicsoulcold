@@ -117,7 +117,7 @@
   function actionsHtml(actions, lastActionError = null) {
     const buttons = (actions || []).map((a, i) => `<button type="button" class="btn btn-sm ${KINDS[a.kind] || KINDS.quiet}" data-action-index="${i}">${esc(a.label)}</button>`).join('');
     const err = lastActionError?.message
-      ? `<span class="inline-note error own-library-action-error" role="alert"><span>${esc(lastActionError.message)}</span> <button type="button" class="link-button own-library-dismiss-error" data-dismiss-error="1" aria-label="忽略错误">解雇</button></span>`
+      ? `<span class="inline-note error own-library-action-error" role="alert"><span>${esc(lastActionError.message)}</span> <button type="button" class="link-button own-library-dismiss-error" data-dismiss-error="1" aria-label="忽略错误">忽略</button></span>`
       : '';
     if (!buttons && !err) return '';
     return `<div class="own-library-actions">${buttons}${err}</div>`;

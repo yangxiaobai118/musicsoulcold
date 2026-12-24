@@ -119,7 +119,7 @@
           + `<p class="backup-banner-text">恢复${esc(plural(result.restoredDatabases ?? 0, 'database'))}和${esc(plural(result.restoredFiles ?? 0, 'file'))}。${beforeNote}</p>`
           + envBlock
           + "<div class=\"backup-banner-actions\">"
-          + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">解雇</button>"
+          + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">关闭</button>"
           + '</div>'
           + '</div>'
         );
@@ -132,7 +132,7 @@
           + '</div>'
           + `<p class="backup-banner-text">${esc(result.error || "无法应用暂存的恢复。 Soulcold 将之前的文件原封不动地放回去。")}</p>`
           + "<div class=\"backup-banner-actions\">"
-          + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">解雇</button>"
+          + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">关闭</button>"
           + '</div>'
           + '</div>'
         );
@@ -188,13 +188,13 @@
         return `<span><strong>备份已恢复</strong>（${esc(plural(result.restoredDatabases ?? 0, 'database'))}，${esc(plural(result.restoredFiles ?? 0, 'file'))}）。${before}</span>`
           + "<span class=\"update-banner-actions\">"
           + "<button type=\"button\" class=\"btn btn-ghost\" data-open-tab=\"backup\">详情</button>"
-          + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-global=\"dismiss\">解雇</button>"
+          + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-global=\"dismiss\">关闭</button>"
           + '</span>';
       }
       return `<span><strong>备份恢复已回滚：</strong> ${esc(result.error || "以前的数据保持完整。")}</span>`
         + "<span class=\"update-banner-actions\">"
         + "<button type=\"button\" class=\"btn btn-ghost\" data-open-tab=\"backup\">详情</button>"
-        + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-global=\"dismiss\">解雇</button>"
+        + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-global=\"dismiss\">关闭</button>"
         + '</span>';
     }
     return '';
