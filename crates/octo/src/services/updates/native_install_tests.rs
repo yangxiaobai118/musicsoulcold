@@ -108,14 +108,9 @@ fn a_semantic_release_uses_soulcold_install_bundle() {
         dir: PathBuf::from("/opt/octo"),
         arch: Some("arm64"),
     };
-    let update = install
-        .update("yangxiaobai118/musicsoulcold", "v1.1.0")
-        .unwrap();
+    let update = install.update("yangxiaobai118/musicsoulcold", "v1.1.0").unwrap();
     assert!(update.install_bundle);
-    assert_eq!(
-        update.files,
-        ["soulcold-1.1.0-linux-arm64-install.tar.gz"]
-    );
+    assert_eq!(update.files, ["soulcold-1.1.0-linux-arm64-install.tar.gz"]);
     assert_eq!(
         update.download,
         "https://github.com/yangxiaobai118/musicsoulcold/releases/download/v1.1.0/"

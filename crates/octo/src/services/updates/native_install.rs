@@ -141,11 +141,7 @@ impl NativeInstall {
     /// Soulcold's full install bundle: it carries the program, the yt-dlp shim and
     /// `install-soulcold.sh`, and verifies its own files with `SHA256SUMS`. The installer keeps
     /// `/var/lib/octo` and `/etc/octo`, and puts the old release folder beside the new one.
-    fn update_from_install_bundle(
-        repo: &str,
-        tag: &str,
-        arch: &'static str,
-    ) -> NativeUpdate {
+    fn update_from_install_bundle(repo: &str, tag: &str, arch: &'static str) -> NativeUpdate {
         let version = tag.strip_prefix('v').unwrap_or(tag);
         let bundle = format!("soulcold-{version}-linux-{arch}-install.tar.gz");
         let bundle_dir = format!("soulcold-{version}-linux-{arch}-install");
