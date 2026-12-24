@@ -404,6 +404,7 @@ if ! id -u octo >/dev/null 2>&1; then
 fi
 mkdir -p /srv/music /var/lib/octo /etc/octo /opt
 chown octo:octo /srv/music /var/lib/octo
+chmod u+rwx /srv/music /var/lib/octo
 
 echo ">>> 解包主程序"
 # 升级时先停掉旧进程；下面的 restart 会重新拉起新版本。
