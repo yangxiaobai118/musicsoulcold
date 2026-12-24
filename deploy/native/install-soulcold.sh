@@ -190,6 +190,8 @@ if soulseek_user and soulseek_pass:
     ]
 else:
     lines += ["soulseek:", "  username: null", "  password: null"]
+# 巨型帧（MTU 9000）的主机登录后收不到服务器应答；这里固定向服务器通告 1500。
+lines += ["  connection:", "    mtu: 1500"]
 with open(path, "w", encoding="utf-8") as handle:
     handle.write("\n".join(lines) + "\n")
 os.chmod(path, 0o600)
@@ -237,6 +239,34 @@ else:
         end += 1
     if not seen_pass:
         lines.insert(end, f"  password: {json.dumps(soulseek_pass)}\n")
+with open(path, "w", encoding="utf-8") as handle:
+    handle.writelines(lines)
+PY
+}
+
+# 巨型帧（MTU 9000）主机上 slskd 登录后收不到服务器应答，会反复掉线；
+# 给安装器自己写出的 slskd.yml 补上 soulseek.connection.mtu: 1500。
+ensure_slskd_mtu() {
+  [ -f "$slskd_config" ] || return 0
+  head -n 1 "$slskd_config" | grep -q "由 Soulcold 安装器生成" || return 0
+  python3 - "$slskd_config" <<'PY'
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as handle:
+    lines = handle.readlines()
+start = next((i for i, line in enumerate(lines) if line.rstrip() == "soulseek:"), None)
+if start is None:
+    raise SystemExit()
+end = len(lines)
+for i in range(start + 1, len(lines)):
+    line = lines[i]
+    if line.strip() and not line.startswith(" "):
+        end = i
+        break
+if any(lines[i].strip() == "connection:" for i in range(start + 1, end)):
+    raise SystemExit()
+lines[end:end] = ["  connection:" + chr(10), "    mtu: 1500" + chr(10)]
 with open(path, "w", encoding="utf-8") as handle:
     handle.writelines(lines)
 PY
@@ -600,6 +630,7 @@ if [ "$install_local_slskd" = true ]; then
     fi
     echo ">>> 已生成 slskd 配置 ${slskd_config}"
   fi
+  ensure_slskd_mtu
   chown octo:octo "$slskd_config"
   chmod 600 "$slskd_config"
 
