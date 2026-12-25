@@ -81,7 +81,7 @@ sudo ./install-soulcold.sh \
 
 仓库还带有 `.github/workflows/soulcold-windows.yml`，在 `windows-latest` 上编译 x64 版并打成解压即用的绿色包；推送 `v*` 标签时会和 Linux 包一起挂到同一个 Release。
 
-- `soulcold-1.1.3-windows-x64-portable.zip`：Windows 64 位绿色免安装包，内含 `octo.exe`、`wwwroot/`、`Assets/`、`data/`、`config/octo.env.example`、`start.cmd` / `start.ps1`、`stop.cmd` / `stop.ps1`、`README-Windows.txt`。
+- `soulcold-1.1.3-windows-x64-portable.zip`：Windows 64 位绿色免安装包，内含 `octo.exe`、`wwwroot/`、`Assets/`、`data/`、`native-install.txt`（同上游原生包，告诉 Octo 它不是跑在 Docker 里）、`config/octo.env.example`、`start.cmd` / `start.ps1`、`stop.cmd` / `stop.ps1`、`README-Windows.txt`。
 
 用法：解压后双击 `start.cmd`，3 秒后浏览器会自动打开 `http://127.0.0.1:5274/admin`；音乐放进包里的 `music\` 目录。配置在 `config\octo.env`（写法同 Linux 的 `Section__Key=value`），账号库和曲库数据也都存在 `config\` 里。把 `ffmpeg.exe`、`ffprobe.exe`、`fpcalc.exe` 放进 `tools\` 目录即可被识别。Soulseek（slskd）和 YouTube（yt-dlp shim）在 Windows 上不是内置的，详见包内的 `README-Windows.txt`。
 

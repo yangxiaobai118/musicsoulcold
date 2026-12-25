@@ -216,6 +216,7 @@ fn native_json(state: &AppState, install: &NativeInstall, repo: &str, tag: &str)
         "shimDir": SHIM_DIR,
         "keeps": keeps,
         "bundle": bundle,
+        "windows": cfg!(windows),
         "files": update.as_ref().map_or_else(Vec::new, |u| u.files.clone()),
         "download": update.as_ref().map(|u| u.download.clone()),
         "command": update.map(|u| u.command),

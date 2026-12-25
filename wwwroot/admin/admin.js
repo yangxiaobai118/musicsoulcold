@@ -13185,6 +13185,22 @@ function nativeUpdateSteps(native, latest) {
     ? `<a href="${escapeHtml(latest.url)}" target="_blank" rel="noopener">发布页</a>`
     : "发布页";
   const heading = `这个 Soulcold 以原生方式运行（未使用 Docker），位置是${code(native.dir)}。`;
+  if (native.windows) {
+    const version = (latest?.tag || '').replace(/^v/, '');
+    const zip = version
+      ? `soulcold-${version}-windows-x64-portable.zip`
+      : 'soulcold-<版本>-windows-x64-portable.zip';
+    return {
+      where: `${heading}要升级到 ${tag}，请从${release}下载新的 Windows 绿色包 ${code(zip)}。`,
+      items: [
+        '解压新的绿色包，先关掉正在运行的 Soulcold。',
+        `把新的 ${code('octo.exe')}、${code('wwwroot')}、${code('Assets')} 和 ${code('data')} 复制到 ${code(native.dir)}，覆盖旧文件。`,
+        `保留原来的 ${code('config')}、${code('music')} 和 ${code('tools')} 目录，再双击包里的 ${code('start.cmd')}。`,
+      ],
+      command: null,
+      fine: `${native.keeps ? `设置和曲库保留在 ${code(native.keeps)} 等原位置。` : ''}升级不会改动账号和曲库数据。`,
+    };
+  }
   if (!native.command) {
     return {
       where: `${heading}当前版本没有适用于 ${escapeHtml(native.cpu)} 的发布包，请按当初安装它的方式升级。`,

@@ -91,6 +91,12 @@ impl NativeInstall {
     /// folder beside the new one as `<dir>.previous`.
     pub fn update(&self, repo: &str, tag: &str) -> Option<NativeUpdate> {
         let arch = self.arch?;
+        // The steps below are shell commands for a Linux server under systemd. A Windows
+        // portable folder updates by unpacking the new zip over its files, and the dashboard
+        // gives those steps itself from the native card's `windows` flag.
+        if cfg!(windows) {
+            return None;
+        }
         if ReleaseVersion::try_parse(tag).is_some_and(|version| version.is_semantic()) {
             return Some(Self::update_from_install_bundle(repo, tag, arch));
         }

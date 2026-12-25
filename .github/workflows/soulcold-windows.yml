@@ -105,6 +105,13 @@ jobs:
           Copy-Item "LICENSE" "$dest\LICENSE"
           Copy-Item "VERSION" "$dest\VERSION"
 
+          # 与上游原生包一致：这个文件告诉 Octo 它跑在普通文件夹里而不是 Docker 里，管理台的更新卡片据此给升级步骤。
+          @(
+            "Soulcold $version for Windows x64, from $name.zip.",
+            "Octo reads this file to know it runs without Docker, so its dashboard shows how to update",
+            "these files instead of the docker compose commands. Keep it beside octo.exe."
+          ) | Set-Content -Encoding ascii "$dest\native-install.txt"
+
           Compress-Archive -Path $dest -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           "$hash  $name.zip" | Out-File -FilePath "dist/SHA256SUMS" -Encoding ascii
