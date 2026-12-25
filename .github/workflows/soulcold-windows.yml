@@ -69,27 +69,46 @@ jobs:
           curl.exe -fsSL --retry 5 --retry-all-errors -o "$dir/upstream.tar.gz" $url
           tar -xzf "$dir/upstream.tar.gz" -C $dir
 
-      - name: Assemble portable folder
+      - name: Assemble Windows packages
         shell: pwsh
         run: |
           $version = "${{ steps.version.outputs.value }}"
-          $name = "soulcold-$version-windows-x64-portable"
-          $dest = "dist/$name"
-          New-Item -ItemType Directory -Force -Path $dest | Out-Null
-
-          Copy-Item "target\release\octo.exe" "$dest\octo.exe"
-          Copy-Item "wwwroot" "$dest\wwwroot" -Recurse
-          Copy-Item "Assets" "$dest\Assets" -Recurse
-
           $base = (Get-ChildItem ".build\upstream" -Directory | Select-Object -First 1).FullName
           if (-not (Test-Path "$base\data")) {
             throw "Upstream package has no data directory at $base"
           }
-          Copy-Item "$base\data" "$dest\data" -Recurse
-          if (Test-Path "$base\licenses") {
-            Copy-Item "$base\licenses" "$dest\licenses" -Recurse
-          }
 
+          # 1) 和 octo 的 release 包一样的纯编译结果：octo.exe 加上它旁边的 wwwroot/、Assets/、
+          #    data/、licenses/、LICENSE 和 native-install.txt，不带启动脚本。
+          $plainName = "octo-$version-windows-amd64"
+          $plain = "dist/$plainName"
+          New-Item -ItemType Directory -Force -Path $plain | Out-Null
+          Copy-Item "target\release\octo.exe" "$plain\octo.exe"
+          Copy-Item "wwwroot" "$plain\wwwroot" -Recurse
+          Copy-Item "Assets" "$plain\Assets" -Recurse
+          Copy-Item "$base\data" "$plain\data" -Recurse
+          if (Test-Path "$base\licenses") {
+            Copy-Item "$base\licenses" "$plain\licenses" -Recurse
+          }
+          Copy-Item "LICENSE" "$plain\LICENSE"
+          @(
+            "Soulcold $version for Windows x64, from $plainName.zip.",
+            "Octo reads this file to know it runs without Docker, so its dashboard shows how to update",
+            "these files instead of the docker compose commands. Keep it beside octo.exe."
+          ) | Set-Content -Encoding ascii "$plain\native-install.txt"
+          Compress-Archive -Path $plain -DestinationPath "dist/$plainName.zip" -CompressionLevel Optimal
+
+          # 2) 绿色免安装包：在纯编译结果之外加启动/停止脚本、配置示例和说明。
+          $name = "soulcold-$version-windows-x64-portable"
+          $dest = "dist/$name"
+          New-Item -ItemType Directory -Force -Path "$dest\config" | Out-Null
+          Copy-Item "$plain\octo.exe" "$dest\octo.exe"
+          Copy-Item "$plain\wwwroot" "$dest\wwwroot" -Recurse
+          Copy-Item "$plain\Assets" "$dest\Assets" -Recurse
+          Copy-Item "$plain\data" "$dest\data" -Recurse
+          if (Test-Path "$plain\licenses") {
+            Copy-Item "$plain\licenses" "$dest\licenses" -Recurse
+          }
           Copy-Item "deploy\windows\start.cmd" "$dest\start.cmd"
           Copy-Item "deploy\windows\start.ps1" "$dest\start.ps1"
           Copy-Item "deploy\windows\stop.cmd" "$dest\stop.cmd"
@@ -97,24 +116,23 @@ jobs:
           Copy-Item "deploy\windows\README-Windows.txt" "$dest\README-Windows.txt"
           New-Item -ItemType Directory -Force -Path "$dest\tools" | Out-Null
           Copy-Item "deploy\windows\tools\README.txt" "$dest\tools\README.txt"
-          New-Item -ItemType Directory -Force -Path "$dest\config" | Out-Null
           Copy-Item "deploy\windows\octo.env.example" "$dest\config\octo.env.example"
           New-Item -ItemType Directory -Force -Path "$dest\music" | Out-Null
-
           Copy-Item "README.md" "$dest\README.md"
           Copy-Item "LICENSE" "$dest\LICENSE"
           Copy-Item "VERSION" "$dest\VERSION"
-
-          # 与上游原生包一致：这个文件告诉 Octo 它跑在普通文件夹里而不是 Docker 里，管理台的更新卡片据此给升级步骤。
           @(
             "Soulcold $version for Windows x64, from $name.zip.",
             "Octo reads this file to know it runs without Docker, so its dashboard shows how to update",
             "these files instead of the docker compose commands. Keep it beside octo.exe."
           ) | Set-Content -Encoding ascii "$dest\native-install.txt"
-
           Compress-Archive -Path $dest -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
-          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
-          "$hash  $name.zip" | Out-File -FilePath "dist/SHA256SUMS" -Encoding ascii
+
+          $lines = foreach ($file in @("$plainName.zip", "$name.zip")) {
+            $hash = (Get-FileHash "dist/$file" -Algorithm SHA256).Hash.ToLower()
+            "$hash  $file"
+          }
+          $lines | Out-File -FilePath "dist/SHA256SUMS-windows" -Encoding ascii
           Get-ChildItem dist | Format-Table Name, Length
 
       - name: Upload Windows package
@@ -122,8 +140,9 @@ jobs:
         with:
           name: soulcold-${{ steps.version.outputs.value }}-windows-x64
           path: |
+            dist/octo-${{ steps.version.outputs.value }}-windows-amd64.zip
             dist/soulcold-${{ steps.version.outputs.value }}-windows-x64-portable.zip
-            dist/SHA256SUMS
+            dist/SHA256SUMS-windows
           if-no-files-found: error
           retention-days: 30
 
