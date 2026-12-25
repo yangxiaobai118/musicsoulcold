@@ -304,3 +304,5 @@ jobs:
 
             管理台“关于 & 更新”现在读取本仓库的 Release。检测到新版本后，页面会给出对应完整安装包的升级命令。
             完整说明见 [README](https://github.com/yangxiaobai118/musicsoulcold#readme)。
+
+            Windows 用户：下载 `soulcold-*-windows-x64-portable.zip`，解压后双击 `start.cmd` 即可使用（绿色免安装，界面已汉化）。

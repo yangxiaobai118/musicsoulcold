@@ -1,4 +1,4 @@
-# Soulcold（霜魂）1.1.2
+# Soulcold（霜魂）1.1.3
 
 个人自用的音乐搜索、播放与下载服务，基于 [Octo](https://github.com/winters27/octo) 改造。
 界面和配置说明已汉化，保留上游的内部标识（`octo` 可执行文件、服务名、环境变量名）以保持兼容。
@@ -24,7 +24,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 ## 当前改造内容
 
-- 产品名改为 **Soulcold / 霜魂**，版本号 **1.1.2**。
+- 产品名改为 **Soulcold / 霜魂**，版本号 **1.1.3**。
 - 前端管理台、播放器、家庭页面的主要界面汉化；家庭页默认中文。
 - 中文界面里的喜欢相关文案已统一；安装结束时直接输出本机 IPv4 对应的管理台、播放器和 slskd 地址。
 - 中文语言包接入：前端与 Rust 服务端均增加 `zh` 语言。
@@ -36,6 +36,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 - 安装结束会直接显示 slskd 网页的登录用户名与密码；安装器确保 `/srv/music` 对 `octo` 可写，并在生成的 `slskd.yml` 写入 `soulseek.connection.mtu: 1500`（避免 MTU 9000 巨型帧主机登录后反复掉线）。
 - 界面文案补齐：状态页设置清单（标题、说明、按钮、汇总）与 slskd 未登录提示均按原生安装改写；导入播放列表识别中文表头（歌曲名、歌手、专辑、时长、歌单、添加时间）。
 - “查找歌曲”原先只认 Soulseek/Lidarr；现在对曲库外歌曲会列出 YouTube 来源，选择后直接下载。曲库内歌曲的“更好音质”替换仍只使用 Soulseek/Lidarr，避免 YouTube 有损音频覆盖曲库文件。
+- 新增 Windows 绿色免安装包：`.github/workflows/soulcold-windows.yml` 在 Windows 上编译 x64 版，打包成 `soulcold-<版本>-windows-x64-portable.zip`（`octo.exe` + `wwwroot` + `Assets` + `data` + 配置示例 + `start.cmd`/`stop.cmd`），解压双击 `start.cmd` 即用，界面同样是汉化后的版本。
 - 已核对上游 Octo：最新 Release 仍为 `2026.12.18`，没有更新的提交；本次没有需要合并的上游更新。
 - 保留上游的 `octo` 内部名称，因此升级时不会破坏既有数据目录、服务名和配置项。
 
@@ -56,9 +57,9 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 
 生成的包：
 
-- `soulcold-1.1.2-linux-amd64-install.tar.gz`：推荐下载的完整安装包，内含 Soulcold 主程序包、yt-dlp shim、安装脚本、配置示例和校验文件。
-- `soulcold-1.1.2-linux-arm64-install.tar.gz`：arm64 完整安装包。
-- `octo-1.1.2-linux-amd64.tar.gz` / `octo-1.1.2-linux-arm64.tar.gz`：对应架构的主程序包（安装脚本也接受它和单独的 shim 包）。
+- `soulcold-1.1.3-linux-amd64-install.tar.gz`：推荐下载的完整安装包，内含 Soulcold 主程序包、yt-dlp shim、安装脚本、配置示例和校验文件。
+- `soulcold-1.1.3-linux-arm64-install.tar.gz`：arm64 完整安装包。
+- `octo-1.1.3-linux-amd64.tar.gz` / `octo-1.1.3-linux-arm64.tar.gz`：对应架构的主程序包（安装脚本也接受它和单独的 shim 包）。
 - `octo-yt-dlp-shim-2026.12.18.tar.gz`：yt-dlp shim 包。
 
 也可以手动运行 GitHub Actions 的工作流，在 `arch` 中选择 `amd64`、`arm64` 或 `both`。推送到 `v*` 标签时会自动同时构建两种架构并创建 Release，不再需要手动补跑 arm64。
@@ -66,15 +67,23 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 下载完整安装包后，解压、校验并安装：
 
 ```bash
-tar -xzf soulcold-1.1.2-linux-amd64-install.tar.gz
-cd soulcold-1.1.2-linux-amd64-install
+tar -xzf soulcold-1.1.3-linux-amd64-install.tar.gz
+cd soulcold-1.1.3-linux-amd64-install
 sha256sum -c SHA256SUMS
 sudo ./install-soulcold.sh \
-  octo-1.1.2-linux-amd64.tar.gz \
+  octo-1.1.3-linux-amd64.tar.gz \
   octo-yt-dlp-shim-2026.12.18.tar.gz
 ```
 
 安装脚本会在目标机器上检查并安装依赖、创建 `octo` 用户和 systemd 服务，并自动下载安装 slskd；不需要 Docker。
+
+## Windows 绿色免安装包
+
+仓库还带有 `.github/workflows/soulcold-windows.yml`，在 `windows-latest` 上编译 x64 版并打成解压即用的绿色包；推送 `v*` 标签时会和 Linux 包一起挂到同一个 Release。
+
+- `soulcold-1.1.3-windows-x64-portable.zip`：Windows 64 位绿色免安装包，内含 `octo.exe`、`wwwroot/`、`Assets/`、`data/`、`config/octo.env.example`、`start.cmd` / `start.ps1`、`stop.cmd` / `stop.ps1`、`README-Windows.txt`。
+
+用法：解压后双击 `start.cmd`，3 秒后浏览器会自动打开 `http://127.0.0.1:5274/admin`；音乐放进包里的 `music\` 目录。配置在 `config\octo.env`（写法同 Linux 的 `Section__Key=value`），账号库和曲库数据也都存在 `config\` 里。把 `ffmpeg.exe`、`ffprobe.exe`、`fpcalc.exe` 放进 `tools\` 目录即可被识别。Soulseek（slskd）和 YouTube（yt-dlp shim）在 Windows 上不是内置的，详见包内的 `README-Windows.txt`。
 
 ## 从源码构建原生包
 
@@ -100,7 +109,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 成功后会生成：
 
 ```text
-dist/octo-1.1.2-linux-amd64.tar.gz
+dist/octo-1.1.3-linux-amd64.tar.gz
 dist/SHA256SUMS
 ```
 
@@ -116,7 +125,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 
 把以下文件拷到目标服务器（或直接在目标服务器上执行构建）：
 
-- `dist/octo-1.1.2-linux-amd64.tar.gz`
+- `dist/octo-1.1.3-linux-amd64.tar.gz`
 - `octo-yt-dlp-shim-<上游标签>.tar.gz`
 - `deploy/native/install-soulcold.sh`
 
@@ -125,7 +134,7 @@ curl -fL -O https://github.com/winters27/octo/releases/download/<上游标签>/o
 ```bash
 chmod +x install-soulcold.sh
 sudo ./install-soulcold.sh \
-  dist/octo-1.1.2-linux-amd64.tar.gz \
+  dist/octo-1.1.3-linux-amd64.tar.gz \
   octo-yt-dlp-shim-<上游标签>.tar.gz
 ```
 
@@ -301,7 +310,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/yangxiaobai118/musicsoulcold/m
 从源码构建升级时：
 
 1. 拉取新源码，重新执行 `deploy/native/build-soulcold.sh`。
-2. 用新的 `octo-1.1.2-linux-<arch>.tar.gz` 和对应的 shim 包再跑一次 `install-soulcold.sh`。
+2. 用新的 `octo-1.1.3-linux-<arch>.tar.gz` 和对应的 shim 包再跑一次 `install-soulcold.sh`。
 3. 观察日志和服务状态，确认正常后再删除旧备份。
 
 ## 已知限制

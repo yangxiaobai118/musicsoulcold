@@ -1,0 +1,142 @@
+name: Soulcold Windows portable build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soulcold-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_TAG: '2026.12.18'
+  # 管理台“下载校验”页的“连接 AcoustID”按钮使用这把应用程序密钥。
+  OCTO_ACOUSTID_APPLICATION_KEY: cf2Bda1IqL
+  CARGO_BUILD_JOBS: '4'
+  CARGO_PROFILE_RELEASE_LTO: 'off'
+  CARGO_PROFILE_RELEASE_DEBUG: '0'
+
+jobs:
+  build:
+    name: Build and package Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} does not match VERSION $version."
+          }
+
+      - name: Read VERSION
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content VERSION -Raw).Trim()
+          "value=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Rust 1.99
+        run: rustup toolchain install
+
+      - name: Cache cargo and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: soulcold-windows
+          cache-workspace-crates: true
+
+      - name: Build Soulcold
+        run: cargo build --release --locked --package octo --bin octo
+
+      - name: Download upstream data files
+        shell: pwsh
+        run: |
+          $tag = "${{ env.UPSTREAM_TAG }}"
+          $dir = ".build/upstream"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $url = "https://github.com/winters27/octo/releases/download/$tag/octo-$tag-linux-amd64.tar.gz"
+          curl.exe -fsSL --retry 5 --retry-all-errors -o "$dir/upstream.tar.gz" $url
+          tar -xzf "$dir/upstream.tar.gz" -C $dir
+
+      - name: Assemble portable folder
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.value }}"
+          $name = "soulcold-$version-windows-x64-portable"
+          $dest = "dist/$name"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+
+          Copy-Item "target\release\octo.exe" "$dest\octo.exe"
+          Copy-Item "wwwroot" "$dest\wwwroot" -Recurse
+          Copy-Item "Assets" "$dest\Assets" -Recurse
+
+          $base = (Get-ChildItem ".build\upstream" -Directory | Select-Object -First 1).FullName
+          if (-not (Test-Path "$base\data")) {
+            throw "Upstream package has no data directory at $base"
+          }
+          Copy-Item "$base\data" "$dest\data" -Recurse
+          if (Test-Path "$base\licenses") {
+            Copy-Item "$base\licenses" "$dest\licenses" -Recurse
+          }
+
+          Copy-Item "deploy\windows\start.cmd" "$dest\start.cmd"
+          Copy-Item "deploy\windows\start.ps1" "$dest\start.ps1"
+          Copy-Item "deploy\windows\stop.cmd" "$dest\stop.cmd"
+          Copy-Item "deploy\windows\stop.ps1" "$dest\stop.ps1"
+          Copy-Item "deploy\windows\README-Windows.txt" "$dest\README-Windows.txt"
+          New-Item -ItemType Directory -Force -Path "$dest\tools" | Out-Null
+          Copy-Item "deploy\windows\tools\README.txt" "$dest\tools\README.txt"
+          New-Item -ItemType Directory -Force -Path "$dest\config" | Out-Null
+          Copy-Item "deploy\windows\octo.env.example" "$dest\config\octo.env.example"
+          New-Item -ItemType Directory -Force -Path "$dest\music" | Out-Null
+
+          Copy-Item "README.md" "$dest\README.md"
+          Copy-Item "LICENSE" "$dest\LICENSE"
+          Copy-Item "VERSION" "$dest\VERSION"
+
+          Compress-Archive -Path $dest -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Out-File -FilePath "dist/SHA256SUMS" -Encoding ascii
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v7
+        with:
+          name: soulcold-${{ steps.version.outputs.value }}-windows-x64
+          path: |
+            dist/soulcold-${{ steps.version.outputs.value }}-windows-x64-portable.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish Windows release asset
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh release
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
