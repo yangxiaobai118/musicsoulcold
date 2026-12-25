@@ -16,6 +16,7 @@ Soulcold（霜魂）Windows 绿色免安装版
 三、配置与数据
 config\octo.env      —— 所有设置，写法和 Linux 版一致（Section__Key=value），# 开头是注释。
 config\settings.json —— 管理台保存的设置，首次启动自动生成。
+native-install.txt   —— Octo 识别“原生安装（不是 Docker）”的标记，和上游原生包一样，别删。
 账号库、曲库数据库等数据也都在 config\ 里；备份只要复制 config\ 和 music\ 两个文件夹。
 端口默认 5274。只想本机可访问，就把 config\octo.env 里加上：
   ASPNETCORE_URLS=http://127.0.0.1:5274
