@@ -19,7 +19,7 @@
     album: ['album', 'albums'],
     artist: ['artist', 'artists'],
   };
-  const LIST_LABELS = { song: 'Songs', album: 'Albums', artist: 'Artists' };
+  const LIST_LABELS = { song: '歌曲', album: '专辑', artist: '艺人' };
   const SKELETON_ROWS = 12;
   const GRID_MIN = 172;
   const GRID_GAP_X = 22;
@@ -893,7 +893,7 @@ ${deps.libraryTabs(active)}
       if (s.failed.length) parts.push(`<h3 class="m-insp-h">无法更改(${esc(core.fmtCount(s.failedCount))})</h3><ul class="m-list-plain">${s.failed.map(row).join('')}</ul>`);
       if (s.skipped.length) parts.push(`<h3 class="m-insp-h">保持原样 (${esc(core.fmtCount(s.skippedCount))})</h3><ul class="m-list-plain">${s.skipped.map(row).join('')}</ul>`);
       if (s.changedSince.length) parts.push(`<h3 class="m-insp-h">自 (${esc(core.fmtCount(s.changedSinceCount))})</h3><ul class="m-list-plain">${s.changedSince.map(row).join('')}</ul> 更改`);
-      openModal('Details', parts.join('') || "<p class=\"m-modal-lead\">没有更多可显示的内容。</p>", null, { wide: true });
+      openModal('详情', parts.join('') || "<p class=\"m-modal-lead\">没有更多可显示的内容。</p>", null, { wide: true });
     }
 
     function runAction(entry, id) {
@@ -943,7 +943,7 @@ ${deps.libraryTabs(active)}
  <div class="m-run-acts">${view.actions.filter(a => a.id !== 'details').map(a => `<button type="button" class="btn btn-sm" data-m-runlist="${esc(a.id)}" data-m-run-id="${esc(run.runId)}">${esc(a.label)}</button>`).join('')}</div>
 </li>`;
       };
-      openModal('Changes', `<div class="m-modal">${all.length
+      openModal('变更', `<div class="m-modal">${all.length
         ? `<ul class="m-run-list">${all.map(rowHtml).join('')}</ul>`
         : "<p class=\"m-modal-lead\">过去 30 天内没有库更改。</p>"}</div>`, bodyEl => {
         bodyEl.querySelector('.m-modal').addEventListener('click', ev => {
@@ -1973,15 +1973,15 @@ ${cols.map((col, idx) => {
         const out = [{ id: 'play', label: '播放', icon: 'pi-play' }];
         if (kind !== 'artist') out.push({ id: 'playlist', label: "添加到播放列表", icon: 'pi-plus' });
         const hearted = allHearted();
-        out.push({ id: 'heart', label: hearted ? "去掉心" : 'Heart', icon: hearted ? 'pi-heart-fill' : 'pi-heart' });
+        out.push({ id: 'heart', label: hearted ? "取消喜欢" : "喜欢", icon: hearted ? 'pi-heart-fill' : 'pi-heart' });
         if (caps.canManage) {
           if (kind !== 'artist') {
             out.push({ id: 'edit', label: "编辑标签", icon: 'pi-pencil' });
-            out.push({ id: 'cover', label: "固定盖", icon: 'pi-image' });
-            out.push({ id: 'lookup', label: "抬头看", icon: 'pi-search' });
+            out.push({ id: 'cover', label: "设置封面", icon: 'pi-image' });
+            out.push({ id: 'lookup', label: "查找", icon: 'pi-search' });
           }
-          if (kind === 'artist' && n === 1) out.push({ id: 'picture', label: 'Picture', icon: 'pi-image' });
-          if (kind === 'artist' && !sel.isAll() && n >= 2 && n <= 50) out.push({ id: 'merge', label: 'Merge', icon: 'pi-merge' });
+          if (kind === 'artist' && n === 1) out.push({ id: 'picture', label: '图片', icon: 'pi-image' });
+          if (kind === 'artist' && !sel.isAll() && n >= 2 && n <= 50) out.push({ id: 'merge', label: '合并', icon: 'pi-merge' });
           if (kind === 'song' && !sel.isAll() && n <= core.MAX_ENTRIES) out.push({ id: 'split', label: "分裂艺人", icon: 'pi-merge' });
           if (kind !== 'artist') out.push({ id: 'remove', label: '移除', icon: 'pi-trash' });
         }
@@ -2634,7 +2634,7 @@ ${state.rules ? "<div class=\"m-pop-row\"><span>自定义规则</span><button ty
 
       function openColumns(anchorBtn) {
         const all = core.columnsFor(kind, isAdmin);
-        const artLabel = kind === 'artist' ? 'Artwork' : "专辑封面";
+        const artLabel = kind === 'artist' ? '艺人图片' : "专辑封面";
         const hasVisibleCustomWidths = () => columns().some(c => colWidths[c.key] !== undefined);
         const relayoutAnchored = mutate => {
           let anchorId = null;
@@ -2705,9 +2705,9 @@ ${state.rules ? "<div class=\"m-pop-row\"><span>自定义规则</span><button ty
 
       function openMore(anchorBtn) {
         const items = [];
-        if (!sel.count()) items.push(['select', 'Select']);
+        if (!sel.count()) items.push(['select', '选择']);
         items.push(['smart', "另存为智能播放列表"]);
-        if (caps.canManage) items.push(['changes', 'Changes']);
+        if (caps.canManage) items.push(['changes', '变更']);
         openPop('more', anchorBtn, `<div class="m-pop-list">${items.map(([id, label]) => `<button type="button" class="m-pop-item" data-m-more="${id}">${esc(label)}</button>`).join('')}</div>`, el => {
           el.addEventListener('click', ev => {
             const b = ev.target.closest('[data-m-more]');

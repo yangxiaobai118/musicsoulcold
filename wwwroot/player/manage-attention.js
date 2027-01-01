@@ -56,14 +56,14 @@
     allow: "允许再次下载",
     keepCopy: "保留这个",
     best: "最佳副本",
-    all: 'All',
-    trash: 'Trash',
+    all: '全部',
+    trash: '回收站',
     kept: "保留已经改变的内容。",
     finishing: "完成变更。",
-    done: 'Done.',
-    fixed: 'Fixed.',
+    done: '已完成。',
+    fixed: '已修复。',
     keptBoth: "保持原样。",
-    stop: 'Stop',
+    stop: '停止',
     stopping: "听完这些歌曲就停下来。",
     lyricsList: "获取没有歌词的歌曲。",
     lyricsNone: "没有歌曲等待歌词。",
@@ -110,7 +110,7 @@
 
   // Where a trash row came from, in one word: a Manage change in Octo, an app, or Family (a pool
   // file no member had any more, or an app removal Octo no longer lists by itself)
-  const SOURCES = { run: 'Soulcold', app: 'Apps', pool: 'Family' };
+  const SOURCES = { run: 'Soulcold', app: '应用', pool: '家庭' };
 
   function sourceLabel(row) {
     return SOURCES[row.source] || '';

@@ -121,7 +121,7 @@
       return { format: fmt, maxBitRate: 320, isTranscoded: true, label: `${fmt.toUpperCase()} 320k` };
     }
 
-    return { format: 'raw', maxBitRate: 0, isTranscoded: false, label: 'Original' };
+    return { format: 'raw', maxBitRate: 0, isTranscoded: false, label: '原始音质' };
   }
 
   // Compact RFC 1321 MD5 implementation (UTF-8 safe, zero external dependencies).

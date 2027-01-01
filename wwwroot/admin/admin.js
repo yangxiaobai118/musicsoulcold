@@ -245,7 +245,7 @@ function signInGate(opts = {}) {
         if (!payload.password) { say("输入你的密码。", pass); return; }
         path = '/api/admin/browse/auth';
       }
-      checking(bootstrapMode ? "设置" : 'Checking');
+      checking(bootstrapMode ? "设置" : "正在检查");
       const r = await fetch(path, {
         method: 'POST',
         credentials: 'same-origin',
@@ -1273,7 +1273,7 @@ function updateStatusBadge(data, ownStatus) {
     (Number(data.setup?.summary?.missing) || 0) + requiredWarn,
   );
   setStatusBadge(badCount > 0 ? String(badCount) : '',
-    `${badCount}服务${badCount === 1 ? '' : 's'}需要${badCount === 1 ? 's' : ''}关注`);
+    `${badCount} 项服务需要关注`);
 }
 
 // Every card says the same thing when Octo cannot be read: the words, no button.
@@ -1342,10 +1342,10 @@ function setStatusBadge(text, label) {
 // The words hidden beside a state's mark, so the state is not told by color alone.
 function stateWord(state, fix, pendingRestart = false, required = false) {
   if (state === 'ok') return '完成';
-  if (state === 'warn') return pendingRestart ? "需要重启" : required ? "需要注意" : 'Recommended';
+  if (state === 'warn') return pendingRestart ? "需要重启" : required ? "需要注意" : "推荐";
   if (state === 'bad') return "需要注意";
-  if (state === 'off') return fix?.label === "设置" ? "未设置" : 'Off';
-  return 'Checking';
+  if (state === 'off') return fix?.label === "设置" ? "未设置" : "已关闭";
+  return "正在检查";
 }
 
 // The button for a checklist row: the fix's label, going to the fix's page. "Fix" is the one
@@ -1635,9 +1635,9 @@ function acoustIdRowParts(view) {
       // The code stays, a step quieter, so the row does not collapse while the person comes back.
       return { dot: 'pending', text: "等待 AcoustID 确认。", code: view.code, used: true, actions: [quiet('cancel', '取消')] };
     case 'connected':
-      return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账户", actions: [quiet('disconnect', 'Disconnect')] };
+      return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账户", actions: [quiet('disconnect', '断开连接')] };
     case 'notTaking':
-      return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Soulcold 几分钟后重试。", actions: [quiet('disconnect', 'Disconnect')] };
+      return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Soulcold 几分钟后重试。", actions: [quiet('disconnect', '断开连接')] };
     case 'pasted':
       return { dot: 'ok', text: "使用你粘贴的用户密钥。", actions: [] };
     case 'pastedRefused':
@@ -1773,7 +1773,7 @@ async function acoustIdAction(action, button) {
   }
   const device = acoustIdView?.device;
   if (action === 'disconnect'
-      && !(await askConfirm("断开 AcoustID 的连接？", "从 2027 年 1 月 1 日起，如果没有它，Soulcold 就无法确定每次下载对应的确切录音版本。", 'Disconnect', true))) return;
+      && !(await askConfirm("断开 AcoustID 的连接？", "从 2027 年 1 月 1 日起，如果没有它，Soulcold 就无法确定每次下载对应的确切录音版本。", "断开连接", true))) return;
   // The tab has to open inside the click or the browser blocks it; AcoustID's page goes into it
   // once Octo has the code.
   let tab = null;
@@ -3343,7 +3343,7 @@ function renderRejectedPeerCount() {
   const button = document.getElementById('rejected-peers-clear');
   if (!button) return;
   const count = currentSettings?._meta?.RejectedPeerCount ?? 0;
-  button.textContent = count > 0 ? `忘记${count}拒绝的对等节点${count === 1 ? '' : 's'}` : "尚未拒绝任何内容";
+  button.textContent = count > 0 ? `忘记 ${count} 个被拒绝的对等节点` : "尚未拒绝任何内容";
   button.disabled = count === 0;
 }
 
@@ -3353,7 +3353,7 @@ document.getElementById('rejected-peers-clear')?.addEventListener('click', async
   const button = event.currentTarget;
   const count = currentSettings?._meta?.RejectedPeerCount ?? 0;
   if (!count) return;
-  if (!(await askConfirm(`忘记${count}拒绝的对等节点${count === 1 ? '' : 's'}？`, "这些文件再次可以下载。", '忘记'))) return;
+  if (!(await askConfirm(`忘记 ${count} 个被拒绝的对等节点？`, "这些文件再次可以下载。", '忘记'))) return;
   try {
     const response = await api('/api/admin/soulseek/rejected-peers/clear', { method: 'POST' });
     if (!response.ok) throw await failure(response, REJECTED_PEERS_FAILED);
@@ -3363,7 +3363,7 @@ document.getElementById('rejected-peers-clear')?.addEventListener('click', async
     if (!settingsResponse.ok) throw await failure(settingsResponse, "忘记了被拒绝的同行，但无法刷新计数。重新加载即可看到。");
     currentSettings = await settingsResponse.json();
     renderRejectedPeerCount();
-    note(button, `忘记${body.cleared}拒绝了对等节点${body.cleared === 1 ? '' : 's'}。`);
+    note(button, `已忘记 ${body.cleared} 个被拒绝的对等节点。`);
   } catch (error) {
     note(button, failureWords(error, REJECTED_PEERS_FAILED), 'error');
   }
@@ -3377,10 +3377,10 @@ document.getElementById('rejected-peers-clear')?.addEventListener('click', async
 let keepReadyUser = '';
 let keepReadyView = null;
 
-const KEEP_READY_KINDS = { import: 'Imported', mix: 'Mix', chart: 'Chart', family: "家庭播放列表" };
+const KEEP_READY_KINDS = { import: '导入的', mix: '混音', chart: '榜单', family: "家庭播放列表" };
 
 function keepReadyMeta(list) {
-  const parts = [KEEP_READY_KINDS[list.kind] || 'Playlist'];
+  const parts = [KEEP_READY_KINDS[list.kind] || '播放列表'];
   if (!list.outside) {
     parts.push("每首歌都在曲库里");
   } else {
@@ -3599,7 +3599,7 @@ async function loadPrefetch() {
     return;
   }
   const parts = [
-    `${status.ready}歌曲${status.ready === 1 ? '' : 's'}准备好了`,
+    `${status.ready} 首歌已准备好`,
     `${gigabytes(status.capBytes)} 的 ${gigabytes(status.usedBytes)}`,
   ];
   if (status.freeBytes != null) parts.push(`${gigabytes(status.freeBytes)} 免费`);
@@ -3632,7 +3632,7 @@ document.getElementById('prefetch-clear')?.addEventListener('click', async event
     if (!response.ok) throw await failure(response, PREFETCH_CLEAR_FAILED);
     const body = await response.json();
     await loadPrefetch();
-    note(button, `已删除${body.cleared}歌曲${body.cleared === 1 ? '' : 's'}。`);
+    note(button, `已删除 ${body.cleared} 首歌。`);
   } catch (error) {
     note(button, failureWords(error, PREFETCH_CLEAR_FAILED), 'error');
   }
@@ -3824,7 +3824,7 @@ genreMappingList?.addEventListener('dragend', event => {
 document.getElementById('genre-preset-broad')?.addEventListener('click', async () => {
   readGenreMappingRows();
   const existing = genreRules.filter(rule => rule.Pattern || rule.Genre).length;
-  if (existing > 0 && !(await askConfirm(`替换你的${existing}规则${existing === 1 ? '' : 's'}？`, "它们被替换为广泛的预设。在你按下“保存”之前，不会保存任何内容。", "替换规则"))) return;
+  if (existing > 0 && !(await askConfirm(`替换你的 ${existing} 条规则？`, "它们被替换为广泛的预设。在你按下“保存”之前，不会保存任何内容。", "替换规则"))) return;
   try {
     const response = await api('/api/admin/genre/presets');
     if (!response.ok) throw await failure(response, "Soulcold 无法加载预设。再试一次。");
@@ -3933,11 +3933,11 @@ function renderGenreBackfill(run) {
   }
 
   const label = {
-    Running: run.dryRun ? 'Previewing' : 'Applying',
-    Completed: run.dryRun ? "预览完成" : 'Finished',
-    Cancelled: 'Canceled',
-    Interrupted: 'Interrupted',
-    Failed: 'Stopped',
+    Running: run.dryRun ? '预览中' : '应用中',
+    Completed: run.dryRun ? "预览完成" : '已完成',
+    Cancelled: '已取消',
+    Interrupted: '已中断',
+    Failed: '已停止',
   }[run.status] ?? run.status;
 
   const counts = [
@@ -4065,7 +4065,7 @@ document.getElementById('genre-backfill-apply')?.addEventListener('click', async
   const run = await loadGenreBackfill();
   if (!run || run.settingsChanged) return;
   const scopeLabel = backfillScopeLabels[run.scope] ?? run.scope;
-  if (!(await askConfirm(`将新流派写入 ${run.changed} 文件${run.changed === 1 ? '' : 's'}？`, `在${scopeLabel}中。仅记录流派以进行撤消；标签库无法往返的任何其他内容都会丢失。`, "写流派", true))) return;
+  if (!(await askConfirm(`将新流派写入 ${run.changed} 个文件？`, `在${scopeLabel}中。仅记录流派以进行撤消；标签库无法往返的任何其他内容都会丢失。`, "写流派", true))) return;
   // The previewed scope, not whatever the dropdown says by now.
   await startGenreBackfill(false, run.scope);
 });
@@ -4123,9 +4123,9 @@ const layoutFields = {
 
 // Each template field's name on the card, and what Octo files by while a saved one is broken.
 const layoutFieldWords = {
-  FolderTemplate: { name: 'Albums', fallback: "新歌曲被归档为有组织的" },
-  FolderTemplateSingles: { name: 'Singles', fallback: "单曲像专辑中的歌曲一样归档" },
-  FolderTemplateCompilations: { name: 'Compilations', fallback: "合辑中的歌曲像专辑中的歌曲一样归档" },
+  FolderTemplate: { name: '专辑', fallback: "新歌曲被归档为有组织的" },
+  FolderTemplateSingles: { name: '单曲', fallback: "单曲像专辑中的歌曲一样归档" },
+  FolderTemplateCompilations: { name: '合辑', fallback: "合辑中的歌曲像专辑中的歌曲一样归档" },
 };
 
 function renderLayoutRows() {
@@ -4220,7 +4220,7 @@ function renderTrustedProxies() {
   if (problem) {
     problem.hidden = rejected.length === 0;
     problem.textContent = rejected.length
-      ? `Soulcold 无法读取 ${rejected.map(part => `"${part}"`).join(', ')}，因此它会忽略 ${rejected.length === 1 ? 'it' : 'them'}。写入地址或网络，例如 172.18.0.0/16。`
+      ? `Soulcold 无法读取 ${rejected.map(part => `"${part}"`).join(', ')}，因此会忽略它们。写入地址或网络，例如 172.18.0.0/16。`
       : '';
   }
   const fix = document.getElementById('trusted-proxies-fix');
@@ -4341,9 +4341,9 @@ const tidyTicked = new Set();
 
 const tidyKindLabels = {
   Split: "文件夹分割",
-  Respell: 'Spelling',
-  Rename: 'Rename',
-  Guest: 'Guests',
+  Respell: '拼写',
+  Rename: '重命名',
+  Guest: '客串艺人',
   Layout: "进入布局",
   Skip: "独自留下",
 };
@@ -4358,7 +4358,7 @@ const TIDY_WORDS = {
     previewMore: "歌曲没有内容的文件夹会在 MusicBrainz 上查找，大约每秒一次，因此大型库可能需要第二次预览才能完成查询。",
     applyTitle: "整理这些艺人吗？",
     applyMessage: "首先重新标记文件，等待 Navidrome 扫描它们，然后移动整个专辑文件夹。这可能需要一段时间。",
-    applyConfirm: 'Tidy',
+    applyConfirm: '整理',
     applying: "整理。首先是标签，然后是 Navidrome 扫描，然后是文件夹。",
     undoMessage: "将其专辑文件夹移回并恢复艺人标签。旧位置被占用的文件夹或此后更改的歌曲将保持原样。",
     wholeLibrary: "这会重新标记文件并将文件移动到以下任意位置：",
@@ -4371,7 +4371,7 @@ const TIDY_WORDS = {
     previewMore: '',
     applyTitle: "将这些歌曲移动到文件布局中吗？",
     applyMessage: "重命名文件夹，然后一次移动一个文件夹中的歌曲，每当 Navidrome 扫描时等待。这可能需要一段时间。",
-    applyConfirm: 'Move',
+    applyConfirm: '移动',
     applying: "将歌曲移至文件布局中，一次一个文件夹。",
     undoMessage: "将其歌曲和文件夹移回原来的位置。一首歌曲如果原来的位置被取代，或者之后发生了变化，就会保持原样。",
     wholeLibrary: "这会移动并重命名以下位置的文件：",
@@ -4531,9 +4531,9 @@ function renderLibraryTidy(run) {
     ? (run.phase || (run.mode === 'Undo' ? '正在撤消' : run.mode === 'Apply' ? '正在应用' : '正在预览'))
     : {
         Completed: run.mode === 'Undo' ? "撤消完成" : run.mode === 'Apply' ? '已完成' : "预览完成",
-        Cancelled: 'Canceled',
-        Interrupted: 'Interrupted',
-        Failed: 'Stopped',
+        Cancelled: '已取消',
+        Interrupted: '已中断',
+        Failed: '已停止',
       }[run.status] ?? run.status;
   const counts = tidyCounts(run);
   const unasked = run.lookupsNotAsked
@@ -4626,7 +4626,7 @@ async function loadTidy(retry = false) {
     return null;
   }
   const run = await response.json();
-  if (run.pending && run.status !== 'Running') Object.assign(run, { status: 'Running', phase: 'Starting' });
+  if (run.pending && run.status !== 'Running') Object.assign(run, { status: 'Running', phase: '正在开始' });
   const previous = lastTidyRun;
   lastTidyRun = run;
   const scopeSelect = document.getElementById('library-tidy-scope');
@@ -4772,7 +4772,7 @@ let explicitPoll = null;
 let lastExplicitRun = null;
 let explicitShow = '';
 
-const explicitWords = { explicit: 'Explicit', clean: "干净的编辑", notExplicit: "不明确", unsure: 'Unsure' };
+const explicitWords = { explicit: '露骨', clean: "净版", notExplicit: "已标明非露骨", unsure: '不确定' };
 
 function explicitNote(message, kind = 'ok') {
   noteOrToast(document.querySelector('#explicit-backfill-actions .genre-preset-actions'), message, kind);
@@ -4786,7 +4786,7 @@ function renderExplicitBackfill(run) {
   const running = run.status === 'Running';
   document.getElementById('explicit-backfill-cancel').hidden = !running;
   document.getElementById('explicit-backfill-apply').hidden = running || !run.canApply;
-  document.getElementById('explicit-backfill-apply').textContent = run.toWrite ? `标记${run.toWrite.toLocaleString()}歌曲${run.toWrite === 1 ? '' : 's'}` : "标记歌曲";
+  document.getElementById('explicit-backfill-apply').textContent = run.toWrite ? `标记 ${run.toWrite.toLocaleString()} 首歌` : "标记歌曲";
   document.getElementById('explicit-backfill-resume').hidden = running || !run.canResume;
   document.getElementById('explicit-backfill-undo').hidden = running || !run.canUndo;
   document.getElementById('explicit-backfill-preview').disabled = running;
@@ -4819,7 +4819,7 @@ ${running && run.lastSong ? `<div class="set-info-more">${esc(run.lastSong)}</di
 
   const kinds = ['explicit', 'clean', 'unsure', 'notExplicit'].filter(kind => (run[kind] ?? 0) > 0);
   filter.hidden = kinds.length === 0;
-  filter.innerHTML = [['', 'All'], ...kinds.map(kind => [kind, explicitWords[kind]])].map(([kind, word]) =>
+  filter.innerHTML = [['', '全部'], ...kinds.map(kind => [kind, explicitWords[kind]])].map(([kind, word]) =>
     `<button class="btn btn-ghost btn-sm" type="button" data-show="${kind}" aria-pressed="${explicitShow === kind}">${esc(word)}</button>`).join('');
 
   if (!run.rows?.length) {
@@ -4850,7 +4850,7 @@ async function loadExplicitBackfill(retry = false) {
   lastExplicitRun = run;
   renderExplicitBackfill(run);
   if (previous?.status === 'Running' && run.status !== 'Running') {
-    explicitNote(run.reason || 'Finished.', run.status === 'Failed' ? 'error' : 'ok');
+    explicitNote(run.reason || '已完成。', run.status === 'Failed' ? 'error' : 'ok');
   }
   if (run.status === 'Running') {
     if (!explicitPoll) explicitPoll = setInterval(() => loadExplicitBackfill(), 2000);
@@ -4875,7 +4875,7 @@ async function explicitPost(path, body = null) {
 async function explicitStarted(words) {
   await new Promise(resolve => setTimeout(resolve, 600));
   const run = await loadExplicitBackfill();
-  if (run && run.status !== 'Running') explicitNote(run.reason || 'Done.', run.status === 'Failed' ? 'error' : 'ok');
+  if (run && run.status !== 'Running') explicitNote(run.reason || '已完成。', run.status === 'Failed' ? 'error' : 'ok');
   else explicitNote(words, 'info');
 }
 
@@ -4905,7 +4905,7 @@ document.getElementById('explicit-backfill-apply')?.addEventListener('click', as
   if (!run?.canApply) return;
   const expected = run.musicPath ?? '';
   const confirm = await askDialog({
-    title: `标记 ${run.toWrite.toLocaleString()} 歌曲${run.toWrite === 1 ? '' : 's'} 露骨还是干净？`,
+    title: `将 ${run.toWrite.toLocaleString()} 首歌标记为露骨还是干净？`,
     message: `这会将标记写入以下文件中：
 ${expected}
 包括从未下载的音乐Soulcold。准确输入该路径以继续。`,
@@ -5016,7 +5016,7 @@ function renderCoverBar(run) {
   } else if (run.mode === 'Preview' && pickableRows.length) {
     countEl.textContent = `已选择 ${count.toLocaleString()}`;
     hint.textContent = "你的旧封面会保留下来，以便你可以撤消。";
-    go.textContent = `更换 ${count} 盖 ${count === 1 ? '' : 's'}`;
+    go.textContent = `更换 ${count} 张封面`;
     go.hidden = false;
   } else if (run.mode === 'Apply' && run.status === 'Completed') {
     hint.textContent = run.files ? "Navidrome 正在接他们。" : "没有什么需要更换的。";
@@ -5050,21 +5050,21 @@ function renderCovers(run) {
   progress.classList.toggle('starting', starting);
   if (running && !starting) coverEl('cover-progress-fill').style.width = `${all ? Math.min(100, Math.round(100 * done / all)) : 0}%`;
 
-  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const plural = (n, one, many = /[\u4e00-\u9fff]/.test(one) ? one : `${one}s`) => `${n} ${n === 1 ? one : many}`;
   let head = '';
   let sub = '';
   if (run.status === 'Idle') head = '';
   else if (run.undo) {
     head = running ? "将封面放回去" : run.status === 'Completed' ? "封面放回原处" : "撤消已停止";
-    sub = `${plural(run.files, 'song')}`;
+    sub = `${plural(run.files, '首歌')}`;
   } else if (running && (run.starting || !run.total)) {
     head = "开始使用";
     sub = "列出你的歌曲";
   } else if (running) {
-    head = { Scan: 'Scanning', Preview: "寻找更好的封面", Apply: "更换封面" }[run.mode] ?? 'Working';
-    const of = (n, total, word) => `${total.toLocaleString()} ${word}${total === 1 ? '' : 's'} 的 ${n.toLocaleString()}`;
-    sub = byAlbum ? of(run.albumsDone, run.albumsTotal, 'album')
-      : run.songsTotal ? of(run.songsRead, run.songsTotal, 'song')
+    head = { Scan: '扫描中', Preview: "寻找更好的封面", Apply: "更换封面" }[run.mode] ?? '处理中';
+    const of = (n, total, word) => `${total.toLocaleString()} ${word}中的 ${n.toLocaleString()}`;
+    sub = byAlbum ? of(run.albumsDone, run.albumsTotal, '张专辑')
+      : run.songsTotal ? of(run.songsRead, run.songsTotal, '首歌')
       : of(run.processed, run.total, 'folder');
     // Picked albums are matched in bulk alongside (barcodes, then Apple), said in the reason.
     if (run.reason) sub += ` · ${run.reason}`;
@@ -5086,10 +5086,10 @@ function renderCovers(run) {
     sub = [run.kept ? `${run.kept} 没有更大的东西` : '',
       different ? `${different} 看起来不同，未挑选` : ''].filter(Boolean).join(' · ');
   } else {
-    head = run.upgraded ? `${plural(run.upgraded, 'cover')} 已替换` : "没有更换任何东西";
-    sub = run.files ? `在${plural(run.files, 'song')}` : '';
+    head = run.upgraded ? `${plural(run.upgraded, '张封面')} 已替换` : "没有更换任何东西";
+    sub = run.files ? `在${plural(run.files, '首歌')}` : '';
   }
-  if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || 'Stopped'} (${run.status.toLowerCase()})`;
+  if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || '已停止'} (${run.status.toLowerCase()})`;
   coverEl('cover-head').textContent = head;
   coverEl('cover-sub').textContent = sub;
 
@@ -5132,7 +5132,7 @@ async function loadCoverUpgrade(retry = false) {
   renderCovers(run);
 
   if (previous?.status === 'Running' && run.status !== 'Running' && run.status === 'Failed')
-    coverNote(run.reason || "奔跑停止了。", 'error');
+    coverNote(run.reason || "运行已停止。", 'error');
 
   if (run.status === 'Running') {
     if (!coverPoll) coverPoll = setInterval(() => loadCoverUpgrade(), 1500);
@@ -5197,7 +5197,7 @@ coverEl('cover-go')?.addEventListener('click', async () => {
   if (!run || !ids.length) { coverNote("首先至少选择一张专辑。", 'info'); return; }
   if (run.mode === 'Scan') { await startCovers('Preview', ids); return; }
   if (run.mode === 'Preview') {
-    if (!(await askConfirm(`更换${ids.length}专辑${ids.length === 1 ? '' : 's'}的封面？`, "每个旧封面都会被保留，因此撤消会将它们放回原处。", "更换封面"))) return;
+    if (!(await askConfirm(`更换 ${ids.length} 张专辑的封面？`, "每个旧封面都会被保留，因此撤消会将它们放回原处。", "更换封面"))) return;
     await startCovers('Apply', ids);
   }
 });
@@ -5290,7 +5290,7 @@ function renderLibraryActions(actions = libraryActions) {
 <select class="set-input" data-action-field="Rating" aria-label="${esc(name)} 星级">
  <option value="0"${Number(action.Rating) === 0 ? ' selected' : ''}>无</option>
 ${[1, 2, 3, 4, 5].map(star =>
-            `<option value="${star}"${Number(action.Rating) === star ? ' selected' : ''}>${star}星级${star === 1 ? '' : 's'}</option>`).join('')}
+            `<option value="${star}"${Number(action.Rating) === star ? ' selected' : ''}>${star} 星</option>`).join('')}
 </select>
 <label class="switch source-kind-switch">
  <input type="checkbox" data-action-field="Enabled" aria-label="${esc(name)} 上" ${action.Enabled ? 'checked' : ''} />
@@ -5445,7 +5445,7 @@ function libraryActionWho(entry) {
 
 function showLibraryActionsHistory() {
   return showSessionTable(document.getElementById('library-actions-history'), '/api/admin/library-actions',
-    ['Song', 'Action', 'Who', 'Result'], entry => `
+    ['歌曲', '操作', '用户', '结果'], entry => `
             <span class="key">${esc(entry.artist)} - ${esc(entry.title)}</span>
             <span class="value">${esc(libraryActionName(entry.action))}${entry.dryRun ? " （试运行）" : ''}</span>
             <span class="value">${esc(libraryActionWho(entry))}</span>
@@ -5501,14 +5501,14 @@ document.getElementById('library-actions-history')?.addEventListener('click', as
 
 const noticeStates = {
   Waiting: "等待轮到",
-  Queued: 'Asked',
-  Kept: 'Kept',
+  Queued: '已询问',
+  Kept: '已保留',
   Acted: "采取行动",
   Dismissed: "已从播放列表中删除",
-  Expired: 'Expired',
+  Expired: '已过期',
 };
 
-const noticeKinds = { Review: 'Review', Duplicates: 'Duplicate' };
+const noticeKinds = { Review: '待审核', Duplicates: '重复' };
 
 // AcoustID's numbers on a question, when it gave any: "64% sure, needs 85%; closest: Artist - Title",
 // or "it matched Artist - Title" when AcoustID named the recording.
@@ -5528,12 +5528,12 @@ function noticeScore(entry) {
 // A question's person as the Who column shows it: Hidden where the server holds back who asked
 // for a download.
 function noticeWho(entry) {
-  return entry.nameHidden ? 'Hidden' : String(entry.username || '');
+  return entry.nameHidden ? '已隐藏' : String(entry.username || '');
 }
 
 document.getElementById('notices-refresh')?.addEventListener('click', () =>
   showSessionTable(document.getElementById('notices-list'), '/api/admin/notices',
-    ['Song', 'Why', 'Who', 'Answer'], entry => `
+    ['歌曲', '原因', '用户', '答复'], entry => `
             <span class="key">${esc(entry.artist)} - ${esc(entry.title)}</span>
             <span class="value">${esc(noticeKinds[entry.kind] || entry.kind)}: ${esc(entry.reason)}${esc(noticeScore(entry))}${entry.origin === 'LibrarySweep' ? " （来自曲库）" : ''}</span>
             <span class="value">${esc(noticeWho(entry))}</span>
@@ -5542,18 +5542,18 @@ document.getElementById('notices-refresh')?.addEventListener('click', () =>
       const scan = body.duplicateScan;
       if (!scan) return '';
       const when = new Date(scan.atUtc).toLocaleString();
-      return `上次重复扫描 ${esc(when)}：具有录制 ID 的 ${scan.tracks} 首歌曲，${scan.groups} 组 ${scan.groups === 1 ? '' : 's'}`
+      return `上次重复扫描 ${esc(when)}：具有录制 ID 的 ${scan.tracks} 首歌曲，${scan.groups} 组`
         + (scan.complete ? '.' : "但步行并没有结束，所以什么也没有解决。");
     }, { fallback: "Soulcold 无法加载问题。再试一次。" }));
 
 // A star rating that asked for an action and got none says why, with the setting to change.
 function showIgnoredRatings() {
   return showSessionTable(document.getElementById('ignored-ratings-list'), '/api/admin/library-actions/ignored-ratings',
-    ['When', 'Song', 'Who', 'Why'], entry => `
+    ['时间', '歌曲', '用户', '原因'], entry => `
 <span class="value">${esc(new Date(entry.atUtc).toLocaleString())}</span>
 <span class="key">${entry.title ? `${entry.artist ? `${esc(entry.artist)} - ` : ''}${esc(entry.title)}` : esc(entry.songId)}</span>
  <span class="value">${esc(entry.username || 'Unknown')}</span>
-<span class="value">${esc(String(entry.rating))}${entry.rating === 1 ? '' : 's'}${esc(libraryActionName(entry.action))}：${esc(entry.reason)}</span>`,
+<span class="value">${esc(String(entry.rating))} 星，${esc(libraryActionName(entry.action))}：${esc(entry.reason)}</span>`,
     () => '', { empty: "最近的每一个星级评级都被采取了行动，或者没有。", fallback: "Soulcold 无法加载评级。再试一次。" });
 }
 
@@ -5573,7 +5573,7 @@ document.getElementById('duplicates-scan')?.addEventListener('click', async (eve
 });
 
 // ---- Review: the library check (#72) ----
-const reviewSweepStates = { Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking', Done: "最新" };
+const reviewSweepStates = { Off: '已关闭', Paused: '已暂停', Waiting: '等待中', Running: '正在检查', Done: "最新" };
 
 async function loadReviewSweep() {
   const status = document.getElementById('review-sweep-status');
@@ -5660,7 +5660,7 @@ ready.then(loadReviewSweep);
 setInterval(() => { if (document.visibilityState === 'visible' && !gatePromise) loadReviewSweep(); }, 30000);
 
 // ---- Review: the one-time YouTube check ----
-const youtubeCheckStates = { Idle: "未开始", Off: 'Off', Paused: 'Paused', Waiting: 'Waiting', Running: 'Checking' };
+const youtubeCheckStates = { Idle: "未开始", Off: '已关闭', Paused: '已暂停', Waiting: '等待中', Running: '正在检查' };
 
 async function loadYoutubeCheck() {
   const status = document.getElementById('youtube-check-status');
@@ -5881,11 +5881,11 @@ function musicGraphIssueText(status) {
 
 function musicGraphPillState(status) {
   if (!status || typeof status !== 'object') return null;
-  if (status.updating) return { label: 'Updating', tone: 'busy' };
+  if (status.updating) return { label: '更新中', tone: 'busy' };
   if (status.lastError && !status.mounted) return { label: "需要注意", tone: 'warn' };
   if (status.mounted && status.lastError) return { label: "准备好了，更新失败", tone: 'warn' };
-  if (status.mounted && status.enabled === false) return { label: 'Paused', tone: 'off' };
-  if (status.mounted) return { label: 'Ready', tone: 'ok' };
+  if (status.mounted && status.enabled === false) return { label: '已暂停', tone: 'off' };
+  if (status.mounted) return { label: '就绪', tone: 'ok' };
   if (status.note) return { label: "需要注意", tone: 'warn' };
   return { label: "未加载", tone: 'off' };
 }
@@ -5906,7 +5906,7 @@ function musicGraphSourceText(status) {
   if (status.source !== 'configFolder') return '';
   if (!status.sourceUrlConfigured) return "从你的配置文件夹";
   const when = musicGraphFormatTime(status.lastUpdatedUtc);
-  return when ? `已下载 ${when}` : 'Downloaded';
+  return when ? `已下载 ${when}` : '已下载';
 }
 
 function musicGraphMetricsItems(status) {
@@ -6386,7 +6386,7 @@ function renderTestChecks(listId, answer) {
   const list = document.getElementById(listId);
   if (!list) return;
   const glyph = { ok: 'i-check-circle-fill', warn: 'i-warning-circle-fill', fail: 'i-x-circle-fill' };
-  const words = { ok: 'Passed', warn: 'Warning', fail: 'Missing' };
+  const words = { ok: '通过', warn: '警告', fail: '缺失' };
   const lines = [];
   if (answer?.message) {
     lines.push(`<li class="test-check info">${icon('i-info')}<span>${esc(answer.message)}</span></li>`);
@@ -6524,7 +6524,7 @@ function mornyeCard(status, now = new Date()) {
 // The card's findings as list items, each Mornye word escaped.
 function mornyeLinesHtml(lines) {
   const glyph = { ok: 'i-check-circle-fill', warn: 'i-warning-circle-fill', fail: 'i-x-circle-fill', info: 'i-info-fill' };
-  const words = { ok: 'Passed', warn: 'Warning', fail: 'Problem', info: 'Note' };
+  const words = { ok: '通过', warn: '警告', fail: '问题', info: '提示' };
   return lines.map(line => {
     const state = glyph[line.state] ? line.state : 'info';
     return `<li class="test-check ${state}">${icon(glyph[state])}<span class="visually-hidden">${words[state]}: </span><span>${esc(line.text)}</span></li>`;
@@ -7699,7 +7699,7 @@ document.getElementById('restart-btn').addEventListener('click', async () => {
   const unsavedNote = unsavedCards
     ? `
 
-你在${unsavedCards}卡${unsavedCards === 1 ? '' : 's'}上有未保存的更改；重新启动会丢弃它们。`
+你在 ${unsavedCards} 张卡片上有未保存的更改；重启会丢弃它们。`
     : '';
   if (!(await askConfirm("重新启动Soulcold？", `正在传输的请求将被丢弃，Soulcold 将在 5 到 10 秒内返回。${restartSignInNote()}${unsavedNote}`, '重启', true))) return;
   if (restartSwitchesToOcto() && ensureLibScan()) {
@@ -8766,14 +8766,14 @@ function setCrashesBadge(count) {
   const n = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
   crashesBadge.className = n ? 'sidebar-nav-badge neutral' : 'sidebar-nav-badge';
   crashesBadge.textContent = n ? String(n) : '';
-  if (n) crashesBadge.setAttribute('aria-label', `${n}新崩溃${n === 1 ? '' : 'es'}`);
+  if (n) crashesBadge.setAttribute('aria-label', `${n} 条新崩溃`);
   else crashesBadge.removeAttribute('aria-label');
   // Status says it too, with the way to them, since Crashes & logs sits low in the sidebar.
   const line = document.getElementById('status-crashes');
   const words = document.getElementById('status-crashes-words');
   if (line && words) {
     line.hidden = !n;
-    words.textContent = n ? `自你上次查看以来的${n}新的崩溃报告${n === 1 ? '' : 's'}。` : '';
+    words.textContent = n ? `自你上次查看以来新增了 ${n} 条崩溃报告。` : '';
   }
 }
 
@@ -9035,7 +9035,7 @@ function renderBrowse(data, result, input) {
   // loose files under a few album folders otherwise renders as almost empty,
   // because only directories are listed.
   const tracks = data.audioFiles > 0
-    ? ` <span class="detect-tag">${data.audioFiles.toLocaleString()} 音频 ${data.audioFiles === 1 ? 'file' : 'files'} 这里</span>`
+    ? ` <span class="detect-tag">这里检测到 ${data.audioFiles.toLocaleString()} 个音频文件</span>`
     : (data.path && !data.entries?.length ? " <span class=\"detect-tag\">空</span>" : '');
   const here = data.path
     ? `<code>${esc(data.path)}</code>${tracks}${data.writable ? '' : "<strong>(Soulcold这里不能写)</strong>"}`
@@ -9231,8 +9231,8 @@ function fmtSize(bytes) {
 // the log below, which gets them the moment they land. Polled while the pane is open and
 // something is still moving, and not otherwise.
 const ACQ_LABELS = {
-  queued: 'Queued', searching: 'Searching', downloading: 'Downloading',
-  verifying: 'Checking', importing: "添加到库", failed: 'Failed',
+  queued: '排队中', searching: '搜索中', downloading: '下载中',
+  verifying: '校验中', importing: "添加到库", failed: '失败',
 };
 let acqTimer = null;
 let acqMoving = new Set();
@@ -9302,9 +9302,9 @@ async function loadAcquisitions() {
     // A row that offers its holder menu has stopped and waits for a person, whatever its state.
     const held = !failed && acqOffersKeep(a);
     const label = held
-      ? 'Waiting'
+      ? '等待中'
       : a.waitsAside
-        ? 'Kept'
+        ? '已保留'
         : a.state === 'downloading' && pct !== null
           ? `正在下载 ${pct}%`
           : a.state === 'queued' && a.ahead > 0
@@ -9925,8 +9925,8 @@ document.getElementById('acq-list')?.addEventListener('click', event => {
 // action the apps' keepAcquisitionAnyway runs, for that token. What the menu shows is kept here,
 // so the list's redraw every few seconds leaves an open menu as it was.
 const ACQ_MENUS = {
-  keep: { people: 'keepers', path: '/api/admin/acquisitions/keep', caption: "保留谁的副本", none: "没有什么等待被保留", doing: 'Keeping', done: 'Kept' },
-  remove: { people: 'removers', path: '/api/admin/acquisitions/remove', caption: "要删除谁的下载", none: "没有什么可删除的", doing: 'Removing', done: 'Removed' },
+  keep: { people: 'keepers', path: '/api/admin/acquisitions/keep', caption: "保留谁的副本", none: "没有什么等待被保留", doing: '保留中', done: '已保留' },
+  remove: { people: 'removers', path: '/api/admin/acquisitions/remove', caption: "要删除谁的下载", none: "没有什么可删除的", doing: '移除中', done: '已移除' },
 };
 // The rows of the list on screen, by key, so a card's Remove question can name what it removes.
 const acqRows = new Map();
@@ -10651,7 +10651,7 @@ const VERSION_WORDS = {
   nextStart: "从你下一次开始播放",
   kindRelease: "官方音频",
   kindMusicVideo: "音乐录影带",
-  kindVideo: 'Video',
+  kindVideo: '视频',
   looking: "正在看YouTube",
   couldNotReach: "刚才无法到达YouTube。",
   serverUnreachable: "刚才无法访问你的服务器。",
@@ -10659,7 +10659,7 @@ const VERSION_WORDS = {
   nothing: "没有找到其他版本。",
   missedYouTubeMusic: "YouTube Music 这次无法回答，所以这个列表可能很短。",
   missedYouTube: "YouTube 这次无法回答，所以这个列表可能很短。",
-  checking: 'Checking',
+  checking: '检查中',
   playsFromDownload: "该服务器将其播放的每首歌曲添加到库中，因此无法在此处选择歌曲的版本。",
   playsFromFile: "这首歌曲从你的曲库中的文件中播放，因此无法在此处选择其版本。",
   busy: "这首歌正在添加到你的曲库中。完成后你可以选择其版本。",
@@ -10991,13 +10991,13 @@ async function loadTrash({ ask = true } = {}) {
     if (!response.ok) throw await failure(response, "Soulcold 无法读取垃圾箱。尝试刷新。");
     const body = await response.json();
     const songs = body.songs || [];
-    const keep = body.keepDays > 0 ? `删除歌曲后，扫描会删除歌曲 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'}。` : "垃圾箱中没有任何内容被删除。";
-    summary.innerHTML = `${songs.length} ${songs.length === 1 ? 'song' : 'songs'} 在垃圾桶中。 ${escapeHtml(keep)} <a class="link-button" href="#libraryactions/history">更改多长时间</a>`;
+    const keep = body.keepDays > 0 ? `歌曲被删除后，扫描会在 ${body.keepDays} 天后将其移除。` : "垃圾箱中没有任何内容被删除。";
+    summary.innerHTML = `${songs.length} 首歌曲在垃圾桶中。 ${escapeHtml(keep)} <a class="link-button" href="#libraryactions/history">更改多长时间</a>`;
     const foot = findEl('health-foot-keep');
     if (foot && typeof body.keepDays === 'number') {
       foot.textContent = body.keepDays > 0
-        ? `修复了将 ${body.keepDays} ${body.keepDays === 1 ? 'day' : 'days'} 的文件移至 Soulcold 垃圾箱的问题。`
-        : "修复了将文件移至 Soulcold 垃圾箱的问题。";
+        ? `修复了把已删除 ${body.keepDays} 天的文件迁移到 Soulcold 垃圾箱的问题。`
+        : "修复了将文件迁移到 Soulcold 垃圾箱的问题。";
     }
     if (!songs.length) { list.innerHTML = stateBlock('empty', "最近没有删除任何内容。"); return; }
     list.innerHTML = songs.map(song => {
@@ -11112,7 +11112,7 @@ function renderChartCountry() {
   const select = document.getElementById('f-chart-country');
   if (!select || !chartsInfo) return;
   const detected = chartsInfo.country?.detected;
-  const options = [['auto', detected ? `自动（${regionName(detected)}）` : 'Automatic']]
+  const options = [['auto', detected ? `自动（${regionName(detected)}）` : '自动']]
     .concat((chartsInfo.countries || [])
       .map(code => [code, regionName(code)])
       .sort((a, b) => a[1].localeCompare(b[1])));
@@ -11487,7 +11487,7 @@ function bindCopy(buttonId, getAddress) {
       }
     }
     if (label) {
-      label.textContent = copied ? 'Copied' : "按 Ctrl+C";
+      label.textContent = copied ? '已复制' : "按 Ctrl+C";
       setTimeout(() => { label.textContent = '复制'; }, copied ? 1600 : 3200);
     }
   });
@@ -11679,13 +11679,13 @@ function labelSettingControls() {
 // One checklist row: the mark, the title with its hidden state label, the words, and one button
 // (Connect for the AcoustID row that asks for it, else the row's fix).
 const SETUP_ZH = {
-  'Music server': '音乐服务器',
+  'Music server': '音乐服务',
   'Your music library': '你的音乐库',
   'A folder to save songs in': '保存歌曲的文件夹',
   'Somewhere to download songs from': '歌曲下载来源',
   'Song check account (AcoustID)': '歌曲校验账号（AcoustID）',
   'Radio and Last.fm': '电台与 Last.fm',
-  'Notifications': '通知',
+  'Notifications': '通知推送',
   'Open': '打开',
   'Fix': '修复',
   'Set up': '设置',
@@ -12039,8 +12039,8 @@ let lyricsControlsSet = false;
 let lyricsPace = null;
 const LYRICS_ROW_CAP = 400;
 const lyricsEl = id => document.getElementById(id);
-const lyricsHasLabel = { none: "没有歌词", plain: "不定时", line: "按线路计时", word: "逐字逐句" };
-const lyricsKindLabel = { word: "逐字逐句", line: "按线路计时", plain: "不定时", instrumental: 'Instrumental' };
+const lyricsHasLabel = { none: "没有歌词", plain: "静态歌词", line: "按行同步", word: "逐字同步" };
+const lyricsKindLabel = { word: "逐字同步", line: "按行同步", plain: "静态歌词", instrumental: "器乐" };
 const lyricsSaveLabel = { beside: "每首歌旁边", inside: "每首歌里面", both: "每首歌的旁边和里面" };
 
 function lyricsNote(message, kind = 'ok') {
@@ -12125,7 +12125,7 @@ function renderLyricsBar(run) {
       Preview: "查找每首精选歌曲，每首歌曲几秒钟。一切还没有改变。",
       Save: "保存歌词。无论它们替换的内容都会保留，以便你可以撤消。",
       Undo: "把旧歌词放回去。",
-    }[run.mode] || 'Working.';
+    }[run.mode] || '处理中';
   } else if (run.mode === 'Scan' && pickableRows.length) {
     countEl.textContent = `已选择 ${count.toLocaleString()}`;
     // A lookup and the pause after it come to about 2.5 seconds a song.
@@ -12137,7 +12137,7 @@ function renderLyricsBar(run) {
   } else if (run.mode === 'Preview' && pickableRows.length) {
     countEl.textContent = `已选择 ${count.toLocaleString()}`;
     hint.textContent = `已保存${lyricsSaveLabel[run.saveTo] || "每首歌旁边"}。无论它们替换的内容都会保留，以便你可以撤消。`;
-    go.textContent = `保存${count}歌词${count === 1 ? '' : 's'}`;
+    go.textContent = `保存 ${count} 首歌词`;
     go.hidden = false;
   } else if (run.mode === 'Save' && run.status === 'Completed') {
     hint.textContent = !run.written ? "没有什么需要保存的。"
@@ -12170,7 +12170,7 @@ function renderLyricsLibrary(run) {
   progress.classList.toggle('starting', starting);
   if (running && !starting) lyricsEl('lyrics-progress-fill').style.width = `${run.total ? Math.min(100, Math.round(100 * run.processed / run.total)) : 0}%`;
 
-  const plural = (n, one, many = `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
+  const plural = (n, one, many = /[\u4e00-\u9fff]/.test(one) ? one : `${one}s`) => `${n.toLocaleString()} ${n === 1 ? one : many}`;
   const all = run.rows || [];
   const countHas = has => all.filter(row => row.has === has).length;
   let head = '';
@@ -12180,8 +12180,8 @@ function renderLyricsLibrary(run) {
     head = "开始使用";
     sub = "列出你的歌曲";
   } else if (running) {
-    head = { Scan: 'Scanning', Preview: "寻找更好的歌词", Save: "保存歌词", Undo: "把歌词放回去", Walk: "寻找歌词" }[run.mode] || 'Working';
-    sub = `${plural(run.total, 'song')} 的 ${run.processed.toLocaleString()}`;
+    head = { Scan: '扫描中', Preview: "寻找更好的歌词", Save: "保存歌词", Undo: "把歌词放回去", Walk: "寻找歌词" }[run.mode] || '处理中';
+    sub = `${plural(run.total, '首歌')} 的 ${run.processed.toLocaleString()}`;
     if (run.mode === 'Scan' && all.length) sub += ` · ${all.length.toLocaleString()} 到目前为止可能有更好的歌词`;
     if (run.mode === 'Preview' && run.upgraded) sub += ` · 到目前为止找到的${run.upgraded.toLocaleString()}`;
     if (lyricsPace?.runId !== run.runId) lyricsPace = { runId: run.runId, at: Date.now(), done: run.processed };
@@ -12194,25 +12194,25 @@ function renderLyricsLibrary(run) {
     head = all.length ? plural(all.length, "歌曲可以有更好的歌词", "歌曲可以有更好的歌词") : "每首歌都有逐字歌词";
     const n = value => value.toLocaleString();
     sub = [countHas('none') ? `${n(countHas('none'))} 没有` : '', countHas('plain') ? `${n(countHas('plain'))} 未计时` : '',
-      countHas('line') ? `${n(countHas('line'))} 按行计时` : '', run.wordAlready ? `${n(run.wordAlready)} 已经逐字逐句` : '']
+      countHas('line') ? `${n(countHas('line'))} 按行计时` : '', run.wordAlready ? `${n(run.wordAlready)} 已经是逐字同步` : '']
       .filter(Boolean).join(' · ');
   } else if (run.mode === 'Preview') {
     const found = all.filter(row => row.result === 'found');
-    head = found.length ? `为 ${plural(found.length, 'song')} 找到更好的歌词` : "没有找到更好的歌词";
+    head = found.length ? `为 ${plural(found.length, '首歌')} 找到更好的歌词` : "没有找到更好的歌词";
     const unsure = found.filter(row => row.doubt).length;
     sub = [run.notFound ? `${run.notFound} 没有更好的了` : '', unsure ? `${unsure} 不确定，未选择` : '',
       run.busy ? `${run.busy} 未回复` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Save') {
-    head = run.written ? `歌词已保存为 ${plural(run.written, 'song')}` : "没有保存任何内容";
+    head = run.written ? `歌词已保存为 ${plural(run.written, '首歌')}` : "没有保存任何内容";
     sub = [run.alreadyHad ? `${run.alreadyHad} 已经很好了` : '', run.skipped ? `${run.skipped} 歌词 Soulcold 不会替换` : '',
       run.failed ? `${run.failed} 失败` : ''].filter(Boolean).join(' · ');
   } else if (run.mode === 'Undo') {
-    head = run.written ? `旧歌词放回${plural(run.written, 'file')}` : "没有放回任何东西";
+    head = run.written ? `旧歌词放回${plural(run.written, '个文件')}` : "没有放回任何东西";
   } else {
     head = "曲库漫步";
     sub = `${run.written} 已写 · ${run.notFound} 未找到`;
   }
-  if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || 'Stopped'} (${run.status.toLowerCase()})`;
+  if (!running && ['Cancelled', 'Interrupted', 'Failed'].includes(run.status)) head = `${head || '已停止'} (${run.status.toLowerCase()})`;
   lyricsEl('lyrics-head').textContent = head;
   lyricsEl('lyrics-sub').textContent = sub;
 
@@ -12280,7 +12280,7 @@ async function loadLyricsLibrary(retry = false) {
   }
   lyricsControlsSet = true;
   renderLyricsLibrary(run);
-  if (previous?.status === 'Running' && run.status === 'Failed') lyricsNote(run.reason || "奔跑停止了。", 'error');
+  if (previous?.status === 'Running' && run.status === 'Failed') lyricsNote(run.reason || "运行已停止。", 'error');
 
   lyricsWatch(run.status === 'Running');
   return run;
@@ -12347,7 +12347,7 @@ lyricsEl('lyrics-go')?.addEventListener('click', async () => {
   if (!run || !ids.length) { lyricsNote("首先至少选择一首歌曲。", 'info'); return; }
   if (run.mode === 'Scan') { await startLyrics('Preview', ids); return; }
   if (run.mode === 'Preview') {
-    if (!(await askConfirm(`保存 ${ids.length} 歌曲 ${ids.length === 1 ? '' : 's'} 的歌词吗？`,
+    if (!(await askConfirm(`保存 ${ids.length} 首歌的歌词吗？`,
       "Soulcold 仅替换其编写的歌词，并保留其替换的内容，因此“撤消”将其放回原处。", "保存歌词"))) return;
     await startLyrics('Save', ids);
   }
@@ -12371,7 +12371,7 @@ lyricsEl('lyrics-undo')?.addEventListener('click', async () => {
 // ---- Fix a song's lyrics -------------------------------------------------
 
 let lyricsPicked = null;
-const lyricsChoiceLabel = choice => choice === 'auto' ? 'Automatic' : choice === 'none' ? 'Hidden' : "手工挑选";
+const lyricsChoiceLabel = choice => choice === 'auto' ? '自动' : choice === 'none' ? '隐藏' : "手工挑选";
 
 async function searchLyricsSongs() {
   const q = document.getElementById('lyrics-song-search')?.value.trim();
@@ -12515,10 +12515,10 @@ const lossyFilterIds = ['lossy-q', 'lossy-format', 'lossy-bitrate', 'lossy-match
 // The filters inside the More filters fold.
 const lossyFoldFilterIds = ['lossy-bitrate', 'lossy-match', 'lossy-added', 'lossy-genre', 'lossy-youtube', 'lossy-hide-tried'];
 const lossyNum = n => Number(n).toLocaleString();
-const lossySongs = n => `${lossyNum(n)} ${n === 1 ? 'song' : 'songs'}`;
+const lossySongs = n => `${lossyNum(n)} 首歌曲`;
 const upgradeWords = {
-  queued: 'Queued', waiting: "等待Soulseek", working: 'Looking', upgraded: 'Upgraded',
-  notFound: "没有找到更高质量的", rehearsed: 'Rehearsed', skipped: 'Skipped', failed: 'Failed',
+  queued: '排队中', waiting: "等待Soulseek", working: '查找中', upgraded: '已升级',
+  notFound: "没有找到更高质量的", rehearsed: '已试运行', skipped: '已跳过', failed: '失败',
 };
 const upgradeTone = { upgraded: 'good', waiting: 'warn', notFound: 'warn', skipped: 'warn', failed: 'failed' };
 const isOpenJob = job => ['queued', 'waiting', 'working'].includes(job?.state);
@@ -12675,7 +12675,7 @@ function lossySelectMatching() {
 
 // The first status line: how many compressed songs, and how many of them came from YouTube.
 function lossyTotalWords(total, youTube) {
-  return `${lossyNum(total)}压缩${total === 1 ? 'song' : 'songs'}${youTube ? `, 其中${lossyNum(youTube)}来自YouTube` : ''}。`;
+  return `${lossyNum(total)} 首压缩歌曲${youTube ? `，其中 ${lossyNum(youTube)} 首来自 YouTube` : ''}。`;
 }
 
 // Picks `rows` in order until one press is full; says so when that stopped it.
@@ -12713,14 +12713,14 @@ function lossyGateClosed() {
 
 // What a running upgrade is doing, from its download's own row.
 const stageWords = {
-  Queued: "等待下载槽", Searching: 'Searching', Downloading: 'Downloading',
+  Queued: "等待下载槽", Searching: '搜索中', Downloading: '下载中',
   Verifying: "检查它是同一首歌并且质量非常好", Importing: "换进去",
 };
 const mb = bytes => typeof bytes === 'number' && bytes > 0 ? `${(bytes / 1048576).toFixed(1)} MB` : '';
 
 function lossyStage(job) {
   const pct = typeof job.progress === 'number' ? Math.round(job.progress * 100) : null;
-  let words = stageWords[job.stage] ?? 'Starting';
+  let words = stageWords[job.stage] ?? '正在开始';
   // The download's own source, never a name the page assumes.
   const source = job.source ?? lossy.view?.source;
   if (source && job.stage === 'Searching') words += ` ${source}`;
@@ -12999,7 +12999,7 @@ document.getElementById('lossy-cancel')?.addEventListener('click', async () => {
     return;
   }
   const body = await response.json().catch(() => ({}));
-  toast(`收回${body.cancelled}${body.cancelled === 1 ? 'song' : 'songs'}。`);
+  toast(`收回 ${body.cancelled} 首歌曲。`);
   for (const row of lossy.rows) if (ids.includes(row.id)) row.job = null;
   await loadUpgrades();
 });
@@ -14485,10 +14485,10 @@ ${tracks.map(track => {
       }).join('')}
 </div>
 <div class="cover-bar">
- <span class="cover-count">${n ? `${n} ${n === 1 ? 'song' : 'songs'} 已选中` : "选择缺失的歌曲以仅获取那些"}</span>
+ <span class="cover-count">${n ? `${n} 首歌已选中` : "选择缺失的歌曲以仅获取那些"}</span>
 <span class="cover-hint"></span>
 ${pickable.length ? `<button type="button" class="btn btn-ghost" id="imp-pick-all">全选${pickable.length}</button>` : ''}
-<button type="button" class="btn btn-primary" id="imp-get" ${n ? '' : 'disabled'}>获取${n || ''} ${n === 1 ? 'song' : 'songs'}</button>
+<button type="button" class="btn btn-primary" id="imp-get" ${n ? '' : 'disabled'}>获取 ${n || ''} 首歌</button>
 </div>`;
 }
 
@@ -14529,7 +14529,7 @@ function renderTrickle() {
   if (t.state === 'waitingForMusicFolder') parts.push("音乐文件夹目前不可用；一旦回答，它就会继续。");
   if (t.state === 'off') parts.push(impOffLine());
   else if (t.state === 'savesOff') parts.push(impSavesOffLine());
-  else parts.push(`每小时最多 ${t.perHour} ${t.perHour === 1 ? 'song' : 'songs'}。`);
+  else parts.push(`每小时最多 ${t.perHour} 首歌。`);
   if (t.state === 'running' && t.nextUtc && !t.downloading) parts.push(`下一首歌曲位于 ${impWhen(t.nextUtc)}。`);
   const tally = [[t.queued, 'waiting'], [t.downloading, 'fetching'], [t.done, 'kept'], [t.notFound, "没有找到副本"], [t.skipped, 'skipped']]
     .filter(([count]) => count > 0).map(([count, label]) => `${count}\u00a0${label}`);
@@ -14820,8 +14820,8 @@ function renderHealthScopeBar(report) {
     const opt = document.createElement('option');
     opt.value = lib.id;
     const count = (lib.songs ?? 0).toLocaleString();
-    const unit = lib.songs === 1 ? 'song' : 'songs';
-    opt.textContent = `${lib.label} (${count} ${unit})`;
+    const unit = '首歌';
+    opt.textContent = `${lib.label}（${count} ${unit}）`;
     select.appendChild(opt);
   }
   select.value = libs.some(lib => lib.id === activeScope) ? activeScope : 'shared';
@@ -16159,7 +16159,7 @@ async function loadFamily() {
             familyEl('span', { class: 'family-chip' }, familyRoles[m.role] || m.role),
             m.suspended ? familyEl('span', { class: 'family-chip warn' }, 'Paused') : null,
             m.joined ? null : familyEl('span', { class: 'family-chip warn' }, "还没有加入"))),
-        familyEl('span', { class: 'family-devices' }, `${m.devices} ${m.devices === 1 ? 'device' : 'devices'}`))))));
+        familyEl('span', { class: 'family-devices' }, `${m.devices} 台设备`))))));
   }
 
   // Section 3: the outside address, which invite links and device codes use away from home, and where the alerts are.
@@ -16876,8 +16876,8 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         scanLabel = `扫描·${fmtNum(scanListed)}文件`;
         scanDetail = scanPhase || `找到 ${fmtNum(scanListed)} 文件`;
       } else if (songCount !== null && songCount > 0) {
-        scanLabel = `扫描中·${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}`;
-        scanDetail = scanPhase || `${fmtNum(songCount)} ${songCount === 1 ? 'song' : 'songs'} 已索引`;
+        scanLabel = `扫描中 · ${fmtNum(songCount)} 首歌`;
+        scanDetail = scanPhase || `${fmtNum(songCount)} 首歌已索引`;
       } else {
         scanLabel = "扫描库";
         scanDetail = scanPhase || "索引曲库";
@@ -16994,20 +16994,20 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     let libraryDetail = isOcto
       ? "选择你的音乐文件夹，以便 Soulcold 可以扫描并索引你的歌曲。"
       : serverDone
-        ? "Navidrome 尚未索引歌曲。在 Navidrome 中添加音乐或检查你的库文件夹。"
+        ? "Navidrome 尚未索引歌曲。在 Navidrome 中添加音乐或检查你的曲库文件夹。"
         : "连接Navidrome读取其库，或切换到Soulcold模式扫描本地音乐文件夹。";
     if (scanning) {
       if (scanTotal !== null && scanTotal > 0) {
         libraryDetail = `扫描·${fmtNum(scanRead ?? 0)}/${fmtNum(scanTotal)}歌曲`;
       } else if (hasSongs) {
-        libraryDetail = `正在扫描 · ${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} 已索引`;
+        libraryDetail = `正在扫描 · ${fmtNum(tracksKnown)} 首歌已索引`;
       } else {
         libraryDetail = "正在扫描你的曲库...";
       }
     } else if (hasSongs) {
       libraryDetail = isOcto
-        ? `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} 已索引并准备就绪。`
-        : `${fmtNum(tracksKnown)} ${tracksKnown === 1 ? 'song' : 'songs'} ready${navWarning ? '' : " 在Navidrome"}.`;
+        ? `${fmtNum(tracksKnown)} 首歌已索引并准备就绪。`
+        : `${fmtNum(tracksKnown)} 首歌已就绪${navWarning ? '' : "，位于 Navidrome"}。`;
     } else if (navLibraryReady) {
       libraryDetail = "Navidrome 正在为你的曲库提供服务。如果你获取新歌曲，请设置你的下载文件夹。";
     }
@@ -17032,7 +17032,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         optional: false,
         tab: !isOcto && serverDone ? 'migration' : 'subsonic',
         href: null,
-        actionLabel: !isOcto && serverDone ? "移至Soulcold" : (serverDone ? "音乐服务器" : (navWarning ? 'Fix' : "设置服务器")),
+        actionLabel: !isOcto && serverDone ? "迁移到 Soulcold" : (serverDone ? "音乐服务器" : (navWarning ? 'Fix' : "设置服务器")),
       },
       {
         id: 'library',
@@ -17042,7 +17042,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
         optional: false,
         tab: scanning && isOcto ? 'libscan' : 'library',
         href: null,
-        actionLabel: scanning ? (isOcto ? "查看进度" : "查看文件夹") : (libraryDone ? "库文件夹" : (isOcto ? "设置文件夹" : "库文件夹")),
+        actionLabel: scanning ? (isOcto ? "查看进度" : "查看文件夹") : (libraryDone ? "曲库文件夹" : (isOcto ? "设置文件夹" : "曲库文件夹")),
       },
       {
         id: 'player',
@@ -17287,7 +17287,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
     }
     if (popMeta) {
       popMeta.textContent = summary.count > 0
-        ? `${summary.count} ${summary.count === 1 ? 'task' : 'tasks'}`
+        ? `${summary.count} 项任务`
         : "一切安静";
     }
 
@@ -17316,7 +17316,7 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
  <div class="admin-work-shortcuts">
 <button type="button" class="btn btn-ghost btn-sm" data-work-tab="status">状态</button>
 <button type="button" class="btn btn-ghost btn-sm" data-work-tab="fetched">已获取歌曲</button>
- <button type="button" class="btn btn-ghost btn-sm" data-work-tab="health">曲库健康</button>
+ <button type="button" class="btn btn-ghost btn-sm" data-work-tab="health">曲库健康检查</button>
  </div>`;
     }
   }

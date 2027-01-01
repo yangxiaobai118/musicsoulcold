@@ -4,6 +4,7 @@
 use super::i_notification_sink::NotificationMessage;
 use super::notification_event::{NotificationEvent, NotificationEventType};
 use crate::i18n::Key;
+use crate::i18n::Lang;
 use crate::i18n::words::{self, Arg, Words};
 use crate::key;
 use crate::settings::NotificationSettings;
@@ -240,19 +241,34 @@ fn is_null_or_empty(value: &Option<String>) -> bool {
 /// events additionally get structured stat fields so layout-capable transports
 /// can render a song card instead of prose.
 pub fn render(evt: &NotificationEvent) -> NotificationMessage {
+    let zh = evt.lang == Lang::Zh;
     let track = if is_null_or_empty(&evt.artist) {
-        evt.title.clone().unwrap_or_else(|| "unknown track".to_string())
+        evt.title
+            .clone()
+            .unwrap_or_else(|| if zh { "未知曲目" } else { "unknown track" }.to_string())
+    } else if zh {
+        format!("{} - {}", text(&evt.artist), text(&evt.title))
     } else {
         format!("{} \u{2013} {}", text(&evt.artist), text(&evt.title))
     };
     let size = evt.size_bytes.filter(|bytes| *bytes > 0);
     let duration = evt.duration_seconds.filter(|seconds| *seconds > 0);
+    // "FLAC via Soulseek" in English; "FLAC · 来源 Soulseek" in Chinese.
+    let via = if zh {
+        format!("{} · 来源 {}", text(&evt.format), text(&evt.source))
+    } else {
+        format!("{} via {}", text(&evt.format), text(&evt.source))
+    };
 
     match evt.r#type {
         NotificationEventType::DownloadStarted => NotificationMessage {
             r#type: evt.r#type,
-            title: format!("Downloading: {track}"),
-            body: format!("{} via {}", text(&evt.format), text(&evt.source))
+            title: if zh {
+                format!("正在下载：{track}")
+            } else {
+                format!("Downloading: {track}")
+            },
+            body: via
                 + &size
                     .map(|sb| format!(" ({})", format_size(sb)))
                     .unwrap_or_default(),
@@ -263,12 +279,16 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
 
         NotificationEventType::DownloadCompleted => NotificationMessage {
             r#type: evt.r#type,
-            title: format!("Downloaded: {track}"),
+            title: if zh {
+                format!("已入库：{track}")
+            } else {
+                format!("Downloaded: {track}")
+            },
             body: (if is_null_or_empty(&evt.album) {
                 String::new()
             } else {
                 format!("{}\n", text(&evt.album))
-            }) + &format!("{} via {}", text(&evt.format), text(&evt.source))
+            }) + &via
                 + &size
                     .map(|cb| format!(", {}", format_size(cb)))
                     .unwrap_or_default()
@@ -282,16 +302,25 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
 
         NotificationEventType::LosslessFallback => NotificationMessage {
             r#type: evt.r#type,
-            title: format!("Lossless miss: {track}"),
-            body: match evt.format.as_deref().filter(|format| !format.is_empty()) {
-                Some(format) => format!(
-                    "Soulseek failed ({}); settling for YouTube ({format}).",
-                    evt.detail.as_deref().unwrap_or("no usable result")
-                ),
-                None => format!(
-                    "Soulseek failed ({}); settling for YouTube.",
-                    evt.detail.as_deref().unwrap_or("no usable result")
-                ),
+            title: if zh {
+                format!("未找到无损：{track}")
+            } else {
+                format!("Lossless miss: {track}")
+            },
+            body: {
+                let detail = evt.detail.as_deref().unwrap_or(if zh {
+                    "没有可用结果"
+                } else {
+                    "no usable result"
+                });
+                match evt.format.as_deref().filter(|format| !format.is_empty()) {
+                    Some(format) if zh => {
+                        format!("Soulseek 失败（{detail}），改用 YouTube（{format}）。")
+                    }
+                    Some(format) => format!("Soulseek failed ({detail}); settling for YouTube ({format})."),
+                    None if zh => format!("Soulseek 失败（{detail}），改用 YouTube。"),
+                    None => format!("Soulseek failed ({detail}); settling for YouTube."),
+                }
             },
             image_url: evt.cover_art_url.clone(),
             description: None,
@@ -300,11 +329,18 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
 
         NotificationEventType::DownloadFailed => NotificationMessage {
             r#type: evt.r#type,
-            title: format!("Download failed: {track}"),
-            body: evt
-                .detail
-                .clone()
-                .unwrap_or_else(|| "Every enabled source failed.".to_string()),
+            title: if zh {
+                format!("下载失败：{track}")
+            } else {
+                format!("Download failed: {track}")
+            },
+            body: evt.detail.clone().unwrap_or_else(|| {
+                if zh {
+                    "所有启用的来源都失败了。".to_string()
+                } else {
+                    "Every enabled source failed.".to_string()
+                }
+            }),
             image_url: evt.cover_art_url.clone(),
             description: None,
             fields: None,
@@ -314,29 +350,17 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
             r#type: evt.r#type,
             // Sent after every album walk, so it has to say when nothing arrived at all.
             title: if evt.track_count == Some(0) && evt.failed_count.is_some_and(|f| f > 0) {
-                format!("Album failed: {track}")
+                if zh {
+                    format!("专辑失败：{track}")
+                } else {
+                    format!("Album failed: {track}")
+                }
+            } else if zh {
+                format!("专辑完成：{track}")
             } else {
                 format!("Album complete: {track}")
             },
-            body: format!(
-                "{} tracks fetched, {} lossless",
-                text(&evt.track_count),
-                text(&evt.lossless_count)
-            ) + &evt
-                .kept_count
-                .filter(|k| *k > 0)
-                .map(|k| format!(", {k} already yours"))
-                .unwrap_or_default()
-                + &evt
-                    .upgrading_count
-                    .filter(|u| *u > 0)
-                    .map(|u| format!(", {u} upgrading"))
-                    .unwrap_or_default()
-                + &evt
-                    .failed_count
-                    .filter(|f| *f > 0)
-                    .map(|f| format!(", {f} failed"))
-                    .unwrap_or_default(),
+            body: album_walk_words(evt),
             image_url: evt.cover_art_url.clone(),
             description: None,
             fields: Some(album_fields(evt)),
@@ -344,8 +368,16 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
 
         NotificationEventType::Test => NotificationMessage::new(
             evt.r#type,
-            "Octo test notification",
-            "Transports are wired up correctly.",
+            if zh {
+                "Soulcold 测试通知"
+            } else {
+                "Octo test notification"
+            },
+            if zh {
+                "推送通道连接正常。"
+            } else {
+                "Transports are wired up correctly."
+            },
             None,
         ),
 
@@ -359,17 +391,63 @@ pub fn render(evt: &NotificationEvent) -> NotificationMessage {
 
         NotificationEventType::MornyeCheck => NotificationMessage::new(
             evt.r#type,
-            "Mornye could not pass its check",
+            if zh {
+                "Mornye 未能通过检查"
+            } else {
+                "Mornye could not pass its check"
+            },
             evt.detail.clone().unwrap_or_default(),
             None,
         ),
     }
 }
 
+/// The album walk's counts, in the event's language.
+fn album_walk_words(evt: &NotificationEvent) -> String {
+    if evt.lang == Lang::Zh {
+        let mut words = format!(
+            "已获取 {} 首，无损 {} 首",
+            evt.track_count.unwrap_or(0),
+            evt.lossless_count.unwrap_or(0)
+        );
+        if let Some(kept) = evt.kept_count.filter(|k| *k > 0) {
+            words += &format!("，{kept} 首已有");
+        }
+        if let Some(upgrading) = evt.upgrading_count.filter(|u| *u > 0) {
+            words += &format!("，{upgrading} 首升级中");
+        }
+        if let Some(failed) = evt.failed_count.filter(|f| *f > 0) {
+            words += &format!("，{failed} 首失败");
+        }
+        return words;
+    }
+    format!(
+        "{} tracks fetched, {} lossless",
+        text(&evt.track_count),
+        text(&evt.lossless_count)
+    ) + &evt
+        .kept_count
+        .filter(|k| *k > 0)
+        .map(|k| format!(", {k} already yours"))
+        .unwrap_or_default()
+        + &evt
+            .upgrading_count
+            .filter(|u| *u > 0)
+            .map(|u| format!(", {u} upgrading"))
+            .unwrap_or_default()
+        + &evt
+            .failed_count
+            .filter(|f| *f > 0)
+            .map(|f| format!(", {f} failed"))
+            .unwrap_or_default()
+}
+
 /// The stats a song card shows, in display order, skipping unknowns.
 /// Bitrate is derived from size and duration: it describes the actual file,
 /// which is the number a lossless-vs-lossy glance wants.
 fn track_fields(evt: &NotificationEvent) -> Vec<(String, String)> {
+    let zh = evt.lang == Lang::Zh;
+    let label = |en: &'static str, zh_word: &'static str| if zh { zh_word } else { en };
     let mut fields = Vec::new();
     let mut add = |name: &str, value: Option<String>| {
         if let Some(value) = value.filter(|v| !v.is_empty()) {
@@ -377,17 +455,17 @@ fn track_fields(evt: &NotificationEvent) -> Vec<(String, String)> {
         }
     };
 
-    add("Format", evt.format.clone());
-    add("Source", evt.source.clone());
+    add(label("Format", "格式"), evt.format.clone());
+    add(label("Source", "来源"), evt.source.clone());
     let size = evt.size_bytes.filter(|bytes| *bytes > 0);
     if let Some(size) = size {
-        add("Size", Some(format_size(size)));
+        add(label("Size", "大小"), Some(format_size(size)));
     }
     if let Some(dur) = evt.duration_seconds.filter(|seconds| *seconds > 0) {
-        add("Length", Some(format_duration(dur)));
+        add(label("Length", "时长"), Some(format_duration(dur)));
         if let Some(b) = size {
             add(
-                "Bitrate",
+                label("Bitrate", "码率"),
                 Some(format!(
                     "\u{2248}{} kbps",
                     group_thousands(b * 8 / i64::from(dur) / 1000)
@@ -396,23 +474,25 @@ fn track_fields(evt: &NotificationEvent) -> Vec<(String, String)> {
         }
     }
     if let Some(year) = evt.year.filter(|year| *year > 0) {
-        add("Year", Some(year.to_string()));
+        add(label("Year", "年份"), Some(year.to_string()));
     }
     // Last, because on a single-user library it is always the same name and the
     // fields above are what anyone is actually reading.
     if let Some(askers) = evt.requested_by.as_ref().filter(|askers| !askers.is_empty()) {
-        add("Requested by", Some(askers.join(", ")));
+        add(label("Requested by", "请求者"), Some(askers.join(", ")));
     }
     fields
 }
 
 fn album_fields(evt: &NotificationEvent) -> Vec<(String, String)> {
+    let zh = evt.lang == Lang::Zh;
+    let label = |en: &'static str, zh_word: &'static str| if zh { zh_word } else { en };
     [
-        ("Tracks", evt.track_count),
-        ("Lossless", evt.lossless_count),
-        ("Failed", evt.failed_count),
-        ("Already yours", evt.kept_count),
-        ("Upgrading", evt.upgrading_count),
+        (label("Tracks", "曲目"), evt.track_count),
+        (label("Lossless", "无损"), evt.lossless_count),
+        (label("Failed", "失败"), evt.failed_count),
+        (label("Already yours", "已有"), evt.kept_count),
+        (label("Upgrading", "升级中"), evt.upgrading_count),
     ]
     .into_iter()
     .map(|(name, count)| (name.to_string(), count.unwrap_or(0).to_string()))

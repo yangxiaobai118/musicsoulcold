@@ -49,17 +49,18 @@
   }
 
   function plural(count, singular, pluralWord = `${singular}s`) {
+    if (/[\u4e00-\u9fff]/.test(singular)) return `${count} ${singular}`;
     return `${count} ${count === 1 ? singular : pluralWord}`;
   }
 
   function reasonLabel(reason) {
     switch (reason) {
-      case 'manual': return 'Manual';
+      case 'manual': return '手动';
       case 'pre-migration': return "迁移前";
       case 'post-migration': return "更新后";
       case 'scheduled':
       default:
-        return 'Scheduled';
+        return '计划';
     }
   }
 
@@ -81,7 +82,7 @@
       return {
         ok: false,
         state: 'warn',
-        message: `需要 ${left} 更多 ${left === 1 ? 'character' : 'characters'}（最少 ${MIN_PASSPHRASE_LEN}）。`,
+        message: `还差 ${left} 个字符（至少 ${MIN_PASSPHRASE_LEN} 个）。`,
       };
     }
     if (!c) return { ok: false, state: 'idle', message: "确认你的密码以继续。" };
@@ -116,7 +117,7 @@
           + "<span class=\"backup-banner-title\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-check-circle-fill\"/></svg><span>备份已恢复</span></span>"
           + `<span class="backup-banner-time">${esc(formatUtc(result.appliedUtc))}</span>`
           + '</div>'
-          + `<p class="backup-banner-text">恢复${esc(plural(result.restoredDatabases ?? 0, 'database'))}和${esc(plural(result.restoredFiles ?? 0, 'file'))}。${beforeNote}</p>`
+          + `<p class="backup-banner-text">恢复${esc(plural(result.restoredDatabases ?? 0, '个数据库'))}和${esc(plural(result.restoredFiles ?? 0, '个文件'))}。${beforeNote}</p>`
           + envBlock
           + "<div class=\"backup-banner-actions\">"
           + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-backup-action=\"dismiss-notice\">关闭</button>"
@@ -145,10 +146,10 @@
         "<div class=\"backup-banner warn\" role=\"status\" data-banner=\"staged-restore\">"
         + "<div class=\"backup-banner-head\">"
         + "<span class=\"backup-banner-title\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-clock\"/></svg><span>为下次重新启动而进行的恢复</span></span>"
-        + `<span class="backup-banner-time">已上演${esc(formatUtc(staged.stagedUtc))}</span>`
+        + `<span class="backup-banner-time">暂存于 ${esc(formatUtc(staged.stagedUtc))}</span>`
         + '</div>'
-        + `<p class="backup-banner-text">从创建的备份 ${esc(formatUtc(staged.backupCreatedUtc))} (Soulcold ${esc(staged.octoVersion || 'unknown')}): `
-        + `${esc(plural(staged.databaseCount ?? 0, 'database'))}, ${esc(plural(staged.fileCount ?? 0, 'file'))} (${esc(formatBytes(staged.totalBytes))}). `
+        + `<p class="backup-banner-text">从创建的备份 ${esc(formatUtc(staged.backupCreatedUtc))} (Soulcold ${esc(staged.octoVersion || '未知')}): `
+        + `${esc(plural(staged.databaseCount ?? 0, '个数据库'))}, ${esc(plural(staged.fileCount ?? 0, '个文件'))} (${esc(formatBytes(staged.totalBytes))}). `
         + "Soulcold 将在启动时打开任何数据库之前应用它，并将当前配置保存在恢复前文件夹中。</p>"
         + "<div class=\"backup-banner-actions\">"
         + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-backup-action=\"restart-to-apply\">重启 Soulcold 以应用</button>"
@@ -185,7 +186,7 @@
     if (result) {
       if (result.ok) {
         const before = result.beforeRestoreDir ? ` 之前的数据保存在<code>${esc(result.beforeRestoreDir)}</code>中。` : '';
-        return `<span><strong>备份已恢复</strong>（${esc(plural(result.restoredDatabases ?? 0, 'database'))}，${esc(plural(result.restoredFiles ?? 0, 'file'))}）。${before}</span>`
+        return `<span><strong>备份已恢复</strong>（${esc(plural(result.restoredDatabases ?? 0, '个数据库'))}，${esc(plural(result.restoredFiles ?? 0, '个文件'))}）。${before}</span>`
           + "<span class=\"update-banner-actions\">"
           + "<button type=\"button\" class=\"btn btn-ghost\" data-open-tab=\"backup\">详情</button>"
           + "<button type=\"button\" class=\"btn btn-ghost\" data-backup-global=\"dismiss\">关闭</button>"
@@ -228,14 +229,14 @@
 
     return "<div class=\"backup-preview-head\">"
       + "<span class=\"backup-verified-pill\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-check-circle-fill\"/></svg><span>已验证的备份</span></span>"
-      + `<span class="backup-preview-ver">格式 v${esc(preview.formatVersion ?? 1)} · Soulcold ${esc(preview.octoVersion || 'unknown')}</span>`
+      + `<span class="backup-preview-ver">格式 v${esc(preview.formatVersion ?? 1)} · Soulcold ${esc(preview.octoVersion || '未知')}</span>`
       + '</div>'
       + "<dl class=\"backup-facts\">"
       + `<div class="backup-fact"><dt>已创建</dt><dd>${esc(formatUtc(preview.createdUtc))}</dd></div>`
-      + `<div class="backup-fact"><dt>数据库</dt><dd>${esc(plural(preview.databaseCount ?? databases.length, 'database'))}</dd></div>`
-      + `<div class="backup-fact"><dt>配置文件</dt><dd>${esc(plural(preview.fileCount ?? files.length, 'file'))}</dd></div>`
+      + `<div class="backup-fact"><dt>数据库</dt><dd>${esc(plural(preview.databaseCount ?? databases.length, '个数据库'))}</dd></div>`
+      + `<div class="backup-fact"><dt>配置文件</dt><dd>${esc(plural(preview.fileCount ?? files.length, '个文件'))}</dd></div>`
       + `<div class="backup-fact"><dt>未压缩大小</dt><dd>${esc(formatBytes(preview.totalBytes))}</dd></div>`
-      + `<div class="backup-fact"><dt>家庭密钥</dt><dd>${preview.hasFamilyKey ? 'Included' : "不包括在内"}</dd></div>`
+      + `<div class="backup-fact"><dt>家庭密钥</dt><dd>${preview.hasFamilyKey ? "已包含" : "不包括在内"}</dd></div>`
       + '</dl>'
       + (preview.olderAndPartial
         ? "<div class=\"backup-env-note\"><strong>由较旧的 Soulcold 制作。</strong> 它的备份遗漏了导入的列表、挑选的歌词和歌曲版本、电台学习的内容以及 AcoustID 链接。如果该服务器有其中任何一个，它们将保持原样。</div>"
@@ -264,7 +265,7 @@
       const reason = String(snap.reason || 'scheduled');
       const dbText = snap.databaseCount === 0
         ? "0 个数据库（空）"
-        : plural(snap.databaseCount ?? 0, 'database');
+        : plural(snap.databaseCount ?? 0, '个数据库');
       return "<li class=\"backup-snapshot-row\">"
         + "<div class=\"backup-snapshot-main\">"
         + "<div class=\"backup-snapshot-when\">"
@@ -367,7 +368,7 @@
         ensureNumericOption(
           byId('f-backup-keep-snapshots'),
           status.keepSnapshots,
-          n => plural(n, 'snapshot')
+          n => plural(n, '个快照')
         );
       }
 
@@ -426,7 +427,7 @@
       const btn = byId('backup-restore-inspect');
       if (btn) {
         btn.disabled = busyPreview || !selectedFile || !pass;
-        btn.textContent = busyPreview ? 'Inspecting…' : "检查备份";
+        btn.textContent = busyPreview ? "检查中…" : "检查备份";
       }
     }
 
@@ -583,7 +584,7 @@
         }
         preview = null;
         if (passEl) passEl.value = '';
-        setInlineMessage('backup-restore-msg', "恢复上演。当你准备好应用它时，重新启动 Soulcold。", 'ok');
+        setInlineMessage('backup-restore-msg', "恢复已暂存。准备好应用时，重新启动 Soulcold。", 'ok');
         deps.toast?.("恢复已暂存，将在下次重启后应用。", 'ok');
         await refresh();
       } catch {

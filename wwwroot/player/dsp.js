@@ -127,7 +127,7 @@
     if (!track) {
       return {
         status: 'idle',
-        statusLabel: 'Idle',
+        statusLabel: '空闲',
         isExternal: false,
         landed: false,
         nodes: [],
@@ -144,13 +144,13 @@
       : String(streamSpec?.format || '').toLowerCase() === 'flac';
 
     let status = 'standard';
-    let statusLabel = 'Standard';
+    let statusLabel = '标准';
     if (isLosslessDelivery && !dspActive) {
       status = 'lossless';
-      statusLabel = 'Lossless';
+      statusLabel = '无损';
     } else if (isLosslessDelivery && dspActive) {
       status = 'enhanced';
-      statusLabel = 'Enhanced';
+      statusLabel = '增强';
     } else if ((!isTranscoded && (Number(track.bitRate) || 0) >= 192) || (Number(streamSpec?.maxBitRate) || 0) >= 192) {
       status = 'high';
       statusLabel = "高品质";
@@ -236,10 +236,10 @@
       isExternal,
       landed: isLanded,
       nodes: [
-        { stage: 'Source', title: track.title || 'Track', detail: srcParts.join(' · ') || "音频文件" },
-        { stage: 'Transport', title: transportTitle, detail: transportDetail },
-        { stage: 'Processing', title: procTitle, detail: procDetail },
-        { stage: 'Output', title: "浏览器音频引擎", detail: outDetail },
+        { stage: '来源', title: track.title || '曲目', detail: srcParts.join(' · ') || "音频文件" },
+        { stage: '传输', title: transportTitle, detail: transportDetail },
+        { stage: '处理', title: procTitle, detail: procDetail },
+        { stage: '输出', title: "浏览器音频引擎", detail: outDetail },
       ],
     };
   }

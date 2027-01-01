@@ -298,8 +298,8 @@
     else if (rules.added === 'month') pills.push({ key: 'added', label: "上个月添加" });
     else if (rules.added === 'year') pills.push({ key: 'added', label: "去年添加的" });
     if (rules.played === 'never') pills.push({ key: 'played', label: "没播放过" });
-    if (rules.favorites) pills.push({ key: 'favorites', label: 'Favorites' });
-    if (rules.lossless) pills.push({ key: 'lossless', label: 'Lossless' });
+    if (rules.favorites) pills.push({ key: 'favorites', label: '喜欢' });
+    if (rules.lossless) pills.push({ key: 'lossless', label: '无损' });
     const rating = Number(rules.rating) || 0;
     if (rating >= 1 && rating <= 5) {
       pills.push({ key: 'rating', label: rating === 5 ? "5 星" : `${rating}+ 星级` });
@@ -405,7 +405,7 @@
     menuDiscoveryRadio: "探索电台",
     menuGoAlbum: "前往专辑",
     menuGoArtist: "前往艺人",
-    menuFavorite: 'Favorite',
+    menuFavorite: "喜欢",
     menuQueueRemove: "从队列中删除",
     menuQueueUp: "向上移动",
     menuQueueDown: "下移",
@@ -416,18 +416,18 @@
     detailsTitle: "歌曲详情",
     detailsFixButton: "修复这首歌",
     detailsCloseButton: '关闭',
-    detailsUnknown: 'Unknown',
+    detailsUnknown: '未知',
     detailsOriginLibrary: "在你的曲库里",
     detailsOriginStream: "外流",
-    detailsLabelTitle: 'Title',
-    detailsLabelArtist: 'Artist',
-    detailsLabelAlbum: 'Album',
-    detailsLabelTrack: 'Track',
-    detailsLabelYear: 'Year',
-    detailsLabelGenre: 'Genre',
-    detailsLabelLength: 'Length',
-    detailsLabelFormat: 'Format',
-    detailsLabelSource: 'Source',
+    detailsLabelTitle: '标题',
+    detailsLabelArtist: '艺人',
+    detailsLabelAlbum: '专辑',
+    detailsLabelTrack: '曲目',
+    detailsLabelYear: '年份',
+    detailsLabelGenre: '流派',
+    detailsLabelLength: '时长',
+    detailsLabelFormat: '格式',
+    detailsLabelSource: '来源',
     loadingOptions: "正在检查修复选项...",
     offlineNotice: "连接到你的 Soulcold 服务器来修复这首歌曲。",
     loadOptionsError: "无法加载这首歌曲的修复选项。",
@@ -438,7 +438,7 @@
     retryButton: "再试一次",
     cancelButton: '取消',
     doneButton: '完成',
-    backButton: 'Back',
+    backButton: '返回',
     putBackTitle: "放回之前的副本",
     putBackAction: "放回去",
     putBackWorking: "放回之前的副本...",
@@ -447,7 +447,7 @@
     issueInstrumentalTitle: "有器乐或无人声",
     issueInstrumentalSub: "播放伴奏节拍或卡拉 OK 曲目而不是人声。",
     issueWrongVersionTitle: "版本错误",
-    issueWrongVersionSub: "干净的编辑、现场拍摄、混音、加速复制或不同的歌曲。",
+    issueWrongVersionSub: "净版、现场版、混音、加速版或另一首歌。",
     issueQualityTitle: "有故障、被切断或质量低劣",
     issueQualitySub: "跳过、过早中断、扭曲或听起来粗糙。",
     issueMetadataTitle: "标签、封面或歌词错误",
@@ -466,7 +466,7 @@
     checkingStage: "检查候选副本...",
     replacingStage: "正在更新你的曲库...",
     candidateCounterPrefix: "检查副本 ",
-    candidateCounterJoin: ' of ',
+    candidateCounterJoin: '，共 ',
     fixedHeadline: "歌曲已更新",
     fixedDetail: "你的库副本已更新。",
     notFoundHeadline: "未找到匹配的替代品",
@@ -474,7 +474,7 @@
     failedHeadline: "无法修复这首歌",
     failedDetail: "你的原始文件保持不变。",
     undoAction: '撤消',
-    replacedToastPrefix: 'Replaced ',
+    replacedToastPrefix: '已替换：',
     requestHeading: "向库所有者请求修复",
     requestSub: "这首歌在共享库中。发送快速注释，以便所有者可以查看并更换它。",
     requestNoteLabel: "可选备注",
@@ -509,10 +509,10 @@
     lyricsEmpty: "没有找到这首歌的替代歌词。",
     lyricsAuto: "使用Soulcold自动歌词",
     lyricsHide: "隐藏这首歌的歌词",
-    lyricsWordSyncedTag: 'Word-synced',
-    lyricsSyncedTag: 'Synced',
-    lyricsPlainTag: 'Plain',
-    lyricsInstrumentalTag: 'Instrumental',
+    lyricsWordSyncedTag: '逐字同步',
+    lyricsSyncedTag: '同步',
+    lyricsPlainTag: '静态',
+    lyricsInstrumentalTag: '器乐',
     lyricsAppliedToast: "歌词选择已保存。",
     lyricsApplyError: "无法保存歌词选择。",
     manualHeading: "自己选一份",
@@ -1114,7 +1114,7 @@
   function formatScanningLibraryMessage(scanStatus) {
     const count = Math.max(0, Math.floor(Number(scanStatus?.count) || 0));
     if (count > 0) {
-      return `到目前为止已索引 ${count.toLocaleString('en-US')} ${count === 1 ? 'song' : 'songs'}。扫描完成后，你的音乐将自动出现。`;
+      return `到目前为止已索引 ${count.toLocaleString('en-US')} 首歌。扫描完成后，你的音乐将自动出现。`;
     }
     return "在音乐文件夹中查找歌曲并为其建立索引。曲目准备好后，你的音乐就会自动出现。";
   }
@@ -1264,7 +1264,7 @@
       payload: a,
     }));
     if (matchedActions.length) {
-      groups.push({ id: 'actions', label: 'Actions', items: matchedActions });
+      groups.push({ id: 'actions', label: '操作', items: matchedActions });
     }
 
     const playlists = dedupeById(Array.isArray(ctx.playlists) ? ctx.playlists : []);
@@ -1274,14 +1274,14 @@
         kind: 'playlist',
         group: 'playlists',
         title: pl.name || "无标题播放列表",
-        subtitle: pl.songCount !== undefined ? `${pl.songCount} ${Number(pl.songCount) === 1 ? 'song' : 'songs'}` : 'Playlist',
+        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '播放列表',
         tag: 'Playlist',
         icon: 'pi-playlist',
         coverArt: pl.coverArt || '',
         payload: pl,
       }));
       if (quickPlaylists.length) {
-        groups.push({ id: 'playlists', label: 'Playlists', items: quickPlaylists });
+        groups.push({ id: 'playlists', label: '播放列表', items: quickPlaylists });
       }
     } else {
       const remoteSongs = Array.isArray(ctx.remote?.songs) ? ctx.remote.songs : [];
@@ -1320,7 +1320,7 @@
         coverArt: s.coverArt || s.albumId || s.id || '',
         payload: s,
       }), remoteSongIds);
-      if (matchedSongs.length) groups.push({ id: 'songs', label: 'Songs', items: matchedSongs });
+      if (matchedSongs.length) groups.push({ id: 'songs', label: '歌曲', items: matchedSongs });
 
       const matchedAlbums = pickMatches(albums, 4, a => ({
         id: `album-${a.id}`,
@@ -1333,34 +1333,34 @@
         coverArt: a.coverArt || a.id || '',
         payload: a,
       }), remoteAlbumIds);
-      if (matchedAlbums.length) groups.push({ id: 'albums', label: 'Albums', items: matchedAlbums });
+      if (matchedAlbums.length) groups.push({ id: 'albums', label: '专辑', items: matchedAlbums });
 
       const matchedArtists = pickMatches(artists, 4, ar => ({
         id: `artist-${ar.id}`,
         kind: 'artist',
         group: 'artists',
         title: ar.name || "未知艺人",
-        subtitle: ar.albumCount !== undefined ? `${ar.albumCount} ${Number(ar.albumCount) === 1 ? 'album' : 'albums'}` : 'Artist',
+        subtitle: ar.albumCount !== undefined ? `${ar.albumCount} 张专辑` : '艺人',
         tag: 'Artist',
         icon: 'pi-users',
         coverArt: ar.coverArt || '',
         roundIcon: true,
         payload: ar,
       }), remoteArtistIds);
-      if (matchedArtists.length) groups.push({ id: 'artists', label: 'Artists', items: matchedArtists });
+      if (matchedArtists.length) groups.push({ id: 'artists', label: '艺人', items: matchedArtists });
 
       const matchedPlaylists = pickMatches(playlists, 4, pl => ({
         id: `pl-${pl.id}`,
         kind: 'playlist',
         group: 'playlists',
         title: pl.name || "无标题播放列表",
-        subtitle: pl.songCount !== undefined ? `${pl.songCount} ${Number(pl.songCount) === 1 ? 'song' : 'songs'}` : 'Playlist',
+        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '播放列表',
         tag: 'Playlist',
         icon: 'pi-playlist',
         coverArt: pl.coverArt || '',
         payload: pl,
       }));
-      if (matchedPlaylists.length) groups.push({ id: 'playlists', label: 'Playlists', items: matchedPlaylists });
+      if (matchedPlaylists.length) groups.push({ id: 'playlists', label: '播放列表', items: matchedPlaylists });
     }
 
     const items = [];
@@ -3599,7 +3599,7 @@
       let html = '';
       for (let star = 1; star <= 5; star += 1) {
         const filled = star <= rating;
-        html += `<button type="button" class="star-btn${filled ? ' filled' : ''}" data-rate-song="${esc(songId)}" data-rate-val="${star}" aria-label="率 ${star} 星级${star === 1 ? '' : 's'}">&#9733;</button>`;
+        html += `<button type="button" class="star-btn${filled ? ' filled' : ''}" data-rate-song="${esc(songId)}" data-rate-val="${star}" aria-label="评 ${star} 星">&#9733;</button>`;
       }
       return html;
     }
@@ -4075,7 +4075,7 @@
         const total = snap.remote ? (Number(snap.queueTotal) || snap.queue.length) : snap.queue.length;
         const subText = showHistory
           ? (snap.remote ? `历史保留在 ${snap.deviceName || "另一个设备"}` : `${(snap.history || []).length}最近播放过`)
-          : `${total} ${total === 1 ? 'track' : 'tracks'} 在队列中`;
+          : `队列中有 ${total} 首歌`;
         $('queue-drawer-sub').textContent = subText;
         const autoRadioBox = $('queue-autoradio-toggle');
         if (autoRadioBox) autoRadioBox.checked = prefs?.getUser?.().autoRadio !== false;
@@ -4199,7 +4199,7 @@
             </div>
           </div>
           <div class="album-card-title">${esc(artist.name)}</div>
-          ${showAlbumCount && artist.albumCount !== undefined ? `<div class="album-card-sub">${esc(count)} ${count === 1 ? 'album' : 'albums'}</div>` : ''}
+          ${showAlbumCount && artist.albumCount !== undefined ? `<div class="album-card-sub">${esc(count)} 张专辑</div>` : ''}
         </article>`;
     }
 
@@ -4488,7 +4488,7 @@
 </div>
 </div>
  <div class="octo-upgrade-strip-right">
-<a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">移至Soulcold</a>
+<a class="btn btn-primary octo-upgrade-strip-cta" href="${esc(adminHref('/admin#migration'))}">迁移到 Soulcold</a>
 <button type="button" class="octo-upgrade-dismiss is-inline" data-dismiss-upgrade aria-label="关闭迁移提示" title="忽略">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
@@ -4533,7 +4533,7 @@
 </div>
  <div class="octo-upgrade-actions">
 <a class="btn btn-primary octo-upgrade-cta" href="${esc(adminHref('/admin#migration'))}">
-<span>移至Soulcold</span>
+<span>迁移到 Soulcold</span>
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
  </a>
  <span class="octo-upgrade-trust">只读来源</span>
@@ -5077,7 +5077,7 @@
         <button type="button" class="sidebar-pl-btn${isActive ? ' active' : ''}" data-open-playlist="${esc(pl.id)}" title="${esc(pl.name)}"${isActive ? ' aria-current="page"' : ''}>
           <span class="sidebar-pl-cover" aria-hidden="true">${cover}</span>
           <span class="sidebar-pl-name">${esc(pl.name)}</span>
-          <span class="sidebar-pl-count" aria-label="${count} ${count === 1 ? 'track' : 'tracks'}">${esc(count)}</span>
+          <span class="sidebar-pl-count" aria-label="${count} 首歌">${esc(count)}</span>
         </button>`;
       }).join('');
       if (typeof syncNavThumb === 'function') syncNavThumb(true);
@@ -5826,7 +5826,7 @@
           } else if (isFiltered) {
             countEl.textContent = `${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} 歌曲的 ${visible.length.toLocaleString('en-US')}${durSuffix}`;
           } else {
-            countEl.textContent = `${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} ${songs.length === 1 ? 'song' : 'songs'}${durSuffix}`;
+            countEl.textContent = `${songs.length.toLocaleString('en-US')}${hasCapMore ? '+' : ''} 首歌${durSuffix}`;
           }
         }
         const tableEl = $('songs-table');
@@ -6325,7 +6325,7 @@ ${songs.length ? `<div class="page-controls songs-controls filter-bar">
             if (nonce !== ui.viewNonce) return;
             const statusEl = $('songs-loading-status');
             if (statusEl && loaded > 0) {
-              statusEl.textContent = `正在加载库... ${loaded.toLocaleString('en-US')} ${loaded === 1 ? 'song' : 'songs'}`;
+              statusEl.textContent = `正在加载库... ${loaded.toLocaleString('en-US')} 首歌`;
             }
           },
         });
@@ -6363,8 +6363,8 @@ ${songs.length ? `<div class="page-controls songs-controls filter-bar">
         { key: 'frequent', label: "播放最多的" },
         { key: 'alphabeticalByName', label: "从头到尾" },
         { key: 'alphabeticalByArtist', label: "按艺人" },
-        { key: 'starred', label: 'Favorites' },
-        { key: 'random', label: 'Random' },
+        { key: 'starred', label: '喜欢' },
+        { key: 'random', label: '随机' },
       ];
       const validSorts = new Set(sorts.map(s => s.key));
       const sortKey = validSorts.has(sort) ? sort : 'newest';
@@ -6408,7 +6408,7 @@ ${songs.length ? `<div class="page-controls songs-controls filter-bar">
           } else if (term) {
             countEl.textContent = `${count}${currentHasMore ? '+' : ''} 专辑中的 ${visible.length}`;
           } else {
-            countEl.textContent = `${count}${currentHasMore ? '+' : ''} ${count === 1 ? 'album' : 'albums'}`;
+            countEl.textContent = `${count}${currentHasMore ? '+' : ''} 张专辑`;
           }
         }
         const gridHost = $('albums-grid-host');
@@ -6582,7 +6582,7 @@ ${libraryTabs('albums')}
         }).join('');
 
         const discCount = discs.size;
-        const songCount = `${songs.length} ${songs.length === 1 ? 'song' : 'songs'}`;
+        const songCount = `${songs.length} 首歌`;
         const colophon = [
           album.year ? ['Released', String(album.year)] : null,
           ['Length', totalDur > 0 ? `${songCount}, ${fmtTotalDuration(totalDur)}` : songCount],
@@ -6719,7 +6719,7 @@ ${detailAddAlbumBtn}
         { key: 'az', label: "从头到尾" },
         { key: 'za', label: "Z 到 A" },
         { key: 'albums', label: "最多专辑" },
-        { key: 'starred', label: 'Favorites' },
+        { key: 'starred', label: '喜欢' },
       ];
       const artistsSig = list => (list || []).map(a => `${a.id}:${a.albumCount || 0}:${a.starred ? 1 : 0}`).join(',');
 
@@ -6741,9 +6741,9 @@ ${detailAddAlbumBtn}
           if (!artists.length) {
             countEl.textContent = '';
           } else if (term || activeSort === 'starred') {
-            countEl.textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'} 的 ${visible.length}`;
+            countEl.textContent = `${artists.length} 位艺人，显示 ${visible.length} 位`;
           } else {
-            countEl.textContent = `${artists.length} ${artists.length === 1 ? 'artist' : 'artists'}`;
+            countEl.textContent = `${artists.length} 位艺人`;
           }
         }
         const gridHost = $('artists-grid-host');
@@ -6943,7 +6943,7 @@ ${albums.length
     const ARTIST_ALBUM_GAP_MS = 1500;
 
     function artistAlbumCount(albums) {
-      return `${albums.length} ${albums.length === 1 ? 'album' : 'albums'}`;
+      return `${albums.length} 张专辑`;
     }
 
     function followArtistAlbums(artistId, nonce, tries) {
@@ -6996,13 +6996,13 @@ ${albums.length
 <button type="button" class="btn btn-primary" id="btn-create-playlist"><svg class="ic"><use href="#pi-plus"/></svg>新播放列表</button>
 ${typeof manage !== 'undefined' && manage && capabilities?.current().octoMode ? "<a class=\"btn\" href=\"#/smart/new\"><svg class=\"ic\"><use href=\"#pi-sliders\"/></svg>全新智能播放列表</a>" : ''}
  <span class="spacer"></span>
-${list.length ? `<span class="page-count">${list.length} ${list.length === 1 ? 'playlist' : 'playlists'}</span>` : ''}
+${list.length ? `<span class="page-count">${list.length} 个播放列表</span>` : ''}
 </div>
 </header>
 ${list.length
             ? `<div class="album-grid">${list.map(pl => {
                 const n = Number(pl.songCount || 0);
-                const sub = [`${n} ${n === 1 ? 'song' : 'songs'}`, Number(pl.duration) > 0 ? fmtTotalDuration(pl.duration) : ''].filter(Boolean).join(' · ');
+                const sub = [`${n} 首歌`, Number(pl.duration) > 0 ? fmtTotalDuration(pl.duration) : ''].filter(Boolean).join(' · ');
                 return `
                 <article class="album-card" data-open-playlist="${esc(pl.id)}" tabindex="0" role="button">
                   <div class="album-art-box">${artImgTag(pl.coverArt, 320, PLAYLIST_ART_FALLBACK)}</div>
@@ -7073,7 +7073,7 @@ ${list.length
 <h1>${esc(pl.name)}</h1>
 ${pl.comment ? `<p class="detail-note">${esc(pl.comment)}</p>` : ''}
  <div class="detail-meta">
-<span class="meta-chip">${songs.length}${songs.length === 1 ? 'song' : 'songs'}</span>
+<span class="meta-chip">${songs.length} 首歌</span>
 ${Number(pl.duration) > 0 ? `<span class="meta-chip">${esc(fmtTotalDuration(pl.duration))}</span>` : ''}
  </div>
 <div class="detail-actions">
@@ -7131,9 +7131,9 @@ ${pageMoreHtml()}
         const artists = fav?.artists || [];
         ui.detailSongs = songs;
         const pills = [
-          { key: 'songs', label: 'Songs', n: songs.length },
-          { key: 'albums', label: 'Albums', n: albums.length },
-          { key: 'artists', label: 'Artists', n: artists.length },
+          { key: 'songs', label: '歌曲', n: songs.length },
+          { key: 'albums', label: '专辑', n: albums.length },
+          { key: 'artists', label: '艺人', n: artists.length },
         ].map(t => `<button type="button" class="pill${t.key === ui.favTab ? ' active' : ''}" data-fav-tab="${t.key}" aria-pressed="${t.key === ui.favTab}">${esc(t.label)} <span class="pill-count">${esc(t.n)}</span></button>`).join('');
 
         let content = '';
@@ -7213,7 +7213,7 @@ ${content}`;
  ${sortedGenres.length ? `<div class="page-controls">
               <input type="search" id="genres-filter-input" class="inline-filter" placeholder="筛选流派…" aria-label="筛选流派" autocomplete="off" />
               <span class="spacer"></span>
-              <span class="page-count" id="genres-count">${sortedGenres.length.toLocaleString('en-US')} ${sortedGenres.length === 1 ? 'genre' : 'genres'}</span>
+              <span class="page-count" id="genres-count">${sortedGenres.length.toLocaleString('en-US')} 个流派</span>
             </div>` : ''}
  </header>
 <section class="shelf" id="genres-grid-host"></section>`;
@@ -7224,7 +7224,7 @@ ${content}`;
           if (countEl) {
             countEl.textContent = q
               ? `${sortedGenres.length.toLocaleString('en-US')} 类型的 ${filtered.length.toLocaleString('en-US')}`
-              : `${sortedGenres.length.toLocaleString('en-US')} ${sortedGenres.length === 1 ? 'genre' : 'genres'}`;
+              : `${sortedGenres.length.toLocaleString('en-US')} 个流派`;
           }
           const host = $('genres-grid-host');
           if (!host) return;
@@ -7238,7 +7238,7 @@ ${content}`;
               return `
               <button type="button" class="genre-chip" data-open-genre="${esc(g.value)}">
                 <span>${esc(g.value)}</span>
-                <span class="genre-count">${esc(n)} ${n === 1 ? 'song' : 'songs'}</span>
+                <span class="genre-count">${esc(n)} 首歌</span>
               </button>`;
             }).join('')}</div>`;
           }
@@ -7281,7 +7281,7 @@ ${content}`;
  <div class="songs-page-top">
  <div class="songs-page-heading">
  <h1>最近添加了</h1>
-<p class="page-count songs-page-sub">${newestAlbums.length ? `${newestAlbums.length} 最近 ${newestAlbums.length === 1 ? 'album' : 'albums'}` : "你的曲库的最新内容"}</p>
+<p class="page-count songs-page-sub">${newestAlbums.length ? `最近 ${newestAlbums.length} 张专辑` : "你的曲库的最新内容"}</p>
 </div>
 <div class="songs-page-actions">
  ${recentSongs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
@@ -7354,7 +7354,7 @@ ${sortedGenres.length
                   return `
                   <button type="button" class="genre-chip" data-open-genre="${esc(g.value)}">
                     <span>${esc(g.value)}</span>
-                    <span class="genre-count">${esc(n)} ${n === 1 ? 'song' : 'songs'}</span>
+                    <span class="genre-count">${esc(n)} 首歌</span>
                   </button>`;
                 }).join('')}</div>`
               : stateCard("还没有类型", "流派来自文件的标签，并在库扫描后出现。", { icon: 'pi-disc' })}
@@ -7385,7 +7385,7 @@ ${sortedGenres.length
 ${songs.length ? `<button type="button" class="btn btn-primary" data-play-detail="0"><svg class="ic"><use href="#pi-play"/></svg>播放</button>
 <button type="button" class="btn" data-shuffle-detail="1"><svg class="ic"><use href="#pi-shuffle"/></svg>随机播放</button>` : ''}
  <span class="spacer"></span>
-<span class="page-count">${songs.length}${songs.length >= 100 ? '+' : ''}${songs.length === 1 ? 'song' : 'songs'}</span>
+<span class="page-count">${songs.length}${songs.length >= 100 ? '+' : ''} 首歌</span>
 </div>
  </header>
 <section class="track-table">${songs.map((s, i) => trackRowHtml(s, i, { showThumb: true, showNumber: true, useListIndex: true })).join('') || stateCard("没有该类型的歌曲", "自上次扫描以来，其歌曲可能已被重新标记。", { icon: 'pi-disc' })}</section>`;
@@ -7528,7 +7528,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
       const canDownload = ui.userProfile?.downloadRole !== false;
       openModal("分享音乐", `
  <form id="modal-share-form" style="display:flex;flex-direction:column;gap:14px">
- <p style="margin:0;color:var(--ink-2)">为${songIds.length}${songIds.length === 1 ? 'track' : 'tracks'}创建公共收听链接，无需账户。</p>
+ <p style="margin:0;color:var(--ink-2)">为 ${songIds.length} 首歌创建公开的收听链接，无需账号。</p>
  <label class="field">
 <span>描述</span>
 <input type="text" id="share-desc-input" value="${esc(defaultDesc || '')}" placeholder="例如 Weekend album recommendation" />
@@ -9544,10 +9544,10 @@ ${candidates.map((c, idx) => {
       const tabs = [
         { key: 'playback', label: "播放和音频", icon: 'pi-volume' },
         { key: 'eq', label: "均衡器和声音", icon: 'pi-sliders' },
-        { key: 'appearance', label: 'Appearance', icon: 'pi-moon' },
+        { key: 'appearance', label: '外观', icon: 'pi-moon' },
         { key: 'lyrics', label: "歌词及舞台", icon: 'pi-lyrics' },
         { key: 'apps', label: "Octo 应用程序", icon: 'pi-device' },
-        { key: 'scrobbling', label: 'Scrobbling', icon: 'pi-send' },
+        { key: 'scrobbling', label: '记录收听', icon: 'pi-send' },
         { key: 'shortcuts', label: "快捷方式和账户", icon: 'pi-keyboard' },
       ];
 
@@ -9762,6 +9762,7 @@ Cap积极ReplayGain增强<label class="switch"><input type="checkbox" data-user-
         }
 
         if (tabKey === 'eq') {
+          const EQ_PRESET_LABELS = { Flat: '平直', 'Bass Boost': '低音增强', Vocal: '人声', Acoustic: '原声', Electronic: '电子', 'Late Night': '深夜' };
           const bands = root.OctoPlayerDsp?.EQ_BANDS || [];
           const presetNames = Object.keys(root.OctoPlayerDsp?.EQ_PRESETS || { Flat: [] });
           const bal = Number(u.balance) || 0;
@@ -9778,7 +9779,7 @@ Cap积极ReplayGain增强<label class="switch"><input type="checkbox" data-user-
 <label class="switch"><input type="checkbox" data-user-toggle="eqEnabled"${u.eqEnabled ? ' checked' : ''} /><span class="switch-track"></span></label>
  </div>
 <div class="eq-presets">
-${presetNames.map(name => `<button type="button" class="pill${u.eqPreset === name ? ' active' : ''}" data-eq-preset="${esc(name)}">${esc(name)}</button>`).join('')}
+${presetNames.map(name => `<button type="button" class="pill${u.eqPreset === name ? ' active' : ''}" data-eq-preset="${esc(name)}">${esc(EQ_PRESET_LABELS[name] || name)}</button>`).join('')}
 <button type="button" class="btn btn-ghost btn-sm eq-reset-btn" data-eq-reset="1">重置平整</button>
  </div>
 <div class="eq-grid${u.eqEnabled ? '' : ' is-disabled'}" id="settings-eq-grid">
@@ -9823,10 +9824,10 @@ ${bands.map((b, i) => {
 
         if (tabKey === 'appearance') {
           const themes = [
-            { key: 'dark', label: 'Obsidian', sw: 'sw-dark' },
+            { key: 'dark', label: '黑曜石', sw: 'sw-dark' },
             { key: 'oled', label: "OLED 黑色", sw: 'sw-oled' },
-            { key: 'daylight', label: 'Daylight', sw: 'sw-daylight' },
-            { key: 'system', label: 'System', sw: 'sw-system' },
+            { key: 'daylight', label: '日间', sw: 'sw-daylight' },
+            { key: 'system', label: '跟随系统', sw: 'sw-system' },
           ];
           return `
  <div class="settings-group">
@@ -10431,8 +10432,8 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
           viewCache.favorites = null;
           if (kind === 'album') viewCache.albums.delete('starred');
         }
-        const noun = kind === 'album' ? 'album' : 'artist';
-        toast(wasStarred ? `从收藏中删除了 ${noun}。` : `将 ${noun} 添加到收藏。`, 'info', { showArt: false });
+        const noun = kind === 'album' ? '专辑' : '艺人';
+        toast(wasStarred ? `已从收藏中移除该${noun}。` : `已将该${noun}添加到收藏。`, 'info', { showArt: false });
         if (typeof onChanged === 'function') onChanged();
       } catch (err) {
         toast(err.message, 'error');
@@ -11138,9 +11139,7 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
         }
       };
 
-      const noun = kind === 'album'
-        ? (count === 1 ? 'album' : 'albums')
-        : (kind === 'artist' ? (count === 1 ? 'artist' : 'artists') : (count === 1 ? 'song' : 'songs'));
+      const noun = kind === 'album' ? '张专辑' : kind === 'artist' ? '位艺人' : '首歌';
       let headArt = '';
       let headTitle = '';
       let headSub = '';
@@ -11158,7 +11157,7 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
           headSub = [item.artist, item.year ? String(item.year) : ''].filter(Boolean).join(' · ');
         } else {
           headSub = item.albumCount !== undefined
-            ? `${item.albumCount} ${Number(item.albumCount) === 1 ? 'album' : 'albums'}`
+            ? `${item.albumCount} 张专辑`
             : 'Artist';
         }
         const coverId = item.coverArt || (kind === 'song' ? (item.albumId || item.id) : (kind === 'album' ? item.id : ''));

@@ -289,35 +289,35 @@
 
   const COLUMNS = {
     song: [
-      { key: 'title', label: 'Title', sort: 'title', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
-      { key: 'artist', label: 'Artist', sort: 'artist', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
-      { key: 'album', label: 'Album', sort: 'album', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
+      { key: 'title', label: '标题', sort: 'title', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
+      { key: 'artist', label: '艺人', sort: 'artist', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
+      { key: 'album', label: '专辑', sort: 'album', width: 'minmax(140px, 2fr)', min: 100, max: 960 },
       { key: 'albumartist', label: "专辑艺人", sort: 'albumartist', width: 'minmax(130px, 1.5fr)', min: 100, max: 960 },
-      { key: 'genre', label: 'Genre', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
-      { key: 'year', label: 'Year', sort: 'year', width: '64px', min: 56, max: 160, num: true },
-      { key: 'track', label: 'Track', width: '60px', min: 56, max: 140, num: true },
-      { key: 'duration', label: 'Time', sort: 'duration', width: '68px', min: 56, max: 160, num: true },
-      { key: 'playcount', label: 'Plays', sort: 'playcount', width: '68px', min: 56, max: 160, num: true },
-      { key: 'rating', label: 'Rating', sort: 'rating', width: '88px', min: 76, max: 180 },
-      { key: 'added', label: 'Added', sort: 'added', width: '108px', min: 92, max: 220 },
-      { key: 'format', label: 'Format', width: '128px', min: 96, max: 260 },
-      { key: 'path', label: 'File', width: 'minmax(220px, 2fr)', min: 160, max: 1200, admin: true },
+      { key: 'genre', label: '流派', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
+      { key: 'year', label: '年份', sort: 'year', width: '64px', min: 56, max: 160, num: true },
+      { key: 'track', label: '曲目号', width: '60px', min: 56, max: 140, num: true },
+      { key: 'duration', label: '时长', sort: 'duration', width: '68px', min: 56, max: 160, num: true },
+      { key: 'playcount', label: '播放次数', sort: 'playcount', width: '68px', min: 56, max: 160, num: true },
+      { key: 'rating', label: '评分', sort: 'rating', width: '88px', min: 76, max: 180 },
+      { key: 'added', label: '添加日期', sort: 'added', width: '108px', min: 92, max: 220 },
+      { key: 'format', label: '格式', width: '128px', min: 96, max: 260 },
+      { key: 'path', label: '文件', width: 'minmax(220px, 2fr)', min: 160, max: 1200, admin: true },
     ],
     album: [
-      { key: 'title', label: 'Album', sort: 'album', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
+      { key: 'title', label: '专辑', sort: 'album', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
       { key: 'artist', label: "专辑艺人", sort: 'albumartist', width: 'minmax(160px, 2fr)', min: 110, max: 960 },
-      { key: 'year', label: 'Year', sort: 'year', width: '64px', min: 56, max: 160, num: true },
-      { key: 'genre', label: 'Genre', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
-      { key: 'songs', label: 'Songs', width: '68px', min: 56, max: 160, num: true },
-      { key: 'duration', label: 'Time', sort: 'duration', width: '76px', min: 60, max: 160, num: true },
-      { key: 'rating', label: 'Rating', sort: 'albumrating', width: '88px', min: 76, max: 180 },
-      { key: 'added', label: 'Added', sort: 'added', width: '108px', min: 92, max: 220 },
+      { key: 'year', label: '年份', sort: 'year', width: '64px', min: 56, max: 160, num: true },
+      { key: 'genre', label: '流派', width: 'minmax(100px, 1fr)', min: 80, max: 480 },
+      { key: 'songs', label: '歌曲', width: '68px', min: 56, max: 160, num: true },
+      { key: 'duration', label: '时长', sort: 'duration', width: '76px', min: 60, max: 160, num: true },
+      { key: 'rating', label: '评分', sort: 'albumrating', width: '88px', min: 76, max: 180 },
+      { key: 'added', label: '添加日期', sort: 'added', width: '108px', min: 92, max: 220 },
     ],
     artist: [
-      { key: 'title', label: 'Artist', sort: 'artist', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
-      { key: 'albums', label: 'Albums', width: '76px', min: 60, max: 220, num: true },
-      { key: 'rating', label: 'Rating', sort: 'artistrating', width: '88px', min: 76, max: 180 },
-      { key: 'added', label: 'Added', sort: 'added', width: '108px', min: 92, max: 220 },
+      { key: 'title', label: '艺人', sort: 'artist', width: 'minmax(220px, 3fr)', min: 180, max: 1600, fixed: true },
+      { key: 'albums', label: '专辑', width: '76px', min: 60, max: 220, num: true },
+      { key: 'rating', label: '评分', sort: 'artistrating', width: '88px', min: 76, max: 180 },
+      { key: 'added', label: '添加日期', sort: 'added', width: '108px', min: 92, max: 220 },
     ],
   };
 
@@ -512,37 +512,37 @@
   const SORTS = {
     song: [
       { value: '-added', label: "最近添加" },
-      { value: 'title', label: 'Title' },
-      { value: 'artist,album,disc,track', label: 'Artist' },
-      { value: 'album,disc,track', label: 'Album' },
+      { value: 'title', label: '标题' },
+      { value: 'artist,album,disc,track', label: '艺人' },
+      { value: 'album,disc,track', label: '专辑' },
       { value: '-year,album', label: "最新发布" },
       { value: '-playcount', label: "播放最多的" },
       { value: '-lastplayed', label: "最近播放过" },
       { value: '-rating,title', label: "最高评价" },
-      { value: 'duration', label: 'Shortest' },
+      { value: 'duration', label: '最短' },
     ],
     // In an album list `year` is the album's latest year, `added` the album's own added time,
     // `duration` its length and `playcount` its plays; every key here has an index on the server
     album: [
       { value: '-added', label: "最近添加" },
-      { value: 'album', label: 'Name' },
-      { value: 'albumartist,album', label: 'Artist' },
+      { value: 'album', label: '名称' },
+      { value: 'albumartist,album', label: '艺人' },
       { value: '-year,album', label: "最新发布" },
-      { value: '-duration,album', label: 'Longest' },
+      { value: '-duration,album', label: '最长' },
       { value: '-playcount,album', label: "播放最多的" },
       { value: '-albumrating,album', label: "最高评价" },
-      { value: '-albumloved,album', label: 'Loved' },
+      { value: '-albumloved,album', label: '喜欢' },
     ],
     artist: [
-      { value: 'artist', label: 'Name' },
+      { value: 'artist', label: '名称' },
       { value: '-added', label: "最近添加" },
       { value: '-artistrating,artist', label: "最高评价" },
     ],
   };
 
   const CHIPS = [
-    { id: 'loved', label: 'Loved', kinds: KINDS, rule: k => ({ field: { song: 'loved', album: 'albumloved', artist: 'artistloved' }[k], op: 'is', value: true }) },
-    { id: 'rated', label: 'Rated', kinds: KINDS, rule: k => ({ field: { song: 'rating', album: 'albumrating', artist: 'artistrating' }[k], op: 'gt', value: 0 }) },
+    { id: 'loved', label: '喜欢', kinds: KINDS, rule: k => ({ field: { song: 'loved', album: 'albumloved', artist: 'artistloved' }[k], op: 'is', value: true }) },
+    { id: 'rated', label: '已评分', kinds: KINDS, rule: k => ({ field: { song: 'rating', album: 'albumrating', artist: 'artistrating' }[k], op: 'gt', value: 0 }) },
     { id: 'unplayed', label: "没播放过", kinds: ['song'], rule: () => ({ field: 'playcount', op: 'is', value: 0 }) },
     { id: 'recent', label: "过去 30 天内添加", kinds: KINDS, rule: k => ({ field: k === 'album' ? 'albumadded' : 'added', op: 'inthelast', value: 30 }) },
     { id: 'nocover', label: "无盖", kinds: ['song', 'album'], rule: () => ({ field: 'hascover', op: 'is', value: false }) },
@@ -862,20 +862,20 @@
     const actions = [];
     const total = fmtCount(s.total);
     if (s.phase === 'queued') {
-      if (s.stopping) return { text: 'Stopping...', actions, busy: true };
-      actions.push({ id: 'stop', label: 'Stop' });
+      if (s.stopping) return { text: '正在停止…', actions, busy: true };
+      actions.push({ id: 'stop', label: '停止' });
       return { text: "等待另一次更改完成...", actions, busy: true };
     }
     if (s.phase === 'running') {
-      if (s.stopping) return { text: 'Stopping...', actions, busy: true };
-      actions.push({ id: 'stop', label: 'Stop' });
+      if (s.stopping) return { text: '正在停止…', actions, busy: true };
+      actions.push({ id: 'stop', label: '停止' });
       if (s.waiting) return { text: `到目前为止已更改 ${total} ${s.noun} 的 ${fmtCount(s.done)}。 ${s.waiting}`, actions, busy: true };
       return { text: `更改 ${total} ${s.noun} 的 ${fmtCount(s.done)}...`, actions, busy: true };
     }
     if (s.phase === 'undoing') return { text: s.waiting ? `把它放回去。 ${s.waiting}` : "把它放回去...", actions, busy: true };
     if (s.phase === 'putBack') {
       const extra = changedSinceLine(s.changedSinceCount);
-      if (s.changedSinceCount > 0) actions.push({ id: 'details', label: 'Details' });
+      if (s.changedSinceCount > 0) actions.push({ id: 'details', label: '详情' });
       return { text: extra ? `放回去。 ${extra}` : "放回去", actions, busy: false };
     }
     if (s.phase === 'failed') return { text: s.message, actions, busy: false, error: true };
@@ -909,7 +909,7 @@
     const copies = memberCopiesLine(s.skippedCount);
     if (copies) text = `${text} ${copies}`;
     if (s.undoable && s.changed > 0) actions.push({ id: 'undo', label: '撤消' });
-    if (s.failedCount > 0 || s.skippedCount > 0) actions.push({ id: 'details', label: 'Details' });
+    if (s.failedCount > 0 || s.skippedCount > 0) actions.push({ id: 'details', label: '详情' });
     return { text, actions, busy: false, error: s.failedCount > 0 && s.changed === 0 };
   }
 
@@ -1311,39 +1311,39 @@
 
   // ── Rules ─────────────────────────────────────────────────────────
   const FIELDS = [
-    { field: 'title', label: 'Title', type: 'text' },
-    { field: 'artist', label: 'Artist', type: 'text' },
+    { field: 'title', label: '标题', type: 'text' },
+    { field: 'artist', label: '艺人', type: 'text' },
     { field: 'albumartist', label: "专辑艺人", type: 'text' },
-    { field: 'album', label: 'Album', type: 'text' },
-    { field: 'genre', label: 'Genre', type: 'text' },
-    { field: 'year', label: 'Year', type: 'number' },
+    { field: 'album', label: '专辑', type: 'text' },
+    { field: 'genre', label: '流派', type: 'text' },
+    { field: 'year', label: '年份', type: 'number' },
     { field: 'date', label: "发售日期", type: 'date' },
-    { field: 'loved', label: 'Loved', type: 'bool' },
-    { field: 'rating', label: 'Rating', type: 'number' },
-    { field: 'playcount', label: 'Plays', type: 'number' },
+    { field: 'loved', label: '喜欢', type: 'bool' },
+    { field: 'rating', label: '评分', type: 'number' },
+    { field: 'playcount', label: '播放次数', type: 'number' },
     { field: 'lastplayed', label: "最后播放过", type: 'date' },
-    { field: 'added', label: 'Added', type: 'date' },
+    { field: 'added', label: '添加日期', type: 'date' },
     { field: 'albumadded', label: "专辑已添加", type: 'date' },
-    { field: 'duration', label: "长度（以秒为单位）", type: 'number' },
-    { field: 'bitrate', label: 'Bitrate', type: 'number' },
+    { field: 'duration', label: "时长（秒）", type: 'number' },
+    { field: 'bitrate', label: '比特率', type: 'number' },
     { field: 'samplerate', label: "采样率", type: 'number' },
     { field: 'bitdepth', label: "位深度", type: 'number' },
-    { field: 'channels', label: 'Channels', type: 'number' },
+    { field: 'channels', label: '声道', type: 'number' },
     { field: 'suffix', label: "文件类型", type: 'text' },
-    { field: 'compilation', label: 'Compilation', type: 'bool' },
+    { field: 'compilation', label: '合辑', type: 'bool' },
     { field: 'hascover', label: "有封面", type: 'bool' },
     { field: 'haslyrics', label: "有歌词", type: 'bool' },
     { field: 'mbid', label: "MusicBrainz 编号", type: 'text' },
     { field: 'bpm', label: 'BPM', type: 'number' },
-    { field: 'comment', label: 'Comment', type: 'text' },
+    { field: 'comment', label: '备注', type: 'text' },
     { field: 'track', label: "曲目编号", type: 'number' },
-    { field: 'disc', label: "盘数", type: 'number' },
-    { field: 'explicitstatus', label: 'Explicit', type: 'text' },
-    { field: 'albumloved', label: "专辑很喜欢", type: 'bool' },
+    { field: 'disc', label: "碟号", type: 'number' },
+    { field: 'explicitstatus', label: '露骨', type: 'text' },
+    { field: 'albumloved', label: "喜欢的专辑", type: 'bool' },
     { field: 'albumrating', label: "专辑评级", type: 'number' },
-    { field: 'artistloved', label: "艺人喜爱", type: 'bool' },
+    { field: 'artistloved', label: "喜欢的艺人", type: 'bool' },
     { field: 'artistrating', label: "艺人评级", type: 'number' },
-    { field: 'playlist', label: 'Playlist', type: 'playlist' },
+    { field: 'playlist', label: '播放列表', type: 'playlist' },
     { field: 'tag:', label: "自定义标签", type: 'text', custom: true },
     { field: 'path', label: "文件路径", type: 'text', admin: true },
   ];

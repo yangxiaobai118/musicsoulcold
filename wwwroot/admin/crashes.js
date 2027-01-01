@@ -116,7 +116,7 @@
     const hours = Math.floor(minutes / 60);
     if (hours < 24) return `${hours} 小时前`;
     const days = Math.floor(hours / 24);
-    return days === 1 ? 'yesterday' : `${days} 天前`;
+    return days === 1 ? "昨天" : `${days} 天前`;
   }
 
   function isSig(value) {
@@ -179,7 +179,7 @@
   function issueHtml(group) {
     const issue = group.issue;
     if (issue && ISSUE_PAGE.test(issue.url || '')) {
-      return `<div class="cr-link-row"><a href="${esc(issue.url)}" target="_blank" rel="noopener noreferrer">#${esc(issue.number)}于GitHub</a>`
+      return `<div class="cr-link-row"><a href="${esc(issue.url)}" target="_blank" rel="noopener noreferrer">#${esc(issue.number)} · GitHub</a>`
         + "<button type=\"button\" class=\"btn btn-ghost btn-sm\" data-cr=\"unlink\">忘记</button></div>";
     }
     return "<details class=\"cr-more\"><summary>" + ic('i-caret-right') + "<span>已经在GitHub上？粘贴问题的链接</span></summary>"
@@ -208,18 +208,18 @@
       + '</header>');
     parts.push(
       "<div class=\"cr-bar\" id=\"cr-bar\">"
-      + "<button type=\"button\" class=\"btn btn-primary\" data-cr=\"report\">关于GitHub</button>的报告"
+      + "<button type=\"button\" class=\"btn btn-primary\" data-cr=\"report\">在 GitHub 上报告</button>"
       + "<button type=\"button\" class=\"btn\" data-cr=\"copy\">复制详细信息</button>"
       + (hasText ? "<button type=\"button\" class=\"btn\" data-cr=\"download\">下载.txt</button>" : '')
       + "<button type=\"button\" class=\"btn btn-ghost cr-remove\" data-cr=\"remove\">删除</button>"
       + '</div>');
-    parts.push(section('Summary', `<div class="set-card cr-facts">${facts}</div>`));
+    parts.push(section("摘要", `<div class="set-card cr-facts">${facts}</div>`));
     parts.push(section("关于 GitHub", `<div class="set-card cr-issue" data-cr-issue>${issueHtml(group)}</div>`));
     if (group.message != null && group.message !== '') {
       const notice = group.platform === 'server' && !(hasText && detail.text.includes(SERVER_TEXT_NOTICE))
         ? `<p class="cr-none">${esc(SERVER_TEXT_NOTICE)}</p>`
         : '';
-      parts.push(section('Message', `<div class="set-card"><pre class="cr-pre">${esc(breaks(group.message))}</pre>${notice}</div>`));
+      parts.push(section("消息", `<div class="set-card"><pre class="cr-pre">${esc(breaks(group.message))}</pre>${notice}</div>`));
     }
     const top = (group.top || []).map(breaks).join('\n');
     if (top) parts.push(section("堆栈顶部", `<div class="set-card"><pre class="cr-pre">${esc(top)}</pre></div>`));
@@ -421,7 +421,7 @@
     everything: "未清理：保存该服务器的名称和文件夹。使用警告和错误来解决问题。",
     issue: "准备粘贴到问题中：只有警告和错误，并删除了该服务器的名称和文件夹。",
   };
-  const LOG_COPIED = 'Copied.';
+  const LOG_COPIED = "已复制。";
   const LOG_COPY_BLOCKED = "你的浏览器阻止了复制。请改用下载。";
 
   // Warnings and errors keeps the name it always had; Everything says so in its own.
@@ -548,7 +548,7 @@
 
   function mount(container, env) {
     const st = { token: 0, active: false, mode: null, sig: null, view: 'crashes', detail: null, reporting: false, list: null };
-    const views = [{ id: 'crashes', label: 'Crashes' }];
+    const views = [{ id: 'crashes', label: "崩溃" }];
     const bar = () => container.querySelector('#cr-bar');
     const say = (words, kind) => env.note(bar(), words, kind);
 
@@ -654,9 +654,9 @@
 
     async function askLink(href, label, message) {
       await env.askDialog({
-        title: "关于GitHub的报告",
+        title: "在 GitHub 上报告",
         message,
-        confirm: "打开GitHub",
+        confirm: "打开 GitHub",
         cancel: '关闭',
         link: { href, label },
       });
@@ -672,7 +672,7 @@
         const copying = copyText(env, draft.clipboard);
         const tab = openPlaceholder(env, gate, draft);
         env.api(`${API}/${d.group.signature}/opened`, { method: 'POST' }).catch(() => {});
-        say("开幕GitHub", 'busy');
+        say("正在打开 GitHub", 'busy');
 
         const [copied, found] = await Promise.all([
           within(env, copying, false),

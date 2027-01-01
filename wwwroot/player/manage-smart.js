@@ -4,9 +4,9 @@
   'use strict';
 
   const SORT_FIELDS = [
-    ['title', 'Title'], ['artist', 'Artist'], ['albumartist', "专辑艺人"], ['album', 'Album'],
-    ['year', 'Year'], ['added', 'Added'], ['duration', 'Length'], ['rating', 'Rating'],
-    ['playcount', 'Plays'], ['lastplayed', "最后播放过"], ['loved', 'Loved'],
+    ['title', '标题'], ['artist', '艺人'], ['albumartist', "专辑艺人"], ['album', '专辑'],
+    ['year', '年份'], ['added', '添加日期'], ['duration', '时长'], ['rating', '评分'],
+    ['playcount', '播放次数'], ['lastplayed', "最后播放过"], ['loved', '喜欢'],
   ];
   const DEBOUNCE_MS = 400;
 

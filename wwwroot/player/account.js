@@ -123,17 +123,17 @@
           <p class="pp-sub">Signed in as <strong>${esc(username)}</strong></p>
         </header>
         <section class="pp-section" aria-labelledby="acct-password-title">
-          <h2 class="settings-group-title" id="acct-password-title">Password</h2>
+          <h2 class="settings-group-title" id="acct-password-title">修改密码</h2>
           <form class="settings-card acct-card" data-acct-form novalidate>
             <input type="text" name="username" autocomplete="username" value="${esc(username)}" hidden readonly />
             <div class="acct-fields">
-              ${fieldHtml(esc, { key: 'current', label: 'Current password', autocomplete: 'current-password' })}
-              ${fieldHtml(esc, { key: 'next', label: 'New password', autocomplete: 'new-password', hint: `At least ${MIN_LENGTH} characters.` })}
-              ${fieldHtml(esc, { key: 'confirm', label: 'New password again', autocomplete: 'new-password' })}
+              ${fieldHtml(esc, { key: 'current', label: '当前密码', autocomplete: 'current-password' })}
+              ${fieldHtml(esc, { key: 'next', label: '新密码', autocomplete: 'new-password', hint: `至少 ${MIN_LENGTH} 个字符。` })}
+              ${fieldHtml(esc, { key: 'confirm', label: '再次输入新密码', autocomplete: 'new-password' })}
             </div>
             <label class="acct-show">
               <span class="switch"><input type="checkbox" data-acct-show /><span class="switch-track"></span></span>
-              <span>Show passwords</span>
+              <span>显示密码</span>
             </label>
             <div class="pp-alert" data-acct-alert role="alert" hidden></div>
             <div class="acct-foot">
@@ -200,7 +200,7 @@
       busy = true;
       if (submit) {
         submit.disabled = true;
-        submit.textContent = 'Changing…';
+        submit.textContent = '正在修改…';
       }
       const result = await changePassword(
         { client: ctx.client, subsonic: root.OctoSubsonic, fetchImpl: ctx.fetch, deviceHeaders: ctx.deviceHeaders?.() || {} },
@@ -245,7 +245,7 @@
     if (!username || (session.mode === 'apiKey' && (username === 'API Key' || username === 'Listener'))) {
       stage.innerHTML = `<div class="pp-page acct-page">
         <header class="page-head pp-head"><h1>${ctx.esc(WORDS.title)}</h1></header>
-        ${ctx.stateCard('Sign in with your password', WORDS.noUsername, { icon: 'pi-signout' })}
+        ${ctx.stateCard('用密码登录', WORDS.noUsername, { icon: 'pi-signout' })}
       </div>`;
       ctx.animateStage();
       return;

@@ -70,7 +70,7 @@
     const s = station || {};
     return `
  <form class="pp-form" data-rs-form novalidate>
- ${fieldHtml(esc, { key: 'name', label: 'Name', value: s.name || '' })}
+ ${fieldHtml(esc, { key: 'name', label: '名称', value: s.name || '' })}
  ${fieldHtml(esc, { key: 'streamUrl', label: "码流地址", value: s.streamUrl || '', type: 'url', inputmode: 'url', hint: "你的电台应用程序或电台网站的播放地址。" })}
 ${fieldHtml(esc, { key: 'homepageUrl', label: "主页", value: s.homePageUrl || s.homepageUrl || '', type: 'url', inputmode: 'url', hint: "可选。显示在电台名称下方。" })}
  <div class="pp-alert" data-rs-alert role="alert" hidden></div>
@@ -82,10 +82,10 @@ ${fieldHtml(esc, { key: 'homepageUrl', label: "主页", value: s.homePageUrl || 
   }
 
   const LOOKS = Object.freeze({
-    idle: { label: 'Listen', says: "听", icon: 'pi-play', press: 'play' },
-    connecting: { label: 'Connecting', says: "停止连接到", icon: '', press: 'toggle' },
+    idle: { label: '收听', says: "听", icon: 'pi-play', press: 'play' },
+    connecting: { label: '连接中', says: "停止连接到", icon: '', press: 'toggle' },
     playing: { label: '暂停', says: '暂停', icon: 'pi-pause', press: 'toggle', chip: "正在播放" },
-    paused: { label: 'Listen', says: "听", icon: 'pi-play', press: 'toggle', chip: 'Paused' },
+    paused: { label: '收听', says: "听", icon: 'pi-play', press: 'toggle', chip: '已暂停' },
     failed: { label: "再试一次", says: "再试听一下", icon: 'pi-play', press: 'play', chip: "无法连接" },
   });
 

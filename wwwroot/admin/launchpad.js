@@ -189,19 +189,19 @@
     const heroTitle = isOcto ? "网页播放器" : serverName;
 
     let statusKind = 'ok';
-    let statusLabel = isOcto ? 'Online' : 'Connected';
+    let statusLabel = isOcto ? '在线' : '已连接';
     if (!configured) {
       statusKind = 'off';
       statusLabel = "未配置";
     } else if (!connected) {
       statusKind = 'bad';
-      statusLabel = 'Offline';
+      statusLabel = '离线';
     } else if (warning) {
       statusKind = 'warn';
       statusLabel = "需要采取行动";
     } else if (scanning) {
       statusKind = 'scanning';
-      statusLabel = 'Scanning';
+      statusLabel = '扫描中';
     }
 
     const host = hostLabelOf(webUrl);
@@ -235,36 +235,36 @@
       } else if (scanListed !== null && scanListed > 0) {
         quickLine = `正在扫描 · 找到 ${fmtNum(scanListed)} 文件`;
       } else if (tracks !== null && tracks > 0) {
-        quickLine = `扫描中·${fmtNum(tracks)}${tracks === 1 ? 'track' : 'tracks'}`;
+        quickLine = `扫描中 · ${fmtNum(tracks)} 首歌`;
       } else {
         quickLine = "正在扫描曲库...";
       }
     } else if (tracks !== null && albums !== null) {
       if (tracks === 0 && streamingTracks && streamingTracks > 0) {
-        quickLine = `${fmtNum(streamingTracks)} 流媒体 ${streamingTracks === 1 ? 'track' : 'tracks'}`;
+        quickLine = `${fmtNum(streamingTracks)} 首流媒体歌曲`;
       } else if (tracks === 0) {
         quickLine = "准备添加音乐";
       } else if (tracks >= 10000) {
-        quickLine = `${fmtCompact(tracks)} · ${fmtCompact(albums)} ${albums === 1 ? 'album' : 'albums'}`;
+        quickLine = `${fmtCompact(tracks)} 首歌 · ${fmtCompact(albums)} 张专辑`;
       } else {
-        quickLine = `${fmtNum(tracks)} ${tracks === 1 ? 'track' : 'tracks'} · ${fmtNum(albums)} ${albums === 1 ? 'album' : 'albums'}`;
+        quickLine = `${fmtNum(tracks)} 首歌 · ${fmtNum(albums)} 张专辑`;
       }
     } else if (tracks !== null) {
       quickLine = tracks === 0
         ? "准备添加音乐"
         : tracks >= 10000
           ? `${fmtCompact(tracks)} 曲目`
-          : `${fmtNum(tracks)} ${tracks === 1 ? 'track' : 'tracks'}`;
+          : `${fmtNum(tracks)} 首歌`;
     } else {
       quickLine = host || "打开网络曲库";
     }
 
     const stats = [];
-    if (tracks !== null) stats.push({ label: 'Tracks', value: fmtNum(tracks) });
-    if (albums !== null) stats.push({ label: 'Albums', value: fmtNum(albums) });
-    if (artists !== null) stats.push({ label: 'Artists', value: fmtNum(artists) });
+    if (tracks !== null) stats.push({ label: '歌曲', value: fmtNum(tracks) });
+    if (albums !== null) stats.push({ label: '专辑', value: fmtNum(albums) });
+    if (artists !== null) stats.push({ label: '艺人', value: fmtNum(artists) });
     if (streamingTracks !== null && streamingTracks > 0) {
-      stats.push({ label: 'Streaming', value: fmtNum(streamingTracks), accent: true });
+      stats.push({ label: '流媒体', value: fmtNum(streamingTracks), accent: true });
     }
 
     return {
@@ -326,7 +326,7 @@
   function renderWebPlayerSideCard(model) {
     const live = model.livePlayback;
     if (live) {
-      const statusPrefix = live.playing ? "正在播放" : 'Paused';
+      const statusPrefix = live.playing ? "正在播放" : '已暂停';
       const tooltip = `网络播放器 - ${statusPrefix}: ${live.title}${live.artist ? ` 通过 ${live.artist}` : ''}`;
       const metaText = live.playing
         ? (live.artist || "在网络播放器中播放")
@@ -597,7 +597,7 @@ ${metricStripHtml}
       : 'type="button" data-lp-open-tab="subsonic"';
     const shortLabel = model.kind === 'navidrome'
       ? 'Navidrome'
-      : (model.rawName && model.rawName.length <= 12 ? model.rawName : 'Server');
+      : (model.rawName && model.rawName.length <= 12 ? model.rawName : '服务器');
     const extAria = `${model.serverName} (${model.statusLabel}) - ${model.quickLine}`;
 
     return `${playerPill}

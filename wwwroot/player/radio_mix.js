@@ -15,9 +15,9 @@
   }
 
   const RADIO_DISCOVERY_MODES = Object.freeze([
-    Object.freeze({ key: 'library', label: 'Library', percent: 0 }),
-    Object.freeze({ key: 'balanced', label: 'Balanced', percent: 50 }),
-    Object.freeze({ key: 'discovery', label: 'Discovery', percent: 75 }),
+    Object.freeze({ key: 'library', label: '曲库', percent: 0 }),
+    Object.freeze({ key: 'balanced', label: '均衡', percent: 50 }),
+    Object.freeze({ key: 'discovery', label: '探索', percent: 75 }),
     Object.freeze({ key: 'allNew', label: "全新", percent: 100 }),
   ]);
 
@@ -153,7 +153,7 @@
   }
 
   function allNewPartialNotice(count) {
-    return `在你的库外找到了 ${count} 新的 ${count === 1 ? 'song' : 'songs'}（不再有来自提供商的匹配项）`;
+    return `在你的曲库外找到了 ${count} 首新歌曲（提供商不再有匹配项）`;
   }
 
   function radioShortfallNotice(effectivePercent, pickedCount, requestedCount, pickedOutsideCount = pickedCount) {

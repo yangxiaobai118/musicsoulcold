@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use futures::FutureExt;
+use octo_core::i18n::Lang;
 use octo_core::notifications::notification_service::{is_enabled, render, render_for_member};
 use octo_core::notifications::{NotificationEvent, NotificationEventType, NotificationTestResult};
 use octo_core::settings::{NotificationSettings, SettingsStore};
@@ -15,6 +16,23 @@ use super::i_notification_sink::INotificationSink;
 use super::{SinkFailure, failure_of};
 use crate::services::framework::http::client_builder;
 use crate::services::metadata::DeezerMetadataService;
+
+/// The language an owner-facing notice is written in: the event's own when it names one,
+/// else Chinese, the language of this server's admin UI. Family events always carry the
+/// language of the person who will read them.
+fn owner_event_language(kind: NotificationEventType, lang: Lang) -> Lang {
+    match kind {
+        NotificationEventType::FamilyRequestNew
+        | NotificationEventType::FamilyRequestApproved
+        | NotificationEventType::FamilyRequestDeclined
+        | NotificationEventType::FamilyRequestAdded
+        | NotificationEventType::FamilyRequestFailed
+        | NotificationEventType::FamilyDeviceNew
+        | NotificationEventType::FamilyMemberLeft => lang,
+        _ if lang == Lang::En => Lang::Zh,
+        _ => lang,
+    }
+}
 
 /// One sink's test outcome, with the kind of its failure for the test button's words.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -89,11 +107,14 @@ impl NotificationService {
         }
     }
 
-    async fn dispatch(&self, evt: NotificationEvent) {
+    async fn dispatch(&self, mut evt: NotificationEvent) {
         let settings = self.settings.current();
         if !is_enabled(&settings.notifications, evt.r#type) {
             return;
         }
+        // This fork's admin UI is Chinese, so owner-facing notices speak Chinese unless the
+        // event named another language (family events carry their reader's own).
+        evt.lang = owner_event_language(evt.r#type, evt.lang);
 
         let configured: Vec<&Arc<dyn INotificationSink>> =
             self.sinks.iter().filter(|sink| sink.is_configured()).collect();
@@ -187,7 +208,9 @@ impl NotificationService {
     /// saved settings, with each failure's kind. The sinks keep their saved settings.
     pub async fn send_test_with(&self, typed: Option<NotificationSettings>) -> Vec<TestOutcome> {
         let settings = typed.unwrap_or_else(|| self.settings.current().notifications.clone());
-        let message = render(&NotificationEvent::new(NotificationEventType::Test));
+        let mut test = NotificationEvent::new(NotificationEventType::Test);
+        test.lang = owner_event_language(test.r#type, test.lang);
+        let message = render(&test);
         let mut outcomes = Vec::new();
         for sink in &self.sinks {
             let (configured, ok, detail, failure) = if !sink.configured_in(&settings) {

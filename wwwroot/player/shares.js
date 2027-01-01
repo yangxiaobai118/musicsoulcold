@@ -14,7 +14,7 @@
   ]);
 
   const WORDS = Object.freeze({
-    title: 'Shares',
+    title: '分享',
     sub: "你制作的收听链接。任何拥有链接的人都可以在浏览器中播放该播放，无需账户。",
     subAll: "该服务器上的每个监听链接，来自每个人。任何知道链接的人都可以在浏览器中播放它。",
     emptyTitle: "还没有分享链接",

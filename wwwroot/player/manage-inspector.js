@@ -10,32 +10,32 @@
 
   const TAG_FIELDS = {
     song: [
-      { key: 'title', label: 'Title' },
-      { key: 'artist', label: 'Artist', multi: true },
+      { key: 'title', label: '标题' },
+      { key: 'artist', label: '艺人', multi: true },
       { key: 'albumartist', label: "专辑艺人", multi: true },
-      { key: 'album', label: 'Album' },
-      { key: 'track', label: 'Track', num: true, half: true },
-      { key: 'disc', label: 'Disc', num: true, half: true },
-      { key: 'year', label: 'Year', num: true, half: true },
+      { key: 'album', label: '专辑' },
+      { key: 'track', label: '曲目号', num: true, half: true },
+      { key: 'disc', label: '碟号', num: true, half: true },
+      { key: 'year', label: '年份', num: true, half: true },
       { key: 'originaldate', label: "原始日期", half: true, date: true },
-      { key: 'genre', label: 'Genre', multi: true },
-      { key: 'composer', label: 'Composer', multi: true },
-      { key: 'lyricist', label: 'Lyricist', multi: true, more: true },
+      { key: 'genre', label: '流派', multi: true },
+      { key: 'composer', label: '作曲', multi: true },
+      { key: 'lyricist', label: '作词', multi: true, more: true },
       { key: 'bpm', label: 'BPM', num: true, half: true, more: true },
-      { key: 'explicitstatus', label: 'Explicit', half: true, more: true, options: [['', "未设置"], ['explicit', 'Explicit'], ['clean', 'Clean']] },
-      { key: 'compilation', label: "汇编的一部分", bool: true, more: true },
-      { key: 'label', label: 'Label', more: true },
+      { key: 'explicitstatus', label: '露骨', half: true, more: true, options: [['', "未设置"], ['explicit', '露骨'], ['clean', '净版']] },
+      { key: 'compilation', label: "合辑的一部分", bool: true, more: true },
+      { key: 'label', label: '厂牌', more: true },
       { key: 'isrc', label: 'ISRC', more: true },
-      { key: 'comment', label: 'Comment', area: true, more: true },
+      { key: 'comment', label: '备注', area: true, more: true },
     ],
     album: [
-      { key: 'album', label: 'Album' },
+      { key: 'album', label: '专辑' },
       { key: 'albumartist', label: "专辑艺人", multi: true },
-      { key: 'year', label: 'Year', num: true, half: true },
+      { key: 'year', label: '年份', num: true, half: true },
       { key: 'originaldate', label: "原始日期", half: true, date: true },
-      { key: 'genre', label: 'Genre', multi: true },
-      { key: 'compilation', label: "汇编的一部分", bool: true },
-      { key: 'label', label: 'Label', more: true },
+      { key: 'genre', label: '流派', multi: true },
+      { key: 'compilation', label: "合辑的一部分", bool: true },
+      { key: 'label', label: '厂牌', more: true },
     ],
   };
 
@@ -527,16 +527,16 @@ ${target.kind === 'artist' ? '' : `
     function coverZoneHtml() {
       const id = coverIdFor();
       if (!id) {
-        return `<section class="m-insp-group"><h3 class="m-insp-h">翻唱</h3><p class="m-insp-note">这些歌曲位于不同的专辑中。打开一张专辑即可更改封面。</p></section>`;
+        return `<section class="m-insp-group"><h3 class="m-insp-h">封面</h3><p class="m-insp-note">这些歌曲位于不同的专辑中。打开一张专辑即可更改封面。</p></section>`;
       }
-      return zoneHtml({ title: 'Cover', art: coverArtFor(), canFind: true, removeLabel: "取下封面", source: items[0]?.coverSource || '' });
+      return zoneHtml({ title: '封面', art: coverArtFor(), canFind: true, removeLabel: "移除封面", source: items[0]?.coverSource || '' });
     }
 
     function imageZoneHtml() {
       if (target.count !== 1) {
         return "<section class=\"m-insp-group\"><h3 class=\"m-insp-h\">图片</h3><p class=\"m-insp-note\">选择一位艺人来更改其图片。</p></section>";
       }
-      return zoneHtml({ title: 'Picture', art: target.items?.[0]?.coverArt || '', canFind: false, removeLabel: "删除图片", source: '' });
+      return zoneHtml({ title: '图片', art: target.items?.[0]?.coverArt || '', canFind: false, removeLabel: "移除图片", source: '' });
     }
 
     function zoneHtml({ title, art, canFind, removeLabel, source }) {

@@ -167,24 +167,24 @@ ${list}`;
     const scrobblers = Number(c.listenBrainzTokens || 0) + Number(c.lastFmSessions || 0);
     return [
       {
-        label: 'Accounts',
+        label: '账号',
         value: fmtNum(c.users),
-        sub: `${countOf(c.libraries, 'library', 'libraries')} · ${countOf(c.userLibraryGrants, 'per-user library grant', 'per-user library grants')}`,
+        sub: `${countOf(c.libraries, '个曲库', '个曲库')} · ${countOf(c.userLibraryGrants, '条用户曲库授权', '条用户曲库授权')}`,
       },
       {
         label: "收藏与播放",
         value: fmtNum(c.annotations),
-        sub: `跨越 ${countOf(c.songs, 'song', 'songs')} · ${countOf(c.albums, 'album', 'albums')}`,
+        sub: `跨越 ${countOf(c.songs, '首歌曲', '首歌曲')} · ${countOf(c.albums, '张专辑', '张专辑')}`,
       },
       {
-        label: 'Playlists',
+        label: '播放列表',
         value: fmtNum(totalPlaylists),
         sub: `${fmtNum(c.playlists)}手动·${fmtNum(c.smartPlaylists)}智能`,
       },
       {
         label: "队列和共享",
         value: fmtNum(queuesAndShares),
-        sub: `${countOf(c.playQueues, "播放队列", "播放队列")} · ${countOf(c.bookmarks, 'bookmark', 'bookmarks')} · ${countOf(c.shares, 'share', 'shares')}`,
+        sub: `${countOf(c.playQueues, "播放队列", "播放队列")} · ${countOf(c.bookmarks, '个书签', '个书签')} · ${countOf(c.shares, '个分享', '个分享')}`,
       },
       {
         label: "电台和帽子",
@@ -192,9 +192,9 @@ ${list}`;
         sub: `${countOf(c.internetRadios, "电台", "电台")} · ${countOf(c.playerCaps, "播放器比特率上限", "播放器比特率上限")}`,
       },
       {
-        label: 'Scrobblers',
+        label: '记录收听',
         value: fmtNum(scrobblers),
-        sub: `${countOf(c.listenBrainzTokens, "ListenBrainz代币", "ListenBrainz 代币")} · ${countOf(c.lastFmSessions, "Last.fm 场次", "Last.fm 场次")}`,
+        sub: `${countOf(c.listenBrainzTokens, "ListenBrainz 令牌", "ListenBrainz 令牌")} · ${countOf(c.lastFmSessions, "Last.fm 场次", "Last.fm 场次")}`,
       },
     ];
   }
@@ -213,7 +213,7 @@ ${list}`;
       Number(r.listenBrainzTokensImported || 0) + Number(r.lastFmSessionsImported || 0);
     return [
       {
-        label: 'Accounts',
+        label: '账号',
         value: fmtNum(totalAccounts),
         sub: `${fmtNum(r.usersCreated)} 已创建 · ${fmtNum(r.usersUpdated)} 已更新`,
       },
@@ -231,14 +231,14 @@ ${list}`;
             : "评分、喜欢数量和播放次数",
       },
       {
-        label: 'Playlists',
+        label: '播放列表',
         value: fmtNum(totalPlaylists),
         sub: `${fmtNum(r.playlistsImported)}手动·${fmtNum(r.smartPlaylistsImported)}智能`,
       },
       {
         label: "队列和共享",
         value: fmtNum(totalExtras),
-        sub: `${countOf(r.playQueuesImported, "播放队列", "播放队列")} · ${countOf(r.bookmarksImported, 'bookmark', 'bookmarks')} · ${countOf(r.sharesImported, 'share', 'shares')}`,
+        sub: `${countOf(r.playQueuesImported, "播放队列", "播放队列")} · ${countOf(r.bookmarksImported, '个书签', '个书签')} · ${countOf(r.sharesImported, '个分享', '个分享')}`,
       },
       {
         label: "斯克罗布斯和帽子",
@@ -307,9 +307,9 @@ ${list}`;
       .map((person, at) => {
         const chosen = choices[person.name] || '';
         const counts = [
-          countOf(person.playlists, 'playlist', 'playlists'),
-          countOf(person.favorites, 'favorite', 'favorites'),
-          `${countOf(person.played, 'song', 'songs')} 已播放`,
+          countOf(person.playlists, '个播放列表', '个播放列表'),
+          countOf(person.favorites, '首喜欢的歌曲', '首喜欢的歌曲'),
+          `${countOf(person.played, '首歌曲', '首歌曲')} 已播放`,
         ].join(', ');
         return `<li class="mig-person${chosen ? '' : ' is-off'}" data-umig-person-row="${esc(person.name)}">
 <div class="mig-person-who">
@@ -371,7 +371,7 @@ ${list}`;
       lines.push(`Navidrome也丢失了其中${fmtNum(missing)}的文件。`);
     }
     lines.push(
-      `当 ${one ? 'It' : "每一个"} 的文件出现在库文件夹中时，它会加入你的库及其星级和播放列表。`
+      `当 ${one ? 'It' : "每一个"} 的文件出现在曲库文件夹中时，它会加入你的库及其星级和播放列表。`
     );
     if (wanted > 0) {
       lines.push(
@@ -655,13 +655,13 @@ ${libs.map((lib) => {
       const accounts = Number(r.usersCreated || 0) + Number(r.usersUpdated || 0);
       const annotations = Number(r.annotationsImported || 0);
       const playlists = Number(r.playlistsImported || 0) + Number(r.smartPlaylistsImported || 0);
-      return `${fmtNum(accounts)} ${accounts === 1 ? 'account' : 'accounts'}、${fmtNum(annotations)} 星级和播放次数、${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`;
+      return `${fmtNum(accounts)} 个账号、${fmtNum(annotations)} 条评分和播放记录、${fmtNum(playlists)} 个播放列表`;
     }
     const parts = [];
     const playable = Number(r.ownedMatched || 0) + Number(r.streamingHybridTracks || 0);
-    if (playable > 0) parts.push(`${fmtNum(playable)} ${playable === 1 ? 'track' : 'tracks'}`);
+    if (playable > 0) parts.push(`${fmtNum(playable)} 首歌`);
     const playlists = Number(r.playlistsImported || 0) + Number(r.playlistsMerged || 0) + Number(r.smartPlaylistsImported || 0);
-    if (playlists > 0) parts.push(`${fmtNum(playlists)} ${playlists === 1 ? 'playlist' : 'playlists'}`);
+    if (playlists > 0) parts.push(`${fmtNum(playlists)} 个播放列表`);
     const favs = Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0);
     if (favs > 0) parts.push(`${fmtNum(favs)} 星级和喜欢`);
     const plays = Number(r.playEventsImported || 0);
@@ -724,7 +724,7 @@ ${libs.map((lib) => {
     return `
       <div class="mig-handoff-head">
         <span class="mig-handoff-title">${esc(title)}</span>
-        <span class="mig-handoff-pct">${indeterminate ? 'Working...' : `${Math.round(Number(pct || 0))}%`}</span>
+        <span class="mig-handoff-pct">${indeterminate ? '处理中…' : `${Math.round(Number(pct || 0))}%`}</span>
       </div>
       <div class="mig-progress-track${indeterminate ? ' is-indeterminate' : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="100"${indeterminate ? '' : ` aria-valuenow="${Math.round(Number(pct || 0))}"`}>
         <div class="mig-progress-fill${isDone ? ' is-done' : ''}"${fillStyle}></div>
@@ -963,10 +963,10 @@ ${libs.map((lib) => {
           for (let i = 0; i < total; i += 1) {
             if (session.cancelled) return;
             stages[i].state = 'done';
-            stages[i].detail = details[stages[i].id] || 'Complete';
+            stages[i].detail = details[stages[i].id] || '完成';
             if (i + 1 < total) {
               stages[i + 1].state = 'active';
-              stages[i + 1].detail = 'Finishing...';
+              stages[i + 1].detail = '即将完成…';
             }
             const pct = Math.round(((i + 1) / total) * 100);
             containerEl.innerHTML = renderLiveProgressMarkup(
@@ -1085,7 +1085,7 @@ ${libs.map((lib) => {
         } else if (hubActive && hubState.selectedSource?.name) {
           focusCrumbEl.textContent = `从 ${hubState.selectedSource.name} 移动`;
         } else {
-          focusCrumbEl.textContent = "移至Soulcold";
+          focusCrumbEl.textContent = "迁移到 Soulcold";
         }
       }
       onFocusChange(focused);
@@ -1133,7 +1133,7 @@ ${libs.map((lib) => {
           btn.textContent = prev;
         }, 1600);
       };
-      const done = () => setLabel('Copied');
+      const done = () => setLabel('已复制');
       const fail = () => setLabel("复制失败");
       const nav = root.navigator || (typeof navigator !== 'undefined' ? navigator : null);
       if (nav?.clipboard && typeof nav.clipboard.writeText === 'function') {
@@ -1592,7 +1592,7 @@ ${libs.map((lib) => {
           } else if (prog.scanListed !== null && prog.scanListed > 0) {
             scanDetail = `正在查找音乐文件（已找到${fmtNum(prog.scanListed)}）...`;
           } else if (prog.songs !== null && prog.songs > 0) {
-            scanDetail = `扫描库（${fmtNum(prog.songs)} ${prog.songs === 1 ? 'song' : 'songs'} 已索引）...`;
+            scanDetail = `扫描库（${fmtNum(prog.songs)} 首歌已索引）...`;
           }
           stages[2].state = 'active';
           stages[2].detail = scanDetail;
@@ -1620,17 +1620,17 @@ ${libs.map((lib) => {
         } else {
           const songCount = prog.songs ?? 0;
           const readyDetail = songCount > 0
-            ? `${fmtNum(songCount)}${songCount === 1 ? 'song' : 'songs'}在Soulcold准备好！`
-            : "曲库准备好了。随时在库文件夹页面添加音乐。";
+            ? `${fmtNum(songCount)} 首歌已在 Soulcold 准备好！`
+            : "曲库准备好了。随时在曲库文件夹页面添加音乐。";
           stages[2].state = 'done';
           stages[2].detail = readyDetail;
           const readySummary = songCount > 0
             ? `${readyDetail} 你迁移的账户、播放列表和收听历史记录已在网络播放器中准备就绪。`
-            : "Soulcold内置服务器已上线。将你的库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
+            : "Soulcold内置服务器已上线。将你的曲库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
           applyHandoffRender(flow, {
             phase: 'ready',
             title: "Soulcold 已上线并准备就绪",
-            badge: 'Ready',
+            badge: '就绪',
             pct: 100,
             complete: true,
             stages,
@@ -1956,11 +1956,11 @@ ${libs.map((lib) => {
   // ── Universal "Move to Octo" 13-Source Migration Hub ───────────────────────
 
   const DEFAULT_SOURCES = [
-    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['Users', 'Playlists', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", 'Playlists', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", 'Playlists', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", 'Playlists', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['Playlists', 'Favorites', 'Radios'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['用户', '播放列表', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", '播放列表', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", '播放列表', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", '播放列表', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['播放列表', '喜欢', '电台'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
     { kind: 'youtube-music', id: 'youtube-music', name: "YouTube Music", group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ["播放列表 URL", 'Takeout', "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'apple-music', id: 'apple-music', name: "Apple Music / iTunes", group: 'streaming', iconId: 'b-svc-apple-music', brandAccent: '#FF4D63', pills: ['Library.xml', "评分和播放量", 'TuneMyMusic'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'spotify', id: 'spotify', name: 'Spotify', group: 'streaming', iconId: 'b-svc-spotify', brandAccent: '#2EE66E', pills: ["隐私邮编", "CSV / URL", "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
@@ -2064,7 +2064,7 @@ ${libs.map((lib) => {
         ? { label: "尚未存入磁盘", value: '0', sub: "在 Soulcold 音乐文件夹中验证" }
         : { label: "尚未存入磁盘", value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? "可通过 YouTube 立即播放" : "每条已拥有的曲目" },
       { label: "近似匹配", value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? "标记为快速审查" : "零歧义曲目" },
-      { label: 'Playlists', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
+      { label: '播放列表', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
       { label: "收藏和评分", value: fmtNum(preview?.annotationsCount), sub: "喜欢、星级和播放都很重要" },
       { label: "播放历史", value: fmtNum(preview?.playEventsCount), sub: `${fmtNum(preview?.radiosCount)} 电台` },
     ];
@@ -2077,7 +2077,7 @@ ${libs.map((lib) => {
       { label: "拥有匹配的", value: fmtNum(r.ownedMatched), sub: "直接绑定到本地文件" },
       { label: "正在播放", value: fmtNum(r.streamingHybridTracks), sub: "今天即可播放，没有空缺" },
       { label: "排队等待获取", value: fmtNum(r.queuedToAcquire), sub: "就地升级到本地 FLAC" },
-      { label: 'Playlists', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} 已创建 · ${fmtNum(r.playlistsMerged)} 已合并` },
+      { label: '播放列表', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} 已创建 · ${fmtNum(r.playlistsMerged)} 已合并` },
       { label: "收藏和评分", value: fmtNum(Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0)), sub: `${fmtNum(r.pendingFavoritesSaved)} 持久待处理的心` },
       { label: "历史与电台", value: fmtNum(Number(r.playEventsImported || 0) + Number(r.radiosImported || 0)), sub: `${fmtNum(r.playEventsImported)} 收听 · ${fmtNum(r.radiosImported)} 电台` },
     ];
@@ -2755,7 +2755,7 @@ ${(p.playlists || []).length ? `
                     <input type="checkbox" data-umig-pl="${esc(pl.id)}" checked />
                     <span class="mig-pl-name">${esc(pl.name)}${pl.owner ? ` <span class="mig-pl-owner">(${esc(pl.owner)})</span>` : ''}</span>
                   </span>
-                  <span class="mig-pl-counts">${isPreScanVerified ? `${fmtNum(pl.trackCount)} ${Number(pl.trackCount) === 1 ? 'track' : 'tracks'} · 扫描时绑定` : `${fmtNum(pl.matchedCount)} / ${fmtNum(pl.trackCount)} 拥有`}</span>
+                  <span class="mig-pl-counts">${isPreScanVerified ? `${fmtNum(pl.trackCount)} 首歌 · 扫描时绑定` : `${fmtNum(pl.matchedCount)} / ${fmtNum(pl.trackCount)} 拥有`}</span>
                 </label>`).join('')}
 </div>
 </div>` : ''}
@@ -3410,11 +3410,11 @@ ${csvBtn}`);
         const aliasesBound = Number(data.aliasesBound || 0);
         let msg = "检查库：所有已下载的文件都已是最新。";
         if (upgraded > 0 && aliasesBound > 0) {
-          msg = `将 ${fmtNum(upgraded)} 流式传输 ${upgraded === 1 ? 'track' : 'tracks'} 升级到拥有的本地文件并绑定 ${fmtNum(aliasesBound)} 迁移的库 ${aliasesBound === 1 ? 'item' : 'items'}。`;
+          msg = `将 ${fmtNum(upgraded)} 首流媒体歌曲升级为本地文件，并绑定 ${fmtNum(aliasesBound)} 个迁移的曲库项目。`;
         } else if (upgraded > 0) {
-          msg = `将 ${fmtNum(upgraded)} 流 ${upgraded === 1 ? 'track' : 'tracks'} 升级到拥有的本地文件。`;
+          msg = `将 ${fmtNum(upgraded)} 首流媒体歌曲升级为本地文件。`;
         } else if (aliasesBound > 0) {
-          msg = `绑定 ${fmtNum(aliasesBound)} 将库 ${aliasesBound === 1 ? 'item' : 'items'} 迁移到本地文件。`;
+          msg = `绑定 ${fmtNum(aliasesBound)} 个迁移的曲库项目到本地文件。`;
         }
         toast(msg, { source: 'octo' });
       } catch (err) {

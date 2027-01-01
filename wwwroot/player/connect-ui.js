@@ -43,7 +43,7 @@
     'connect.resume': '继续',
     'connect.not_now': "现在不行",
     'connect.resume_here': "在这里继续",
-    'connect.earlier': 'Earlier',
+    'connect.earlier': '更早',
     'connect.moving_here': "将播放移至此处...",
     'connect.moving_to': "将播放移至 {device}...",
     'connect.starting_here': "还是从这里开始...",
@@ -53,10 +53,10 @@
     'connect.play_here_from': "从 {place} 开始用此设备播放",
     'connect.play_here': "用此设备播放",
     'connect.move_here': "将播放移至此处",
-    'connect.control': 'Control',
+    'connect.control': '控制',
     'connect.play_separately': "分别播放",
     'connect.play_separately_note': "在此播放，无需暂停其他设备或被其他设备暂停。",
-    'connect.separate_badge': 'Separate',
+    'connect.separate_badge': '独立',
     'connect.cant_reach': "无法访问你的服务器。稍后再试一次。",
     'connect.err_no_place': "{device} 上的位置不再保存。",
     'connect.err_target_slow': "{device} 启动时间太长，因此音乐停留在原处。",
@@ -64,7 +64,7 @@
     'time.just_now': "刚才",
     'time.min_ago': "{count} 分钟前",
     'time.hr_ago': "{count} 小时前",
-    'time.yesterday': 'Yesterday',
+    'time.yesterday': '昨天',
     'time.days_ago': "{count} 天前",
   });
 
@@ -731,17 +731,17 @@
   }
 
   function volumeWords(device, volume, muted = false) {
-    const level = muted ? 'Muted' : `${Math.round(Math.max(0, Math.min(1, Number(volume) || 0)) * 100)}%`;
-    if (!device) return { label: 'Volume', value: level, readout: '' };
+    const level = muted ? '已静音' : `${Math.round(Math.max(0, Math.min(1, Number(volume) || 0)) * 100)}%`;
+    if (!device) return { label: '音量', value: level, readout: '' };
     return { label: `${device} 音量`, value: level, readout: `${device} · ${level}` };
   }
 
   function subtitleOf(device) {
-    if (device.online === false) return 'Reconnecting…';
+    if (device.online === false) return '正在重新连接…';
     const current = device.current;
-    if (!current) return 'Idle';
+    if (!current) return '空闲';
     const label = current.kind === 'radio'
-      ? (current.stationName || current.title || 'Radio')
+      ? (current.stationName || current.title || '电台')
       : [current.title, current.artist].filter(Boolean).join(' · ');
     return device.playing ? label : `已暂停·${label}`;
   }
@@ -760,8 +760,8 @@
   }
 
   function chipsFor(choice) {
-    if (choice.primary === 'choose') return [['control', 'Control', true], ['moveThere', "将播放移动到那里", false]];
-    if (choice.primary === 'control') return [['control', 'Control', false]];
+    if (choice.primary === 'choose') return [['control', '控制', true], ['moveThere', "将播放移动到那里", false]];
+    if (choice.primary === 'control') return [['control', '控制', false]];
     if (choice.primary === 'moveHere' || choice.primary === 'moveThere') return [[choice.primary, choice.hint, false]];
     return [];
   }
@@ -784,9 +784,9 @@
       return { primary: 'none', hint: selfPlaying ? "用此设备播放" : '' };
     }
     if (device.online === false) return { primary: 'none', hint: '' };
-    if (device.deviceId === targetId) return { primary: 'none', hint: 'Controlling' };
+    if (device.deviceId === targetId) return { primary: 'none', hint: '正在控制' };
     if (device.playing && selfPlaying && !targetId) return { primary: 'choose', hint: '' };
-    if (device.playing || device.current) return { primary: 'control', hint: 'Control' };
+    if (device.playing || device.current) return { primary: 'control', hint: '控制' };
     return { primary: 'moveThere', hint: `将播放移至 ${device.name || "这个设备"}` };
   }
 
@@ -909,9 +909,9 @@
       const separate = Boolean(settings.enabled && isSeparate(settings));
       const targetId = remote.targetId();
       const elsewhere = elsewhereWords();
-      const baseLabel = targetId ? `设备。控制 ${deviceName(targetId)}` : (elsewhere.text ? `设备。 ${elsewhere.text}` : 'Devices');
+      const baseLabel = targetId ? `设备。控制 ${deviceName(targetId)}` : (elsewhere.text ? `设备。 ${elsewhere.text}` : '设备');
       const label = separate ? `${baseLabel} · 单独播放` : baseLabel;
-      const baseTitle = elsewhere.text && !targetId ? elsewhere.text : 'Devices';
+      const baseTitle = elsewhere.text && !targetId ? elsewhere.text : '设备';
       const title = separate ? `${baseTitle} · 单独播放` : baseTitle;
       for (const id of TRIGGERS) {
         const btn = $(id);
@@ -1117,7 +1117,7 @@
     }
 
     function rowHtml(device, choice, { self = false, active = false, separate = false } = {}) {
-      const name = esc(device.name || (self ? identity.name : 'Device'));
+      const name = esc(device.name || (self ? identity.name : '设备'));
       const sub = self && !device.current ? '' : esc(subtitleOf(device));
       const sepBadge = separate ? `<span class="connect-badge is-separate">${esc(words('connect.separate_badge'))}</span>` : '';
       const badge = self

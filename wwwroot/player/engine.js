@@ -245,7 +245,7 @@
       streamBaseOffset: 0,
       pendingResumeTime: 0,
       isTranscoded: false,
-      streamSpec: { format: 'raw', maxBitRate: 0, isTranscoded: false, label: 'Original' },
+      streamSpec: { format: 'raw', maxBitRate: 0, isTranscoded: false, label: '原始音质' },
       decodeRetryCount: 0,
       deckFailed: false,
       activeRadio: null,
@@ -452,7 +452,7 @@
       return root.OctoPlayerDsp.buildSignalPath({
         track: currentTrack(),
         streamSpec: state.streamSpec,
-        quality: client?.getQuality?.() || { key: 'original', shortLabel: 'Original' },
+        quality: client?.getQuality?.() || { key: 'original', shortLabel: '原始音质' },
         dspActive: state.dspActive,
         replayGain: state.replayGain,
         userPrefs: getUserPrefs(),
@@ -495,7 +495,7 @@
         muted: state.muted,
         currentTime: state.currentTime,
         duration: state.duration || currentTrack()?.duration || 0,
-        quality: client?.getQuality?.() || { key: 'original', shortLabel: 'Original' },
+        quality: client?.getQuality?.() || { key: 'original', shortLabel: '原始音质' },
         streamSpec: state.streamSpec,
         isTranscoded: state.isTranscoded,
         playbackRate: state.playbackRate,
@@ -636,7 +636,7 @@
       if (track && typeof MediaMetadata === 'function') {
         const art = client?.coverArtUrl?.(track.coverArt || track.albumId || track.id, 512);
         ms.metadata = new MediaMetadata({
-          title: track.title || 'Untitled',
+          title: track.title || '未命名',
           artist: track.artist || '',
           album: track.album || '',
           artwork: art ? [{ src: art, sizes: '512x512', type: 'image/jpeg' }] : [],
@@ -667,7 +667,7 @@
       if (typeof client?.resolveStream === 'function') {
         return client.resolveStream(track, null, forceFallback);
       }
-      const q = client?.getQuality?.() || { format: 'raw', maxBitRate: 0, shortLabel: 'Original' };
+      const q = client?.getQuality?.() || { format: 'raw', maxBitRate: 0, shortLabel: '原始音质' };
       return {
         format: q.format || 'raw',
         maxBitRate: q.maxBitRate || 0,

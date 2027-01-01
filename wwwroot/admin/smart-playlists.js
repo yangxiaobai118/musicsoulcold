@@ -11,17 +11,17 @@
   const NO_LIMIT = `无限制（最多 ${fmtCount(MAX_LIMIT)}）`;
 
   const FIELD_DEFS = [
-    { key: 'loved', label: 'Loved', type: 'bool', defaultOp: 'is', defaultValue: true },
+    { key: 'loved', label: '喜欢', type: 'bool', defaultOp: 'is', defaultValue: true },
     { key: 'rating', label: "评级（0-5）", type: 'number', defaultOp: 'gte', defaultValue: 4, min: 0, max: 5, placeholder: "0 到 5" },
-    { key: 'genre', label: 'Genre', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如电子" },
-    { key: 'artist', label: 'Artist', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如电台司令" },
-    { key: 'album', label: 'Album', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如彩虹中" },
-    { key: 'title', label: 'Title', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如直播" },
-    { key: 'year', label: 'Year', type: 'number', defaultOp: 'gte', defaultValue: 2020, min: 1900, max: 2100, placeholder: 'e.g. 2020' },
-    { key: 'playCount', label: "播放次数", type: 'number', defaultOp: 'gte', defaultValue: 1, min: 0, max: 100000, placeholder: 'e.g. 5' },
-    { key: 'bitRate', label: "比特率（kbps）", type: 'number', defaultOp: 'gte', defaultValue: 320, min: 0, max: 10000, placeholder: 'e.g. 320' },
-    { key: 'suffix', label: 'Format', type: 'text', defaultOp: 'is', defaultValue: 'flac', placeholder: "例如FLAC、MP3" },
-    { key: 'compilation', label: 'Compilation', type: 'bool', defaultOp: 'is', defaultValue: true },
+    { key: 'genre', label: '流派', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如电子" },
+    { key: 'artist', label: '艺人', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如电台司令" },
+    { key: 'album', label: '专辑', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如彩虹中" },
+    { key: 'title', label: '标题', type: 'text', defaultOp: 'contains', defaultValue: '', placeholder: "例如直播" },
+    { key: 'year', label: '年份', type: 'number', defaultOp: 'gte', defaultValue: 2020, min: 1900, max: 2100, placeholder: '例如 2020' },
+    { key: 'playCount', label: "播放次数", type: 'number', defaultOp: 'gte', defaultValue: 1, min: 0, max: 100000, placeholder: '例如 5' },
+    { key: 'bitRate', label: "比特率（kbps）", type: 'number', defaultOp: 'gte', defaultValue: 320, min: 0, max: 10000, placeholder: '例如 320' },
+    { key: 'suffix', label: '格式', type: 'text', defaultOp: 'is', defaultValue: 'flac', placeholder: "例如FLAC、MP3" },
+    { key: 'compilation', label: '合辑', type: 'bool', defaultOp: 'is', defaultValue: true },
   ];
 
   const OPS_BY_TYPE = {
@@ -47,15 +47,15 @@
   };
 
   const SORT_FIELDS = [
-    { key: 'title', label: 'Title' },
-    { key: 'artist', label: 'Artist' },
-    { key: 'album', label: 'Album' },
-    { key: 'year', label: 'Year' },
+    { key: 'title', label: '标题' },
+    { key: 'artist', label: '艺人' },
+    { key: 'album', label: '专辑' },
+    { key: 'year', label: '年份' },
     { key: 'created', label: "添加日期" },
-    { key: 'rating', label: 'Rating' },
+    { key: 'rating', label: '评分' },
     { key: 'playCount', label: "播放次数" },
     { key: 'lastPlayed', label: "最后播放过" },
-    { key: 'random', label: 'Random' },
+    { key: 'random', label: '随机' },
   ];
 
   const STARTER_PRESETS = [
@@ -447,7 +447,7 @@
 ${pl.comment ? `<div class="sp-row-comment">${esc(pl.comment)}</div>` : ''}
  <div class="sp-rule-chips">${chips}</div>
 <div class="sp-row-meta">
-<span>${esc(plural(Number(pl.songCount) || 0, 'track'))}</span>
+<span>${esc(plural(Number(pl.songCount) || 0, '首曲目', '首曲目'))}</span>
  <span>${esc(formatDuration(pl.duration))}</span>
 <span>${esc(sortTag)}</span>
  <span>${rulesObj.kept.limitKept ? "网络播放器中设置的限制" : esc(rulesObj.limit === null ? NO_LIMIT : `限制${rulesObj.limit}`)}</span>
@@ -564,7 +564,7 @@ ${valueInput}
 
       const shownNote = Math.min(total, plays) > songs.length ? ` （显示第一个 ${songs.length}）` : '';
       const playsNote = plays < total ? `。它播放第一个 ${fmtCount(plays)}。` : '';
-      summary.textContent = `匹配 ${plural(total, 'track')}${shownNote}${playsNote}`;
+      summary.textContent = `匹配 ${plural(total, '首曲目', '首曲目')}${shownNote}${playsNote}`;
       list.innerHTML = `<ul class="sp-preview-list">${songs.map(s => {
         const sub = [s.artist, s.album].filter(Boolean).join(' · ');
         const fmt = [s.suffix ? String(s.suffix).toUpperCase() : '', s.bitRate ? `${s.bitRate}k` : ''].filter(Boolean).join(' ');
@@ -572,7 +572,7 @@ ${valueInput}
         return `
           <li class="sp-preview-track">
             <div class="sp-preview-track-info">
-              <span class="sp-preview-track-title">${esc(s.title || 'Untitled')}</span>
+              <span class="sp-preview-track-title">${esc(s.title || '未命名')}</span>
               <span class="sp-preview-track-sub">${esc(sub || "未知艺人")}</span>
             </div>
             <div class="sp-preview-track-right">

@@ -5,9 +5,6 @@
 (function (root) {
   'use strict';
 
-  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
-    'September', 'October', 'November', 'December'];
   const ACTIVE_POLL_MS = 5000;
   const IDLE_POLL_MS = 60000;
   const TIMEOUT_MS = 20000;
@@ -24,9 +21,9 @@
     const day = m[3] ? Number(m[3]) : 0;
     const p = precision && precision !== 'unknown' ? precision : (day ? 'day' : month ? 'month' : 'year');
     if (p === 'day' && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-      return `${MONTHS_SHORT[month - 1]} ${day}, ${year}`;
+      return `${year}年${month}月${day}日`;
     }
-    if ((p === 'day' || p === 'month') && month >= 1 && month <= 12) return `${MONTHS_LONG[month - 1]} ${year}`;
+    if ((p === 'day' || p === 'month') && month >= 1 && month <= 12) return `${year}年${month}月`;
     return year;
   }
 
@@ -79,7 +76,7 @@
 
   // "Album", "EP", "Album, Live".
   function kindLine(primaryType, secondaryTypes) {
-    const parts = [primaryType || 'Album'].concat(Array.isArray(secondaryTypes) ? secondaryTypes : []);
+    const parts = [primaryType || '专辑'].concat(Array.isArray(secondaryTypes) ? secondaryTypes : []);
     return parts.filter(Boolean).join(', ');
   }
 
@@ -581,7 +578,7 @@
       const cards = names.map(name => {
         const theirs = item => lower(item.user) === lower(name);
         const rows = asArray(doc.releases).filter(theirs).map(r => line(r.title, `释放，${stateWords(r).label}`))
-          .concat(asArray(doc.artists).filter(theirs).map(a => line(a.name, 'Watching')))
+          .concat(asArray(doc.artists).filter(theirs).map(a => line(a.name, '正在追踪')))
           .concat(asArray(doc.failed).filter(f => theirs(f) && String(f.key || '').startsWith('acq:'))
             .map(f => line(f.title, "无法获取")));
         const going = busy.has(busyKey('', `move:${name}`));

@@ -87,15 +87,15 @@
           <div class="sidebar-nav-label">设置</div>
           <button class="sidebar-nav-item" data-tab="subsonic">
             <span class="sidebar-nav-icon" id="nav-music-server-icon"><svg class="icon brand" aria-hidden="true"><use href="#b-navidrome"/></svg></span>
-            <span>音乐服务器</span>
+            <span>音乐服务</span>
           </button>
           <button class="sidebar-nav-item" data-tab="migration">
             <svg class="icon" aria-hidden="true"><use href="#i-file-arrow-up"/></svg>
-            <span>移至Soulcold</span>
+            <span>迁移到 Soulcold</span>
           </button>
           <button class="sidebar-nav-item" data-tab="library">
             <svg class="icon" aria-hidden="true"><use href="#i-folder-open"/></svg>
-            <span>库文件夹</span>
+            <span>曲库文件夹</span>
           </button>
           <button class="sidebar-nav-item" data-tab="users">
             <svg class="icon" aria-hidden="true" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></svg>
@@ -108,7 +108,7 @@
           </button>
           <button class="sidebar-nav-item" data-tab="notifications">
             <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
-            <span>通知</span>
+            <span>通知推送</span>
           </button>
         </div>
 
@@ -172,7 +172,7 @@
           </button>
           <button class="sidebar-nav-item" data-tab="health">
             <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-            <span>曲库健康</span>
+            <span>曲库健康检查</span>
           </button>
           <button class="sidebar-nav-item" data-tab="lossy">
             <svg class="icon" aria-hidden="true"><use href="#i-waveform"/></svg>
@@ -210,7 +210,7 @@
           </button>
           <button class="sidebar-nav-item" data-tab="about">
             <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-            <span>关于 &amp; 更新</span>
+            <span>关于与更新</span>
           </button>
           <button class="sidebar-nav-item" data-tab="raw">
             <svg class="icon" aria-hidden="true"><use href="#i-brackets-curly"/></svg>
@@ -877,7 +877,7 @@
       <section data-pane="library">
         <header class="page-header">
           <div>
-            <h1>库文件夹</h1>
+            <h1>曲库文件夹</h1>
             <p>Soulcold 保存下载的歌曲的位置以及它们的命名方式。</p>
           </div>
         </header>
@@ -1461,7 +1461,7 @@
       <section data-pane="subsonic">
         <header class="page-header">
           <div>
-            <h1>音乐服务器</h1>
+            <h1>音乐服务</h1>
             <p id="music-server-subtitle">Navidrome服务器Soulcold位于前面。 Soulcold 首先需要这个。</p>
           </div>
         </header>
@@ -1497,9 +1497,9 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">音乐文件夹 &amp; 索引</div>
-                <div class="set-info-d">在库文件夹页面上配置。 Soulcold自己的库在Soulcold模式下自动索引。</div>
+                <div class="set-info-d">在曲库文件夹页面上配置。 Soulcold自己的库在Soulcold模式下自动索引。</div>
               </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-open-tab="library">库文件夹</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-tab="library">曲库文件夹</button>
             </div>
             <div class="set-row">
               <div class="set-info">
@@ -1554,10 +1554,10 @@
           <div class="set-card">
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">移至Soulcold</div>
+                <div class="set-info-t">迁移到 Soulcold</div>
                 <div class="set-info-d">在专注的助手中传输来自 Navidrome、Plex、Jellyfin、Spotify、Apple Music 等的播放列表、收藏、评分和播放历史。</div>
               </div>
-              <button type="button" class="btn btn-primary" data-open-tab="migration">打开 移动到 Soulcold</button>
+              <button type="button" class="btn btn-primary" data-open-tab="migration">打开迁移到 Soulcold</button>
             </div>
           </div>
         </div>
@@ -1609,25 +1609,25 @@
             <svg class="icon mig-back-icon" aria-hidden="true"><use href="#i-caret-right"/></svg>
             <span>返回管理</span>
           </button>
-          <span class="mig-focus-crumb" id="mig-focus-crumb">移至Soulcold</span>
+          <span class="mig-focus-crumb" id="mig-focus-crumb">迁移到 Soulcold</span>
           <button type="button" class="btn btn-ghost btn-sm" id="mig-focus-all-sources-btn">所有来源</button>
         </div>
 
         <header class="page-header" id="mig-page-header">
           <div>
-            <h1>移至Soulcold</h1>
+            <h1>迁移到 Soulcold</h1>
             <p>从任何音乐应用程序或服务器获取你的播放列表、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先备份 Soulcold。</p>
           </div>
         </header>
 
         <div class="set-section" id="navidrome-migration-section" data-spot="move-to-octo-hub">
           <div class="set-head">
-            <h3 class="set-title">移至Soulcold</h3>
+            <h3 class="set-title">迁移到 Soulcold</h3>
             <p class="set-desc">从任何音乐应用程序或服务器获取你的播放列表、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先安全备份 Soulcold。</p>
           </div>
 
           <div class="set-card mig-card" id="move-to-octo-hub">
-            <div class="mig-stepper" id="mig-hub-stepper" aria-label="移至 Soulcold 步骤">
+            <div class="mig-stepper" id="mig-hub-stepper" aria-label="迁移到 Soulcold 步骤">
               <span class="mig-step-pill is-active" id="umig-pill-1"><span class="mig-step-num">1</span><span>来源</span></span>
               <span class="mig-step-pill" id="umig-pill-2"><span class="mig-step-num">2</span><span>连接</span></span>
               <span class="mig-step-pill" id="umig-pill-3"><span class="mig-step-num">3</span><span>预览</span></span>
@@ -2288,7 +2288,7 @@
       <section data-pane="notifications">
         <header class="page-header">
           <div>
-            <h1>通知</h1>
+            <h1>通知推送</h1>
             <p>当 Soulcold 获取音乐或失败时，手机上会显示一条消息。</p>
           </div>
         </header>
@@ -2603,7 +2603,7 @@
               <div class="set-info">
                 <div class="set-info-t">备用源</div>
                 <div class="set-info-d">当文件没有可用的流派时到哪里查找。</div>
-                <div class="set-info-more">Last.fm 使用它已经保留的顶级标签，并且需要 API 密钥，但不需要电台。</div>
+                <div class="set-info-more">Last.fm 使用它已经保留的最常用标签，并且需要 API 密钥，但不需要电台。</div>
               </div>
               <select class="set-input" name="Genre.Fallback">
                 <option value="None">将其留空</option>
@@ -3931,7 +3931,7 @@
       <section data-pane="health">
         <header class="page-header">
           <div>
-            <h1>曲库健康</h1>
+            <h1>曲库健康检查</h1>
             <p id="health-overview">第二份副本，专辑分开，缺少标签和与音频不一致的标签。每个修复都会在写入任何内容之前显示它所更改的内容。</p>
             <p id="health-overview-octo" hidden>Soulcold 自己的库的检查和修复位于网络播放器的“需要注意”下。如何获取歌曲以及评级副本的规则，请留在这里。</p>
           </div>
@@ -4317,7 +4317,7 @@
         <div class="source-use" id="source-use-lidarr" hidden></div>
 
         <div class="notice" id="lidarr-octo-files">
-          Lidarr 只能获取整张专辑，因此喜欢歌曲会带来其专辑。 Soulcold 将每首歌曲移动到你的库文件夹布局中，并且永远不会删除或重新标记 Lidarr 的文件，因此 Lidarr 稍后可能会将它们列为丢失。
+          Lidarr 只能获取整张专辑，因此喜欢歌曲会带来其专辑。 Soulcold 将每首歌曲移动到你的曲库文件夹布局中，并且永远不会删除或重新标记 Lidarr 的文件，因此 Lidarr 稍后可能会将它们列为丢失。
         </div>
         <div class="notice" id="lidarr-keeps-files" hidden>
           Lidarr 只能获取整张专辑，因此喜欢歌曲会带来其专辑。每张专辑都会保存在 Lidarr 中，由 Lidarr 为其命名并评判其质量。 Soulcold 不会更改 Lidarr 艺人文件夹中的任何歌曲，除了 Soulcold 本身放在那里的歌曲。
@@ -4654,7 +4654,7 @@
                 <p>保留 <code>"(saved, not shown)"</code>，因为它代表已保存的密码、密钥或令牌。此处设置的任何内容都会优先于匹配的环境变量，直到将其删除为止。</p>
                 <details class="set-more">
                   <summary>该文件中的密钥</summary>
-                  <p>顶级键： <code>Subsonic</code>, <code>Library</code>, <code>Server</code>, <code>Soulseek</code>, <code>Lidarr</code>, <code>YouTube</code>, <code>LastFm</code>, <code>Metadata</code>, <code>Genre</code>, <code>LibraryActions</code>, <code>Notifications</code>, <code>ListenBrainz</code>。电台位于 <code>LastFm</code> 下；固定的电台是 <code>LastFm.DiscoveryStations</code> 中的有序数组，每个对象都带有稳定的 <code>Id</code>、<code>Name</code>、<code>Enabled</code> 和 <code>Tags</code>。</p>
+                  <p>顶层键： <code>Subsonic</code>, <code>Library</code>, <code>Server</code>, <code>Soulseek</code>, <code>Lidarr</code>, <code>YouTube</code>, <code>LastFm</code>, <code>Metadata</code>, <code>Genre</code>, <code>LibraryActions</code>, <code>Notifications</code>, <code>ListenBrainz</code>。电台位于 <code>LastFm</code> 下；固定的电台是 <code>LastFm.DiscoveryStations</code> 中的有序数组，每个对象都带有稳定的 <code>Id</code>、<code>Name</code>、<code>Enabled</code> 和 <code>Tags</code>。</p>
                 </details>
               </div>
             </div>
@@ -4706,7 +4706,7 @@
       <section data-pane="about">
         <header class="page-header">
           <div>
-            <h1>关于 &amp; 更新</h1>
+            <h1>关于与更新</h1>
             <p>当前运行的 Soulcold 版本与更新状态。</p>
           </div>
         </header>

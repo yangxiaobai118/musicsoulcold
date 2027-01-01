@@ -15,7 +15,7 @@
     ready: { words: "最新", tone: 'ok' },
     scanning: { words: "立即检查", tone: 'busy' },
     notMounted: { words: "文件夹未安装", tone: 'warn' },
-    waiting: { words: 'Starting', tone: 'busy' },
+    waiting: { words: '正在开始', tone: 'busy' },
     notFound: { words: "找不到文件夹", tone: 'bad' },
   };
 
@@ -37,7 +37,7 @@
 
   function kindWords(lib) {
     if (lib?.kind === 'main') return "音乐文件夹";
-    if (lib?.kind === 'member') return lib.owner ? `家庭：${lib.owner}` : 'Family';
+    if (lib?.kind === 'member') return lib.owner ? `家庭：${lib.owner}` : '家庭';
     return '';
   }
 
@@ -51,7 +51,7 @@
   }
 
   function factsWords(lib) {
-    return [plural(lib?.songs, 'song', 'songs'), plural(lib?.albums, 'album', 'albums')].join(' · ');
+    return [plural(lib?.songs, '首歌', '首歌'), plural(lib?.albums, '张专辑', '张专辑')].join(' · ');
   }
 
   // What removing a library means, one thought a paragraph: who loses it first.

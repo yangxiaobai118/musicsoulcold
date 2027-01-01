@@ -34,7 +34,7 @@
   }
 
   function formatUtc(iso) {
-    if (!iso) return 'Never';
+    if (!iso) return '从未';
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return String(iso);
     try {
@@ -78,7 +78,7 @@
       return {
         ok: false,
         state: 'warn',
-        message: `需要 ${left} 更多 ${left === 1 ? 'character' : 'characters'}（最少 ${MIN_PASSWORD_LEN}）。`,
+        message: `还差 ${left} 个字符（至少 ${MIN_PASSWORD_LEN} 个）。`,
       };
     }
     if (!c) return { ok: false, state: 'idle', message: "确认密码以继续。" };
@@ -154,7 +154,7 @@
     }
     const chosen = (opts.chosen || []).map(Number);
     const boxes = all.map(lib => {
-      const kind = lib.kind === 'main' ? "音乐文件夹" : lib.kind === 'member' ? (lib.owner ? `家庭：${lib.owner}` : 'Family') : '';
+      const kind = lib.kind === 'main' ? "音乐文件夹" : lib.kind === 'member' ? (lib.owner ? `家庭：${lib.owner}` : '家庭') : '';
       return "<label class=\"users-lib-check\">"
         + `<input type="checkbox" data-lib-pick="${esc(lib.id)}"${chosen.includes(Number(lib.id)) ? ' checked' : ''} />`
         + `<span class="users-lib-name">${esc(lib.name)}</span>`
