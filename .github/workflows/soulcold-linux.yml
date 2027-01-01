@@ -302,7 +302,15 @@ jobs:
             本次同时提供 amd64 与 arm64 原生安装包，安装脚本会自动安装 yt-dlp shim 和 slskd，并写入 slskd API 连接。
             Soulseek 网络账号仍需在 slskd 页面填写；未填写时下载会先尝试 Soulseek，失败后回退 YouTube。
 
-            管理台“关于 & 更新”现在读取本仓库的 Release。检测到新版本后，页面会给出对应完整安装包的升级命令。
+            管理台“关于与更新”现在读取本仓库的 Release。检测到新版本后，页面会给出对应完整安装包的升级命令。
             完整说明见 [README](https://github.com/yangxiaobai118/musicsoulcold#readme)。
 
-            Windows 用户：下载 `soulcold-*-windows-x64-portable.zip`，解压后双击 `start.cmd` 即可使用（绿色免安装，界面已汉化）。
+            Windows 用户：下载 `soulcold-*-windows-x64-portable.zip`，解压后双击 `start.cmd` 即可使用（绿色免安装，界面已汉化）；
+            另有与上游同结构的纯编译结果包 `octo-*-windows-amd64.zip`（校验见 `SHA256SUMS-windows`）。
+
+            ## 本版更新
+
+            - 管理台与网页播放器中文查漏补缺，术语对齐客户端术语表（歌单、账号、播放队列、滚动歌词等）
+            - 服务端推送通知（ntfy / Discord）改为中文输出
+            - 品牌图标更换为 Soulcold 雪花 S（站点图标、登录页标记、分享图、文档横幅）
+            - 新增 `docs/env.example.zh-CN` 中文精简环境变量模板
