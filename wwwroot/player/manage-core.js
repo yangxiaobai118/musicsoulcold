@@ -1343,7 +1343,7 @@
     { field: 'albumrating', label: "专辑评级", type: 'number' },
     { field: 'artistloved', label: "喜欢的艺人", type: 'bool' },
     { field: 'artistrating', label: "艺人评级", type: 'number' },
-    { field: 'playlist', label: '播放列表', type: 'playlist' },
+    { field: 'playlist', label: '歌单', type: 'playlist' },
     { field: 'tag:', label: "自定义标签", type: 'text', custom: true },
     { field: 'path', label: "文件路径", type: 'text', admin: true },
   ];
@@ -1453,7 +1453,7 @@
     if (hasEmptyTag(rules)) return "为每个自定义标记规则指定一个标记名称。";
     const s = treeStats(rules);
     if (s.depth > RULES_MAX_DEPTH) return "小组最多可以深入 4 层。";
-    if (s.count > RULES_MAX_COUNT) return "智能播放列表最多可容纳 200 条规则。";
+    if (s.count > RULES_MAX_COUNT) return "智能歌单最多可容纳 200 条规则。";
     if (new TextEncoder().encode(JSON.stringify(rules)).length > RULES_MAX_BYTES) {
       return "这些规则太长了。删除一些并重试。";
     }

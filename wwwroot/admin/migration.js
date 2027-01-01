@@ -62,7 +62,7 @@
         return "每个人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Soulcold。";
       }
       if (!others) {
-        return "Soulcold 无法携带这些 Navidrome 密码，因此每个人都保留其 Soulcold 账户已有的密码。";
+        return "Soulcold 无法携带这些 Navidrome 密码，因此每个人都保留其 Soulcold 账号已有的密码。";
       }
       return "其他人都保留他们的 Navidrome 密码：他们使用现在使用的相同名称和密码登录 Soulcold。";
     }
@@ -177,12 +177,12 @@ ${list}`;
         sub: `跨越 ${countOf(c.songs, '首歌曲', '首歌曲')} · ${countOf(c.albums, '张专辑', '张专辑')}`,
       },
       {
-        label: '播放列表',
+        label: '歌单',
         value: fmtNum(totalPlaylists),
         sub: `${fmtNum(c.playlists)}手动·${fmtNum(c.smartPlaylists)}智能`,
       },
       {
-        label: "队列和共享",
+        label: "播放队列和共享",
         value: fmtNum(queuesAndShares),
         sub: `${countOf(c.playQueues, "播放队列", "播放队列")} · ${countOf(c.bookmarks, '个书签', '个书签')} · ${countOf(c.shares, '个分享', '个分享')}`,
       },
@@ -231,12 +231,12 @@ ${list}`;
             : "评分、喜欢数量和播放次数",
       },
       {
-        label: '播放列表',
+        label: '歌单',
         value: fmtNum(totalPlaylists),
         sub: `${fmtNum(r.playlistsImported)}手动·${fmtNum(r.smartPlaylistsImported)}智能`,
       },
       {
-        label: "队列和共享",
+        label: "播放队列和共享",
         value: fmtNum(totalExtras),
         sub: `${countOf(r.playQueuesImported, "播放队列", "播放队列")} · ${countOf(r.bookmarksImported, '个书签', '个书签')} · ${countOf(r.sharesImported, '个分享', '个分享')}`,
       },
@@ -278,7 +278,7 @@ ${list}`;
   function peopleChoiceNote(people, choices, sourceName) {
     const chosen = (people || []).filter((person) => choices[person.name]);
     if (chosen.length === 0) {
-      return { warn: true, text: "还没有人被选中。为至少一个人选择一个 Soulcold 账户。" };
+      return { warn: true, text: "还没有人被选中。为至少一个人选择一个 Soulcold 账号。" };
     }
     const byAccount = new Map();
     for (const person of chosen) {
@@ -307,7 +307,7 @@ ${list}`;
       .map((person, at) => {
         const chosen = choices[person.name] || '';
         const counts = [
-          countOf(person.playlists, '个播放列表', '个播放列表'),
+          countOf(person.playlists, '个歌单', '个歌单'),
           countOf(person.favorites, '首喜欢的歌曲', '首喜欢的歌曲'),
           `${countOf(person.played, '首歌曲', '首歌曲')} 已播放`,
         ].join(', ');
@@ -318,7 +318,7 @@ ${list}`;
 </div>
 <svg class="icon mig-person-arrow" aria-hidden="true"><use href="#i-caret-right"/></svg>
  <span class="mig-person-to" aria-hidden="true">Soulcold账号</span>
-<select class="set-input mig-person-account" data-umig-person="${esc(person.name)}" aria-label="奥克托账户 ${esc(person.name)}" aria-describedby="umig-people-note">
+<select class="set-input mig-person-account" data-umig-person="${esc(person.name)}" aria-label="奥克托账号 ${esc(person.name)}" aria-describedby="umig-people-note">
 <option value="">不要带过来</option>
  ${accounts.map((name) => `<option value="${esc(name)}"${name === chosen ? ' selected' : ''}>${esc(name)}</option>`).join('')}
 </select>
@@ -336,7 +336,7 @@ ${list}`;
 <ul class="mig-people-list">${rows}</ul>
 </div>
  <p class="mig-people-note${note.warn ? ' is-warn' : ''}" id="umig-people-note" role="status">${esc(note.text)}</p>
- <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>有人还没有Soulcold账户吗？ <button type="button" class="link-button" data-open-tab="users">在用户页面添加一个</button>，然后回到这里。</p>
+ <p class="mig-people-note" id="umig-people-more"${needsMoreAccounts(people, choices, accounts) ? '' : ' hidden'}>有人还没有Soulcold账号吗？ <button type="button" class="link-button" data-open-tab="users">在用户页面添加一个</button>，然后回到这里。</p>
 </div>`;
   }
 
@@ -346,7 +346,7 @@ ${list}`;
     const kept = named(report?.playlistsKept);
     if (kept.length > 0) {
       notes.push(
-        `自上次导入以来，${countOf(kept.length, "播放列表是", "播放列表是")} 在 Soulcold 中发生更改或删除，因此 ${kept.length === 1 ? "它留下来" : "他们留下来"} 在 Soulcold 中变为 ${kept.length === 1 ? "是的" : "他们是"}：${kept.join(', ')}。`
+        `自上次导入以来，${countOf(kept.length, "歌单是", "歌单是")} 在 Soulcold 中发生更改或删除，因此 ${kept.length === 1 ? "它留下来" : "他们留下来"} 在 Soulcold 中变为 ${kept.length === 1 ? "是的" : "他们是"}：${kept.join(', ')}。`
       );
     }
     const admins = named(report?.adminsToCheck);
@@ -371,13 +371,13 @@ ${list}`;
       lines.push(`Navidrome也丢失了其中${fmtNum(missing)}的文件。`);
     }
     lines.push(
-      `当 ${one ? 'It' : "每一个"} 的文件出现在曲库文件夹中时，它会加入你的库及其星级和播放列表。`
+      `当 ${one ? 'It' : "每一个"} 的文件出现在曲库文件夹中时，它会加入你的库及其星级和歌单。`
     );
     if (wanted > 0) {
       lines.push(
         one
-          ? "有人对它进行了加注星标、评级或播放，或者将其添加到了播放列表中。"
-          : `${fmtNum(wanted)} ${wanted === 1 ? 'is' : 'are'} 已加星标、评级、播放或在播放列表中。`
+          ? "有人对它进行了加注星标、评级或播放，或者将其添加到了歌单中。"
+          : `${fmtNum(wanted)} ${wanted === 1 ? 'is' : 'are'} 已加星标、评级、播放或在歌单中。`
       );
     }
     const songs = Array.isArray(unmatched.songs) ? unmatched.songs : [];
@@ -538,7 +538,7 @@ ${list}`;
     const safetyHtml = hasDanger
       ? `<div class="mig-files-safety-note" role="alert">
  <svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg>
- <span><strong>请勿删除旧服务器或容器。</strong> 迁移会导入你的数据库（播放列表、收藏、历史记录和账户），而不是你的音频文件.</span>
+ <span><strong>请勿删除旧服务器或容器。</strong> 迁移会导入你的数据库（歌单、收藏、历史记录和账号），而不是你的音频文件.</span>
 </div>`
       : '';
 
@@ -655,13 +655,13 @@ ${libs.map((lib) => {
       const accounts = Number(r.usersCreated || 0) + Number(r.usersUpdated || 0);
       const annotations = Number(r.annotationsImported || 0);
       const playlists = Number(r.playlistsImported || 0) + Number(r.smartPlaylistsImported || 0);
-      return `${fmtNum(accounts)} 个账号、${fmtNum(annotations)} 条评分和播放记录、${fmtNum(playlists)} 个播放列表`;
+      return `${fmtNum(accounts)} 个账号、${fmtNum(annotations)} 条评分和播放记录、${fmtNum(playlists)} 个歌单`;
     }
     const parts = [];
     const playable = Number(r.ownedMatched || 0) + Number(r.streamingHybridTracks || 0);
     if (playable > 0) parts.push(`${fmtNum(playable)} 首歌`);
     const playlists = Number(r.playlistsImported || 0) + Number(r.playlistsMerged || 0) + Number(r.smartPlaylistsImported || 0);
-    if (playlists > 0) parts.push(`${fmtNum(playlists)} 个播放列表`);
+    if (playlists > 0) parts.push(`${fmtNum(playlists)} 个歌单`);
     const favs = Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0);
     if (favs > 0) parts.push(`${fmtNum(favs)} 星级和喜欢`);
     const plays = Number(r.playEventsImported || 0);
@@ -679,7 +679,7 @@ ${libs.map((lib) => {
       },
       {
         id: 'import',
-        label: "导入账户、播放列表、收藏和收听历史记录",
+        label: "导入账号、歌单、收藏和收听历史记录",
         detail: 'Waiting...',
         state: 'pending',
       },
@@ -764,7 +764,7 @@ ${libs.map((lib) => {
   }
 
   const SWITCH_STEPS = ['导入', '重启', "索引你的音乐", '播放'];
-  const SWITCH_ROW_DESC = "Soulcold 然后通过 OpenSubsonic 为你的库、账户和播放列表提供服务，无需其他音乐服务器。导入后：重新启动一次（5 到 10 秒）即可应用它，然后 Soulcold 在其自己的页面上索引每首歌曲的实时进度。将 Server.Mode = \"Octo\" 保存到 settings.json。";
+  const SWITCH_ROW_DESC = "Soulcold 然后通过 OpenSubsonic 为你的库、账号和歌单提供服务，无需其他音乐服务器。导入后：重新启动一次（5 到 10 秒）即可应用它，然后 Soulcold 在其自己的页面上索引每首歌曲的实时进度。将 Server.Mode = \"Octo\" 保存到 settings.json。";
   const SWITCH_HEADLINE = "导入完成，还剩一步";
   const SWITCH_BADGE = "重启切换到Soulcold";
 
@@ -1351,7 +1351,7 @@ ${libs.map((lib) => {
           const snapLine = report.preSnapshotTaken ? "首先保存了安全快照。" : '';
           doneSummaryEl.textContent = `将 ${importedLine} 导入到 Soulcold.${snapLine} ${switchSummaryTail()}`;
         } else {
-          doneSummaryEl.textContent = "你的 Navidrome 账户、星级、播放列表、队列和共享已导入到 Soulcold 中。准备好后，将库后端切换到上面的Soulcold（内置）。";
+          doneSummaryEl.textContent = "你的 Navidrome 账号、星级、歌单、播放队列和共享已导入到 Soulcold 中。准备好后，将库后端切换到上面的Soulcold（内置）。";
         }
       }
       renderNavDoneCta(Boolean(report.switchedToOctoMode), resolvePlayerUrl());
@@ -1382,11 +1382,11 @@ ${libs.map((lib) => {
       }
       if (Array.isArray(report.smartPlaylistsAsManual) && report.smartPlaylistsAsManual.length > 0) {
         notes.push(
-          `这些智能播放列表使用 Soulcold 无法读取的规则，因此它们作为歌曲 Navidrome 的常规播放列表出现：${report.smartPlaylistsAsManual.join(', ')}。`
+          `这些智能歌单使用 Soulcold 无法读取的规则，因此它们作为歌曲 Navidrome 的常规歌单出现：${report.smartPlaylistsAsManual.join(', ')}。`
         );
       }
       if (Array.isArray(report.smartPlaylistsCapped) && report.smartPlaylistsCapped.length > 0) {
-        notes.push(`智能播放列表可播放多达 2,000 首歌曲。 ${report.smartPlaylistsCapped.join(' ')}`);
+        notes.push(`智能歌单可播放多达 2,000 首歌曲。 ${report.smartPlaylistsCapped.join(' ')}`);
       }
       notes.push(...reportFollowUps(report));
       if (doneNotesBox && doneNotesList) {
@@ -1625,7 +1625,7 @@ ${libs.map((lib) => {
           stages[2].state = 'done';
           stages[2].detail = readyDetail;
           const readySummary = songCount > 0
-            ? `${readyDetail} 你迁移的账户、播放列表和收听历史记录已在网络播放器中准备就绪。`
+            ? `${readyDetail} 你迁移的账号、歌单和收听历史记录已在网络播放器中准备就绪。`
             : "Soulcold内置服务器已上线。将你的曲库文件夹指向你的音乐，然后在准备好时打开网络播放器。";
           applyHandoffRender(flow, {
             phase: 'ready',
@@ -1702,7 +1702,7 @@ ${libs.map((lib) => {
       const unusable = Array.isArray(state.preview?.unusableUsernames) ? state.preview.unusableUsernames : [];
       if (unusable.length) {
         setError(
-          `Soulcold 无法为 ${joinNames(unusable.map((u) => `"${u.username}"`))} 创建账户。在 Navidrome 的用户页面上重命名它们，然后再次检查。原因已在上面列出。`
+          `Soulcold 无法为 ${joinNames(unusable.map((u) => `"${u.username}"`))} 创建账号。在 Navidrome 的用户页面上重命名它们，然后再次检查。原因已在上面列出。`
         );
         return null;
       }
@@ -1927,7 +1927,7 @@ ${libs.map((lib) => {
 
     function markSwitched() {
       cancelHandoff();
-      const liveSummary = "Soulcold 现在为你的曲库本身提供服务。你的账户、播放列表和收听历史记录都在网络播放器中。";
+      const liveSummary = "Soulcold 现在为你的曲库本身提供服务。你的账号、歌单和收听历史记录都在网络播放器中。";
       if (state.report?.switchedToOctoMode) {
         applyHandoffRender('navidrome', { phase: 'ready', title: '', stages: [] }, { ready: true, activeMode: true, readySummary: liveSummary });
         if (doneHandoffEl) {
@@ -1956,67 +1956,67 @@ ${libs.map((lib) => {
   // ── Universal "Move to Octo" 13-Source Migration Hub ───────────────────────
 
   const DEFAULT_SOURCES = [
-    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['用户', '播放列表', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", '播放列表', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", '播放列表', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", '播放列表', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['播放列表', '喜欢', '电台'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
-    { kind: 'youtube-music', id: 'youtube-music', name: "YouTube Music", group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ["播放列表 URL", 'Takeout', "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'navidrome', id: 'navidrome', name: 'Navidrome', group: 'servers', iconId: 'b-navidrome', brandAccent: '#3B9EFF', pills: ['用户', '歌单', "评分和播放量"], inputModes: ['db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'plex', id: 'plex', name: "Plex", group: 'servers', iconId: 'b-mig-plex', brandAccent: '#F5B72F', pills: ["每个人", '歌单', "评分和播放量"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'jellyfin', id: 'jellyfin', name: 'Jellyfin', group: 'servers', iconId: 'b-mig-jellyfin', brandAccent: '#38BDF8', pills: ["每个人", '歌单', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'emby', id: 'emby', name: 'Emby', group: 'servers', iconId: 'b-mig-emby', brandAccent: '#6AD063', pills: ["每个人", '歌单', "喜欢和剧目"], inputModes: ['api', 'db'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'open-subsonic', id: 'open-subsonic', name: 'OpenSubsonic', group: 'servers', iconId: 'b-mig-opensubsonic', brandAccent: '#FFD147', pills: ['歌单', '喜欢', '电台'], inputModes: ['api'], isServer: true, supportsHybridStreaming: false },
+    { kind: 'youtube-music', id: 'youtube-music', name: "YouTube Music", group: 'streaming', iconId: 'b-svc-youtube-music', brandAccent: '#FF4444', pills: ["歌单 URL", 'Takeout', "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'apple-music', id: 'apple-music', name: "Apple Music / iTunes", group: 'streaming', iconId: 'b-svc-apple-music', brandAccent: '#FF4D63', pills: ['Library.xml', "评分和播放量", 'TuneMyMusic'], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'spotify', id: 'spotify', name: 'Spotify', group: 'streaming', iconId: 'b-svc-spotify', brandAccent: '#2EE66E', pills: ["隐私邮编", "CSV / URL", "零等待流"], inputModes: ['url', 'file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'tidal', id: 'tidal', name: 'TIDAL', group: 'streaming', iconId: 'b-svc-tidal', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'qobuz', id: 'qobuz', name: 'Qobuz', group: 'streaming', iconId: 'b-svc-qobuz', brandAccent: '#E2E8F0', pills: ["TuneMyMusic CSV", "ISRC 匹配", "零等待流"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
     { kind: 'last-fm', id: 'last-fm', name: 'Last.fm', group: 'history', iconId: 'b-lastfm', brandAccent: '#F03A31', pills: ["播放历史", "喜欢的曲目", "离线 CSV / JSON"], inputModes: ['file'], isServer: false, supportsHybridStreaming: false },
     { kind: 'listen-brainz', id: 'listen-brainz', name: 'ListenBrainz', group: 'history', iconId: 'b-listenbrainz', brandAccent: '#F58F5B', pills: ["播放历史", "喜欢的曲目", "无需密钥的 API"], inputModes: ['api', 'file'], isServer: false, supportsHybridStreaming: false },
-    { kind: 'playlist-files', id: 'playlist-files', name: "播放列表文件", group: 'history', iconId: 'b-mig-playlist-files', brandAccent: '#5DE4DB', pills: ['M3U / M3U8', "PLS/XSPF", "CSV / TXT"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
+    { kind: 'playlist-files', id: 'playlist-files', name: "歌单文件", group: 'history', iconId: 'b-mig-playlist-files', brandAccent: '#5DE4DB', pills: ['M3U / M3U8', "PLS/XSPF", "CSV / TXT"], inputModes: ['file'], isServer: false, supportsHybridStreaming: true },
   ];
 
   const SOURCE_GUIDES = {
     plex: [
       "API 模式：输入你的 Plex URL（例如端口 32400 上的 LAN IP）和 X-Plex-Token。",
-      "Plex 仅告诉地址和令牌属于该账户的内容。对于 Plex Home 中的每个人，切换到读取数据库文件并指向 com.plexapp.plugins.library.db（只读）。",
-      "与常规播放列表一样，智能播放列表仅通过地址进行传送。",
+      "Plex 仅告诉地址和令牌属于该账号的内容。对于 Plex Home 中的每个人，切换到读取数据库文件并指向 com.plexapp.plugins.library.db（只读）。",
+      "与常规歌单一样，智能歌单仅通过地址进行传送。",
       "10 点 Plex 评级自动转换为 Soulcold 1-5 星。",
     ],
     jellyfin: [
       "在 Jellyfin Dashboard > API 密钥中，为 Soulcold 创建密钥并粘贴你的服务器 URL + 密钥。",
-      "Soulcold 读取每个人的播放列表、收藏、评分和播放，并且不会改变 Jellyfin 中的任何内容。",
+      "Soulcold 读取每个人的歌单、收藏、评分和播放，并且不会改变 Jellyfin 中的任何内容。",
       "已经关闭 Jellyfin 了吗？切换到读取数据库文件并指向 jellyfin.db（10.11 或更高版本）或library.db（早期版本，旁边有 jellyfin.db）。",
     ],
     emby: [
       "在 Emby 设置 > API 密钥中，创建一个读取密钥并在左侧输入你的服务器 URL。",
-      "Soulcold 清晰地导入所有用户的播放列表、收藏和播放计数。",
+      "Soulcold 清晰地导入所有用户的歌单、收藏和播放计数。",
       "已经关闭 Emby 了吗？切换到“读取数据库文件”并指向“library.db”，其旁边是“users.db”。",
     ],
     'open-subsonic': [
       "适用于 Subsonic、Airsonic-Advanced、Gonic、Ampache 和 LMS。",
-      "输入你的服务器 URL、用户名和密码以提取播放列表、加星标的音乐和电台。",
+      "输入你的服务器 URL、用户名和密码以提取歌单、加星标的音乐和电台。",
       "Soulcold 使用标准加盐 Subsonic 令牌身份验证，并且不会更改远程服务器上的任何内容。",
     ],
     'youtube-music': [
-      "最快：将任何公开或未列出的 YouTube 或 YouTube Music 播放列表 URL 粘贴到左侧。",
-      "私人播放列表或喜欢：使用下面的 TuneMyMusic 导出或拖放 Google Takeout ZIP / music-library-songs.csv。",
+      "最快：将任何公开或未列出的 YouTube 或 YouTube Music 歌单 URL 粘贴到左侧。",
+      "私人歌单或喜欢：使用下面的 TuneMyMusic 导出或拖放 Google Takeout ZIP / music-library-songs.csv。",
       "丢失的曲目立即通过 YouTube 进行流式传输，并且可以选择在后台升级到拥有的 FLAC。",
     ],
     'apple-music': [
       "在 Apple Music 或 iTunes 桌面中，选择“文件”>“资源库”>“导出资源库...”以保存 Library.xml。",
-      "将 Library.xml 放在左侧以保留播放列表、5 星级评分、喜欢的曲目和播放次数。",
+      "将 Library.xml 放在左侧以保留歌单、5 星级评分、喜欢的曲目和播放次数。",
       "仅通过电话？单击下面的“通过 TuneMyMusic 导出”或拖放你的 Apple 数据和隐私 ZIP。",
     ],
     spotify: [
-      "一个公共播放列表：粘贴其 Spotify 链接。 Soulcold 无需登录即可读取其中的每首歌曲。",
-      "私人播放列表和喜欢的歌曲：单击下面的“通过 TuneMyMusic 导出”，然后将下载的 CSV 拖放到此处。",
-      "完整账户存档：删除你的 Spotify 隐私导出 ZIP（YourLibrary.json、Playlist1.json、StreamingHistory）。",
+      "一个公共歌单：粘贴其 Spotify 链接。 Soulcold 无需登录即可读取其中的每首歌曲。",
+      "私人歌单和喜欢的歌曲：单击下面的“通过 TuneMyMusic 导出”，然后将下载的 CSV 拖放到此处。",
+      "完整账号存档：删除你的 Spotify 隐私导出 ZIP（YourLibrary.json、Playlist1.json、StreamingHistory）。",
     ],
     tidal: [
-      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的播放列表和收藏保存为 CSV。",
+      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的歌单和收藏保存为 CSV。",
       "拖放左侧的CSV或JSON文件； ISRC 标签立即匹配你本地的 FLAC。",
       "不在磁盘上的曲目仍可通过 YouTube 播放，并且可以一键排队进行无损采集。",
     ],
     qobuz: [
-      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的 Qobuz 播放列表保存为 CSV。",
+      "单击下面的“通过 TuneMyMusic 导出”（或从 Soundiiz 导出），将你的 Qobuz 歌单保存为 CSV。",
       "拖放左侧的CSV或JSON文件； ISRC 标签与你的本地 FLAC 匹配，精度接近 100%。",
-      "丢失的歌曲可立即保持流式传输，播放列表空洞为零。",
+      "丢失的歌曲可立即保持流式传输，歌单空洞为零。",
     ],
     'last-fm': [
       "删除离线 Last.fm CSV 或 JSON 导出（例如来自 lastfmstats 或 scrobble-export）。",
@@ -2029,7 +2029,7 @@ ${libs.map((lib) => {
       "MusicBrainz 录制 ID 直接与你的本地 Soulcold 库匹配。",
     ],
     'playlist-files': [
-      "一次删除一个或多个 M3U、M3U8、PLS、XSPF、CSV 或 TXT 播放列表文件。",
+      "一次删除一个或多个 M3U、M3U8、PLS、XSPF、CSV 或 TXT 歌单文件。",
       "Soulcold 首先匹配文件路径（甚至跨 Windows/Linux 文件夹），然后回退到标题和艺人。",
       "不匹配的条目可以立即流式传输或排队等待后台下载。",
     ],
@@ -2064,7 +2064,7 @@ ${libs.map((lib) => {
         ? { label: "尚未存入磁盘", value: '0', sub: "在 Soulcold 音乐文件夹中验证" }
         : { label: "尚未存入磁盘", value: fmtNum(ms.unmatched), sub: ms.unmatched > 0 ? "可通过 YouTube 立即播放" : "每条已拥有的曲目" },
       { label: "近似匹配", value: fmtNum(ms.ambiguous), sub: ms.ambiguous > 0 ? "标记为快速审查" : "零歧义曲目" },
-      { label: '播放列表', value: fmtNum(plCount), sub: plCount === 1 ? "1 个播放列表已准备就绪" : `${fmtNum(plCount)} 播放列表已准备好` },
+      { label: '歌单', value: fmtNum(plCount), sub: plCount === 1 ? "1 个歌单已准备就绪" : `${fmtNum(plCount)} 歌单已准备好` },
       { label: "收藏和评分", value: fmtNum(preview?.annotationsCount), sub: "喜欢、星级和播放都很重要" },
       { label: "播放历史", value: fmtNum(preview?.playEventsCount), sub: `${fmtNum(preview?.radiosCount)} 电台` },
     ];
@@ -2077,7 +2077,7 @@ ${libs.map((lib) => {
       { label: "拥有匹配的", value: fmtNum(r.ownedMatched), sub: "直接绑定到本地文件" },
       { label: "正在播放", value: fmtNum(r.streamingHybridTracks), sub: "今天即可播放，没有空缺" },
       { label: "排队等待获取", value: fmtNum(r.queuedToAcquire), sub: "就地升级到本地 FLAC" },
-      { label: '播放列表', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} 已创建 · ${fmtNum(r.playlistsMerged)} 已合并` },
+      { label: '歌单', value: fmtNum(totalPl), sub: `${fmtNum(r.playlistsImported)} 已创建 · ${fmtNum(r.playlistsMerged)} 已合并` },
       { label: "收藏和评分", value: fmtNum(Number(r.annotationsImported || 0) + Number(r.pendingFavoritesSaved || 0)), sub: `${fmtNum(r.pendingFavoritesSaved)} 持久待处理的心` },
       { label: "历史与电台", value: fmtNum(Number(r.playEventsImported || 0) + Number(r.radiosImported || 0)), sub: `${fmtNum(r.playEventsImported)} 收听 · ${fmtNum(r.radiosImported)} 电台` },
     ];
@@ -2230,7 +2230,7 @@ ${libs.map((lib) => {
       const groups = [
         { key: 'servers', title: "自托管音乐服务器" },
         { key: 'streaming', title: "流媒体平台" },
-        { key: 'history', title: "收听历史记录和播放列表文件" },
+        { key: 'history', title: "收听历史记录和歌单文件" },
       ];
       groupsEl.innerHTML = groups.map((g) => {
         const groupSources = hState.sources.filter((s) => s.group === g.key);
@@ -2355,8 +2355,8 @@ ${s.kind === 'open-subsonic' ? `
 
  ${showUrl ? `
  <div class="mig-field">
- <label class="mig-label" for="umig-playlist-url">粘贴公开或不公开的播放列表链接</label>
- <input class="set-input" id="umig-playlist-url" type="text" autocomplete="off" placeholder="${s.kind === 'youtube-music' ? 'Paste YouTube or YouTube Music playlist URL (?list=...)' : "粘贴公开 Spotify 播放列表链接"}" />
+ <label class="mig-label" for="umig-playlist-url">粘贴公开或不公开的歌单链接</label>
+ <input class="set-input" id="umig-playlist-url" type="text" autocomplete="off" placeholder="${s.kind === 'youtube-music' ? 'Paste YouTube or YouTube Music playlist URL (?list=...)' : "粘贴公开 Spotify 歌单链接"}" />
  </div>` : ''}
 
 ${showFile ? `
@@ -2381,7 +2381,7 @@ ${showFile ? `
 
 ${hState.users.length > 1 ? `
  <div class="mig-field">
- <label class="mig-label" for="umig-step2-target-user">导入Soulcold账户</label>
+ <label class="mig-label" for="umig-step2-target-user">导入Soulcold账号</label>
 <select class="set-input" id="umig-step2-target-user">
  ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
 </select>
@@ -2476,7 +2476,7 @@ ${s.tunemymusicUrl ? `
       for (const row of rows) row.hidden = !playlistComesOver(row.dataset.umigPlOwner);
       const coming = rows.filter((row) => !row.hidden).length;
       const title = doc.getElementById('umig-pl-title');
-      if (title) title.textContent = `要导入的播放列表 (${coming})`;
+      if (title) title.textContent = `要导入的歌单 (${coming})`;
       const group = doc.getElementById('umig-pl-group');
       if (group) group.hidden = coming === 0;
       showPeopleNote();
@@ -2573,7 +2573,7 @@ ${s.tunemymusicUrl ? `
 <div class="mig-onboard-title">流立即</div>
 <span class="mig-onboard-tag">即时·0盘</span>
 </div>
-<div class="mig-onboard-desc">每个播放列表和喜欢的歌曲立即播放Soulcold的YouTube流层。在你喜欢曲目之前，不会下载任何内容。</div>
+<div class="mig-onboard-desc">每个歌单和喜欢的歌曲立即播放Soulcold的YouTube流层。在你喜欢曲目之前，不会下载任何内容。</div>
  </button>
  <button type="button" class="mig-onboard-card${hState.acquireMissing ? ' is-selected' : ''}" data-onboard-choice="hybrid-acquire">
  <span class="mig-onboard-radio" aria-hidden="true"></span>
@@ -2588,19 +2588,19 @@ ${s.tunemymusicUrl ? `
           : `
  <div class="mig-reassurance">
  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
- <span id="umig-reassure-text">所有${fmtNum(ms.matchedTotal)}本地歌曲直接绑定到你拥有的文件。剩余的 ${fmtNum(notOwnedCount)} 曲目仍可通过 YouTube 播放，因此你的播放列表的空洞为零。</span>
+ <span id="umig-reassure-text">所有${fmtNum(ms.matchedTotal)}本地歌曲直接绑定到你拥有的文件。剩余的 ${fmtNum(notOwnedCount)} 曲目仍可通过 YouTube 播放，因此你的歌单的空洞为零。</span>
  </div>
  <div class="mig-switch-row">
  <div class="mig-switch-text">
  <div class="mig-switch-title" id="umig-acquire-title">策展人 &amp; 获取缺失的差异（${fmtNum(notOwnedCount)} 首曲目）</div>
- <div class="mig-switch-desc"> 通过 Soulseek / Lidarr 管道仅将缺失的曲目加入队列（~${estHours}小时，${p.tricklePerHour}/小时）并在文件下载完成时自动将每个播放列表条目升级为本地 FLAC。</div>
+ <div class="mig-switch-desc"> 通过 Soulseek / Lidarr 管道仅将缺失的曲目加入播放队列（~${estHours}小时，${p.tricklePerHour}/小时）并在文件下载完成时自动将每个歌单条目升级为本地 FLAC。</div>
 </div>
  <label class="switch"><input type="checkbox" id="umig-acquire-toggle"${hState.acquireMissing ? ' checked' : ''} /><span class="sw-track"></span><span class="sw-thumb"></span></label>
 </div>
  <div class="mig-switch-row">
  <div class="mig-switch-text">
  <div class="mig-switch-title">通过 YouTube 保持丢失的曲目可流式传输，直至下载</div>
- <div class="mig-switch-desc">保留每个导入的播放列表100%立即播放，零死角。</div>
+ <div class="mig-switch-desc">保留每个导入的歌单100%立即播放，零死角。</div>
 </div>
  <label class="switch"><input type="checkbox" id="umig-hybrid-toggle" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
 </div>`;
@@ -2747,7 +2747,7 @@ ${warningsHtml}
 
 ${(p.playlists || []).length ? `
  <div class="mig-group" id="umig-pl-group"${p.playlists.some((pl) => playlistComesOver(pl.owner)) ? '' : ' hidden'}>
- <div class="mig-group-title" id="umig-pl-title">要导入的播放列表 (${p.playlists.filter((pl) => playlistComesOver(pl.owner)).length})</div>
+ <div class="mig-group-title" id="umig-pl-title">要导入的歌单 (${p.playlists.filter((pl) => playlistComesOver(pl.owner)).length})</div>
  <div class="mig-pl-list">
  ${p.playlists.map((pl) => `
                 <label class="mig-pl-row" data-umig-pl-owner="${esc(pl.owner || '')}"${playlistComesOver(pl.owner) ? '' : ' hidden'}>
@@ -2762,19 +2762,19 @@ ${(p.playlists || []).length ? `
 
  ${hState.users.length > 1 && !people.length ? `
  <div class="mig-field">
- <label class="mig-label" for="umig-target-user">导入Soulcold账户</label>
+ <label class="mig-label" for="umig-target-user">导入Soulcold账号</label>
 <select class="set-input" id="umig-target-user">
  ${hState.users.map((u) => `<option value="${esc(u)}"${u === hState.targetUser ? ' selected' : ''}>${esc(u)}</option>`).join('')}
 </select>
 </div>` : ''}
 
  <details class="mig-disclosure">
- <summary>合并&amp;安全选项（默认：合并播放列表，保持最高播放)</summary>
+ <summary>合并&amp;安全选项（默认：合并歌单，保持最高播放)</summary>
 <div class="mig-disclosure-body">
 <div class="mig-switch-row">
 <div class="mig-switch-text">
-<div class="mig-switch-title">合并到现有播放列表</div>
- <div class="mig-switch-desc">将新匹配的曲目附加到同名播放列表，而不是创建重复项。</div>
+<div class="mig-switch-title">合并到现有歌单</div>
+ <div class="mig-switch-desc">将新匹配的曲目附加到同名歌单，而不是创建重复项。</div>
 </div>
  <label class="switch"><input type="checkbox" id="umig-merge-pl" checked /><span class="sw-track"></span><span class="sw-thumb"></span></label>
 </div>
@@ -3324,7 +3324,7 @@ ${csvBtn}`);
       if (reassureText) {
         reassureText.textContent = remaining === 0
           ? `所有 ${fmtNum(matched)} 曲目现在直接绑定到你拥有的文件。`
-          : `所有 ${fmtNum(matched)} 本地歌曲直接绑定到你拥有的文件。其余的 ${fmtNum(remaining)} 曲目仍可通过 YouTube 播放，因此你的播放列表的空洞为零。`;
+          : `所有 ${fmtNum(matched)} 本地歌曲直接绑定到你拥有的文件。其余的 ${fmtNum(remaining)} 曲目仍可通过 YouTube 播放，因此你的歌单的空洞为零。`;
       }
       const onboardDesc = doc.getElementById('umig-onboard-acquire-desc');
       if (onboardDesc) {

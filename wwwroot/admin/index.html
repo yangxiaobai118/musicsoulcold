@@ -136,7 +136,7 @@
           </button>
           <button class="sidebar-nav-item" data-tab="imports">
             <svg class="icon" aria-hidden="true"><use href="#i-file-arrow-up"/></svg>
-            <span>导入播放列表</span>
+            <span>导入歌单</span>
           </button>
         </div>
 
@@ -168,7 +168,7 @@
           <div class="sidebar-nav-label">你的曲库</div>
           <button class="sidebar-nav-item" data-tab="smartplaylists">
             <svg class="icon" aria-hidden="true"><use href="#i-playlist"/></svg>
-            <span>智能播放列表</span>
+            <span>智能歌单</span>
           </button>
           <button class="sidebar-nav-item" data-tab="health">
             <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
@@ -321,7 +321,7 @@
         <header class="page-header">
           <div>
             <h1>用户</h1>
-            <p>管理 Soulcold 账户、管理员访问权限、每个音乐应用程序可以执行的操作以及 API 密钥。</p>
+            <p>管理 Soulcold 账号、管理员访问权限、每个音乐应用程序可以执行的操作以及 API 密钥。</p>
           </div>
           <div class="users-header-actions">
             <button type="button" class="btn btn-primary btn-sm" id="users-add-btn">
@@ -337,7 +337,7 @@
         <div class="users-mode-banner" id="users-mode-banner" aria-live="polite" hidden></div>
         <div class="users-stats" id="users-stats"></div>
         <div class="set-card" id="users-list-root" aria-live="polite">
-          <div class="users-empty">正在加载账户...</div>
+          <div class="users-empty">正在加载账号...</div>
         </div>
 
         <div id="users-caps-slot"></div>
@@ -347,15 +347,15 @@
       <section data-pane="smartplaylists">
         <header class="page-header">
           <div>
-            <h1>智能播放列表</h1>
-            <p>自动更新播放列表，由标签、评分、喜欢数量和播放次数规则提供支持。自动出现在每个 OpenSubsonic 播放器中。</p>
+            <h1>智能歌单</h1>
+            <p>自动更新歌单，由标签、评分、喜欢数量和播放次数规则提供支持。自动出现在每个 OpenSubsonic 播放器中。</p>
           </div>
           <div class="sp-header-actions">
             <button type="button" class="btn btn-primary btn-sm" id="sp-add-btn">
               <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
-              <span>新的智能播放列表</span>
+              <span>新的智能歌单</span>
             </button>
-            <button type="button" class="btn btn-ghost btn-icon" id="sp-refresh" aria-label="刷新智能播放列表" title="刷新">
+            <button type="button" class="btn btn-ghost btn-icon" id="sp-refresh" aria-label="刷新智能歌单" title="刷新">
               <svg class="icon" aria-hidden="true"><use href="#i-arrows-clockwise"/></svg>
             </button>
           </div>
@@ -366,7 +366,7 @@
         <div class="set-section" id="sp-manage-card" hidden>
           <div class="set-card">
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">网络播放器中的智能播放列表</div><div class="set-info-d">按你设定的规则生成播放列表，并随着规则变化查看匹配哪些歌曲。它能在所有应用中像普通播放列表一样播放。</div></div>
+              <div class="set-info"><div class="set-info-t">网络播放器中的智能歌单</div><div class="set-info-d">按你设定的规则生成歌单，并随着规则变化查看匹配哪些歌曲。它能在所有应用中像普通歌单一样播放。</div></div>
               <a class="btn btn-primary" data-manage-open="#/smart/new" href="/player/#/smart/new" target="_blank" rel="noopener">打开构建器</a>
             </div>
           </div>
@@ -374,11 +374,11 @@
 
         <div class="set-section" id="sp-list-section">
           <div class="set-head">
-            <h3 class="set-title">播放列表</h3>
+            <h3 class="set-title">歌单</h3>
             <p class="set-desc">根据每个听众的星级、评分和在任何音乐应用程序中打开时的播放次数进行实时评估。</p>
           </div>
           <div class="set-card" id="sp-list-root" aria-live="polite">
-            <div class="sp-empty">正在加载智能播放列表...</div>
+            <div class="sp-empty">正在加载智能歌单...</div>
           </div>
         </div>
 
@@ -476,8 +476,8 @@
                   <div>
                     <div class="backup-item-group-title">在备份中</div>
                     <ul class="backup-item-list backup-words">
-                      <li>设置、账户和家庭，并为其保存密钥和登录信息</li>
-                      <li>播放列表 Soulcold 保存、导入的列表和仍在等待下载的歌曲</li>
+                      <li>设置、账号和家庭，并为其保存密钥和登录信息</li>
+                      <li>歌单 Soulcold 保存、导入的列表和仍在等待下载的歌曲</li>
                       <li>收听历史以及电台从中学到了什么</li>
                       <li>人们选择或拒绝的歌词、封面和歌曲版本</li>
                       <li>Soulcold自己的曲库，当你使用它时，有它的收藏和评级</li>
@@ -487,7 +487,7 @@
                     <div class="backup-item-group-title">不在备份中</div>
                     <ul class="backup-item-list backup-words">
                       <li>你的音乐文件</li>
-                      <li>Navidrome自己的数据：它的播放列表、收藏和用户。如果 Soulcold 在其前面，则也备份 Navidrome</li>
+                      <li>Navidrome自己的数据：它的歌单、收藏和用户。如果 Soulcold 在其前面，则也备份 Navidrome</li>
                       <li>撤消曲库范围内的更改，例如整理或封面升级。它只适合该磁盘上的文件</li>
                       <li>过渡剖面。在新服务器上 Soulcold 再次从你的音乐中读取它们</li>
                       <li>保存的封面、提前提取的歌曲和日志</li>
@@ -1307,24 +1307,24 @@
           <div class="set-card kr-card" id="keep-ready-card">
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">保持播放列表就绪</div>
-                <div class="set-info-d">选中的播放列表在任何应用中都能立即开始播放。这里会保存每首歌曲的 YouTube 流，并提前把前几首下载为 FLAC。</div>
+                <div class="set-info-t">保持歌单就绪</div>
+                <div class="set-info-d">选中的歌单在任何应用中都能立即开始播放。这里会保存每首歌曲的 YouTube 流，并提前把前几首下载为 FLAC。</div>
                 <div class="set-info-more">每小时检查一次。即使没有播放任何内容，YouTube 流也会保留；FLAC 下载则受“没有播放内容时暂停”控制。保留的歌曲会占用“可用空间”的额度。</div>
               </div>
               <div class="set-ctrl" id="keep-ready-person-wrap" hidden>
-                <select class="set-input kr-person" id="keep-ready-person" aria-label="谁的播放列表"></select>
+                <select class="set-input kr-person" id="keep-ready-person" aria-label="谁的歌单"></select>
               </div>
             </div>
             <div class="set-row" id="keep-ready-most-row" hidden>
               <div class="set-info">
-                <label class="set-info-t" for="f-keep-ready-most">同时保持最常播放的播放列表就绪</label>
-                <div class="set-info-d">还会保持此人最常播放的三个播放列表就绪，依据是他们在任何应用中播放的内容。</div>
+                <label class="set-info-t" for="f-keep-ready-most">同时保持最常播放的歌单就绪</label>
+                <div class="set-info-d">还会保持此人最常播放的三个歌单就绪，依据是他们在任何应用中播放的内容。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-keep-ready-most" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
-            <div class="kr-lists" id="keep-ready-lists" role="group" aria-label="需要准备的播放列表" hidden></div>
+            <div class="kr-lists" id="keep-ready-lists" role="group" aria-label="需要准备的歌单" hidden></div>
             <div class="set-row kr-note-row" id="keep-ready-note-row">
-              <div class="set-info-d kr-note" id="keep-ready-note" role="status" aria-live="polite">正在加载播放列表…</div>
+              <div class="set-info-d kr-note" id="keep-ready-note" role="status" aria-live="polite">正在加载歌单…</div>
             </div>
           </div>
         </div>
@@ -1342,13 +1342,13 @@
 
         <div class="set-section" data-spot="acoustid-account">
           <div class="set-head">
-            <h3 class="set-title">歌曲校验账户（AcoustID）</h3>
-            <p class="set-desc">AcoustID 根据歌曲的声音来命名歌曲。 Soulcold 为此使用你的免费 AcoustID 账户。</p>
+            <h3 class="set-title">歌曲校验账号（AcoustID）</h3>
+            <p class="set-desc">AcoustID 根据歌曲的声音来命名歌曲。 Soulcold 为此使用你的免费 AcoustID 账号。</p>
           </div>
           <form data-section="checks-account" class="set-card" id="checks-account-form">
             <div class="set-row stack acoustid-account" id="acoustid-account">
               <div class="set-info">
-                <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-acoustid"/></svg>你的 AcoustID 账户</div>
+                <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-acoustid"/></svg>你的 AcoustID 账号</div>
               </div>
               <div class="acoustid-link" id="acoustid-link" aria-live="polite"></div>
             </div>
@@ -1357,10 +1357,10 @@
               <div class="set-row stack">
                 <div class="set-info">
                   <div class="set-info-t">用户密钥</div>
-                  <div class="set-info-d">你的密钥来自 <a href="https://acoustid.org/api-key" target="_blank" rel="noopener">acoustid.org/api-key</a> 登录后。用于代替连接的账户。</div>
+                  <div class="set-info-d">你的密钥来自 <a href="https://acoustid.org/api-key" target="_blank" rel="noopener">acoustid.org/api-key</a> 登录后。用于代替连接的账号。</div>
                 </div>
                 <input class="set-input" type="password" name="Soulseek.AcoustIdUserApiKey" autocomplete="new-password" />
-                <div class="field-error field-warn" id="acoustid-pasted-refused" role="status" hidden>AcoustID 不接受此密钥。修复它，或清除它并连接你的账户。</div>
+                <div class="field-error field-warn" id="acoustid-pasted-refused" role="status" hidden>AcoustID 不接受此密钥。修复它，或清除它并连接你的账号。</div>
               </div>
             </details>
             <details class="set-more" id="acoustid-own-app" data-vocab-allow="acoustid-key">
@@ -1387,7 +1387,7 @@
               <div class="set-info">
                 <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-acoustid"/></svg>验证下载</div>
                 <div class="set-info-d">还可以使用 AcoustID 检查每个其他下载的声音。人心和播放总是受到检查。默认开启。</div>
-                <div class="set-info-more"><p>喜欢和播放总是通过它们的声音进行检查：不是你听到的录音的文件将被拒绝，而 Soulcold 会保留你听到的版本。</p><p>其他下载：翻唱、卡拉 OK 版本、现场录音和标签错误的汇编副本均被拒绝，发送不同录音的同级不再尝试，将 YouTube 视频 AcoustID 命名为另一录音的歌曲不再用于该歌曲，并且保留 AcoustID 从未听说过的歌曲并标记为未证明。</p><p>如果没有 AcoustID 账户，Soulcold 仍会根据歌曲目录的剪辑检查每个下载的声音。账户添加了精确录音的命名：来自 MusicBrainz 的标记、匹配中的命名文件以及查找找到的歌曲。</p></div>
+                <div class="set-info-more"><p>喜欢和播放总是通过它们的声音进行检查：不是你听到的录音的文件将被拒绝，而 Soulcold 会保留你听到的版本。</p><p>其他下载：翻唱、卡拉 OK 版本、现场录音和标签错误的汇编副本均被拒绝，发送不同录音的同级不再尝试，将 YouTube 视频 AcoustID 命名为另一录音的歌曲不再用于该歌曲，并且保留 AcoustID 从未听说过的歌曲并标记为未证明。</p><p>如果没有 AcoustID 账号，Soulcold 仍会根据歌曲目录的剪辑检查每个下载的声音。账号添加了精确录音的命名：来自 MusicBrainz 的标记、匹配中的命名文件以及查找找到的歌曲。</p></div>
               </div>
               <label class="switch"><input type="checkbox" id="f-verify" name="Soulseek.VerifyDownloads" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -1405,14 +1405,14 @@
             </div>
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-musicbrainz"/></svg>标签来自 MusicBrainz <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账户</span></div>
+                <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-musicbrainz"/></svg>标签来自 MusicBrainz <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账号</span></div>
                 <div class="set-info-d">当声音匹配足够可信时（喜欢和播放始终校验，其他下载在开启“校验下载”时校验），用录音的标题、艺人、专辑和年份覆盖来源文件原有的标签。</div>
               </div>
               <label class="switch"><input type="checkbox" name="Soulseek.TagFromMusicBrainz" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">从匹配中命名文件 <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账户</span></div>
+                <div class="set-info-t">从匹配中命名文件 <span class="set-opt" data-needs-acoustid hidden>需要一个 AcoustID 账号</span></div>
                 <div class="set-info-d">在通过声音进行自信匹配时（始终进行喜欢和播放记录，在验证下载打开时进行其他下载），还会从录音中命名文件，以便路径和标签一致。</div>
                 <div class="set-info-more">艺人文件夹、标题、专辑和歌曲编号。Soulcold 只会下载并校验文件；你的曲库中已有的内容不会被重命名。</div>
               </div>
@@ -1448,7 +1448,7 @@
                 <div class="set-info">
                   <div class="set-info-t"><svg class="icon brand" aria-hidden="true"><use href="#b-acoustid"/></svg>将确认的指纹发送至 AcoustID</div>
                   <div class="set-info-d">当你保留 AcoustID 不确定的歌曲时，请发送其指纹，以便下一个人得到确定的答案。</div>
-                  <div class="set-info-more">需要你连接的 AcoustID 账户或粘贴的用户密钥。只剩下指纹、指纹长度、MusicBrainz录音id和文件格式Soulcold；绝不是文件名、路径或用户名。在试运行模式下，对于以其他名称命名的歌曲 AcoustID，或者当没有单个 MusicBrainz 录音适合时，不会发送任何内容。</div>
+                  <div class="set-info-more">需要你连接的 AcoustID 账号或粘贴的用户密钥。只剩下指纹、指纹长度、MusicBrainz录音id和文件格式Soulcold；绝不是文件名、路径或用户名。在试运行模式下，对于以其他名称命名的歌曲 AcoustID，或者当没有单个 MusicBrainz 录音适合时，不会发送任何内容。</div>
                 </div>
                 <label class="switch"><input type="checkbox" name="Soulseek.SubmitConfirmedFingerprints" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
               </div>
@@ -1475,7 +1475,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">曲库后端 <span class="restart-badge">重新启动</span></div>
-                <div class="set-info-d">Soulcold 模式直接索引你的音乐文件夹，并使用用户页面中的账户，无需 Navidrome。</div>
+                <div class="set-info-d">Soulcold 模式直接索引你的音乐文件夹，并使用用户页面中的账号，无需 Navidrome。</div>
               </div>
               <div class="set-ctrl">
                 <div class="seg" data-seg-for="f-server-mode"><span class="seg-thumb"></span></div>
@@ -1503,8 +1503,8 @@
             </div>
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">账户 &amp; API 密钥</div>
-                <div class="set-info-d">在“用户”页面上创建听众账户并打开Subsonic API 密钥。</div>
+                <div class="set-info-t">账号 &amp; API 密钥</div>
+                <div class="set-info-d">在“用户”页面上创建听众账号并打开Subsonic API 密钥。</div>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" data-open-tab="users">用户</button>
             </div>
@@ -1514,7 +1514,7 @@
         <div class="set-section" id="navidrome-connection-section">
           <div class="set-head">
             <h3 class="set-title">连接方式</h3>
-            <p class="set-desc">其中 Navidrome 是，以及需要该账户的作业的管理员账户。</p>
+            <p class="set-desc">其中 Navidrome 是，以及需要该账号的作业的管理员账号。</p>
           </div>
           <form data-section="subsonic" class="set-card" id="subsonic-connection-form">
             <div class="set-row stack">
@@ -1531,7 +1531,7 @@
             </div>
             <div class="set-row stack" data-spot="navidrome-admin">
               <div class="set-info">
-                <div class="set-info-t">Navidrome 管理员账户</div>
+                <div class="set-info-t">Navidrome 管理员账号</div>
                 <div class="set-info-d">让 Soulcold 找到你的音乐文件夹，要求 Navidrome 重新扫描，并运行库操作。</div>
                 <div class="set-info-more">登录此仪表板还会授予 Soulcold 管理员权限，但仅在重启前有效。此处绝不会显示已保存的密码；保持该字段原样即可保留它。</div>
               </div>
@@ -1555,7 +1555,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">迁移到 Soulcold</div>
-                <div class="set-info-d">在专注的助手中传输来自 Navidrome、Plex、Jellyfin、Spotify、Apple Music 等的播放列表、收藏、评分和播放历史。</div>
+                <div class="set-info-d">在专注的助手中传输来自 Navidrome、Plex、Jellyfin、Spotify、Apple Music 等的歌单、收藏、评分和播放历史。</div>
               </div>
               <button type="button" class="btn btn-primary" data-open-tab="migration">打开迁移到 Soulcold</button>
             </div>
@@ -1616,14 +1616,14 @@
         <header class="page-header" id="mig-page-header">
           <div>
             <h1>迁移到 Soulcold</h1>
-            <p>从任何音乐应用程序或服务器获取你的播放列表、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先备份 Soulcold。</p>
+            <p>从任何音乐应用程序或服务器获取你的歌单、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先备份 Soulcold。</p>
           </div>
         </header>
 
         <div class="set-section" id="navidrome-migration-section" data-spot="move-to-octo-hub">
           <div class="set-head">
             <h3 class="set-title">迁移到 Soulcold</h3>
-            <p class="set-desc">从任何音乐应用程序或服务器获取你的播放列表、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先安全备份 Soulcold。</p>
+            <p class="set-desc">从任何音乐应用程序或服务器获取你的歌单、收藏、评分和播放历史。一切都在你的源上以只读方式运行，并首先安全备份 Soulcold。</p>
           </div>
 
           <div class="set-card mig-card" id="move-to-octo-hub">
@@ -1640,7 +1640,7 @@
               <div class="mig-hub-groups" id="umig-source-groups"></div>
               <div class="mig-reassurance">
                 <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
-                <span>从多个地方迁移？你可以根据需要多次运行此助手。 Soulcold 安全地合并播放计数、星级和播放列表，而不会创建重复项。</span>
+                <span>从多个地方迁移？你可以根据需要多次运行此助手。 Soulcold 安全地合并播放计数、星级和歌单，而不会创建重复项。</span>
               </div>
             </div>
 
@@ -1790,7 +1790,7 @@
               <div class="mig-switch-row">
                 <div class="mig-switch-text">
                   <div class="mig-switch-title">导入后将Soulcold切换到自己的音乐服务器</div>
-                  <div class="mig-switch-desc">随后 Soulcold 会直接通过 OpenSubsonic 提供曲库、账户和播放列表，不再需要其他音乐服务器。导入完成后重启一次（约 5–10 秒）即可生效，然后就可以在 Soulcold 自己的页面中查看每首歌曲的索引进度。将 settings.json 中的 Server.Mode 设为 "Octo"。</div>
+                  <div class="mig-switch-desc">随后 Soulcold 会直接通过 OpenSubsonic 提供曲库、账号和歌单，不再需要其他音乐服务器。导入完成后重启一次（约 5–10 秒）即可生效，然后就可以在 Soulcold 自己的页面中查看每首歌曲的索引进度。将 settings.json 中的 Server.Mode 设为 "Octo"。</div>
                 </div>
                 <label class="switch">
                   <input type="checkbox" id="mig-switch-mode" checked />
@@ -1873,7 +1873,7 @@
 
         <div class="set-section">
           <div class="set-head">
-            <h3 class="set-title">账户</h3>
+            <h3 class="set-title">账号</h3>
             <p class="set-desc">Soulcold 通过你自己的 API 应用程序与 Last.fm 对话。 Save 首先使用 Last.fm 检查这两个值。</p>
           </div>
           <form data-section="lastfm" class="set-card" id="lastfm-account-form">
@@ -1881,11 +1881,11 @@
               <div class="set-info">
                 <div class="set-info-t">制作你的 Last.fm API 应用程序</div>
                 <ol class="lfm-steps">
-                  <li>使用 Last.fm Pro 账户登录 Last.fm，打开 <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">创建 API 账户</a>.</li>
+                  <li>使用 Last.fm Pro 账号登录 Last.fm，打开 <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">创建 API 账号</a>.</li>
                   <li>任何名称都可以，例如 Soulcold。将 <em>回调 URL</em> 和 <em>应用主页</em> 留空。</li>
                   <li>Last.fm 随后会显示 <strong>API 密钥</strong>，以及其下方的 <strong>共享密钥</strong>。将两者粘贴到此处并按“保存”。</li>
                 </ol>
-                <div class="set-info-d">已经创建过？你的应用会列在 <a href="https://www.last.fm/api/accounts" target="_blank" rel="noopener">API 账户</a> 中。如果其中没有显示共享密钥，请新建一个。</div>
+                <div class="set-info-d">已经创建过？你的应用会列在 <a href="https://www.last.fm/api/accounts" target="_blank" rel="noopener">API 账号</a> 中。如果其中没有显示共享密钥，请新建一个。</div>
               </div>
             </div>
             <div class="set-row stack">
@@ -2018,7 +2018,7 @@
           </div>
           <form data-section="lastfm-publication" class="set-card" data-depends-on="f-lastfm-radio">
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">作为播放列表</div><div class="set-info-d">每个电台都显示在你应用程序的播放列表中，并具有正常控件。心存一首歌在那里保存它。</div></div>
+              <div class="set-info"><div class="set-info-t">作为歌单</div><div class="set-info-d">每个电台都显示在你应用程序的歌单中，并具有正常控件。心存一首歌在那里保存它。</div></div>
               <label class="switch"><input type="checkbox" name="LastFm.ExposeRadioAsPlaylists" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
@@ -2719,7 +2719,7 @@
               <textarea class="set-input" id="library-tidy-excluded" rows="3" spellcheck="false"></textarea>
             </div>
             <div class="notice notice-warn" id="library-tidy-notice">
-              <strong>首先备份你的音乐文件夹。</strong> 应用会移动整个专辑文件夹，需要 Navidrome 0.55 或更高版本才能保留星级、播放和播放列表。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。
+              <strong>首先备份你的音乐文件夹。</strong> 应用会移动整个专辑文件夹，需要 Navidrome 0.55 或更高版本才能保留星级、播放和歌单。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。
             </div>
             <div class="set-row">
               <div class="set-info"><div class="set-info-t">预览</div><div class="set-info-d"><span id="library-tidy-preview-note">列出每项更改以及它保留的每个文件夹及其原因。什么也没写。</span></div><div class="set-info-more" id="library-tidy-preview-more">歌曲没有内容的文件夹会在 MusicBrainz 上查找，大约每秒一次，因此大型库可能需要第二次预览才能完成查询。</div></div>
@@ -2778,7 +2778,7 @@
             <div class="set-row" id="explicit-backfill-actions">
               <div class="set-info">
                 <div class="set-info-t">标记它们</div>
-                <div class="set-info-d">将查找到的明确且干净的标记写入到位，因此 Navidrome 保留每首歌曲的播放和播放列表。不明确的歌曲将保持原样。</div>
+                <div class="set-info-d">将查找到的明确且干净的标记写入到位，因此 Navidrome 保留每首歌曲的播放和歌单。不明确的歌曲将保持原样。</div>
                 <div class="set-info-more">要求你输入音乐路径进行确认。撤消会取消所有标记，但此后更改的文件除外。</div>
               </div>
               <div class="genre-preset-actions">
@@ -2909,8 +2909,8 @@
             </div>
             <div class="set-row">
               <div class="set-info">
-                <div class="set-info-t">来自流媒体服务的播放列表</div>
-                <div class="set-info-d">在搜索中查找流媒体服务上的播放列表，进行播放或下载。</div>
+                <div class="set-info-t">来自流媒体服务的歌单</div>
+                <div class="set-info-d">在搜索中查找流媒体服务上的歌单，进行播放或下载。</div>
               </div>
               <label class="switch"><input type="checkbox" id="f-playlists" name="Subsonic.EnableExternalPlaylists" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -2982,14 +2982,14 @@
         <header class="page-header">
           <div>
             <h1>混音</h1>
-            <p>为你量身打造的流派和十年播放列表，取自每个听众自己的曲库，位于电台旁边。</p>
+            <p>为你量身打造的流派和十年歌单，取自每个听众自己的曲库，位于电台旁边。</p>
           </div>
         </header>
 
         <div class="set-section">
           <div class="set-head">
             <h3 class="set-title">为你推荐</h3>
-            <p class="set-desc">为每位听众提供三个列表，每天根据他们自己的播放记录重新生成。它们会显示在 Octo 应用的主页，并在其他所有应用中作为播放列表显示。</p>
+            <p class="set-desc">为每位听众提供三个列表，每天根据他们自己的播放记录重新生成。它们会显示在 Octo 应用的主页，并在其他所有应用中作为歌单显示。</p>
           </div>
           <form data-section="generated-playlists-foryou" class="set-card">
             <div class="set-row">
@@ -3005,7 +3005,7 @@
               <label class="switch"><input type="checkbox" name="GeneratedPlaylists.DeepCuts" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">喜欢的歌曲</div><div class="set-info-d">每位听众点过喜欢的每首歌，最新的在前，并排在其他播放列表之前。</div></div>
+              <div class="set-info"><div class="set-info-t">喜欢的歌曲</div><div class="set-info-d">每位听众点过喜欢的每首歌，最新的在前，并排在其他歌单之前。</div></div>
               <label class="switch"><input type="checkbox" id="f-mix-liked" name="GeneratedPlaylists.LikedSongs" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row sub" data-depends-on="f-mix-liked">
@@ -3130,7 +3130,7 @@
         <div class="set-section" id="charts-section">
           <div class="set-head">
             <h3 class="set-title">榜单</h3>
-            <p class="set-desc">无论是否启用混音，都为每位听众提供最常播放和最新歌曲的播放列表，并显示在所有应用中。</p>
+            <p class="set-desc">无论是否启用混音，都为每位听众提供最常播放和最新歌曲的歌单，并显示在所有应用中。</p>
           </div>
           <form data-section="generated-playlists-charts" class="set-card">
             <div class="set-row">
@@ -3142,12 +3142,12 @@
               <select class="set-input" id="f-chart-country" name="GeneratedPlaylists.ChartCountry"></select>
             </div>
             <div class="set-row set-row-stack charts-detail" hidden>
-              <div class="set-info"><div class="set-info-t">更多列表</div><div class="set-info-d">每选中一项就生成一个播放列表。“最佳新歌”是 Apple Music 每周精选的 100 首歌曲；“热门趋势”是正在流行的歌曲；流派榜单则名为 Top 加流派名，例如 Top Hip-Hop/Rap。</div></div>
+              <div class="set-info"><div class="set-info-t">更多列表</div><div class="set-info-d">每选中一项就生成一个歌单。“最佳新歌”是 Apple Music 每周精选的 100 首歌曲；“热门趋势”是正在流行的歌曲；流派榜单则名为 Top 加流派名，例如 Top Hip-Hop/Rap。</div></div>
               <div class="chart-choices" id="charts-choices" role="group" aria-label="更多列表"></div>
               <input type="hidden" id="f-charts" name="GeneratedPlaylists.Charts" />
             </div>
             <div class="set-row set-row-stack charts-detail charts-people" id="charts-people" data-own-save hidden>
-              <div class="set-info"><div class="set-info-t">每位成员的榜单</div><div class="set-info-d">每位成员自己的榜单国家/地区，以及最多三个额外国家/地区的榜单播放列表，例如“当下热门 · 日本”。他们也可以在 Octo 应用中修改这些设置。</div></div>
+              <div class="set-info"><div class="set-info-t">每位成员的榜单</div><div class="set-info-d">每位成员自己的榜单国家/地区，以及最多三个额外国家/地区的榜单歌单，例如“当下热门 · 日本”。他们也可以在 Octo 应用中修改这些设置。</div></div>
               <div class="charts-people-ctrl">
                 <label class="charts-people-label" id="charts-person-label" for="charts-person">成员</label>
                 <select class="set-input" id="charts-person"></select>
@@ -3506,7 +3506,7 @@
               <div class="set-info">
                 <div class="set-info-t">歌词可供下载</div>
                 <div class="set-info-d">为每次下载保存，&ldquo;保存找到的歌词&rdquo;说，在后台查找，因此缓慢的歌词服务永远不会阻止下一首。</div>
-                <div class="set-info-more">同步歌词放入 <code>.lrc</code>，普通的 <code>.txt</code>;歌词逐字计时仍属常态 <code>.lrc</code> 任何播放器都可以逐行显示。 Navidrome 无需重新扫描即可提供文件。一首已经有歌词的歌曲永远不会被碰触。</div>
+                <div class="set-info-more">滚动歌词放入 <code>.lrc</code>，普通的 <code>.txt</code>;歌词逐字计时仍属常态 <code>.lrc</code> 任何播放器都可以逐行显示。 Navidrome 无需重新扫描即可提供文件。一首已经有歌词的歌曲永远不会被碰触。</div>
               </div>
               <label class="switch"><input type="checkbox" name="Metadata.LyricsBesideDownloads" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
@@ -3666,8 +3666,8 @@
       <section data-pane="imports">
         <header class="page-header">
           <div>
-            <h1>导入播放列表</h1>
-            <p>从任何音乐服务中获取播放列表和喜欢的歌曲。 Soulcold 显示你拥有哪些歌曲，可以将每个列表保留为播放列表，并且可以获取丢失的歌曲，每小时几首。</p>
+            <h1>导入歌单</h1>
+            <p>从任何音乐服务中获取歌单和喜欢的歌曲。 Soulcold 显示你拥有哪些歌曲，可以将每个列表保留为歌单，并且可以获取丢失的歌曲，每小时几首。</p>
           </div>
         </header>
 
@@ -3676,7 +3676,7 @@
         <div class="set-section" id="imp-for-section" hidden>
           <div class="set-card">
             <div class="set-row imp-for-row">
-              <label class="set-info" for="imp-for"><span class="set-info-t">导入用于</span><span class="set-info-d" id="imp-for-line">列表、播放列表和获取的歌曲都会发送给你选择的人。</span></label>
+              <label class="set-info" for="imp-for"><span class="set-info-t">导入用于</span><span class="set-info-d" id="imp-for-line">列表、歌单和获取的歌曲都会发送给你选择的人。</span></label>
               <div class="set-ctrl"><select class="set-input" id="imp-for"></select></div>
             </div>
           </div>
@@ -3685,7 +3685,7 @@
         <div class="set-section">
           <div class="set-head">
             <h3 class="set-title">你的音乐现在在哪里？</h3>
-            <p class="set-desc">选择你使用的服务，Soulcold 会显示将其播放列表和喜欢的歌曲带到此处的方法。</p>
+            <p class="set-desc">选择你使用的服务，Soulcold 会显示将其歌单和喜欢的歌曲带到此处的方法。</p>
           </div>
           <div class="set-card imp-card">
             <div class="imp-svc-grid" id="imp-services" role="group" aria-label="你的音乐现在在哪里"></div>
@@ -3733,11 +3733,11 @@
               <div class="imp-ways" id="imp-spotify" hidden>
                 <div class="imp-way stack">
                   <div class="imp-way-text">
-                    <div class="set-info-t" id="imp-link-title">或者公共播放列表或专辑</div>
-                    <div class="set-info-d" id="imp-link-desc">在 Spotify 上分享，然后复制链接。无需登录，Soulcold 可以读取其中的每首歌曲。私人播放列表以文件形式出现，如上所示。</div>
+                    <div class="set-info-t" id="imp-link-title">或者公共歌单或专辑</div>
+                    <div class="set-info-d" id="imp-link-desc">在 Spotify 上分享，然后复制链接。无需登录，Soulcold 可以读取其中的每首歌曲。私人歌单以文件形式出现，如上所示。</div>
                   </div>
                   <div class="lfm-connect-row">
-                    <input class="set-input" id="imp-link" type="url" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…" aria-label="Spotify 播放列表或专辑链接" />
+                    <input class="set-input" id="imp-link" type="url" autocomplete="off" spellcheck="false" placeholder="https://open.spotify.com/playlist/…" aria-label="Spotify 歌单或专辑链接" />
                     <button class="btn" id="imp-link-add" type="button">添加</button>
                   </div>
                 </div>
@@ -3753,8 +3753,8 @@
             <h3 class="set-title" id="imp-lists-title">你的清单</h3>
             <p class="set-desc">打开列表即可查看其歌曲。</p>
             <ul class="imp-switch-key">
-              <li><strong>无需下载即可串流：</strong> Soulcold 中的播放列表缺少 YouTube 中播放的歌曲。</li>
-              <li><strong>保留为播放列表：</strong> 你拥有的歌曲的 Navidrome 播放列表。</li>
+              <li><strong>无需下载即可串流：</strong> Soulcold 中的歌单缺少 YouTube 中播放的歌曲。</li>
+              <li><strong>保留为歌单：</strong> 你拥有的歌曲的 Navidrome 歌单。</li>
               <li><strong>获取丢失的歌曲：</strong> 下载其余的，一个小时几个。</li>
               <li><strong>自动更新：</strong> 链接中的列表会选取稍后添加到其中的歌曲。</li>
             </ul>
@@ -3804,7 +3804,7 @@
             <div class="set-row">
               <div class="set-info">
                 <div class="set-info-t">每隔一段时间再次阅读列表 <span class="set-opt">小时</span></div>
-                <div class="set-info-d">只有来自自动更新的链接的列表才会保留为播放列表，或者正在获取丢失的歌曲，以便新歌曲到达它们。 0 仅当你询问时才读取它们。</div>
+                <div class="set-info-d">只有来自自动更新的链接的列表才会保留为歌单，或者正在获取丢失的歌曲，以便新歌曲到达它们。 0 仅当你询问时才读取它们。</div>
               </div>
               <input class="set-input imp-num" name="Imports.RefreshHours" type="number" min="0" max="168" step="1" />
             </div>
@@ -3897,7 +3897,7 @@
             </div>
             <details class="cover-how" id="lossy-how">
               <summary>它是如何运作的</summary>
-              <p>Soulcold 在 Soulseek 上查找 FLAC 副本，然后 Lidarr 检查它是否是同一录音，然后将其交换，以便播放、收藏和播放列表保留。旧文件在垃圾箱中等待。未找到副本的歌曲在 4 周内不会再次尝试。多个同时运行，最多可达 <a class="link-button" href="#soulseek/downloads-at-once">一次下载</a> Soulseek 页面上允许。从音乐应用程序中，将歌曲添加到质量更好的播放列表（需要打开库操作）。</p>
+              <p>Soulcold 在 Soulseek 上查找 FLAC 副本，然后 Lidarr 检查它是否是同一录音，然后将其交换，以便播放、收藏和歌单保留。旧文件在垃圾箱中等待。未找到副本的歌曲在 4 周内不会再次尝试。多个同时运行，最多可达 <a class="link-button" href="#soulseek/downloads-at-once">一次下载</a> Soulseek 页面上允许。从音乐应用程序中，将歌曲添加到质量更好的歌单（需要打开库操作）。</p>
             </details>
           </div>
         </div>
@@ -4035,7 +4035,7 @@
         <header class="page-header">
           <div>
             <h1>曲库操作</h1>
-            <p>修复你已使用的音乐应用程序中的错误下载：将歌曲添加到 Soulcold 的操作播放列表之一。</p>
+            <p>修复你已使用的音乐应用程序中的错误下载：将歌曲添加到 Soulcold 的操作歌单之一。</p>
           </div>
         </header>
 
@@ -4055,7 +4055,7 @@
           </div>
           <form data-section="library-actions" class="set-card" id="library-actions-form">
             <div class="set-row" data-spot="library-actions-enable">
-              <div class="set-info"><div class="set-info-t">启用库操作</div><div class="set-info-d"><span id="library-actions-nd-note">一开始就出发了需要在音乐服务器下进行 Navidrome 管理员登录。</span><span id="library-actions-octo-note" hidden>一开始就出发了管理员可以随时从网络播放器更改库。</span></div><div class="set-info-more">查找歌曲背后的文件是仅限管理员的查找。保存后星级就会立即生效。从下次重新启动开始关注动作播放列表。</div></div>
+              <div class="set-info"><div class="set-info-t">启用库操作</div><div class="set-info-d"><span id="library-actions-nd-note">一开始就出发了需要在音乐服务器下进行 Navidrome 管理员登录。</span><span id="library-actions-octo-note" hidden>一开始就出发了管理员可以随时从网络播放器更改库。</span></div><div class="set-info-more">查找歌曲背后的文件是仅限管理员的查找。保存后星级就会立即生效。从下次重新启动开始关注动作歌单。</div></div>
               <label class="switch"><input type="checkbox" id="f-library-actions-enabled" name="LibraryActions.Enabled" data-restart="true" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row" data-spot="library-actions-rehearsal">
@@ -4072,7 +4072,7 @@
               <input type="hidden" id="action-users-json" name="LibraryActions.AllowedUsers" data-json="true" />
             </div>
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">动作播放列表</div><div class="set-info-d">每个允许的用户的每个操作都有一个私人播放列表。添加一首歌曲需要执行该操作。</div></div>
+              <div class="set-info"><div class="set-info-t">动作歌单</div><div class="set-info-d">每个允许的用户的每个操作都有一个私人歌单。添加一首歌曲需要执行该操作。</div></div>
               <label class="switch"><input type="checkbox" name="LibraryActions.PlaylistsEnabled" data-restart="true" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
@@ -4086,15 +4086,15 @@
             <details class="set-more">
               <summary>更多设置</summary>
               <div class="set-row stack">
-                <div class="set-info"><div class="set-info-t">星级在哪些地方生效</div><div class="set-info-d">“仅在 Soulcold 的播放列表中”时，星级只会作为“审阅”或“重复项”中歌曲的操作指令。</div><div class="set-info-more">在这两个列表里，给歌曲评分的唯一目的就是作出选择；在其他地方，星级只是一种评分。“自动”会在任一播放列表开启时采用这一限制，否则任何歌曲上的星标都会计入，这也是这些播放列表出现之前的评分方式。</div></div>
+                <div class="set-info"><div class="set-info-t">星级在哪些地方生效</div><div class="set-info-d">“仅在 Soulcold 的歌单中”时，星级只会作为“审阅”或“重复项”中歌曲的操作指令。</div><div class="set-info-more">在这两个列表里，给歌曲评分的唯一目的就是作出选择；在其他地方，星级只是一种评分。“自动”会在任一歌单开启时采用这一限制，否则任何歌曲上的星标都会计入，这也是这些歌单出现之前的评分方式。</div></div>
                 <select class="set-input" name="LibraryActions.RatingsScope">
                   <option value="Auto">自动的</option>
-                  <option value="NoticeOnly">仅在 Soulcold 的播放列表中</option>
+                  <option value="NoticeOnly">仅在 Soulcold 的歌单中</option>
                   <option value="Global">任何歌曲</option>
                 </select>
               </div>
               <div class="set-row stack">
-                <div class="set-info"><div class="set-info-t">播放列表名称前缀</div><div class="set-info-d">将动作播放列表放在一个列表中。不留空。</div></div>
+                <div class="set-info"><div class="set-info-t">歌单名称前缀</div><div class="set-info-d">将动作歌单放在一个列表中。不留空。</div></div>
                 <input class="set-input" name="LibraryActions.PlaylistPrefix" maxlength="16" />
               </div>
             </details>
@@ -4104,7 +4104,7 @@
         <div class="set-section" data-spot="library-actions-list">
           <div class="set-head">
             <h3 class="set-title">行动</h3>
-            <p class="set-desc">每个操作都是音乐应用程序中的一个播放列表。向其中添加一首歌曲以要求执行该操作。星级评定也可以要求一个。</p>
+            <p class="set-desc">每个操作都是音乐应用程序中的一个歌单。向其中添加一首歌曲以要求执行该操作。星级评定也可以要求一个。</p>
           </div>
           <form data-section="library-actions-list" class="set-card" id="library-actions-list-form">
             <div id="library-action-list" class="genre-mapping-list"></div>
@@ -4121,11 +4121,11 @@
         <div class="set-section" data-depends-on="f-library-actions-enabled">
           <div class="set-head">
             <h3 class="set-title">评论</h3>
-            <p class="set-desc">Soulcold 询问你可以通过在自己的播放列表中收听来解决的下载问题。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a></p>
+            <p class="set-desc">Soulcold 询问你可以通过在自己的歌单中收听来解决的下载问题。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a></p>
           </div>
           <form data-section="library-actions-review" class="set-card">
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">查看播放列表</div><div class="set-info-d">通过将歌曲添加到 Keep 的动作播放列表或将其从评论中删除来回答。</div><div class="set-info-more"><p>Soulcold 当 AcoustID 从未听过录音、不确定录音或在 YouTube 下载中听到不同的录音时询问。每个允许的用户都会获得自己的播放列表。</p><p>Keep是它的播放列表，或者五颗星。将歌曲从评论中删除意味着&ldquo;好吧，别再问了&rdquo;。 《审查》中的任何内容都不会自行发挥作用。下次检查时生效，无需重启。</p></div></div>
+              <div class="set-info"><div class="set-info-t">查看歌单</div><div class="set-info-d">通过将歌曲添加到 Keep 的动作歌单或将其从评论中删除来回答。</div><div class="set-info-more"><p>Soulcold 当 AcoustID 从未听过录音、不确定录音或在 YouTube 下载中听到不同的录音时询问。每个允许的用户都会获得自己的歌单。</p><p>Keep是它的歌单，或者五颗星。将歌曲从评论中删除意味着&ldquo;好吧，别再问了&rdquo;。 《审查》中的任何内容都不会自行发挥作用。下次检查时生效，无需重启。</p></div></div>
               <label class="switch"><input type="checkbox" id="f-review-enabled" name="LibraryActions.ReviewEnabled" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <details class="set-more">
@@ -4144,17 +4144,17 @@
               </div>
             </details>
             <details class="set-more">
-              <summary>播放列表名称和大小</summary>
+              <summary>歌单名称和大小</summary>
               <div class="set-row stack">
-                <div class="set-info"><div class="set-info-t">播放列表名称</div></div>
+                <div class="set-info"><div class="set-info-t">歌单名称</div></div>
                 <input class="set-input" name="LibraryActions.ReviewPlaylistName" maxlength="80" placeholder="评论" />
               </div>
               <div class="set-row stack">
-                <div class="set-info"><div class="set-info-t">Soulcold 的播放列表的前缀</div><div class="set-info-d">设置播放列表，其中 Soulcold 询问你的内容与你告诉 Soulcold 的内容不同。不留空。</div></div>
+                <div class="set-info"><div class="set-info-t">Soulcold 的歌单的前缀</div><div class="set-info-d">设置歌单，其中 Soulcold 询问你的内容与你告诉 Soulcold 的内容不同。不留空。</div></div>
                 <input class="set-input" name="LibraryActions.NoticePrefix" maxlength="16" />
               </div>
               <div class="set-row">
-                <div class="set-info"><div class="set-info-t">至多 <span class="set-opt">首</span></div><div class="set-info-d">一个播放列表一次包含多少个问题。其余的人等待轮到他们。</div></div>
+                <div class="set-info"><div class="set-info-t">至多 <span class="set-opt">首</span></div><div class="set-info-d">一个歌单一次包含多少个问题。其余的人等待轮到他们。</div></div>
                 <input class="set-input" name="LibraryActions.NoticeMaxTracks" type="number" min="1" max="500" data-number="true" />
               </div>
             </details>
@@ -4164,7 +4164,7 @@
         <div class="set-section" data-depends-on="f-library-actions-enabled f-review-enabled">
           <div class="set-head">
             <h3 class="set-title">曲库检查</h3>
-            <p class="set-desc">检查你的曲库中已有的歌曲。看起来有问题的地方成为评论中的一个问题。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a> <a class="link-button" data-held-only data-held-for="f-review-enabled" href="#libraryactions/checks" data-focus-to="f-review-enabled" hidden>首先打开上面的Review播放列表</a></p>
+            <p class="set-desc">检查你的曲库中已有的歌曲。看起来有问题的地方成为评论中的一个问题。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a> <a class="link-button" data-held-only data-held-for="f-review-enabled" href="#libraryactions/checks" data-focus-to="f-review-enabled" hidden>首先打开上面的Review歌单</a></p>
           </div>
           <form data-section="library-actions-checks" class="set-card">
             <div class="set-row">
@@ -4203,11 +4203,11 @@
         <div class="set-section" data-depends-on="f-library-actions-enabled">
           <div class="set-head">
             <h3 class="set-title">重复项</h3>
-            <p class="set-desc">你的曲库中多次保存的歌曲在播放列表中并排放置，最好的副本放在前面。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a></p>
+            <p class="set-desc">你的曲库中多次保存的歌曲在歌单中并排放置，最好的副本放在前面。 <a class="link-button" data-held-only data-held-for="f-library-actions-enabled" href="#libraryactions/library-actions-enable" hidden>首先打开库操作</a></p>
           </div>
           <form data-section="library-actions-duplicates" class="set-card">
             <div class="set-row">
-              <div class="set-info"><div class="set-info-t">重复播放列表</div><div class="set-info-d">Soulcold 只指出副本；你决定哪一个走。</div><div class="set-info-more"><p>FLAC 和其他全质量副本先于压缩副本，然后是更高的比特率。仅当两个文件具有相同的 MusicBrainz 录音且版本相同时才算作副本，因此现场录制、混音或电台编辑绝不是其中之一。</p><p>使用动作播放列表删除你不需要的副本。保留或从播放列表中取出副本意味着副本是故意的并停止 Soulcold 询问。</p><p>要修复任何应用程序中的歌曲，请在“设置”下打开“修复重复项”操作：将歌曲的任何副本添加到其播放列表中可修复该歌曲，添加整个重复项播放列表可修复其中的每首歌曲。保留每个已评级的副本，在 <a class="link-button" href="#health">曲库健康</a>，任何有心或评价的人都会留下一份副本。两个播放列表都在应用程序中描述了这一点。</p></div></div>
+              <div class="set-info"><div class="set-info-t">重复歌单</div><div class="set-info-d">Soulcold 只指出副本；你决定哪一个走。</div><div class="set-info-more"><p>FLAC 和其他全质量副本先于压缩副本，然后是更高的比特率。仅当两个文件具有相同的 MusicBrainz 录音且版本相同时才算作副本，因此现场录制、混音或电台编辑绝不是其中之一。</p><p>使用动作歌单删除你不需要的副本。保留或从歌单中取出副本意味着副本是故意的并停止 Soulcold 询问。</p><p>要修复任何应用程序中的歌曲，请在“设置”下打开“修复重复项”操作：将歌曲的任何副本添加到其歌单中可修复该歌曲，添加整个重复项歌单可修复其中的每首歌曲。保留每个已评级的副本，在 <a class="link-button" href="#health">曲库健康</a>，任何有心或评价的人都会留下一份副本。两个歌单都在应用程序中描述了这一点。</p></div></div>
               <label class="switch"><input type="checkbox" name="LibraryActions.DuplicatesEnabled" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
             </div>
             <div class="set-row">
@@ -4215,9 +4215,9 @@
               <button class="btn btn-ghost" type="button" id="duplicates-scan" data-held-too><svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><span>立即扫描</span></button>
             </div>
             <details class="set-more">
-              <summary>播放列表名称和时间表</summary>
+              <summary>歌单名称和时间表</summary>
               <div class="set-row stack">
-                <div class="set-info"><div class="set-info-t">播放列表名称</div></div>
+                <div class="set-info"><div class="set-info-t">歌单名称</div></div>
                 <input class="set-input" name="LibraryActions.DuplicatesPlaylistName" maxlength="80" placeholder="重复项" />
               </div>
               <div class="set-row">
@@ -4817,7 +4817,7 @@
         <header class="page-header">
           <div>
             <h1>家庭</h1>
-            <p>与你分享音乐的人的账户：每个人都有自己的登录、库和设备，你可以选择他们可以执行的操作。</p>
+            <p>与你分享音乐的人的账号：每个人都有自己的登录、库和设备，你可以选择他们可以执行的操作。</p>
           </div>
         </header>
         <div id="family-sections" aria-live="polite">
@@ -4886,7 +4886,7 @@
         <button type="submit" class="hz-go" id="gate-submit">登录</button>
         <button type="button" class="hz-quiet" id="gate-use-code">使用恢复代码</button>
       </form>
-      <p class="hz-help" id="gate-desc">使用你的 Navidrome 管理员账户（你在 Navidrome 中创建的第一个账户）登录。 Soulcold 用 Navidrome 进行检查，并且从不保留密码。</p>
+      <p class="hz-help" id="gate-desc">使用你的 Navidrome 管理员账号（你在 Navidrome 中创建的第一个账号）登录。 Soulcold 用 Navidrome 进行检查，并且从不保留密码。</p>
       <p class="hz-help">来这里听？ <a href="/player/" data-manage-open="#/">打开网络播放器</a></p>
     </div>
   </div>
@@ -4896,7 +4896,7 @@
   <div class="modal-backdrop" id="signin-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signin-title" aria-describedby="signin-desc">
       <div class="modal-title" id="signin-title">使用 Navidrome 登录</div>
-      <div class="modal-desc" id="signin-desc">这需要 Navidrome <strong>admin</strong> 账户，而不是恢复代码。 Soulcold 使用你的 Navidrome 服务器检查它，并且从不存储它。</div>
+      <div class="modal-desc" id="signin-desc">这需要 Navidrome <strong>admin</strong> 账号，而不是恢复代码。 Soulcold 使用你的 Navidrome 服务器检查它，并且从不存储它。</div>
       <div class="modal-fields">
         <input class="set-input" id="signin-user" type="text" autocomplete="username" placeholder="用户名" aria-label="用户名" />
         <input class="set-input" id="signin-pass" type="password" autocomplete="current-password" placeholder="密码" aria-label="密码" />
@@ -4987,7 +4987,7 @@
           </div>
           <div class="users-switch-row" id="ue-disabled-row" hidden>
             <div>
-              <div class="users-switch-title">账户已停用</div>
+              <div class="users-switch-title">账号已停用</div>
               <div class="users-switch-desc">阻止登录并撤销活动的仪表板和应用程序会话。</div>
             </div>
             <label class="switch"><input type="checkbox" id="ue-disabled" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
@@ -5000,7 +5000,7 @@
           <div class="users-roles-grid">
             <label class="users-role-check"><input type="checkbox" id="ue-role-stream" checked /><span>串流音频</span></label>
             <label class="users-role-check"><input type="checkbox" id="ue-role-download" checked /><span>下载文件</span></label>
-            <label class="users-role-check"><input type="checkbox" id="ue-role-playlist" checked /><span>管理播放列表</span></label>
+            <label class="users-role-check"><input type="checkbox" id="ue-role-playlist" checked /><span>管理歌单</span></label>
             <label class="users-role-check"><input type="checkbox" id="ue-role-share" checked /><span>创建共享</span></label>
             <label class="users-role-check"><input type="checkbox" id="ue-role-scrobble" checked /><span>记录播放</span></label>
             <label class="users-role-check"><input type="checkbox" id="ue-role-cover" checked /><span>封面图</span></label>
@@ -5076,24 +5076,24 @@
   <!-- Smart playlist editor modal -->
   <div class="modal-backdrop" id="smart-playlist-modal" hidden>
     <form class="modal sp-modal" id="sp-form" role="dialog" aria-modal="true" aria-labelledby="sp-modal-title" novalidate>
-      <div class="modal-title" id="sp-modal-title">新的智能播放列表</div>
+      <div class="modal-title" id="sp-modal-title">新的智能歌单</div>
       <div class="modal-desc">定义规则、排序顺序和歌曲限制。在保存之前使用预览来验证与你的库的匹配。</div>
       <div class="modal-fields">
         <div class="sp-form-grid">
           <div class="sp-field">
-            <label class="sp-label" for="sp-name">播放列表名称</label>
+            <label class="sp-label" for="sp-name">歌单名称</label>
             <input class="set-input" id="sp-name" type="text" autocomplete="off" placeholder="例如深夜电子乐" />
           </div>
           <div class="sp-field">
             <label class="sp-label" for="sp-comment">说明（可选）</label>
-            <input class="set-input" id="sp-comment" type="text" autocomplete="off" placeholder="显示在支持播放列表注释的应用程序中" />
+            <input class="set-input" id="sp-comment" type="text" autocomplete="off" placeholder="显示在支持歌单注释的应用程序中" />
           </div>
         </div>
 
         <div class="sp-switch-row">
           <div>
-            <div class="sp-switch-title">公开播放列表</div>
-            <div class="sp-switch-desc">在 OpenSubsonic 应用程序中此服务器上的每个账户都可见。</div>
+            <div class="sp-switch-title">公开歌单</div>
+            <div class="sp-switch-desc">在 OpenSubsonic 应用程序中此服务器上的每个账号都可见。</div>
           </div>
           <label class="switch"><input type="checkbox" id="sp-public" /><span class="sw-track"></span><span class="sw-thumb"></span></label>
         </div>
@@ -5148,11 +5148,11 @@
           <div id="sp-preview-list" aria-live="polite"></div>
         </div>
       </div>
-      <p class="sp-kept-note" id="sp-kept-note" hidden>该播放列表的部分内容是在网络播放器中设置的。它们与你保存时的原样保持一致；在网络播放器中更改它们。</p>
+      <p class="sp-kept-note" id="sp-kept-note" hidden>该歌单的部分内容是在网络播放器中设置的。它们与你保存时的原样保持一致；在网络播放器中更改它们。</p>
       <div class="modal-error" id="sp-error" role="alert"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="sp-cancel">取消</button>
-        <button type="submit" class="btn btn-primary" id="sp-submit">创建播放列表</button>
+        <button type="submit" class="btn btn-primary" id="sp-submit">创建歌单</button>
       </div>
     </form>
   </div>

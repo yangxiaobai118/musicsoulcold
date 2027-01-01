@@ -140,7 +140,7 @@
         <button type="button" class="hz-quiet" id="auth-mode-key">请改用 API 密钥</button>
         <button type="button" class="hz-quiet" id="auth-mode-pass" hidden>请使用你的密码</button>
       </form>
-      <p class="hz-help" id="auth-help"><span id="auth-help-words">还没有账户？询问运行该服务器的人。</span> <a id="auth-dashboard" href="/admin" hidden>打开仪表板</a></p>
+      <p class="hz-help" id="auth-help"><span id="auth-help-words">还没有账号？询问运行该服务器的人。</span> <a id="auth-dashboard" href="/admin" hidden>打开仪表板</a></p>
     </main>
   </div>
 
@@ -159,7 +159,7 @@
 
       <div class="sidebar-top-meta">
         <div class="sidebar-foot">
-          <button type="button" class="sidebar-account" id="sidebar-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账户">
+          <button type="button" class="sidebar-account" id="sidebar-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账号">
             <span class="sidebar-account-id">
               <span class="sidebar-avatar" id="sidebar-avatar" aria-hidden="true">O</span>
               <span class="sidebar-account-meta">
@@ -235,9 +235,9 @@
               <svg class="ic" aria-hidden="true"><use href="#pi-tag"/></svg>
               <span class="nav-label">流派</span>
             </button>
-            <button type="button" class="nav-item" data-view="playlists" title="播放列表">
+            <button type="button" class="nav-item" data-view="playlists" title="歌单">
               <svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg>
-              <span class="nav-label">播放列表</span>
+              <span class="nav-label">歌单</span>
             </button>
             <button type="button" class="nav-item" id="sidebar-nav-attention" data-view="attention" data-lib-view="attention" title="需要注意" hidden>
               <svg class="ic" aria-hidden="true"><use href="#pi-bell"/></svg>
@@ -281,10 +281,10 @@
         <div class="nav-group sidebar-playlists" data-nav-group="playlists">
           <div class="nav-group-row">
             <button type="button" class="nav-group-head" data-toggle-group="playlists" aria-expanded="true">
-              <span>播放列表</span>
+              <span>歌单</span>
               <svg class="ic nav-group-chev" aria-hidden="true"><use href="#pi-chev-right"/></svg>
             </button>
-            <button type="button" class="icon-btn-sm sidebar-group-action" id="sidebar-new-playlist" aria-label="新播放列表" title="新播放列表">
+            <button type="button" class="icon-btn-sm sidebar-group-action" id="sidebar-new-playlist" aria-label="新歌单" title="新歌单">
               <svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg>
             </button>
           </div>
@@ -341,7 +341,7 @@
             <button type="button" class="icon-btn mobile-more-btn" id="btn-mobile-more" aria-label="库菜单和设置" title="菜单">
               <svg class="ic" aria-hidden="true"><use href="#pi-dots"/></svg>
             </button>
-            <button type="button" class="sidebar-account glaze frosted mobile-account-btn" id="btn-mobile-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账户">
+            <button type="button" class="sidebar-account glaze frosted mobile-account-btn" id="btn-mobile-account" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="账号">
               <span class="sidebar-avatar" id="mobile-avatar" aria-hidden="true">O</span>
             </button>
           </div>
@@ -352,7 +352,7 @@
   </div>
 
   <!-- Account menu: a top-level floating sheet so no sidebar stacking context can clip it -->
-  <div class="menu" id="account-menu" role="menu" aria-label="账户" hidden>
+  <div class="menu" id="account-menu" role="menu" aria-label="账号" hidden>
     <div class="menu-head" aria-hidden="true">
       <span class="menu-avatar" id="account-menu-avatar">O</span>
       <span class="menu-head-text">
@@ -369,7 +369,7 @@
       </button>
       <a class="menu-item foot-link" id="btn-open-account" href="#/account" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-key"/></svg>
-        <span>账户与密码</span>
+        <span>账号与密码</span>
       </a>
       <a class="menu-item foot-link" id="btn-open-shares" href="#/shares" role="menuitem">
         <svg class="ic" aria-hidden="true"><use href="#pi-share"/></svg>
@@ -499,7 +499,7 @@
       <button type="button" class="icon-btn" id="dock-lyrics-btn" aria-label="现在播放及歌词" title="正在播放 &amp; 歌词 (F)">
         <svg class="ic" aria-hidden="true"><use href="#pi-lyrics"/></svg>
       </button>
-      <button type="button" class="icon-btn queue-btn" id="dock-queue-btn" aria-label="队列" title="队列（Q）">
+      <button type="button" class="icon-btn queue-btn" id="dock-queue-btn" aria-label="播放队列" title="播放队列（Q）">
         <svg class="ic" aria-hidden="true"><use href="#pi-queue"/></svg>
         <span class="queue-badge" id="dock-queue-count" hidden>0</span>
       </button>
@@ -564,18 +564,18 @@
           </div>
           <div>
             <h2 id="queue-drawer-title">下一个</h2>
-            <p class="drawer-sub" id="queue-drawer-sub">队列中有 0 首曲目</p>
+            <p class="drawer-sub" id="queue-drawer-sub">播放队列中有 0 首曲目</p>
           </div>
         </div>
         <div class="drawer-head-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="queue-save-btn" title="将队列保存为播放列表">保存</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="queue-save-btn" title="将播放队列保存为歌单">保存</button>
           <button type="button" class="btn btn-ghost btn-sm" id="queue-clear-btn">清除</button>
-          <button type="button" class="icon-btn" id="queue-close-btn" aria-label="关闭队列">
+          <button type="button" class="icon-btn" id="queue-close-btn" aria-label="关闭播放队列">
             <svg class="ic" aria-hidden="true"><use href="#pi-close"/></svg>
           </button>
         </div>
       </header>
-      <div class="queue-tabs" role="tablist" aria-label="队列视图">
+      <div class="queue-tabs" role="tablist" aria-label="播放队列视图">
         <span class="tab-pill-thumb" id="queue-tabs-thumb" aria-hidden="true"></span>
         <button type="button" class="queue-tab active" data-queue-tab="upnext" role="tab" aria-selected="true">下一个</button>
         <button type="button" class="queue-tab" data-queue-tab="history" role="tab" aria-selected="false">历史</button>
@@ -590,7 +590,7 @@
       <footer class="queue-footer">
         <div class="queue-footer-copy">
           <div class="queue-footer-title">无尽的自动电台</div>
-          <div class="queue-footer-sub">当队列结束时继续播放类似的曲目</div>
+          <div class="queue-footer-sub">当播放队列结束时继续播放类似的曲目</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="queue-autoradio-toggle" />
@@ -673,7 +673,7 @@
           <button type="button" class="icon-btn" id="imm-share" aria-label="分享曲目" title="分享链接">
             <svg class="ic" aria-hidden="true"><use href="#pi-share"/></svg>
           </button>
-          <button type="button" class="icon-btn" id="imm-add-pl" aria-label="添加到播放列表" title="添加到播放列表">
+          <button type="button" class="icon-btn" id="imm-add-pl" aria-label="添加到歌单" title="添加到歌单">
             <svg class="ic" aria-hidden="true"><use href="#pi-playlist-add"/></svg>
           </button>
           <button type="button" class="quality-pill" id="imm-quality" title="流媒体质量">原创</button>
@@ -711,7 +711,7 @@
           type="search"
           id="cmd-palette-input"
           class="cmd-palette-input"
-          placeholder="搜索歌曲、专辑、艺人、播放列表或命令..."
+          placeholder="搜索歌曲、专辑、艺人、歌单或命令..."
           autocomplete="off"
           spellcheck="false"
           role="combobox"

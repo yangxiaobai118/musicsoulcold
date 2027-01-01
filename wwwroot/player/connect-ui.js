@@ -721,7 +721,7 @@
 
   function commandWords(code, device) {
     if (code === 'timeout' || code === 'target_offline' || code === 'unreachable') return `${device}没有回应。它可能处于睡眠状态或离线状态。`;
-    if (code === 'stale_revision') return `队列已于 ${device} 更新。再试一次。`;
+    if (code === 'stale_revision') return `播放队列已于 ${device} 更新。再试一次。`;
     if (code === 'autoplay_blocked') return `${device} 需要点击才能播放。`;
     if (code === 'remote_off') return `远程控制在 ${device} 上关闭。`;
     if (code === 'station_not_found' || code === 'radio_not_transferable') return `该电台无法在 ${device} 上播放。`;
@@ -1180,7 +1180,7 @@
           "<button type=\"button\" class=\"connect-chip is-primary\" data-connect-act=\"turnOn\">打开</button>"));
       } else if (state.kind === 'offline' && ['signed_out', 'revoked'].includes(connect.getStopReason?.())) {
         parts.push(connect.getStopReason() === 'revoked'
-          ? empty('pi-device', "该设备已被删除", "它已从你的账户中注销。再次登录即可使用。", '')
+          ? empty('pi-device', "该设备已被删除", "它已从你的账号中注销。再次登录即可使用。", '')
           : empty('pi-device', "已退出该服务器", "再次登录即可查看你的其他 Soulcold 设备。", ''));
       } else if (state.kind === 'offline') {
         parts.push(state.connecting
@@ -1211,7 +1211,7 @@
         }
         parts.push('</div>');
         if (state.kind === 'alone') {
-          parts.push("<p class=\"connect-note\">没有其他设备在线。在登录到同一服务器和账户的另一台设备上打开 Soulcold。</p>");
+          parts.push("<p class=\"connect-note\">没有其他设备在线。在登录到同一服务器和账号的另一台设备上打开 Soulcold。</p>");
         }
       }
       const earlier = state.kind === 'disabled' ? [] : (offers?.earlier() || []);

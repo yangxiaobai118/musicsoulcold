@@ -192,7 +192,7 @@
     return `<div class="set-section"${attrs || ''}><div class="set-head"><h3 class="set-title">${esc(title)}</h3></div>${inner}</div>`;
   }
 
-  const SERVER_TEXT_NOTICE = "这些行中的歌曲、艺人、专辑或播放列表名称可以保留。";
+  const SERVER_TEXT_NOTICE = "这些行中的歌曲、艺人、专辑或歌单名称可以保留。";
 
   function renderDetail(detail, now) {
     const group = detail.group;

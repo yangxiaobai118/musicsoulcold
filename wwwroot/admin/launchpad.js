@@ -416,7 +416,7 @@
 <span>一体化服务器</span>
 </span>
  <h3 class="lp-upgrade-title">${esc(title)}</h3>
-<p class="lp-upgrade-desc">删除第二个服务器并解锁直接库控制。就地编辑标签和封面，捕捉需要注意中缺失的元数据，构建实时智能播放列表，并保持每个播放列表、收藏、评分和播放计数完好无损。</p>
+<p class="lp-upgrade-desc">删除第二个服务器并解锁直接库控制。就地编辑标签和封面，捕捉需要注意中缺失的元数据，构建实时智能歌单，并保持每个歌单、收藏、评分和播放计数完好无损。</p>
 <div class="lp-upgrade-chips">
 <span class="lp-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -428,7 +428,7 @@
 </span>
 <span class="lp-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
-<span>智能播放列表</span>
+<span>智能歌单</span>
 </span>
 <span class="lp-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>

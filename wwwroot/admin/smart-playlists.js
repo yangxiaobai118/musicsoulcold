@@ -300,7 +300,7 @@
 
   function validateDraft(draft, { requireName = true } = {}) {
     if (requireName && !String(draft?.name || '').trim()) {
-      return { ok: false, error: "为这个智能播放列表命名。" };
+      return { ok: false, error: "为这个智能歌单命名。" };
     }
     const rules = draft?.rules;
     const mode = String(rules?.matchMode || 'all').trim().toLowerCase();
@@ -392,7 +392,7 @@
       if (!box) return;
       const totalTracks = state.playlists.reduce((acc, p) => acc + Math.max(0, Number(p.songCount) || 0), 0);
       box.innerHTML = [
-        { label: "智能播放列表", value: state.playlists.length },
+        { label: "智能歌单", value: state.playlists.length },
         { label: "匹配的曲目", value: totalTracks.toLocaleString() },
         { label: "播放器比特率上限", value: state.caps.length },
       ].map(s => (
@@ -409,7 +409,7 @@
         )).join('');
         rootEl.innerHTML = `
  <div class="sp-empty">
- <div class="sp-empty-title">尚无智能播放列表</div>
+ <div class="sp-empty-title">尚无智能歌单</div>
  <div>针对流派、评分、喜欢数量、年份、格式或播放次数建立规则。从下面选择一个启动器或从头开始。</div>
  <div class="sp-preset-row">${presetBtns}</div>
  </div>`;
@@ -490,7 +490,7 @@ ${pl.owner ? `<span>所有者：${esc(pl.owner)}</span>` : ''}
       if (!container || !state.draft) return;
       const rules = state.draft.rules.rules;
       if (!rules.length) {
-        container.innerHTML = "<div class=\"sp-rules-empty\">尚未添加过滤规则。如果没有规则，此播放列表将匹配你的整个库，直至曲目限制。</div>";
+        container.innerHTML = "<div class=\"sp-rules-empty\">尚未添加过滤规则。如果没有规则，此歌单将匹配你的整个库，直至曲目限制。</div>";
         return;
       }
       container.innerHTML = rules.map((r, idx) => {
@@ -620,8 +620,8 @@ ${valueInput}
         rules: normalizeRulesPayload(base.rules),
       };
 
-      $('sp-modal-title').textContent = state.editingId ? `编辑${state.draft.name}` : "新的智能播放列表";
-      $('sp-submit').textContent = state.editingId ? "保存更改" : "创建播放列表";
+      $('sp-modal-title').textContent = state.editingId ? `编辑${state.draft.name}` : "新的智能歌单";
+      $('sp-submit').textContent = state.editingId ? "保存更改" : "创建歌单";
       $('sp-name').value = state.draft.name;
       $('sp-comment').value = state.draft.comment;
       $('sp-public').checked = state.draft.public;
@@ -739,7 +739,7 @@ ${valueInput}
         return;
       }
       closeEditor();
-      toast(isEdit ? "智能播放列表已更新。" : "创建智能播放列表。");
+      toast(isEdit ? "智能歌单已更新。" : "创建智能歌单。");
       await refresh();
     }
 
@@ -747,8 +747,8 @@ ${valueInput}
       const pl = state.playlists.find(p => p.id === id);
       if (!pl) return;
       const ok = await askConfirm(
-        `删除智能播放列表“${pl.name}”？`,
-        "应用程序将立即停止显示此播放列表。你的音乐文件未受影响。",
+        `删除智能歌单“${pl.name}”？`,
+        "应用程序将立即停止显示此歌单。你的音乐文件未受影响。",
       );
       if (!ok) return;
       const resp = await api(`${SP_API}/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => null);
@@ -848,7 +848,7 @@ ${valueInput}
       } else {
         const rootEl = $('sp-list-root');
         if (rootEl) {
-          rootEl.innerHTML = `<div class="sp-empty"><div class="sp-empty-title">无法加载智能播放列表</div><div>${esc(await readError(plResp))}</div></div>`;
+          rootEl.innerHTML = `<div class="sp-empty"><div class="sp-empty-title">无法加载智能歌单</div><div>${esc(await readError(plResp))}</div></div>`;
         }
       }
 

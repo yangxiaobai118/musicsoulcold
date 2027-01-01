@@ -15,10 +15,10 @@
 
   const WORDS = Object.freeze({
     title: '分享',
-    sub: "你制作的收听链接。任何拥有链接的人都可以在浏览器中播放该播放，无需账户。",
+    sub: "你制作的收听链接。任何拥有链接的人都可以在浏览器中播放该播放，无需账号。",
     subAll: "该服务器上的每个监听链接，来自每个人。任何知道链接的人都可以在浏览器中播放它。",
     emptyTitle: "还没有分享链接",
-    emptyBody: "从菜单或“正在播放”中共享歌曲、专辑或播放列表，链接将显示在此处。",
+    emptyBody: "从菜单或“正在播放”中共享歌曲、专辑或歌单，链接将显示在此处。",
     noneOfYours: "你还没有建立任何链接。其他人创建的链接位于“每个人”下。",
     sharingOff: "该服务器上的共享已关闭",
     sharingOffBody: "运行该服务器的人可以打开共享。",
@@ -161,7 +161,7 @@ ${showDownloads ? `
  <div class="settings-row">
  <div class="settings-label-wrap">
  <div class="settings-label">允许下载</div>
- <div class="settings-note">${esc(canDownload ? "知道链接的人可以保存文件。" : "你的账户无法下载，因此你共享的链接也无法下载。")}</div>
+ <div class="settings-note">${esc(canDownload ? "知道链接的人可以保存文件。" : "你的账号无法下载，因此你共享的链接也无法下载。")}</div>
 </div>
 <label class="switch">
 <input type="checkbox" name="downloadable"${share.downloadable ? ' checked' : ''}${canDownload ? '' : ' disabled'} aria-label="允许下载" />

@@ -63,7 +63,7 @@
       parts.push(`${people.length === 1 ? "这个人就输了" : "这些人输了"} it: ${people.join(', ')}.`);
     }
     if (songs > 0) {
-      parts.push(`${songs === 1 ? "它的 1 首歌离开" : `它的${fmtNum(songs)}歌曲离开了`} Soulcold 以及每个带有 ${songs === 1 ? 'its' : 'their'} 星和播放次数的应用。播放列表保留其他歌曲。`);
+      parts.push(`${songs === 1 ? "它的 1 首歌离开" : `它的${fmtNum(songs)}歌曲离开了`} Soulcold 以及每个带有 ${songs === 1 ? 'its' : 'their'} 星和播放次数的应用。歌单保留其他歌曲。`);
     }
     parts.push(`文件保留在原来的位置，在 ${lib?.path || "他们的文件夹"} 中。`);
     return parts.join('\n\n');
@@ -131,7 +131,7 @@
       + "<div class=\"libs-hint\">Soulcold 看到的完整路径。在 Docker 中，这是容器内的路径。</div></div>"
       + "<fieldset class=\"libs-field libs-who\" id=\"libs-who-field\"><legend class=\"libs-label\">谁可以播放</legend>"
       + "<label class=\"libs-choice\"><input type=\"radio\" name=\"libs-who\" value=\"everyone\" checked />"
-      + "<span><span class=\"libs-choice-t\">每个人</span><span class=\"libs-choice-d\">每个账户现在都会获得它，以后添加的账户也是如此。你可以在“用户”页面上将每个人拿走。</span></span></label>"
+      + "<span><span class=\"libs-choice-t\">每个人</span><span class=\"libs-choice-d\">每个账号现在都会获得它，以后添加的账号也是如此。你可以在“用户”页面上将每个人拿走。</span></span></label>"
       + "<label class=\"libs-choice\"><input type=\"radio\" name=\"libs-who\" value=\"admins\" />"
       + "<span><span class=\"libs-choice-t\">目前仅限管理员</span><span class=\"libs-choice-d\">在“用户”页面上将其一一提供给其他人，或者在家庭页面上为其成员提供。</span></span></label>"
       + '</fieldset>'

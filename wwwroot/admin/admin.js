@@ -134,8 +134,8 @@ function syncServerModeCopy(mode) {
   }
   if (modalDesc) {
     modalDesc.innerHTML = currentServerMode === 'octo'
-      ? "确认你的 Soulcold <strong>管理员</strong> 账户以继续。"
-      : "这需要 Navidrome <strong>管理员</strong> 账户，而不是恢复代码。 Soulcold 使用你的 Navidrome 服务器检查它，并且从不存储它。";
+      ? "确认你的 Soulcold <strong>管理员</strong> 账号以继续。"
+      : "这需要 Navidrome <strong>管理员</strong> 账号，而不是恢复代码。 Soulcold 使用你的 Navidrome 服务器检查它，并且从不存储它。";
   }
 }
 
@@ -189,7 +189,7 @@ function signInGate(opts = {}) {
       if (where) {
         where.hidden = !bootstrapMode && useCode;
         where.textContent = bootstrapMode
-          ? "创建第一个管理员，即运行该服务器的账户。"
+          ? "创建第一个管理员，即运行该服务器的账号。"
           : `通过 ${location.host} 登录仪表板`;
       }
       if (submit) submit.textContent = bootstrapMode ? "创建管理员" : "登录";
@@ -198,8 +198,8 @@ function signInGate(opts = {}) {
         desc.innerHTML = bootstrapMode
           ? "密码密封存储在你的配置文件夹中。"
           : isOcto
-            ? "使用 Soulcold <strong> 管理员 </strong> 账户。"
-            : "使用你的 Navidrome 管理员账户（你在 Navidrome 中创建的第一个账户）登录。 Soulcold 用 Navidrome 进行检查，并且从不保留密码。";
+            ? "使用 Soulcold <strong> 管理员 </strong> 账号。"
+            : "使用你的 Navidrome 管理员账号（你在 Navidrome 中创建的第一个账号）登录。 Soulcold 用 Navidrome 进行检查，并且从不保留密码。";
       }
       if (toggle) {
         toggle.textContent = useCode
@@ -1610,8 +1610,8 @@ function fillLastFmKeyWords() {
 fillLastFmKeyWords();
 
 const ACOUSTID_CONNECT_WORDS = {
-  before: "Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。",
-  after: "Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。",
+  before: "Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账号，以保持准确的录音命名。",
+  after: "Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账号来命名确切的录音。",
 };
 // Every state carries a dot (so its words never move sideways between states): ok with a key in
 // use, warn for something to do soon, bad for a refusal, pending while AcoustID's word is awaited,
@@ -1635,7 +1635,7 @@ function acoustIdRowParts(view) {
       // The code stays, a step quieter, so the row does not collapse while the person comes back.
       return { dot: 'pending', text: "等待 AcoustID 确认。", code: view.code, used: true, actions: [quiet('cancel', '取消')] };
     case 'connected':
-      return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账户", actions: [quiet('disconnect', '断开连接')] };
+      return { dot: view.saved === false ? 'warn' : 'ok', text: "已连接到你的 AcoustID 账号", actions: [quiet('disconnect', '断开连接')] };
     case 'notTaking':
       return { dot: 'warn', text: "已连接，但 AcoustID 尚未建立此连接。 Soulcold 几分钟后重试。", actions: [quiet('disconnect', '断开连接')] };
     case 'pasted':
@@ -1654,7 +1654,7 @@ function acoustIdRowParts(view) {
     case 'off':
       return { dot: 'off', text: "AcoustID 已关闭，因为其应用程序密钥显示为关闭。在使用你自己的 AcoustID 应用程序打开 AcoustID 下清除它。", actions: [] };
     case 'noAppKey':
-      return { dot: 'bad', text: "该服务器是在没有 Soulcold 的 AcoustID 应用程序的情况下构建的。在“使用你自己的 AcoustID 应用程序”下添加一项，然后连接你的账户。", actions: [] };
+      return { dot: 'bad', text: "该服务器是在没有 Soulcold 的 AcoustID 应用程序的情况下构建的。在“使用你自己的 AcoustID 应用程序”下添加一项，然后连接你的账号。", actions: [] };
     case 'appKeyRefused':
       return { dot: 'bad', text: "AcoustID 拒绝了 Soulcold 拥有的每个应用程序密钥。", actions: [] };
     default:
@@ -1702,7 +1702,7 @@ function renderAcoustIdLink(view) {
   acoustIdView = view;
   if (ACOUSTID_WAITING.has(before) && view.state === 'connected') {
     acoustIdCloseTab();
-    toast("已连接到你的 AcoustID 账户。", 'ok');
+    toast("已连接到你的 AcoustID 账号。", 'ok');
     refreshStatus();
   } else if (ACOUSTID_WAITING.has(before) && ACOUSTID_ENDED.has(view.state)) {
     acoustIdCloseTab();
@@ -2579,7 +2579,7 @@ async function saveFormRun(form) {
   if (form.id === 'library-actions-form') {
     const dry = form.querySelector('[name="LibraryActions.DryRun"]');
     if (currentSettings?.LibraryActions?.DryRun && dry && !dry.checked
-        && !(await askConfirm("停止试运行？", "从下一次检查开始，添加到动作播放列表中的歌曲，或者如果评级打开则进行评级的歌曲，会将真实文件移动到 Soulcold 的垃圾箱。", "关闭试运行", true))) return false;
+        && !(await askConfirm("停止试运行？", "从下一次检查开始，添加到动作歌单中的歌曲，或者如果评级打开则进行评级的歌曲，会将真实文件移动到 Soulcold 的垃圾箱。", "关闭试运行", true))) return false;
   }
   if (form.id === 'radio-discovery-form' && !syncRadioDiscoveryInput()) return false;
   if (form.id === 'genre-form' && !syncGenreMappingsInput()) return false;
@@ -3377,10 +3377,10 @@ document.getElementById('rejected-peers-clear')?.addEventListener('click', async
 let keepReadyUser = '';
 let keepReadyView = null;
 
-const KEEP_READY_KINDS = { import: '导入的', mix: '混音', chart: '榜单', family: "家庭播放列表" };
+const KEEP_READY_KINDS = { import: '导入的', mix: '混音', chart: '榜单', family: "家庭歌单" };
 
 function keepReadyMeta(list) {
-  const parts = [KEEP_READY_KINDS[list.kind] || '播放列表'];
+  const parts = [KEEP_READY_KINDS[list.kind] || '歌单'];
   if (!list.outside) {
     parts.push("每首歌都在曲库里");
   } else {
@@ -3404,7 +3404,7 @@ function keepReadyRow(list) {
   return row;
 }
 
-const KEEP_READY_READ_WORDS = "无法加载播放列表。稍后再试一次。";
+const KEEP_READY_READ_WORDS = "无法加载歌单。稍后再试一次。";
 const KEEP_READY_SAVE_WORDS = "没有保存。稍后再试一次。";
 
 function keepReadySay(text) {
@@ -3467,10 +3467,10 @@ function renderKeepReady(view) {
   if (focused) [...lists.children].find(row => row.dataset.id === focused)?.focus();
 
   let text = '';
-  if (!user) text = "一旦有人播放过某些内容，播放列表就会显示在此处。";
-  else if (!view.enabled) text = "打开提前下载歌曲以保持播放列表准备就绪。";
-  else if (!view.lists.length) text = "这些播放列表都不能包含库中尚未存在的歌曲。导入的播放列表无需下载即可流式传输，混音和榜单显示在此处。";
-  else if (view.mostPlayed && !view.listeningOn) text = "查找播放最多的播放列表需要开启收听记录，这样才会记录播放。";
+  if (!user) text = "一旦有人播放过某些内容，歌单就会显示在此处。";
+  else if (!view.enabled) text = "打开提前下载歌曲以保持歌单准备就绪。";
+  else if (!view.lists.length) text = "这些歌单都不能包含库中尚未存在的歌曲。导入的歌单无需下载即可流式传输，混音和榜单显示在此处。";
+  else if (view.mostPlayed && !view.listeningOn) text = "查找播放最多的歌单需要开启收听记录，这样才会记录播放。";
   else if (view.keptCap && view.keptBytes >= view.keptCap) text = `${gigabytes(view.keptBytes)} 处的空间已满。提高空间以保持更多准备。`;
   else if (view.keptBytes) text = `${gigabytes(view.keptBytes)} 准备就绪。`;
   keepReadySay(text);
@@ -4353,7 +4353,7 @@ const TIDY_WORDS = {
   Artists: {
     desc: "新的下载记录在他们的第一位艺人下，每个艺人和嘉宾都有一个拼写，列在他们自己的标签中。这将使你库中已有的音乐保持一致。在你看到预览之前，什么都不会写。",
     scope: "每个文件都可以以任何一种方式读取，因为大多数库使用的拼写是获胜的方式。仅更改Soulcold所做的下载，或整个库，包括你自己的片段和购买。",
-    notice: "<strong>首先备份你的音乐文件夹。</strong>应用会移动整个专辑文件夹，需要 Navidrome 0.55或更高版本才能保留星级、播放记录和播放列表。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。",
+    notice: "<strong>首先备份你的音乐文件夹。</strong>应用会移动整个专辑文件夹，需要 Navidrome 0.55或更高版本才能保留星级、播放记录和歌单。标有警告的重命名会失去旧艺人姓名的星级和评级，因此它仅在你勾选它时运行。撤消会将所有内容移回原处。",
     preview: "列出每项更改以及它保留的每个文件夹及其原因。什么也没写。",
     previewMore: "歌曲没有内容的文件夹会在 MusicBrainz 上查找，大约每秒一次，因此大型库可能需要第二次预览才能完成查询。",
     applyTitle: "整理这些艺人吗？",
@@ -4366,7 +4366,7 @@ const TIDY_WORDS = {
   FileLayout: {
     desc: "新下载遵循文件布局。这会将你库中已有的歌曲移动并重命名，包括家庭成员的文件夹。歌曲 Lidarr 会按照 Lidarr 的命名保留下来。在你看到预览之前，不会移动任何内容。",
     scope: "仅移动 Soulcold 所做的下载，或整个库，包括你自己的片段和购买。",
-    notice: "<strong>首先备份你的音乐文件夹。</strong>应用重命名文件夹，然后每次移动歌曲一次一个文件夹，每次仅在 Navidrome 未扫描且歌曲与上次扫描时看到的一样，因此每首歌曲都会保留其星级、播放记录和播放列表条目。这需要 Navidrome 0.55 或更高版本。一张专辑只会整体移动，歌词也会随着歌曲一起移动。撤消会将歌曲和文件夹恢复原状。",
+    notice: "<strong>首先备份你的音乐文件夹。</strong>应用重命名文件夹，然后每次移动歌曲一次一个文件夹，每次仅在 Navidrome 未扫描且歌曲与上次扫描时看到的一样，因此每首歌曲都会保留其星级、播放记录和歌单条目。这需要 Navidrome 0.55 或更高版本。一张专辑只会整体移动，歌词也会随着歌曲一起移动。撤消会将歌曲和文件夹恢复原状。",
     preview: "读取每个文件并列出哪些文件夹和歌曲将移至文件布局中，以及保留哪些文件夹和歌曲以及原因。什么也没写。",
     previewMore: '',
     applyTitle: "将这些歌曲移动到文件布局中吗？",
@@ -5274,7 +5274,7 @@ function renderLibraryActions(actions = libraryActions) {
 
   // The head row labels the columns every row shares; with no rows the list stays empty.
   const head = libraryActions.length
-    ? "<div class=\"lib-actions-head\" aria-hidden=\"true\"><span>动作</span><span>播放列表名称</span><span>星级</span><span>开启</span></div>"
+    ? "<div class=\"lib-actions-head\" aria-hidden=\"true\"><span>动作</span><span>歌单名称</span><span>星级</span><span>开启</span></div>"
     : '';
   list.innerHTML = head + libraryActions.map((action, index) => {
     const name = libraryActionName(action.Action);
@@ -5286,7 +5286,7 @@ function renderLibraryActions(actions = libraryActions) {
  <span class="source-detail">${esc(detail)}</span>
 </span>
 <input class="set-input" data-action-field="Name" value="${esc(action.Name)}"
-               placeholder="播放列表名称" aria-label="${esc(name)} 播放列表名称" />
+               placeholder="歌单名称" aria-label="${esc(name)} 歌单名称" />
 <select class="set-input" data-action-field="Rating" aria-label="${esc(name)} 星级">
  <option value="0"${Number(action.Rating) === 0 ? ' selected' : ''}>无</option>
 ${[1, 2, 3, 4, 5].map(star =>
@@ -5321,7 +5321,7 @@ function syncLibraryActionsInput(showErrors = true) {
   const ratings = new Map();
   for (const action of libraryActions) {
     const name = libraryActionName(action.Action);
-    if ((action.Name || '').trim().length > 80) { message = `${name} 的播放列表名称长度超过 80 个字符。`; break; }
+    if ((action.Name || '').trim().length > 80) { message = `${name} 的歌单名称长度超过 80 个字符。`; break; }
     const rating = Number(action.Rating) || 0;
     // A rating can only mean one thing, so two actions on the same star count is a mistake.
     if (rating > 0 && ratings.has(rating)) { message = `${ratings.get(rating)} 和 ${name} 都使用了 ${rating} 星。`; break; }
@@ -5504,7 +5504,7 @@ const noticeStates = {
   Queued: '已询问',
   Kept: '已保留',
   Acted: "采取行动",
-  Dismissed: "已从播放列表中删除",
+  Dismissed: "已从歌单中删除",
   Expired: '已过期',
 };
 
@@ -7690,7 +7690,7 @@ function broadcastServerModeChange(mode) {
 function restartSignInNote() {
   if (!signedInWithCode) return '';
   return currentSettings?.Subsonic?.Url?.trim()
-    ? "\n\n重新启动后，你将使用你的 Navidrome 管理员账户再次登录。"
+    ? "\n\n重新启动后，你将使用你的 Navidrome 管理员账号再次登录。"
     : "\n\n重新启动后，你将使用新的恢复代码再次登录。 Soulcold 启动时将其打印在日志中。";
 }
 
@@ -8092,7 +8092,7 @@ function lfmRow(u, ready) {
     const sent = u.lastSent
       ? `<span class="set-info-d">最后发送：${escapeHtml(u.lastSent.title)}，作者：${escapeHtml(u.lastSent.artist)}，${lfmAgo(u.lastSent.playedAtUtc)}。</span>`
       : '';
-    detail = `<span class="set-info-d lfm-state"><span class="status-dot ok"></span><span>连接为<strong>${escapeHtml(u.lastFmUser || "Last.fm账户")}</strong>.</span></span>${sent}`;
+    detail = `<span class="set-info-d lfm-state"><span class="status-dot ok"></span><span>连接为<strong>${escapeHtml(u.lastFmUser || "Last.fm账号")}</strong>.</span></span>${sent}`;
     actions = `<button class="btn btn-ghost" type="button" data-lfm-action="disconnect" data-user="${name}">断开连接</button>`;
   } else if (waiting) {
     detail = `<span class="set-info-d lfm-state"><span class="status-dot pending"></span><span>等待Last.fm。允许在打开的选项卡中进行访问；这会自行更新。</span></span>
@@ -8135,7 +8135,7 @@ async function lfmTryFinish(user) {
     lfmTabs.delete(key);
     if (r.ok) {
       try { tab?.close(); } catch { /* not ours to close any more */ }
-      toast(`${user} 作为 ${d.lastFmUser || "他们的账户"} 连接到 Last.fm。`, 'ok');
+      toast(`${user} 作为 ${d.lastFmUser || "他们的账号"} 连接到 Last.fm。`, 'ok');
     } else {
       toast(d.error || `连接 ${user} 失败。`, 'error');
     }
@@ -8627,7 +8627,7 @@ function libraryStatusLines(status) {
     ? line('ok', `新歌曲将保存到 ${saving}。`)
     : line('bad', `Soulcold 无法写入 ${saving}。`));
   if (!status.rescanAuthenticated) {
-    lines.push(line('warn', "在 Soulcold 拥有管理员账户之前，Navidrome 可能不会注意到新歌曲。 <button type=\"button\" class=\"link-button\" data-open-tab=\"subsonic/navidrome-admin\">在音乐服务器上添加一个</button>"));
+    lines.push(line('warn', "在 Soulcold 拥有管理员账号之前，Navidrome 可能不会注意到新歌曲。 <button type=\"button\" class=\"link-button\" data-open-tab=\"subsonic/navidrome-admin\">在音乐服务器上添加一个</button>"));
   }
   return lines.join('');
 }
@@ -8939,7 +8939,7 @@ let browseAuthPending = null;
 
 async function browseAuthenticateOnce() {
   const creds = await askCredentials();
-  if (!creds) return { ok: false, words: "登录已取消。这需要一个 Navidrome 管理员账户。" };
+  if (!creds) return { ok: false, words: "登录已取消。这需要一个 Navidrome 管理员账号。" };
   const r = await api('/api/admin/browse/auth', {
     method: 'POST',
     credentials: 'same-origin',
@@ -8968,7 +8968,7 @@ async function browseAuthenticate(result) {
 function needsAdminCard(holder, retry, words = '') {
   if (!holder) return;
   holder.innerHTML = `<div class="notice notice-warn needs-admin" role="status">
- <p>这需要你的Navidrome管理员账户。${signedInWithCode ? " 你已使用恢复代码登录，但这在这里还不够。" : ''}</p>
+ <p>这需要你的Navidrome管理员账号。${signedInWithCode ? " 你已使用恢复代码登录，但这在这里还不够。" : ''}</p>
 ${words ? `<p class="needs-admin-words">${esc(words)}</p>` : ''}
 <button type="button" class="btn btn-sm" data-needs-admin>登录Navidrome</button>
 </div>`;
@@ -9105,13 +9105,13 @@ function renderNavidromeAdminLine() {
   let words;
   if (libraryFacts.isNavidrome === false) {
     state = 'bad';
-    words = "该地址的服务器没有说它是Navidrome。音乐仍然可以播放，但其账户都无法打开此仪表板，只能打开恢复代码。";
+    words = "该地址的服务器没有说它是Navidrome。音乐仍然可以播放，但其账号都无法打开此仪表板，只能打开恢复代码。";
   } else if (libraryFacts.rescanAuthenticated && user) {
     state = 'ok';
     words = `Soulcold 具有 ${user} 的管理员访问权限。`;
   } else if (libraryFacts.rescanAuthenticated) {
     state = 'warn';
-    words = "Soulcold 现在通过你的登录获得管理员访问权限。在此处保存账户，以便在重新启动后保留该账户。";
+    words = "Soulcold 现在通过你的登录获得管理员访问权限。在此处保存账号，以便在重新启动后保留该账号。";
   } else {
     state = 'bad';
     words = "Soulcold 尚无管理员权限，因此 Navidrome 可能不会注意到新歌曲。";
@@ -9796,7 +9796,7 @@ function dlogClock(iso) {
 // One copy on a log line: its quality, size, length and peer, and Octo's verdict on it.
 function dlogCopy(c) {
   const facts = [c.quality || (c.format || '').toUpperCase(), fmtSize(c.size), parityLength(c.length),
-    c.peer ? `来自 ${c.peer}` : '', typeof c.queueLength === 'number' && c.queueLength > 0 ? `${c.queueLength} 在他们的队列中` : '',
+    c.peer ? `来自 ${c.peer}` : '', typeof c.queueLength === 'number' && c.queueLength > 0 ? `${c.queueLength} 在他们的播放队列中` : '',
     c.freeSlot === true ? "空闲槽位" : ''].filter(Boolean);
   const verdict = typeof c.rank === 'number'
     ? `<span class="dl-badge good">${c.rank === 1 ? "Soulcold的首选" : `选择${c.rank}`}</span>`
@@ -10458,7 +10458,7 @@ function findCopyRow(c, song, cover, searching) {
     ? `${c.bitDepth} 位 ${(c.sampleRate / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 })} kHz`
     : c.bitRate ? `${c.bitRate} kbps` : '';
   const facts = [quality, fmtSize(c.size), parityLength(c.length),
-    typeof c.queueLength === 'number' ? (c.queueLength > 0 ? `${c.queueLength} 在他们的队列中` : "没有队列") : '',
+    typeof c.queueLength === 'number' ? (c.queueLength > 0 ? `${c.queueLength} 在他们的播放队列中` : "没有播放队列") : '',
     c.freeSlot === true ? "空闲槽位" : c.freeSlot === false ? "没有空闲插槽" : '',
     typeof c.speed === 'number' && c.speed > 0 ? `${fmtSize(c.speed)}/s` : ''].filter(Boolean);
   const title = c.title || parityFileName(c.file) || song.title;
@@ -11703,9 +11703,9 @@ const SETUP_ZH = {
   'The AcoustID connection ran out. Connect again to keep the song check on.': 'AcoustID 连接已过期。重新连接即可继续歌曲校验。',
   'AcoustID access was taken back. Connect again to keep the song check on.': 'AcoustID 访问权限已被收回。重新连接即可继续歌曲校验。',
   "Song checks are off, so downloads aren't checked by their sound.": '歌曲校验已关闭，下载不会按声音校验。',
-  "Octo checks each download's sound on its own. Connect a free AcoustID account before January 1, 2027 to keep naming the exact recording.": 'Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账户，以保持准确的录音命名。',
-  "Octo checks each download's sound on its own. Connect a free AcoustID account to name the exact recording.": 'Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账户来命名确切的录音。',
-  'Your AcoustID account was connected for an older version of Octo. Connect again to keep the song check on.': '你的 AcoustID 账户是为旧版本 Soulcold 连接的。重新连接即可继续歌曲校验。',
+  "Octo checks each download's sound on its own. Connect a free AcoustID account before January 1, 2027 to keep naming the exact recording.": 'Soulcold 单独检查每个下载的声音。在 2027 年 1 月 1 日之前连接免费的 AcoustID 账号，以保持准确的录音命名。',
+  "Octo checks each download's sound on its own. Connect a free AcoustID account to name the exact recording.": 'Soulcold 单独检查每个下载的声音。连接免费的 AcoustID 账号来命名确切的录音。',
+  'Your AcoustID account was connected for an older version of Octo. Connect again to keep the song check on.': '你的 AcoustID 账号是为旧版本 Soulcold 连接的。重新连接即可继续歌曲校验。',
   "AcoustID doesn't accept the user key you pasted. Fix or clear it on the Download checks page, under Paste a user key instead.": 'AcoustID 不接受你粘贴的用户密钥。请在“下载校验”页面的“改为粘贴用户密钥”里修改或清除它。',
   "AcoustID refused Octo's own key, so the song check is off. Update Octo. Until then, your own AcoustID application works: set it on the Download checks page, under Use your own AcoustID application.": 'AcoustID 拒绝了 Soulcold 自带的密钥，歌曲校验已关闭。请更新 Soulcold；在此之前可以用你自己的 AcoustID 应用：在“下载校验”页面的“使用你自己的 AcoustID 应用程序”里填写。',
   'This build of Octo has no AcoustID application key. Set your own on the Download checks page, under Use your own AcoustID application.': '这个 Soulcold 构建没有 AcoustID 应用程序密钥。请在“下载校验”页面“使用你自己的 AcoustID 应用程序”下填写自己的密钥。',
@@ -12246,7 +12246,7 @@ function renderLyricsTrouble(message, signIn) {
   if (signIn && !lyricsRun) {
     lyricsEl('lyrics-empty').hidden = false;
     lyricsEl('lyrics-empty').querySelector('.set-info-d').textContent =
-      "使用你的 Navidrome 管理员账户登录进行扫描。扫描仅读取你的歌曲：它不会查找任何内容，也不会更改任何内容。";
+      "使用你的 Navidrome 管理员账号登录进行扫描。扫描仅读取你的歌曲：它不会查找任何内容，也不会更改任何内容。";
   }
 }
 
@@ -12706,7 +12706,7 @@ function lossyMatchWords(row) {
 function lossyGateClosed() {
   if (lossy.viewError) return lossy.viewError;
   const gate = lossy.view?.gate;
-  if (!gate) return "使用你的 Navidrome 管理员账户登录以使用此页面。";
+  if (!gate) return "使用你的 Navidrome 管理员账号登录以使用此页面。";
   if (gate.open === false) return gate.why;
   return null;
 }
@@ -12881,7 +12881,7 @@ ${visible.length > shown.length
   if (n) {
     const room = Math.max(0, lossy.limits.openJobs - lossy.open);
     if (n > room) {
-      hint.push(`现在只有 ${lossyNum(room)} 适合队列，${lossyNum(lossy.open)} 已经在等待；其余的都被排除在外。`);
+      hint.push(`现在只有 ${lossyNum(room)} 适合播放队列，${lossyNum(lossy.open)} 已经在等待；其余的都被排除在外。`);
     } else if (typeof view?.parallel === 'number') {
       hint.push(`${lossyNum(view.parallel)} 一次运行。`);
     }
@@ -13833,22 +13833,22 @@ const IMP_OTHER = [
 // The services whose public lists can also come in by a link, and the words of the link box.
 const IMP_LINK_WAYS = {
   spotify: {
-    title: "或者公共播放列表或专辑",
-    desc: "在 Spotify 上分享，然后复制链接。无需登录，Soulcold 可以读取其中的每首歌曲。私人播放列表以文件形式出现，如上所示。",
+    title: "或者公共歌单或专辑",
+    desc: "在 Spotify 上分享，然后复制链接。无需登录，Soulcold 可以读取其中的每首歌曲。私人歌单以文件形式出现，如上所示。",
     placeholder: 'https://open.spotify.com/playlist/…',
-    label: "Spotify 播放列表或专辑链接",
+    label: "Spotify 歌单或专辑链接",
   },
   'youtube-music': {
-    title: "或者公开或不公开的播放列表链接",
-    desc: "粘贴 YouTube Music 播放列表链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
+    title: "或者公开或不公开的歌单链接",
+    desc: "粘贴 YouTube Music 歌单链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随歌单的变化。",
     placeholder: 'https://music.youtube.com/playlist?list=…',
-    label: "YouTube Music 播放列表链接",
+    label: "YouTube Music 歌单链接",
   },
   youtube: {
-    title: "或者公开或不公开的播放列表链接",
-    desc: "粘贴 YouTube 播放列表链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随播放列表的变化。",
+    title: "或者公开或不公开的歌单链接",
+    desc: "粘贴 YouTube 歌单链接。无需登录。 Soulcold 使用每个条目的确切视频作为预览，并且可以跟随歌单的变化。",
     placeholder: 'https://www.youtube.com/playlist?list=…',
-    label: "YouTube 播放列表链接",
+    label: "YouTube 歌单链接",
   },
 };
 const IMP_CHOICE_KEY = 'octo.import.choice';
@@ -13907,10 +13907,10 @@ function renderImportFor() {
   const person = imp.people?.find(p => p.username === imp.forUser);
   const name = impForName();
   impEl('imp-for-line').textContent = !person
-    ? "列表、播放列表和获取的歌曲都会发送给你选择的人。"
+    ? "列表、歌单和获取的歌曲都会发送给你选择的人。"
     : person.member
-      ? `下面的列表和播放列表是 ${name} 的，就像 ${name} 导入它们一样。 ${name} 是家庭成员，因此获取的歌曲会转到他们自己的库中。`
-      : `下面的列表和播放列表是 ${name} 的，就像 ${name} 导入它们一样。`;
+      ? `下面的列表和歌单是 ${name} 的，就像 ${name} 导入它们一样。 ${name} 是家庭成员，因此获取的歌曲会转到他们自己的库中。`
+      : `下面的列表和歌单是 ${name} 的，就像 ${name} 导入它们一样。`;
   impEl('imp-lists-title').textContent = person ? `${name} 的列表` : "你的清单";
 }
 
@@ -13978,7 +13978,7 @@ function impAutoRefreshNote(list, on = Boolean(list.autoRefresh)) {
   const hours = imp.view?.refreshHours;
   if ((on || kept) && typeof hours === 'number' && hours <= 0) return "导入设置中的计划检查已关闭";
   if (on || !kept) return '';
-  return list.keepPlaylist ? "无论如何更新，同时保留为播放列表" : "无论如何更新，同时丢失歌曲";
+  return list.keepPlaylist ? "无论如何更新，同时保留为歌单" : "无论如何更新，同时丢失歌曲";
 }
 
 // Puts the note line of an Update automatically cell in step with `words`, after the switch.
@@ -14001,7 +14001,7 @@ function impAutoRefreshCell(list) {
   if (!list.canRefresh) return "<span class=\"imp-switch-cell imp-switch-none\"></span>";
   const on = Boolean(list.autoRefresh);
   const anyway = !on && (list.keepPlaylist || list.getMissing);
-  const title = anyway ? "无论如何更新，同时将其保留为播放列表或丢失歌曲" : "自动更新";
+  const title = anyway ? "无论如何更新，同时将其保留为歌单或丢失歌曲" : "自动更新";
   const words = impAutoRefreshNote(list, on);
   const note = words ? `<span class="imp-switch-note">${words}</span>` : '';
   return `<span class="imp-switch-cell"><span class="imp-cell-label">自动更新</span><label class="switch" title="${title}"><input type="checkbox" data-imp-auto-refresh="${esc(list.id)}" ${on ? 'checked' : ''}
@@ -14076,8 +14076,8 @@ function renderImportPanel() {
   impEl('imp-panel-logo').innerHTML = impLogo(choice, 'imp-logo-l');
   impEl('imp-panel-title').textContent = service ? `来自 ${service.name}` : isPaste ? "粘贴列表" : "来自文件";
   impEl('imp-panel-sub').textContent = isSpotify
-    ? "TuneMyMusic 将你的 Spotify 播放列表和喜欢的歌曲导出到免费的私人播放列表文件中。三个步骤，然后文件就到了这里。一个公共播放列表或专辑也可以通过其链接进入。"
-    : guided ? `TuneMyMusic 将你的 ${service.name} 播放列表和喜欢的歌曲免费导出到文件。三个步骤，文件就到了。${IMP_LINK_WAYS[choice] ? " 一个公共或未列出的播放列表也可以通过其链接进入。" : ''}`
+    ? "TuneMyMusic 将你的 Spotify 歌单和喜欢的歌曲导出到免费的私人歌单文件中。三个步骤，然后文件就到了这里。一个公共歌单或专辑也可以通过其链接进入。"
+    : guided ? `TuneMyMusic 将你的 ${service.name} 歌单和喜欢的歌曲免费导出到文件。三个步骤，文件就到了。${IMP_LINK_WAYS[choice] ? " 一个公共或未列出的歌单也可以通过其链接进入。" : ''}`
       : isPaste ? "每行一首歌，写为“艺人 - 标题”。当 Soulcold 为你的曲库中更多内容命名时，也会显示“标题 - 艺人”。"
         : "来自 Exportify、Soundiiz 或任何其他带有标题和艺人列的工具的 CSV，或者带有一位艺人的简单列表 - 标题一行。";
 
@@ -14100,7 +14100,7 @@ function renderImportPanel() {
   if (guided) {
     steps.innerHTML = [
       `打开 TuneMyMusic，选择 <strong>${esc(service.tile)}</strong> 图块并登录到 ${esc(service.name)}。`,
-      "选择你的播放列表或喜欢的歌曲，然后<strong>导出到文件</strong>，如CSV。",
+      "选择你的歌单或喜欢的歌曲，然后<strong>导出到文件</strong>，如CSV。",
       "放下下面的文件。",
     ].map(step => `<li><span>${step}</span></li>`).join('');
     open.href = impExportUrl(service.exportUrl);
@@ -14278,8 +14278,8 @@ ${list.partial ? `<p class="imp-result-partial">${icon('i-warning')}<span>${esc(
         : `<button type="button" class="btn btn-primary" data-imp-result-stream="${esc(list.id)}">${icon('i-playlist')}<span>无需下载即可直播</span></button>`}
  ${missing && !fetching ? `<button type="button" class="btn btn-primary" data-imp-result-fetch="${esc(list.id)}">${icon('i-tray-arrow-down')}<span>获取缺失的${missing.toLocaleString()}</span></button>` : ''}
  ${fetching ? `<span class="imp-result-note">${icon('i-check')}获取丢失的歌曲</span>` : ''}
- ${list.keepPlaylist ? `<span class="imp-result-note">${icon('i-check')}保留为播放列表</span>`
-        : `<button type="button" class="btn" data-imp-result-playlist="${esc(list.id)}">${icon('i-playlist')}<span>保留为播放列表</span></button>`}
+ ${list.keepPlaylist ? `<span class="imp-result-note">${icon('i-check')}保留为歌单</span>`
+        : `<button type="button" class="btn" data-imp-result-playlist="${esc(list.id)}">${icon('i-playlist')}<span>保留为歌单</span></button>`}
 <button type="button" class="btn btn-ghost" data-imp-result-open="${esc(list.id)}">查看歌曲</button>
 </div>`;
 }
@@ -14380,7 +14380,7 @@ function renderImportLists() {
   holder.innerHTML = `
  <div class="config-table">
  <div class="config-row config-row-head imp-row">
- <span>列表</span><span>在你的曲库中</span><span>流式传输下载</span><span>保留为播放列表</span><span>获取丢失的歌曲</span><span>自动更新</span><span></span>
+ <span>列表</span><span>在你的曲库中</span><span>流式传输下载</span><span>保留为歌单</span><span>获取丢失的歌曲</span><span>自动更新</span><span></span>
  </div>
 ${lists.map(list => {
         const total = list.total || list.have + list.missing + list.queued + list.downloading + list.done + list.notFound + list.skipped;
@@ -14406,8 +14406,8 @@ ${list.partial ? `<span class="lossy-detail">${esc(list.partial)}</span>` : ''}
  <span><span class="lossy-sub">${esc(counts)}</span><span class="lossy-meter"><span style="width:${pct}%"></span></span></span>
 <span class="imp-switch-cell"><span class="imp-cell-label">无流下载</span><label class="switch" title="仅流式播放，不下载"><input type="checkbox" data-imp-stream="${esc(list.id)}" ${list.streamWithoutDownloading ? 'checked' : ''}
               aria-label="串流${esc(list.name)}在 Soulcold 中，无需下载" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
-<span class="imp-switch-cell"><span class="imp-cell-label">保留为播放列表</span><label class="switch" title="保留为播放列表"><input type="checkbox" data-imp-playlist="${esc(list.id)}" ${list.keepPlaylist ? 'checked' : ''}
-              aria-label="保留 ${esc(list.name)} 作为 Navidrome 播放列表" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
+<span class="imp-switch-cell"><span class="imp-cell-label">保留为歌单</span><label class="switch" title="保留为歌单"><input type="checkbox" data-imp-playlist="${esc(list.id)}" ${list.keepPlaylist ? 'checked' : ''}
+              aria-label="保留 ${esc(list.name)} 作为 Navidrome 歌单" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
 <span class="imp-switch-cell"><span class="imp-cell-label">失踪歌曲</span><label class="switch" title="获取缺失歌曲"><input type="checkbox" data-imp-fetch="${esc(list.id)}" ${list.getMissing ? 'checked' : ''}
               aria-label="获取歌曲 ${esc(list.name)} 失踪了" /><span class="sw-track"></span><span class="sw-thumb"></span></label></span>
  ${impAutoRefreshCell(list)}
@@ -14604,7 +14604,7 @@ impEl('imp-link-add')?.addEventListener('click', async event => {
   const url = impEl('imp-link').value.trim();
   if (!url) { note(button, "先贴个链接。", 'error'); return; }
   button.disabled = true;
-  note(button, "阅读链接...大型播放列表可能需要几分钟的时间。", 'busy');
+  note(button, "阅读链接...大型歌单可能需要几分钟的时间。", 'busy');
   const { ok, answer } = await impPost('/api/admin/imports/link', { url }, null);
   button.disabled = false;
   note(button, ok ? '' : impRefusal(answer, "Soulcold 无法读取该链接。"), 'error');
@@ -14655,7 +14655,7 @@ impEl('imp-lists')?.addEventListener('click', async event => {
   if (remove) {
     const list = imp.view.lists.find(l => l.id === remove.dataset.impRemove);
     if (!(await askConfirm(`删除${list?.name ?? "这个清单"}？`,
-      "Soulcold 忘记了列表并停止获取丢失的歌曲。它制作的播放列表保留在 Navidrome 中，提取的歌曲保留在你的曲库中。", '移除', true))) return;
+      "Soulcold 忘记了列表并停止获取丢失的歌曲。它制作的歌单保留在 Navidrome 中，提取的歌曲保留在你的曲库中。", '移除', true))) return;
     const response = await impFetch(`/api/admin/imports/lists/${encodeURIComponent(remove.dataset.impRemove)}`, { method: 'DELETE' });
     const answer = await response.json().catch(() => ({}));
     toast(response.ok ? answer.message || 'Removed.' : impRefusal(answer, "无法删除该列表。稍后再试一次。"), response.ok ? 'ok' : 'error');
@@ -16500,23 +16500,23 @@ document.getElementById('art-wall')?.addEventListener('click', async event => {
 
   const TAB_KEYWORDS = {
     status: "概览仪表板运行状况服务地址连接应用程序服务器状态设置",
-    fetched: "下载的歌曲最近的历史队列失败的喜欢采集",
+    fetched: "下载的歌曲最近的历史播放队列失败的喜欢采集",
     listening: "历史 播放 统计 榜单 记录播放 活动",
     subsonic: "服务器模式 octo navidrome url 代理可信 opensubsonic 连接",
     migration: "navidrome plex jellyfin emby Spotify 苹果潮汐 qobuz pcloud 导入 移动 迁移 传输",
     library: "音乐文件夹下载路径扫描布局组织文件夹存储",
-    users: "账户 密码 管理角色 API 密钥 亚音速权限",
+    users: "账号 密码 管理角色 API 密钥 亚音速权限",
     family: "成员家庭共享邀请请求设备",
     notifications: "ntfy Discord webhook 警报推送失败",
     downloads: "比特率质量流 flac 喜欢 预取 youtube 转码源",
     soulseek: "Soulseek P2P共享acoustid指纹下载",
     spotiflac: "Mornye Spotiflac Flac 检查通行证后备",
     lidarr: "专辑艺人根文件夹质量配置文件arr",
-    imports: "播放列表 Spotify m3u csv 导入 同步",
+    imports: "歌单 Spotify m3u csv 导入 同步",
     lastfm: "记录播放 电台 发现 相似艺人 电台 声音 音乐 榜单 目录",
-    mixes: "每日混音播放列表 电台发现 个性化",
+    mixes: "每日混音歌单 电台发现 个性化",
     listenbrainz: "scrobble 统计推荐发现",
-    smartplaylists: "规则动态自动播放列表上限",
+    smartplaylists: "规则动态自动歌单上限",
     health: "重复、损坏、分割专辑、缺少标签、审核检查",
     lossy: "升级 flac mp3 比特率质量替换更好的副本",
     tags: "流派映射 黑名单 明确整洁的元数据 musicbrainz 自己的语言脚本 中文 日语 韩语",

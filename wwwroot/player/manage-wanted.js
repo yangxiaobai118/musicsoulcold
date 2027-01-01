@@ -8,7 +8,7 @@
   const ACTIVE_POLL_MS = 5000;
   const IDLE_POLL_MS = 60000;
   const TIMEOUT_MS = 20000;
-  const SOME_HIDDEN = "此账户的某些版本是隐藏的。";
+  const SOME_HIDDEN = "此账号的某些版本是隐藏的。";
   const TRACKS_UNKNOWN = "曲目数量未知";
 
   // Release dates are MusicBrainz calendar text ("2026-12-08", "2026-12", "2026"), read as text and
@@ -49,7 +49,7 @@
       case 'declined':
         return { label: "已拒绝", more: detail || "家庭管理员拒绝了这个请求。", tone: 'bad' };
       case 'refused':
-        return { label: "无法获取", more: detail || "此账户无法获取新音乐。", tone: 'bad' };
+        return { label: "无法获取", more: detail || "此账号无法获取新音乐。", tone: 'bad' };
       case 'here':
         return { label: "已在你的曲库中", more: '', tone: 'good' };
       case 'dropped':
@@ -584,9 +584,9 @@
         const going = busy.has(busyKey('', `move:${name}`));
         const open = giving && lower(giving.from) === lower(name);
         const control = open
-          ? `<div class="w-give" role="group" aria-label="给予 ${esc(name)}的项目到账户">
- <select class="w-input w-give-to" data-w-give-to aria-label="账户">
- <option value=""${giving.to ? '' : ' selected'}>选择账户</option>
+          ? `<div class="w-give" role="group" aria-label="给予 ${esc(name)}的项目到账号">
+ <select class="w-input w-give-to" data-w-give-to aria-label="账号">
+ <option value=""${giving.to ? '' : ' selected'}>选择账号</option>
 ${accounts.map(a => `<option value="${esc(a)}"${a === giving.to ? ' selected' : ''}>${esc(a)}</option>`).join('')}
  </select>
 <button class="btn btn-sm btn-ghost" data-w="give-close">取消</button>
@@ -602,7 +602,7 @@ ${accounts.map(a => `<option value="${esc(a)}"${a === giving.to ? ' selected' : 
 ${rows.length ? `<ul class="w-list">${rows.join('')}</ul>` : ''}
 </article>`;
       }).join('');
-      return `<section class="w-section"><h3 class="w-h">不是当前账户</h3>${cards}</section>`;
+      return `<section class="w-section"><h3 class="w-h">不是当前账号</h3>${cards}</section>`;
     }
 
     function artistsHtml() {

@@ -85,7 +85,7 @@
         } catch (err) {
           if (!el || s !== mine) return;
           s.loading = false;
-          s.error = err?.code === 70 ? "这个智能播放列表消失了。" : core.errorWords(err);
+          s.error = err?.code === 70 ? "这个智能歌单消失了。" : core.errorWords(err);
         }
       }
       render();
@@ -96,7 +96,7 @@
     async function close({ saved = false, ask = true } = {}) {
       if (!el) return true;
       if (ask && s?.dirty && !saved) {
-        const choice = await confirmAsk("保存这个智能播放列表吗？", "你的规则尚未保存。", [
+        const choice = await confirmAsk("保存这个智能歌单吗？", "你的规则尚未保存。", [
           { id: 'save', label: '保存', primary: true },
           { id: 'discard', label: '放弃' },
           { id: 'keep', label: "继续编辑" },
@@ -159,8 +159,8 @@
       }
       if (type === 'playlist') {
         const own = (playlists() || []).filter(p => String(p.id) !== s.id);
-        return `<select class="settings-select m-rule-input" ${attr} aria-label="播放列表">
- <option value="">选择播放列表</option>
+        return `<select class="settings-select m-rule-input" ${attr} aria-label="歌单">
+ <option value="">选择歌单</option>
  ${own.map(p => `<option value="${esc(p.id)}"${String(rule.value) === String(p.id) ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}
 </select>`;
       }
@@ -258,7 +258,7 @@ ${sorts.length > 1 ? `<button type="button" class="icon-btn icon-btn-sm m-rule-x
 
     function typeWords(path) {
       const info = core.fieldInfo(nodeAt(path)?.field, isAdmin());
-      return info?.type === 'playlist' ? "选择一个播放列表以查看其歌曲。" : "输入一个值即可查看歌曲。";
+      return info?.type === 'playlist' ? "选择一个歌单以查看其歌曲。" : "输入一个值即可查看歌曲。";
     }
 
     function phoneCountHtml() {
@@ -271,7 +271,7 @@ ${sorts.length > 1 ? `<button type="button" class="icon-btn icon-btn-sm m-rule-x
       if (!el || !s) return;
       if (s.unfinished) s.unfinished = core.unfinishedRule(s.rules);
       const editing = Boolean(s.id);
-      const title = editing ? "编辑智能播放列表" : "新的智能播放列表";
+      const title = editing ? "编辑智能歌单" : "新的智能歌单";
       const countShort = s.total === null ? '' : core.smartCountShort(s.total);
       el.innerHTML = `
 <form class="m-sheet m-smart${s.seeing ? ' is-seeing' : ''}" role="dialog" aria-modal="true" aria-labelledby="m-smart-title" novalidate>
@@ -587,7 +587,7 @@ ${editing && !s.loading && !s.error ? "<button type=\"button\" class=\"btn btn-d
       if (!s || s.saving || s.loading || s.error) return false;
       const name = String(s.name || '').trim();
       if (!name) {
-        s.saveError = "给这个播放列表一个名称。";
+        s.saveError = "给这个歌单一个名称。";
         s.nameMissing = true;
         rerender();
         el.querySelector('[data-m-smart-name]')?.focus();
@@ -628,7 +628,7 @@ ${editing && !s.loading && !s.error ? "<button type=\"button\" class=\"btn btn-d
 
     async function remove() {
       if (!s?.id) return;
-      const name = String(s.name || '').trim() || "这个智能播放列表";
+      const name = String(s.name || '').trim() || "这个智能歌单";
       const choice = await confirmAsk(`删除${name}？`, "对于每个能看到它的人来说，它都会消失。", [
         { id: 'go', label: '删除', danger: true },
         { id: 'cancel', label: '取消' },

@@ -1971,7 +1971,7 @@ ${cols.map((col, idx) => {
       function barActions() {
         const n = sel.count();
         const out = [{ id: 'play', label: '播放', icon: 'pi-play' }];
-        if (kind !== 'artist') out.push({ id: 'playlist', label: "添加到播放列表", icon: 'pi-plus' });
+        if (kind !== 'artist') out.push({ id: 'playlist', label: "添加到歌单", icon: 'pi-plus' });
         const hearted = allHearted();
         out.push({ id: 'heart', label: hearted ? "取消喜欢" : "喜欢", icon: hearted ? 'pi-heart-fill' : 'pi-heart' });
         if (caps.canManage) {
@@ -2163,12 +2163,12 @@ ${actions.length > 3 ? '<button type="button" class="m-bar-btn m-bar-more" data-
         // A smart playlist fills itself from its rules, so songs can't be added to it by hand
         const mine = (deps.playlists() || []).filter(p => (!p.owner || p.owner === user) && p.octoSmart !== true);
         const html = `<div class="m-modal">
-${mine.length ? `<div class="modal-list">${mine.map(p => `<button type="button" class="modal-option" data-m-pl="${esc(p.id)}" data-m-pl-name="${esc(p.name)}"><span>${esc(p.name)}</span><span class="m-quiet">${esc(core.plural(Number(p.songCount) || 0, 'song', 'songs'))}</span></button>`).join('')}</div>` : "<p class=\"m-modal-lead\">你还没有自己的播放列表。在这里做一个。</p>"}
+${mine.length ? `<div class="modal-list">${mine.map(p => `<button type="button" class="modal-option" data-m-pl="${esc(p.id)}" data-m-pl-name="${esc(p.name)}"><span>${esc(p.name)}</span><span class="m-quiet">${esc(core.plural(Number(p.songCount) || 0, 'song', 'songs'))}</span></button>`).join('')}</div>` : "<p class=\"m-modal-lead\">你还没有自己的歌单。在这里做一个。</p>"}
 <form class="m-new-pl" data-m-new-pl>
-<label class="field"><span>新播放列表</span><input type="text" data-m-new-pl-name autocomplete="off" placeholder="名称" /></label>
+<label class="field"><span>新歌单</span><input type="text" data-m-new-pl-name autocomplete="off" placeholder="名称" /></label>
 <button type="submit" class="btn btn-primary">制作并添加</button>
 </form></div>`;
-        openModal("添加到播放列表", html, bodyEl => {
+        openModal("添加到歌单", html, bodyEl => {
           bodyEl.querySelector('.m-modal').addEventListener('click', ev => {
             const b = ev.target.closest('[data-m-pl]');
             if (!b) return;
@@ -2567,7 +2567,7 @@ ${chips.map(c => {
 ${state.rules ? "<div class=\"m-pop-row\"><span>自定义规则</span><button type=\"button\" class=\"m-link\" data-m-rules-off>删除</button></div>" : ''}
  <div class="m-pop-foot">
  <button type="button" class="btn btn-ghost btn-sm" data-m-clear-filters${core.filterCount(state) ? '' : ' disabled'}>全部清除</button>
-<button type="button" class="btn btn-sm" data-m-save-smart>另存为智能播放列表</button>
+<button type="button" class="btn btn-sm" data-m-save-smart>另存为智能歌单</button>
 </div>`;
       }
 
@@ -2706,7 +2706,7 @@ ${state.rules ? "<div class=\"m-pop-row\"><span>自定义规则</span><button ty
       function openMore(anchorBtn) {
         const items = [];
         if (!sel.count()) items.push(['select', '选择']);
-        items.push(['smart', "另存为智能播放列表"]);
+        items.push(['smart', "另存为智能歌单"]);
         if (caps.canManage) items.push(['changes', '变更']);
         openPop('more', anchorBtn, `<div class="m-pop-list">${items.map(([id, label]) => `<button type="button" class="m-pop-item" data-m-more="${id}">${esc(label)}</button>`).join('')}</div>`, el => {
           el.addEventListener('click', ev => {

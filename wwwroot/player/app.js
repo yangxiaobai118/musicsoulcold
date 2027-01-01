@@ -398,15 +398,15 @@
     menuFix: "修复这首歌",
     menuDetails: "歌曲详情",
     menuPlayNext: "播放下一个",
-    menuAddQueue: "添加到队列",
-    menuAddPlaylist: "添加到播放列表",
+    menuAddQueue: "添加到播放队列",
+    menuAddPlaylist: "添加到歌单",
     menuShare: "分享链接",
     menuStartRadio: "启动电台",
     menuDiscoveryRadio: "探索电台",
     menuGoAlbum: "前往专辑",
     menuGoArtist: "前往艺人",
     menuFavorite: "喜欢",
-    menuQueueRemove: "从队列中删除",
+    menuQueueRemove: "从播放队列中删除",
     menuQueueUp: "向上移动",
     menuQueueDown: "下移",
     menuUnfavorite: "从收藏中删除",
@@ -451,7 +451,7 @@
     issueQualityTitle: "有故障、被切断或质量低劣",
     issueQualitySub: "跳过、过早中断、扭曲或听起来粗糙。",
     issueMetadataTitle: "标签、封面或歌词错误",
-    issueMetadataSub: "音频是正确的，但标题、封面或同步歌词需要修复。",
+    issueMetadataSub: "音频是正确的，但标题、封面或滚动歌词需要修复。",
     mismatchPrompt: "哪一种不匹配？",
     mismatchClean: "干净而不是明确",
     mismatchLive: "现场或原声",
@@ -484,7 +484,7 @@
     requestSentHeadline: "已发送修复请求",
     requestSentDetail: "曲库所有者将审查这首歌曲并替换它。",
     requestSentToast: "发送给库所有者的修复请求。",
-    metaChooseLyrics: "选择同步歌词",
+    metaChooseLyrics: "选择滚动歌词",
     metaLookupTags: "查找标签",
     metaFixCover: "修复封面图",
     metaOpenManage: "在管理中打开",
@@ -504,7 +504,7 @@
     metaCoverQueued: "封面图更新已排队。",
     metaCoverFailed: "无法更新封面。",
     metaLookupFailed: "现在无法查找标签。",
-    lyricsHeading: "选择同步歌词",
+    lyricsHeading: "选择滚动歌词",
     lyricsLoading: "正在找歌词...",
     lyricsEmpty: "没有找到这首歌的替代歌词。",
     lyricsAuto: "使用Soulcold自动歌词",
@@ -1177,11 +1177,11 @@
       { id: 'act-albums', title: "专辑", subtitle: "浏览专辑封面", icon: 'pi-disc', route: 'albums', keywords: "专辑 曲库" },
       { id: 'act-artists', title: "艺人", subtitle: "浏览艺人", icon: 'pi-users', route: 'artists', keywords: "音乐人 乐队" },
       { id: 'act-genres', title: "流派", subtitle: "按流派浏览", icon: 'pi-tag', route: 'genres', keywords: 'styles' },
-      { id: 'act-playlists', title: "播放列表", subtitle: "你的播放列表", icon: 'pi-playlist', route: 'playlists', keywords: "巧妙混音" },
+      { id: 'act-playlists', title: "歌单", subtitle: "你的歌单", icon: 'pi-playlist', route: 'playlists', keywords: "巧妙混音" },
       { id: 'act-favorites', title: "收藏", subtitle: "标星的音乐", icon: 'pi-heart', route: 'favorites', keywords: "标星 收藏 喜欢" },
       { id: 'act-recent', title: "最近添加", subtitle: "最新加入的歌曲", icon: 'pi-clock', route: 'recent', keywords: "新专辑 最新" },
       { id: 'act-radio', title: "直播电台", subtitle: "网络电台", icon: 'pi-radio', route: 'explore', keywords: "电台 串流 探索" },
-      { id: 'act-account', title: "更改密码", subtitle: "你的账户", icon: 'pi-key', route: 'account', keywords: "密码 账户 安全 登录" },
+      { id: 'act-account', title: "更改密码", subtitle: "你的账号", icon: 'pi-key', route: 'account', keywords: "密码 账号 安全 登录" },
       { id: 'act-shares', title: "你的分享", subtitle: "你创建的播放分享链接", icon: 'pi-share', route: 'shares', keywords: "分享 链接 公开 副本" },
       { id: 'act-shuffle', title: "随机播放库", subtitle: "随机播放 50 首歌曲", icon: 'pi-shuffle', action: 'shuffle', keywords: "随机混音播放" },
       { id: 'act-settings', title: "打开设置", subtitle: "音频、EQ、外观、快捷键", icon: 'pi-gear', action: 'settings', keywords: "首选项均衡器音频主题" },
@@ -1273,15 +1273,15 @@
         id: `pl-${pl.id}`,
         kind: 'playlist',
         group: 'playlists',
-        title: pl.name || "无标题播放列表",
-        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '播放列表',
+        title: pl.name || "无标题歌单",
+        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '歌单',
         tag: 'Playlist',
         icon: 'pi-playlist',
         coverArt: pl.coverArt || '',
         payload: pl,
       }));
       if (quickPlaylists.length) {
-        groups.push({ id: 'playlists', label: '播放列表', items: quickPlaylists });
+        groups.push({ id: 'playlists', label: '歌单', items: quickPlaylists });
       }
     } else {
       const remoteSongs = Array.isArray(ctx.remote?.songs) ? ctx.remote.songs : [];
@@ -1353,14 +1353,14 @@
         id: `pl-${pl.id}`,
         kind: 'playlist',
         group: 'playlists',
-        title: pl.name || "无标题播放列表",
-        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '播放列表',
+        title: pl.name || "无标题歌单",
+        subtitle: pl.songCount !== undefined ? `${pl.songCount} 首歌` : '歌单',
         tag: 'Playlist',
         icon: 'pi-playlist',
         coverArt: pl.coverArt || '',
         payload: pl,
       }));
-      if (matchedPlaylists.length) groups.push({ id: 'playlists', label: '播放列表', items: matchedPlaylists });
+      if (matchedPlaylists.length) groups.push({ id: 'playlists', label: '歌单', items: matchedPlaylists });
     }
 
     const items = [];
@@ -3213,8 +3213,8 @@
         const prevKey = prev.queue.map(t => t.id).join(',');
         const nextKey = tracks.map(t => t.id).join(',');
         if (prevKey !== nextKey) {
-          recordUndo("前一个队列", () => engine.restoreQueueState(prev));
-          toast(opts.toastMessage || "队列被替换。", 'info', {
+          recordUndo("前一个播放队列", () => engine.restoreQueueState(prev));
+          toast(opts.toastMessage || "播放队列被替换。", 'info', {
             track: activeTrack,
             actionLabel: '撤消',
             onAction: () => runUndo({ ignoreExpiry: true }),
@@ -3230,9 +3230,9 @@
       if (!prev.queue.length && !engine.getSnapshot().activeRadio) return;
       engine.clearQueue();
       if (prev.queue.length > 0) {
-        recordUndo("清除队列", () => engine.restoreQueueState(prev));
+        recordUndo("清除播放队列", () => engine.restoreQueueState(prev));
         const where = prev.remoteDeviceId ? connectUi.deviceName(prev.remoteDeviceId) : '';
-        toast(where ? `在 ${where} 上清除下一个。` : "队列已清空。", 'info', {
+        toast(where ? `在 ${where} 上清除下一个。` : "播放队列已清空。", 'info', {
           actionLabel: '撤消',
           onAction: () => runUndo({ ignoreExpiry: true }),
         });
@@ -4075,7 +4075,7 @@
         const total = snap.remote ? (Number(snap.queueTotal) || snap.queue.length) : snap.queue.length;
         const subText = showHistory
           ? (snap.remote ? `历史保留在 ${snap.deviceName || "另一个设备"}` : `${(snap.history || []).length}最近播放过`)
-          : `队列中有 ${total} 首歌`;
+          : `播放队列中有 ${total} 首歌`;
         $('queue-drawer-sub').textContent = subText;
         const autoRadioBox = $('queue-autoradio-toggle');
         if (autoRadioBox) autoRadioBox.checked = prefs?.getUser?.().autoRadio !== false;
@@ -4101,7 +4101,7 @@
       }
 
       if (!snap.queue.length) {
-        container.innerHTML = "<div class=\"state-card\"><h3>队列为空</h3><p>开始专辑、播放列表或按随机播放库。</p></div>";
+        container.innerHTML = "<div class=\"state-card\"><h3>播放队列为空</h3><p>开始专辑、歌单或按随机播放库。</p></div>";
         return;
       }
       const rs = !snap.activeRadio ? snap.radioSession : null;
@@ -4134,7 +4134,7 @@
               <svg class="ic"><use href="#pi-chev-down"/></svg>
             </button>
           </div>
-          <button type="button" class="icon-btn-sm" data-q-remove="${i}" aria-label="从队列中移除" title="移除">
+          <button type="button" class="icon-btn-sm" data-q-remove="${i}" aria-label="从播放队列中移除" title="移除">
             <svg class="ic"><use href="#pi-close"/></svg>
           </button>
         </div>`).join('');
@@ -4281,7 +4281,7 @@
           <div class="track-tools">
             <div class="star-rating">${renderStarButtons(song.id, song.userRating)}</div>
             ${primaryActionBtn}
-            <button type="button" class="icon-btn-sm" data-add-to-pl="${esc(song.id)}" aria-label="添加到播放列表" title="添加到播放列表">
+            <button type="button" class="icon-btn-sm" data-add-to-pl="${esc(song.id)}" aria-label="添加到歌单" title="添加到歌单">
               <svg class="ic"><use href="#pi-playlist-add"/></svg>
             </button>
             <button type="button" class="icon-btn-sm" data-play-next="${idx}" aria-label="下一首播放" title="下一首播放">
@@ -4510,7 +4510,7 @@
 <span>一体化服务器</span>
  </span>
 <h2 class="octo-upgrade-title">解锁Soulcold</h2>
-<p class="octo-upgrade-desc">运行Soulcold作为你唯一的音乐服务器来编辑标签和封面，在需要注意中捕获问题，构建智能播放列表，然后删除第二个服务器。播放列表、收藏、评分和播放历史记录以只读方式移动。</p>
+<p class="octo-upgrade-desc">运行Soulcold作为你唯一的音乐服务器来编辑标签和封面，在需要注意中捕获问题，构建智能歌单，然后删除第二个服务器。歌单、收藏、评分和播放历史记录以只读方式移动。</p>
  <div class="octo-upgrade-chips">
  <span class="octo-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -4522,7 +4522,7 @@
 </span>
 <span class="octo-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="3.5" cy="18" r="1.5"/></svg>
-<span>智能播放列表</span>
+<span>智能歌单</span>
 </span>
 <span class="octo-upgrade-chip">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1"/><circle cx="7" cy="16.5" r="1"/></svg>
@@ -4625,7 +4625,7 @@
         if (!MANAGE_ONLY.has(route.name)) return false;
         const canAdmin = ui.userProfile?.adminRole !== false;
         const body = canAdmin
-          ? `${core.WORDS.navidromeLine} 切换到Soulcold的内置服务器来编辑标签和封面、运行“需要注意”并构建实时智能播放列表。`
+          ? `${core.WORDS.navidromeLine} 切换到Soulcold的内置服务器来编辑标签和封面、运行“需要注意”并构建实时智能歌单。`
           : core.WORDS.navidromeLine;
         const action = canAdmin
           ? `<a class="btn btn-primary" href="${esc(adminHref('/admin#migration'))}">移动到Soulcold</a>`
@@ -4636,7 +4636,7 @@
       if ((route.name === 'attention' || route.name === 'trash') && !caps.canManage) {
         const name = client.getSession()?.username || '';
         showToolsCard(route, updateHash, "曲库工具", core.listenerLine(name),
-          "<button type=\"button\" class=\"btn\" data-caps-switch>切换账户</button>");
+          "<button type=\"button\" class=\"btn\" data-caps-switch>切换账号</button>");
         return true;
       }
       ++ui.viewNonce;
@@ -4791,9 +4791,9 @@
         if (!songs.length) return;
         engine.enqueue(songs);
         if (songs.length === 1) {
-          toast(`将“${songs[0].title || 'song'}”添加到队列${onDevice()}`, 'info', queueNote({ track: songs[0] }));
+          toast(`将“${songs[0].title || 'song'}”添加到播放队列${onDevice()}`, 'info', queueNote({ track: songs[0] }));
         } else {
-          toast(`将 ${songs.length} 歌曲添加到队列 ${onDevice()}`, 'info', queueNote({ showArt: false }));
+          toast(`将 ${songs.length} 歌曲添加到播放队列 ${onDevice()}`, 'info', queueNote({ showArt: false }));
         }
       } catch (err) {
         toast(err.message, 'error');
@@ -5061,7 +5061,7 @@
       const box = $('sidebar-playlist-list');
       if (!box) return;
       if (!list.length) {
-        box.innerHTML = "<div class=\"sidebar-empty\">你制作的播放列表显示在此处。</div>";
+        box.innerHTML = "<div class=\"sidebar-empty\">你制作的歌单显示在此处。</div>";
         if (typeof syncNavThumb === 'function') syncNavThumb(true);
         return;
       }
@@ -6660,7 +6660,7 @@ ${pageMoreHtml()}
 ${ui.supportsRadioDiscovery ? `<button type="button" class="btn in-more" data-album-discovery-radio="${esc(album.name || album.title || 'Album')}"><svg class="ic"><use href="#pi-signal"/></svg>探索电台</button>` : ''}
 ${detailAddAlbumBtn}
  ${albumManageBtns}
- <button type="button" class="btn btn-icon-sm in-more" data-enqueue-detail="1" aria-label="添加到队列" title="添加到队列"><svg class="ic"><use href="#pi-queue"/></svg><span class="btn-label">加入队列</span></button>
+ <button type="button" class="btn btn-icon-sm in-more" data-enqueue-detail="1" aria-label="添加到播放队列" title="添加到播放队列"><svg class="ic"><use href="#pi-queue"/></svg><span class="btn-label">加入播放队列</span></button>
  ${ui.userProfile?.shareRole !== false ? `<button type="button" class="btn btn-icon-sm in-more" data-share-detail="${esc(album.name || "共享专辑")}" aria-label="分享" title="分享"><svg class="ic"><use href="#pi-share"/></svg><span class="btn-label">分享</span></button>` : ''}
 </div>
 </header>
@@ -6993,10 +6993,10 @@ ${albums.length
  <h1>曲库</h1>
  ${libraryTabs('playlists')}
  <div class="page-controls">
-<button type="button" class="btn btn-primary" id="btn-create-playlist"><svg class="ic"><use href="#pi-plus"/></svg>新播放列表</button>
-${typeof manage !== 'undefined' && manage && capabilities?.current().octoMode ? "<a class=\"btn\" href=\"#/smart/new\"><svg class=\"ic\"><use href=\"#pi-sliders\"/></svg>全新智能播放列表</a>" : ''}
+<button type="button" class="btn btn-primary" id="btn-create-playlist"><svg class="ic"><use href="#pi-plus"/></svg>新歌单</button>
+${typeof manage !== 'undefined' && manage && capabilities?.current().octoMode ? "<a class=\"btn\" href=\"#/smart/new\"><svg class=\"ic\"><use href=\"#pi-sliders\"/></svg>全新智能歌单</a>" : ''}
  <span class="spacer"></span>
-${list.length ? `<span class="page-count">${list.length} 个播放列表</span>` : ''}
+${list.length ? `<span class="page-count">${list.length} 个歌单</span>` : ''}
 </div>
 </header>
 ${list.length
@@ -7010,7 +7010,7 @@ ${list.length
                   <div class="album-card-sub">${esc(sub)}</div>
                 </article>`;
               }).join('')}</div>`
-            : stateCard("还没有播放列表", "在这里制作一个，或者从队列面板将你的队列保存为播放列表。你使用的每个Subsonic应用程序也可以看到它们。", { icon: 'pi-playlist' })}`;
+            : stateCard("还没有歌单", "在这里制作一个，或者从播放队列面板将你的播放队列保存为歌单。你使用的每个Subsonic应用程序也可以看到它们。", { icon: 'pi-playlist' })}`;
         if (animate && typeof animateStage === 'function') animateStage();
       };
 
@@ -7032,7 +7032,7 @@ ${list.length
         return;
       }
 
-      setLoading("正在加载播放列表...");
+      setLoading("正在加载歌单...");
       try {
         const list = await client.getPlaylists(reqOpts);
         if (cache && (typeof client.isSignedIn !== 'function' || client.isSignedIn())) {
@@ -7053,11 +7053,11 @@ ${list.length
       ui.view = 'playlist';
       ui.activePlaylistId = String(playlistId);
       if (updateHash) pushHash(`#/playlist/${encodeURIComponent(playlistId)}`);
-      setLoading("正在加载播放列表...", 'detail');
+      setLoading("正在加载歌单...", 'detail');
       try {
         const pl = await client.getPlaylist(playlistId, reqOpts);
         if (nonce !== ui.viewNonce) return;
-        if (!pl) { setError("未找到播放列表。"); return; }
+        if (!pl) { setError("未找到歌单。"); return; }
         const songs = pl.entry || [];
         ui.detailSongs = songs;
         const rows = songs.map((s, idx) => trackRowHtml(s, idx, { showThumb: true, showNumber: true, useListIndex: true })).join('');
@@ -7069,7 +7069,7 @@ ${list.length
  ${plHeroBg}
 <div class="detail-art">${artImgTag(pl.coverArt, 400, PLAYLIST_ART_FALLBACK)}</div>
 <div class="detail-info">
- <div class="detail-eyebrow">播放列表${pl.owner ? ` · ${esc(pl.owner)}` : ''}</div>
+ <div class="detail-eyebrow">歌单${pl.owner ? ` · ${esc(pl.owner)}` : ''}</div>
 <h1>${esc(pl.name)}</h1>
 ${pl.comment ? `<p class="detail-note">${esc(pl.comment)}</p>` : ''}
  <div class="detail-meta">
@@ -7085,7 +7085,7 @@ ${pageMoreHtml()}
 </div>
 </div>
  </section>
-<section class="track-table">${rows || stateCard("该播放列表为空", "使用任何歌曲上的加号按钮将其添加到此处。", { icon: 'pi-plus' })}</section>`;
+<section class="track-table">${rows || stateCard("该歌单为空", "使用任何歌曲上的加号按钮将其添加到此处。", { icon: 'pi-plus' })}</section>`;
         setNavActive('playlist');
         doc.querySelectorAll('.sidebar-pl-btn').forEach(b => {
           const on = b.dataset.openPlaylist === String(playlistId);
@@ -7428,10 +7428,10 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
 
     // ── Modals: Create Playlist, Add to Playlist, Delete Confirm, Share, Quality, Mobile More ─
     function openCreatePlaylistModal(initialSongIds = []) {
-      openModal("新播放列表", `
+      openModal("新歌单", `
  <form id="modal-pl-form" style="display:flex;flex-direction:column;gap:14px">
  <label class="field">
- <span>播放列表名称</span>
+ <span>歌单名称</span>
  <input type="text" id="modal-pl-name" placeholder="例如 Weekend Drive" required />
  </label>
  <div style="display:flex;justify-content:flex-end;gap:8px">
@@ -7460,20 +7460,20 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
     }
 
     function openDeletePlaylistModal(playlistId, playlistName) {
-      openModal("删除播放列表？", `
+      openModal("删除歌单？", `
 <p style="margin:0;color:var(--ink-1);line-height:1.5">
-删除<strong>${esc(playlistName || "这个播放列表")}</strong>？你磁盘上的音乐文件不会受到影响。
+删除<strong>${esc(playlistName || "这个歌单")}</strong>？你磁盘上的音乐文件不会受到影响。
  </p>
  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
  <button type="button" class="btn btn-ghost" data-close-modal="1">取消</button>
- <button type="button" class="btn btn-danger" id="confirm-del-pl">删除播放列表</button>
+ <button type="button" class="btn btn-danger" id="confirm-del-pl">删除歌单</button>
 </div>`, body => {
         body.querySelector('#confirm-del-pl')?.addEventListener('click', async () => {
           try {
             await client.deletePlaylist(playlistId);
             viewCache.playlists = null;
             closeModal();
-            toast("播放列表已删除。");
+            toast("歌单已删除。");
             await refreshSidebarPlaylists();
             navigateRoute({ name: 'playlists' });
           } catch (err) {
@@ -7494,11 +7494,11 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
  <span>${esc(pl.name)}</span>
  <span style="font-size:12px;color:var(--ink-2)">${esc(pl.songCount || 0)}曲目</span>
  </button>`).join('');
-      openModal("添加到播放列表", `
+      openModal("添加到歌单", `
  <div class="modal-list">
- ${opts || "<p style=\"margin:0;color:var(--ink-2)\">还没有播放列表。在下面创建一个。</p>"}
+ ${opts || "<p style=\"margin:0;color:var(--ink-2)\">还没有歌单。在下面创建一个。</p>"}
  </div>
- <button type="button" class="btn btn-primary" id="modal-new-pl-with-song">+ 创建新播放列表</button>`, body => {
+ <button type="button" class="btn btn-primary" id="modal-new-pl-with-song">+ 创建新歌单</button>`, body => {
         body.onclick = async ev => {
           const btn = ev.target.closest('[data-pick-pl]');
           if (btn) {
@@ -7506,7 +7506,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
               await client.updatePlaylist(btn.dataset.pickPl, { songIdToAdd: targetIds });
               viewCache.playlists = null;
               closeModal();
-              toast("添加到播放列表。");
+              toast("添加到歌单。");
               refreshSidebarPlaylists();
             } catch (err) {
               toast(err.message, 'error');
@@ -7522,7 +7522,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
     async function openShareModal(songIds, defaultDesc) {
       if (!songIds.length) return;
       if (ui.userProfile?.shareRole === false) {
-        toast("你的账户没有创建共享的权限。", 'error');
+        toast("你的账号没有创建共享的权限。", 'error');
         return;
       }
       const canDownload = ui.userProfile?.downloadRole !== false;
@@ -7549,7 +7549,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
 <div class="settings-row">
  <div class="settings-label-wrap">
 <div class="settings-label">允许下载</div>
-<div class="settings-note">${canDownload ? "让收件人下载原始音频文件" : "你的账户已禁用下载角色"}</div>
+<div class="settings-note">${canDownload ? "让收件人下载原始音频文件" : "你的账号已禁用下载角色"}</div>
  </div>
 <label class="switch">
 <input type="checkbox" id="share-download-toggle" ${canDownload ? '' : 'disabled'} />
@@ -7580,7 +7580,7 @@ ${res.artists.length ? `<section class="shelf"><div class="shelf-head"><h2>艺�
             const sharePath = share?.url || (share?.id ? `/share/${share.id}` : '');
             const fullUrl = sharePath.startsWith('http') ? sharePath : `${window.location.origin}${sharePath}`;
             openModal("分享链接已准备好", `
- <p style="margin:0;color:var(--ink-1)">任何知道此链接的人都可以在浏览器中收听，无需账户。</p>
+ <p style="margin:0;color:var(--ink-1)">任何知道此链接的人都可以在浏览器中收听，无需账号。</p>
  <div class="share-url-box">
  <input type="text" id="share-url-input" readonly value="${esc(fullUrl)}" />
  <button type="button" class="btn btn-primary btn-sm" id="share-copy-btn">复制</button>
@@ -7657,7 +7657,7 @@ ${sp.nodes.map(n => `
  </div>`;
 
       const capHtml = capKbps > 0
-        ? `<div class="sp-cap-note"><svg class="ic" aria-hidden="true"><use href="#pi-info"/></svg><span>你的账户的服务器比特率上限为 <strong>${esc(capKbps)} 千比特/秒</strong>。</span></div>`
+        ? `<div class="sp-cap-note"><svg class="ic" aria-hidden="true"><use href="#pi-info"/></svg><span>你的账号的服务器比特率上限为 <strong>${esc(capKbps)} 千比特/秒</strong>。</span></div>`
         : '';
 
       const qualityMeta = {
@@ -7814,21 +7814,21 @@ ${spAddHtml}
       ['R', "循环重复模式"],
       ['M', "静音或取消静音"],
       ['L', "喜欢现在的曲目"],
-      ['Q', "打开或关闭队列"],
+      ['Q', "打开或关闭播放队列"],
       ['F', "全屏正在播放"],
       ['I', "检查信号路径"],
       ['/', "焦点搜索"],
       ["Ctrl / Cmd + K", "快速搜索和命令面板"],
       [',', "打开设置"],
       ['?', "显示键盘快捷键"],
-      ["Alt + 向上/向下", "重新排序重点队列曲目"],
-      ["Ctrl / Cmd + Z", "撤消队列更改或重置"],
+      ["Alt + 向上/向下", "重新排序重点播放队列曲目"],
+      ["Ctrl / Cmd + Z", "撤消播放队列更改或重置"],
     ];
 
     function openShortcutsModal() {
       const enabled = prefs?.getDevice?.().singleKeyShortcuts !== false;
       openModal("键盘快捷键", `
- <p style="margin:0;color:var(--ink-2)">单键快捷键当前<strong>${enabled ? '已开启' : '已关闭'}</strong>。你可以在 设置 &rarr; 快捷方式与账户 中切换。</p>
+ <p style="margin:0;color:var(--ink-2)">单键快捷键当前<strong>${enabled ? '已开启' : '已关闭'}</strong>。你可以在 设置 &rarr; 快捷方式与账号 中切换。</p>
  <div class="shortcut-grid">
  ${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
             <div class="shortcut-row">
@@ -7954,7 +7954,7 @@ ${spAddHtml}
           });
           addItem('enqueue', W.menuAddQueue, 'pi-plus', () => {
             engine.enqueue([song]);
-            toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
+            toast(`将“${song.title}”添加到播放队列${onDevice()}`, 'info', queueNote({ track: song }));
           });
         }
         addItem('playlist', W.menuAddPlaylist, 'pi-playlist-add', () => openAddToPlaylistModal(song.id));
@@ -9548,7 +9548,7 @@ ${candidates.map((c, idx) => {
         { key: 'lyrics', label: "歌词及舞台", icon: 'pi-lyrics' },
         { key: 'apps', label: "Octo 应用程序", icon: 'pi-device' },
         { key: 'scrobbling', label: '记录收听', icon: 'pi-send' },
-        { key: 'shortcuts', label: "快捷方式和账户", icon: 'pi-keyboard' },
+        { key: 'shortcuts', label: "快捷方式和账号", icon: 'pi-keyboard' },
       ];
 
       function renderTabContent(tabKey) {
@@ -9563,12 +9563,12 @@ ${candidates.map((c, idx) => {
           const capKbps = Number(ui.userProfile?.maxBitRate || 0);
           return `
 <div class="settings-group">
-<div class="settings-group-title">流媒体&amp;队列</div>
+<div class="settings-group-title">流媒体&amp;播放队列</div>
  <div class="settings-card">
 <div class="settings-row">
 <div class="settings-label-wrap">
 <div class="settings-label">流媒体质量</div>
- <div class="settings-note">${capKbps > 0 ? `服务器账户上限：${esc(capKbps)} kbps` : "当你的浏览器支持时，原始流会传输未修改的文件"}</div>
+ <div class="settings-note">${capKbps > 0 ? `服务器账号上限：${esc(capKbps)} kbps` : "当你的浏览器支持时，原始流会传输未修改的文件"}</div>
 </div>
 <select class="settings-select" data-set-quality="1">
 ${root.OctoSubsonic.QUALITY_PRESETS.map(q => `<option value="${esc(q.key)}"${q.key === curQ ? ' selected' : ''}>${esc(q.label)}</option>`).join('')}
@@ -9577,11 +9577,11 @@ ${root.OctoSubsonic.QUALITY_PRESETS.map(q => `<option value="${esc(q.key)}"${q.k
  <div class="settings-row">
  <div class="settings-label-wrap">
  <div class="settings-label">当点击曲目</div>
-<div class="settings-note">选择单击专辑或播放列表中的行如何更新队列</div>
+<div class="settings-note">选择单击专辑或歌单中的行如何更新播放队列</div>
 </div>
  <select class="settings-select" data-user-select="defaultTrackClick">
-<option value="playQueue"${u.defaultTrackClick === 'playQueue' ? ' selected' : ''}>播放&amp;队列列表</option>
-<option value="playKeep"${u.defaultTrackClick === 'playKeep' ? ' selected' : ''}>立即播放，保持队列</option>
+<option value="playQueue"${u.defaultTrackClick === 'playQueue' ? ' selected' : ''}>播放&amp;播放队列列表</option>
+<option value="playKeep"${u.defaultTrackClick === 'playKeep' ? ' selected' : ''}>立即播放，保持播放队列</option>
  <option value="playNext"${u.defaultTrackClick === 'playNext' ? ' selected' : ''}>播放下一个</option>
 <option value="enqueue"${u.defaultTrackClick === 'enqueue' ? ' selected' : ''}>添加到末尾</option>
 </select>
@@ -9589,7 +9589,7 @@ ${root.OctoSubsonic.QUALITY_PRESETS.map(q => `<option value="${esc(q.key)}"${q.k
 <div class="settings-row">
 <div class="settings-label-wrap">
 <div class="settings-label">无尽自动电台</div>
-<div class="settings-note">当队列结束时自动对相似的曲目进行排队</div>
+<div class="settings-note">当播放队列结束时自动对相似的曲目进行排队</div>
 </div>
  <label class="switch"><input type="checkbox" data-user-toggle="autoRadio"${u.autoRadio ? ' checked' : ''} /><span class="switch-track"></span></label>
 </div>
@@ -9620,8 +9620,8 @@ ${modes.map(m => `<button type="button" class="radio-mode-pill${m.percent === pc
                 })()}
  <div class="settings-row">
  <div class="settings-label-wrap">
- <div class="settings-label">重新加载时恢复队列</div>
-<div class="settings-note">恢复上次同步启动时打开Subsonic队列和位置</div>
+ <div class="settings-label">重新加载时恢复播放队列</div>
+<div class="settings-note">恢复上次同步启动时打开Subsonic播放队列和位置</div>
 </div>
  <label class="switch"><input type="checkbox" data-user-toggle="resumeOnReload"${u.resumeOnReload ? ' checked' : ''} /><span class="switch-track"></span></label>
 </div>
@@ -9659,7 +9659,7 @@ ${ui.supportsConnect ? connectUi.settingsHtml() : ''}
  <div class="settings-row">
  <div class="settings-label-wrap">
  <div class="settings-label">ReplayGain 响度标准化</div>
- <div class="settings-note">Smart 使用专辑增益连续专辑播放列表的曲目和曲目增益</div>
+ <div class="settings-note">Smart 使用专辑增益连续专辑歌单的曲目和曲目增益</div>
 </div>
 <select class="settings-select" data-user-select="replayGainMode">
 <option value="off"${u.replayGainMode === 'off' ? ' selected' : ''}>关闭(位完美)</option>
@@ -9892,7 +9892,7 @@ ${themes.map(t => `
 <div class="settings-card">
  <div class="settings-row">
  <div class="settings-label-wrap">
- <div class="settings-label">自动滚动同步歌词</div>
+ <div class="settings-label">自动滚动歌词</div>
 <div class="settings-note">保持当前歌词行居中为曲目进度</div>
 </div>
 <label class="switch"><input type="checkbox" data-user-toggle="lyricsAutoScroll"${u.lyricsAutoScroll ? ' checked' : ''} /><span class="switch-track"></span></label>
@@ -9932,7 +9932,7 @@ ${themes.map(t => `
  <div class="apps-showcase-hero">
  <div class="apps-showcase-kicker">本机Octo应用程序</div>
  <h2 class="apps-showcase-title">使用Octo应用程序增强你的收听</h2>
-<p class="apps-showcase-sub">网络播放器非常适合在任何地方快速收听。当你需要离线下载、专用 Rust 音频引擎、无缝播放、全局媒体键和同步队列时，Octo 的本机应用程序可以更进一步。</p>
+<p class="apps-showcase-sub">网络播放器非常适合在任何地方快速收听。当你需要离线下载、专用 Rust 音频引擎、无缝播放、全局媒体键和同步播放队列时，Octo 的本机应用程序可以更进一步。</p>
  </div>
  <div class="apps-showcase-grid">
 <article class="apps-showcase-card">
@@ -9959,7 +9959,7 @@ ${themes.map(t => `
 <li>自定义 Rust 音频引擎</li>
 <li>Ctrl+K命令面板</li>
 <li>迷你播放器&amp;媒体键</li>
- <li>同步队列&amp;实时列表</li>
+ <li>同步播放队列&amp;实时列表</li>
 </ul>
 <div class="apps-card-actions">
 <a class="btn btn-primary" href="${esc(OCTO_APP_URLS.releases)}" target="_blank" rel="noopener noreferrer">下载桌面应用</a>
@@ -10018,7 +10018,7 @@ ${themes.map(t => `
 <div class="settings-row">
  <div class="settings-label-wrap">
 <div class="settings-label">键盘备忘单</div>
-<div class="settings-note">查看每个播放、队列和导航快捷方式</div>
+<div class="settings-note">查看每个播放、播放队列和导航快捷方式</div>
  </div>
 <button type="button" class="btn btn-ghost btn-sm" id="settings-open-shortcuts">查看快捷方式(?)</button>
 </div>
@@ -10044,7 +10044,7 @@ ${KEYBOARD_SHORTCUTS.map(([k, desc]) => `
 <div class="settings-row">
  <div class="settings-label-wrap">
 <div class="settings-label">${esc(userName)}</div>
-<div class="settings-note">每个账户存储收听首选项；主题和输出保持在每个设备上。</div>
+<div class="settings-note">每个账号存储收听首选项；主题和输出保持在每个设备上。</div>
 ${chips.length ? `<div class="role-chips">${chips.join('')}</div>` : ''}
 </div>
 <a class="btn btn-ghost btn-sm" href="#/account">更改密码</a>
@@ -10339,7 +10339,7 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
       openModal(user, `
  <div class="modal-list">
  <button type="button" class="modal-option" data-mob-action="artists"><span>艺人</span><span>浏览</span></button>
- <button type="button" class="modal-option" data-mob-action="queue"><span>上一个队列</span><span>${qCount}</span></button>
+ <button type="button" class="modal-option" data-mob-action="queue"><span>上一个播放队列</span><span>${qCount}</span></button>
 <button type="button" class="modal-option" data-mob-action="signal"><span>信号路径&amp;质量</span><span>${esc(qLabel)}</span></button>
 <button type="button" class="modal-option" data-mob-action="settings"><span>设置&amp;均衡器</span><span>音频&amp;主题</span></button>
 <button type="button" class="modal-option" data-mob-action="apps"><span>获取Octo应用程序</span><span>手机&amp;桌面</span></button>
@@ -11231,12 +11231,12 @@ ${tabs.map(t => `<button type="button" class="settings-tab${t.key === activeTab 
           if (typeof opts.onPlayNext === 'function') opts.onPlayNext();
           else playNextItems(kind, items);
         });
-        addItem('queue', "添加到队列", 'pi-playlist-add', () => {
+        addItem('queue', "添加到播放队列", 'pi-playlist-add', () => {
           if (typeof opts.onAddToQueue === 'function') opts.onAddToQueue();
           else enqueueItems(kind, items);
         });
         if (kind === 'song' || kind === 'album') {
-          addItem('playlist', "添加到播放列表", 'pi-plus', () => {
+          addItem('playlist', "添加到歌单", 'pi-plus', () => {
             if (typeof opts.onAddToPlaylist === 'function') opts.onAddToPlaylist();
             else addItemsToPlaylist(kind, items);
           });
@@ -11596,10 +11596,10 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
 <svg class="ic" aria-hidden="true"><use href="#pi-queue"/></svg><span>播放下一个</span>
  </button>
  <button type="button" class="menu-item" role="menuitem" data-tm-action="enqueue">
-<svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg><span>添加到队列</span>
+<svg class="ic" aria-hidden="true"><use href="#pi-plus"/></svg><span>添加到播放队列</span>
  </button>
  <button type="button" class="menu-item" role="menuitem" data-tm-action="playlist">
-<svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg><span>添加到播放列表</span>
+<svg class="ic" aria-hidden="true"><use href="#pi-playlist"/></svg><span>添加到歌单</span>
 </button>`;
         menu.hidden = false;
         if (ui.backLayers) openBackLayer('track-action-menu');
@@ -11727,7 +11727,7 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
         toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song }));
       } else if (action === 'enqueue') {
         engine.enqueue([song]);
-        toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
+        toast(`将“${song.title}”添加到播放队列${onDevice()}`, 'info', queueNote({ track: song }));
       } else if (action === 'playlist') {
         openAddToPlaylistModal(song.id);
       }
@@ -12424,7 +12424,7 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
       if (ev.target.closest('[data-enqueue-detail]') && ui.detailSongs.length) {
         const slice = ui.detailSongs.length > SONGS_QUEUE_CAP ? ui.detailSongs.slice(0, SONGS_QUEUE_CAP) : ui.detailSongs;
         engine.enqueue(slice);
-        toast(`将 ${slice.length} 曲目添加到队列 ${onDevice()}`, 'info', queueNote());
+        toast(`将 ${slice.length} 曲目添加到播放队列 ${onDevice()}`, 'info', queueNote());
         return;
       }
       const albumRadioBtn = ev.target.closest('[data-album-radio], [data-album-discovery-radio]');
@@ -12567,7 +12567,7 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
           toast(`接下来播放“${song.title}”${onDevice()}`, 'info', queueNote({ track: song }));
         } else if (clickMode === 'enqueue' && song) {
           engine.enqueue([song]);
-          toast(`将“${song.title}”添加到队列${onDevice()}`, 'info', queueNote({ track: song }));
+          toast(`将“${song.title}”添加到播放队列${onDevice()}`, 'info', queueNote({ track: song }));
         } else if (clickMode === 'playKeep' && song) {
           const snap = engine.getSnapshot();
           if (!snap.queue.length) engine.playTracks([song], 0);
@@ -12741,7 +12741,7 @@ ${mix.RADIO_DISCOVERY_MODES.map(m => `<button type="button" class="radio-mode-pi
     $('queue-clear-btn')?.addEventListener('click', clearQueueWithUndo);
     $('queue-save-btn')?.addEventListener('click', () => {
       const ids = engine.getSnapshot().queue.map(t => t.id).filter(Boolean);
-      if (!ids.length) { toast("队列是空的。"); return; }
+      if (!ids.length) { toast("播放队列是空的。"); return; }
       openCreatePlaylistModal(ids);
     });
     $('queue-autoradio-toggle')?.addEventListener('change', ev => {

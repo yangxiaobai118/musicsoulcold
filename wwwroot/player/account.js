@@ -9,7 +9,7 @@
   const TOO_MANY = /^Too many (sign-in|password) attempts/i;
 
   const WORDS = Object.freeze({
-    title: "你的账户",
+    title: "你的账号",
     currentMissing: "输入你当前的密码。",
     currentWrong: "这不是你当前的密码。",
     tooShort: `至少使用 ${MIN_LENGTH} 个字符。`,
@@ -18,7 +18,7 @@
     editingOff: "该服务器不允许人们更改自己的密码。询问运行它的人。",
     noUsername: "该浏览器使用 API 密钥登录，没有用户名。使用你的用户名和密码登录以在此处更改密码。",
     changed: "密码已更改。你仍在此登录。",
-    signInAgain: "密码已更改。注销并使用新的账户重新登录。",
+    signInAgain: "密码已更改。注销并使用新的账号重新登录。",
     tooMany: "密码尝试次数过多。等待 15 分钟，然后重试。你的密码没有更改。",
     tooManyNavidrome: "密码尝试次数过多。稍等一下，然后重试。你的密码没有更改。",
     elsewhere: "使用旧密码登录的应用程序和设备将要求输入新密码。",

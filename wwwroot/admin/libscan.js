@@ -165,7 +165,7 @@
       view.steps = [];
       view.eyebrow = "曲库扫描";
       view.title = "Soulcold 没有运行自己的库";
-      view.lead = "Soulcold 现在正在使用 Navidrome 播放你的音乐。移至 Soulcold 以呈现你的音乐、播放列表和历史记录。";
+      view.lead = "Soulcold 现在正在使用 Navidrome 播放你的音乐。移至 Soulcold 以呈现你的音乐、歌单和历史记录。";
       view.actions = [{ id: 'move', label: "迁移到 Soulcold", kind: 'primary' }];
     } else if (stage === 'starting') {
       view.steps = stepList(switching, 'find', switching ? { restart: "Soulcold回来了" } : {});
@@ -205,7 +205,7 @@
       if (lib.songs > 0) {
         view.title = "你的曲库已准备就绪";
         view.lead = `${plural(lib.songs, '首歌', '首歌')}、${plural(lib.albums, '张专辑', '张专辑')} 和 ${plural(lib.artists, '位艺人', '位艺人')} 位于 Soulcold 中。`
-          + (fromMigration ? " 你的播放列表、星级和收听历史记录也会出现。" : '');
+          + (fromMigration ? " 你的歌单、星级和收听历史记录也会出现。" : '');
         view.actions = [
           { id: 'player', label: "打开网络播放器", kind: 'primary', href: playerHref },
           { id: 'apps', label: "连接你的应用程序", kind: 'quiet' },

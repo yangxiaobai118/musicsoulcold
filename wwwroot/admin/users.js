@@ -95,9 +95,9 @@
         warn: true,
         html: "<div class=\"users-mode-banner-text\">"
           + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-warning-circle-fill\"/></svg>"
-          + "<span><strong>尚无所有者账户。</strong> 创建你的第一个 Soulcold 管理员账户，以便应用程序和此仪表板可以登录。</span>"
+          + "<span><strong>尚无所有者账号。</strong> 创建你的第一个 Soulcold 管理员账号，以便应用程序和此仪表板可以登录。</span>"
           + '</div>'
-          + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建所有者账户</button>",
+          + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建所有者账号</button>",
       };
     }
     if (mode === 'navidrome') {
@@ -105,7 +105,7 @@
         warn: false,
         html: "<div class=\"users-mode-banner-text\">"
           + "<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-info-fill\"/></svg>"
-          + "<span>Soulcold 当前正在 <strong>Navidrome 模式 </strong> 下运行。此处创建的账户保存在 Soulcold 的加密存储中，并且每当你切换到 Soulcold 模式时即可使用。</span>"
+          + "<span>Soulcold 当前正在 <strong>Navidrome 模式 </strong> 下运行。此处创建的账号保存在 Soulcold 的加密存储中，并且每当你切换到 Soulcold 模式时即可使用。</span>"
           + '</div>',
       };
     }
@@ -117,7 +117,7 @@
     const total = list.length;
     const admins = countActiveAdmins(list);
     const keys = list.reduce((sum, u) => sum + (Number(u.apiKeyCount) || 0), 0);
-    return "<div class=\"users-stat\"><span class=\"users-stat-label\">账户总数</span>"
+    return "<div class=\"users-stat\"><span class=\"users-stat-label\">账号总数</span>"
       + `<span class="users-stat-value">${esc(total)}</span></div>`
       + "<div class=\"users-stat\"><span class=\"users-stat-label\">活跃管理员</span>"
       + `<span class="users-stat-value">${esc(admins)}</span></div>`
@@ -169,8 +169,8 @@
     const list = Array.isArray(users) ? users : [];
     if (!list.length) {
       return "<div class=\"users-empty\">"
-        + "<div class=\"users-empty-title\">还没有Soulcold账户</div>"
-        + "<div>添加账户以从 Subsonic 应用程序登录、生成 OpenSubsonic API 密钥或以 Soulcold 模式管理此服务器。</div>"
+        + "<div class=\"users-empty-title\">还没有Soulcold账号</div>"
+        + "<div>添加账号以从 Subsonic 应用程序登录、生成 OpenSubsonic API 密钥或以 Soulcold 模式管理此服务器。</div>"
         + "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-users-action=\"open-create\">创建第一个用户</button>"
         + '</div>';
     }
@@ -523,7 +523,7 @@
             return;
           }
           closeModal('user-editor-modal');
-          deps.toast?.(`已创建账户 ${data.user?.username || username}。`, 'ok');
+          deps.toast?.(`已创建账号 ${data.user?.username || username}。`, 'ok');
           await refresh();
         } else {
           const r = await deps.api(`${API}/${encodeURIComponent(editingUserId)}`, {
@@ -616,8 +616,8 @@
       if (typeof deps.confirm === 'function') {
         const ok = await deps.confirm(
           `删除${user.username}？`,
-          "这将删除该账户并撤销其所有 API 密钥和活动会话。此操作无法撤消。",
-          "删除账户",
+          "这将删除该账号并撤销其所有 API 密钥和活动会话。此操作无法撤消。",
+          "删除账号",
           true
         );
         if (!ok) return;

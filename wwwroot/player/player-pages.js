@@ -10,7 +10,7 @@
   const WORDS = Object.freeze({
     noAnswer: "Soulcold没有回答。如果正在更新，请稍后再试。",
     tooSlow: "Soulcold 花了太长时间才回答。再试一次。",
-    notAllowed: "该账户不允许执行此操作。",
+    notAllowed: "该账号不允许执行此操作。",
     signIn: "你的登录名已用完。退出并重新登录。",
     gone: "它已经消失了。可能有人已经删除了它。",
   });

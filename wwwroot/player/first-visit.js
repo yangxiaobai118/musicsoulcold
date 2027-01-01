@@ -55,11 +55,11 @@
 
   function signInHelp({ mode, dashboard }) {
     if (dashboard === 'open') {
-      if (mode === 'octo') return "需要设置账户或扫描你的曲库？";
+      if (mode === 'octo') return "需要设置账号或扫描你的曲库？";
       if (mode === 'navidrome') return "使用你的 Navidrome 用户名和密码。运行这个服务器？";
       return "运行这个服务器？";
     }
-    const askThem = "还没有账户？询问运行该服务器的人。";
+    const askThem = "还没有账号？询问运行该服务器的人。";
     return dashboard === 'away'
       ? `${askThem} 无法从此地址打开其仪表板。`
       : askThem;
@@ -71,8 +71,8 @@
       return {
         title: "欢迎来到Soulcold",
         where: open
-          ? "该服务器还没有账户。创建第一个管理员，然后返回此处收听。"
-          : "该服务器还没有账户。无论谁运行它，都会在其仪表板中创建第一个管理员。",
+          ? "该服务器还没有账号。创建第一个管理员，然后返回此处收听。"
+          : "该服务器还没有账号。无论谁运行它，都会在其仪表板中创建第一个管理员。",
         setup: open ? "创建第一个管理员" : '',
         help: open ? SOMEONE_ELSES : '',
         form: false,
