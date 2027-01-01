@@ -1199,7 +1199,7 @@ async fn every_file_of_the_sign_in_look_answers_on_both_ports() {
         ("signin-light.css", "text/css"),
         ("signin.js", "text/javascript"),
         ("grain.png", "image/png"),
-        ("octopus-backlit.svg", "image/svg+xml"),
+        ("soulcold-mark.png", "image/png"),
     ] {
         let uri = format!("/brand/{file}");
         for (app, port) in [(&split, 8080), (&split, 5275), (&shared, 8080)] {

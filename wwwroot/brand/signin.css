@@ -3,7 +3,7 @@
  * pages, the web player's sign-in, the dashboard's gate and the page about the dashboard's own
  * port all load this file; signin-light.css adds its light scene where a page has one.
  *
- * A page is .hz holding .hz-scene (the light, the planet, the octopus) and .hz-stack (the words
+ * A page is .hz holding .hz-scene (the light, the planet, the mark) and .hz-stack (the words
  * and the form). --hz-y is where the planet's top edge sits: the scene and the stack are both
  * placed from it, so a taller form moves the horizon up instead of squeezing.
  *
@@ -240,7 +240,8 @@ body:has(.hz:not([hidden])) > .ambient { display: none; }
   inset: calc(var(--hz-y) - var(--hz-lift) - var(--hz-mark-w) * 0.92) auto auto calc(50% - var(--hz-mark-w) / 2);
   width: var(--hz-mark-w);
   aspect-ratio: 537 / 494;
-  background: url('/brand/octopus-backlit.svg') center / contain no-repeat;
+  background: url('/brand/soulcold-mark.png') center / contain no-repeat;
+  border-radius: 22%;
   filter: drop-shadow(0 0 30px var(--hz-mark-glow));
 }
 

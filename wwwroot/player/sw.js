@@ -46,7 +46,7 @@ const SHELL_ASSETS = [
   '/brand/signin-light.css',
   '/brand/signin.js',
   '/brand/grain.png',
-  '/brand/octopus-backlit.svg',
+  '/brand/soulcold-mark.png',
   '/Assets/octo_logo.png',
 ];
 

@@ -26,7 +26,7 @@ const DASHBOARD_ELSEWHERE_PAGE: &str = r#"<!doctype html>
 <title>Dashboard | Octo</title>
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/grain.png" as="image" crossorigin>
-<link rel="preload" href="/brand/octopus-backlit.svg" as="image">
+<link rel="preload" href="/brand/soulcold-mark.png" as="image">
 <link rel="stylesheet" href="/fonts/inter.css">
 <link rel="stylesheet" href="/brand/signin.css">
 <link rel="stylesheet" href="/brand/signin-light.css" media="(prefers-color-scheme: light)">
@@ -214,7 +214,7 @@ mod tests {
             (5275, "/brand/signin.css", 0),
             (8080, "/brand/signin.css", 0),
             (5275, "/brand/grain.png", 0),
-            (8080, "/brand/octopus-backlit.svg", 0),
+            (8080, "/brand/soulcold-mark.png", 0),
             (8080, "/admin/index.html", 404),
             (8080, "/dashboard", 404),
             (8080, "/api/admin/status", 404),

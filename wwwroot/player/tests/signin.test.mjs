@@ -111,7 +111,7 @@ test('a good sign-in empties both secrets and opens the player', async () => {
 });
 
 test('the service worker keeps every file of the look, and serves it from the shell cache', () => {
-  for (const file of ['signin.css', 'signin-light.css', 'signin.js', 'grain.png', 'octopus-backlit.svg']) {
+  for (const file of ['signin.css', 'signin-light.css', 'signin.js', 'grain.png', 'soulcold-mark.png']) {
     assert.ok(swSrc.includes(`'/brand/${file}'`), file);
   }
   const context = { self: { addEventListener() {}, location: {} } };

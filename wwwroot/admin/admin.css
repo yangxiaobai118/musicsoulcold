@@ -1465,7 +1465,7 @@ form.set-card.unsaved { border-color: var(--warn-line); box-shadow: var(--glass-
   color: var(--accent);
 }
 .status-card-head .icon { width: 26px; height: 26px; }
-/* Octo's own card carries the octopus, the same free-floating mark as the sidebar. */
+/* Soulcold's own card carries its snowflake mark, the same free-floating icon as the sidebar. */
 .status-card-logo { width: 30px; height: 30px; border-radius: 0; object-fit: contain; }
 .status-card-mark .octo-mode-icon { width: 20px; height: 20px; }
 .status-card-head .status-dot { margin-left: auto; }
